@@ -610,10 +610,19 @@ page. The three existing mismatches were reported, not fixed.
 
 **Update, same day: fixed.** The three hero totals and their "Full course" lines
 now equal the module sums, and `tools/audit.py` fails — not warns — on either
-drifting again. Still open: the hour figures on *partial* routes in `#paths`
-("Working knowledge (≈40 h): M01–M07…") disagree with the modules they list on
-every page written before `world-models`. They are free text, so the audit cannot
-check them; a decision on correcting them was put to the user.
+drifting again.
+
+**Then the routes, also the same day.** The partial routes in `#paths`
+("Working knowledge (≈40 h): M01–M07…") had the same disease on every page
+written before `world-models`: 22 routes across eight pages, all but one
+understated, by up to 38 h (`blockchain-systems`' working-knowledge route said
+≈70 h for 108 h of modules). The likely cause is that route hours were estimated
+before the module efforts were written, and never reconciled. They now equal
+their modules' sums, and the audit fails on any route that states hours without
+opening with its module list or whose hours drift from it. The format that makes
+this checkable is the one every page already used — a leading list such as
+"M01–M05, M07, then M13", or "the above plus M10, M11" — and the template's
+comment now asks for it.
 
 ## Short hyphenated titles break at the hyphen in `.assigned` rows
 

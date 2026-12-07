@@ -182,7 +182,7 @@ Sections in this order, with these `id`s. Don't reorder, don't rename, don't ski
 | — | Hero | eyebrow = category, `h1`, 2–3 sentence lede, meta row |
 | `about` | What this topic is | **the short description**: 120–200 words, two paragraphs |
 | `before-you-start` | Prerequisites, audience, explicit non-goals | link a resource for each gap |
-| `paths` | At least two routes through the material | short route + full route |
+| `paths` | At least two routes through the material | short route + full route; a route that states hours opens with its module list, and the hours are those modules' sum (audited) |
 | `outcomes` | Capability statements | "you can derive/build/debug…", never "you will learn about…" |
 | `syllabus` | The modules | `<article class="module" id="mN">` each |
 | `capstone` | One or two integrative projects | must need several modules at once |

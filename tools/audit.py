@@ -20,18 +20,25 @@ FAIL — mechanical parts of the contract:
   * every in-page anchor resolving;
   * module and resource counts agreeing across meta tags, hero, footer and the
     catalog card; the hero's hours and the "Full course" route equal to the sum of
-    module efforts; hero and footer dates equal to syllabus:updated;
+    module efforts; every other route in #paths that states hours ("Working
+    knowledge (≈40 h): M01–M07, M09, …") opening with its module list, and its
+    hours equal to the sum of the modules listed; hero and footer dates equal to
+    syllabus:updated;
   * no <style> block, no inline style but the template's rail one, no absolute
     internal links, no external links above #resources, no leftover placeholders,
     exactly one h1.
 WARN — resource codes written in prose, which renumbering does not rewrite.
 
-Not checked, because they are free text: the hour figures on partial routes in
-#paths, and whether a note's claims are true. Those stay with the reviewer.
+A route's module list is the run of module references at the start of its text,
+joined by commas, "then", "and" or "plus"; it ends at the first other word, so
+"M01–M07, skip M05" lists M01–M07. "the above plus M10" adds to the previous
+route's list. Not checked, because it is free text: whether a note's claims are
+true. That stays with the reviewer.
 """
 from __future__ import annotations
 
 import argparse
+import html
 import logging
 import re
 import sys
@@ -72,20 +79,20 @@ def _module_spans(s: str) -> list[tuple[int, int, int]]:
             for m in re.finditer(r'<article class="module" id="m(\d+)">.*?</article>', s, re.S)]
 
 
-def _check_modules(s: str, r: AuditResult) -> int:
-    """Module structure; returns the summed effort in hours."""
+def _check_modules(s: str, r: AuditResult) -> dict[int, int]:
+    """Module structure; returns each module's effort estimate in hours."""
     mods = re.findall(r'<article class="module" id="m(\d+)">(.*?)</article>', s, re.S)
     nums = [int(n) for n, _ in mods]
     if nums != list(range(1, len(mods) + 1)):
         r.fails.append(f"module ids not sequential: {nums}")
-    hours = 0
+    efforts: dict[int, int] = {}
     for n, body in mods:
         code = re.search(r'<span class="module-code">M(\d+)</span>', body)
         if not code or int(code.group(1)) != int(n):
             r.fails.append(f"m{n}: module-code does not match the id")
         effort = re.search(r'<span class="module-effort">≈(\d+) h</span>', body)
         if effort:
-            hours += int(effort.group(1))
+            efforts[int(n)] = int(effort.group(1))
         else:
             r.fails.append(f"m{n}: no effort estimate")
         last = -1
@@ -106,7 +113,64 @@ def _check_modules(s: str, r: AuditResult) -> int:
     if [int(a) for a, _ in rail] != nums or any(int(a) != int(b) for a, b in rail):
         r.fails.append("rail does not list every module in order")
     r.stats["modules"] = len(mods)
-    return hours
+    return efforts
+
+
+MODULE_REF = re.compile(r"M(\d+)(?:\s*[–-]\s*M(\d+))?")
+LIST_JOIN = re.compile(r"\s*(?:,\s*(?:(?:then|and|plus)\b\s*)?|(?:then|and|plus)\b\s*)")
+THE_ABOVE = re.compile(r"the above(?:\s+plus\b)?\s*", re.I)
+
+
+def route_modules(text: str, previous: set[int] | None = None) -> set[int]:
+    """The modules a route lists at the start of its description.
+
+    Reads module references ("M03", "M06–M10") joined by commas, "then", "and" or
+    "plus", and stops at the first other word. A leading "the above (plus)" starts
+    from ``previous``, the modules of the route before it.
+    """
+    text = text.strip()
+    modules: set[int] = set()
+    pos = 0
+    above = THE_ABOVE.match(text)
+    if above:
+        modules |= previous or set()
+        pos = above.end()
+    while (ref := MODULE_REF.match(text, pos)):
+        first = int(ref.group(1))
+        modules |= set(range(first, int(ref.group(2) or first) + 1))
+        pos = ref.end()
+        join = LIST_JOIN.match(text, pos)
+        if not join or join.end() == pos:
+            break
+        pos = join.end()
+    return modules
+
+
+def _check_routes(s: str, efforts: dict[int, int], r: AuditResult) -> None:
+    """Each partial route's stated hours must equal the modules it lists."""
+    paths = re.search(r'<section class="section" id="paths">(.*?)</section>', s, re.S)
+    if not paths:
+        r.fails.append("no #paths section")
+        return
+    previous: set[int] = set()
+    for item in re.findall(r"<li>(.*?)</li>", paths.group(1), re.S):
+        text = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", "", item)))
+        route = re.match(r"\s*(.*?)\s*\(≈(\d+) h\):\s*(.*)", text)
+        if not route or route.group(1).startswith("Full course"):
+            continue
+        label, stated = route.group(1), int(route.group(2))
+        modules = route_modules(route.group(3), previous)
+        if not modules:
+            r.fails.append(f"route '{label}' states ≈{stated} h but does not open with its module list")
+            continue
+        previous = modules
+        unknown = sorted(modules - efforts.keys())
+        if unknown:
+            r.fails.append(f"route '{label}' lists modules that do not exist: {unknown}")
+            continue
+        total = sum(efforts[m] for m in modules)
+        if total != stated:
+            r.fails.append(f"route '{label}' says ≈{stated} h, its modules sum to {total}")
 
 
 def _check_resources(s: str, r: AuditResult) -> None:
@@ -213,7 +277,9 @@ def audit_page(root: Path, slug: str) -> AuditResult:
     """Audit docs/<slug>/index.html (and its catalog card) under ``root``."""
     r = AuditResult(slug)
     s = (root / "docs" / slug / "index.html").read_text(encoding="utf-8")
-    hours = _check_modules(s, r)
+    efforts = _check_modules(s, r)
+    hours = sum(efforts.values())
+    _check_routes(s, efforts, r)
     _check_resources(s, r)
     _check_counts(root, slug, s, r, hours)
     _check_markup(s, r)

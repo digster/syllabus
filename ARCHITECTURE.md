@@ -126,7 +126,8 @@ python3 tools/audit.py <slug>   # or no slug: every topic page
 It fails on anything structural — module parts and their order, one citation per
 work-through item, the rail, gapless resource ids, `data-code` agreement,
 back-references equal to the set of citing modules, dangling anchors, counts in
-meta tags, hero, footer and catalog card, hours against the module sum, dates,
+meta tags, hero, footer and catalog card, hours (hero, "Full course" and every
+partial route against the modules it lists), dates,
 style rules, external links above `#resources`, leftover placeholders — and warns
 about resource codes in prose. Its docstring lists exactly what it checks.
 

@@ -297,3 +297,19 @@ that four sessions had rebuilt from scratch in a scratchpad.
 dates bumped. `tools/wire.py`, `tools/audit.py` and a 44-test suite in
 `tools/tests/`; the audit now fails on hours drift. README, ARCHITECTURE and the
 CLAUDE.md workflow, repo map and pre-flight point at the tools.
+
+---
+
+## 2026-12-07 — route hours, and a check for them
+
+> yes, fix the routes and add the check
+
+The previous report had found 22 partial routes in `#paths`, across every page
+written before `world-models`, whose stated hours disagreed with the modules they
+list — all but one understated.
+
+→ All 22 set to their modules' sums (largest change: `blockchain-systems`
+working knowledge ≈70 → ≈108 h), `classical-machine-learning` re-dated.
+`tools/audit.py` now fails on any route whose hours drift from its listed modules
+or that states hours without listing them; it reproduced exactly the 22
+hand-verified discrepancies before the fix, and 10 new tests cover it (54 total).

@@ -63,14 +63,16 @@ def resource(i: int, title: str) -> str:
 
 
 def draft(citations: dict[int, list[str]], titles: list[str], *, efforts: dict[int, int] | None = None,
-          paths_cites: tuple[str, ...] = (), prose: str = "") -> str:
+          paths_cites: tuple[str, ...] = (), prose: str = "", routes: tuple[str, ...] = ()) -> str:
     """A page with placeholder ids. ``citations`` maps module number to the titles its
-    work-through cites, one per item; ``titles`` lists the resources in page order."""
+    work-through cites, one per item; ``titles`` lists the resources in page order;
+    ``routes`` are extra #paths items, given as the HTML inside each <li>."""
     nums = sorted(citations)
     efforts = efforts or {n: 2 for n in nums}
     rail = "\n".join(
         f'        <li class="rail-item"><a href="#m{n}"><span class="rail-code">M{n:02d}</span>'
         f'<span class="rail-title">Module {n}</span></a></li>' for n in nums)
+    route_items = "\n".join(f"          <li>{r}</li>" for r in routes)
     extra_paths = "\n".join(
         f'          <li><a class="cite" href="#r-00" data-code="R-00">{t}</a> — extra.</li>'
         for t in paths_cites)
@@ -109,6 +111,7 @@ def draft(citations: dict[int, list[str]], titles: list[str], *, efforts: dict[i
       <section class="section" id="paths">
         <ul>
           <li><strong>Full course (≈{{{{N_HOURS}}}} h):</strong> every module in order.</li>
+{route_items}
 {extra_paths}
         </ul>
         <p>{prose}</p>

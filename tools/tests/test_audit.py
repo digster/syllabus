@@ -1,7 +1,7 @@
 """Unit tests for tools/audit.py: each test breaks a valid page in exactly one place."""
 import unittest
 
-from pagekit import SLUG, Site, audit, catalog, wired_standard
+from pagekit import SLUG, Site, audit, catalog, draft, wire, wired_standard
 
 
 class AuditTestCase(unittest.TestCase):
@@ -105,6 +105,70 @@ class Counts(AuditTestCase):
     def test_stale_footer_date(self):
         self.assertFails(self.broken("<span>Updated 2026-12-07 ·", "<span>Updated 2026-08-01 ·"),
                          "dates do not both match")
+
+
+class RouteModuleLists(unittest.TestCase):
+    """The leading module list of a route description, as audit.route_modules reads it."""
+
+    def test_forms_used_on_the_published_pages(self):
+        cases = {
+            "M01–M07, M09, M20. The mechanism plus one architecture family.": {1, 2, 3, 4, 5, 6, 7, 9, 20},
+            "M01–M08, then M13. That is the classical core.": {1, 2, 3, 4, 5, 6, 7, 8, 13},
+            "M01–M05, M07, M13, then M16–M18. Skips the channel-coding half.": {1, 2, 3, 4, 5, 7, 13, 16, 17, 18},
+            "M01, M03–M10. Learned models for decision-making.": {1, 3, 4, 5, 6, 7, 8, 9, 10},
+            "M01-M03 and M05 plus M08.": {1, 2, 3, 5, 8},
+        }
+        for text, expected in cases.items():
+            with self.subTest(text=text):
+                self.assertEqual(audit.route_modules(text), expected)
+
+    def test_list_ends_at_the_first_other_word(self):
+        # The template's wording: a skipped module must not be counted.
+        self.assertEqual(audit.route_modules("M01–M03, skip M05, do the M02 project."), {1, 2, 3})
+
+    def test_the_above_extends_the_previous_route(self):
+        self.assertEqual(audit.route_modules("the above plus M10, M11. Skips the theory.", {1, 2}), {1, 2, 10, 11})
+
+    def test_no_leading_list(self):
+        self.assertEqual(audit.route_modules("start at M10, then M12."), set())
+        self.assertEqual(audit.route_modules("every module in order."), set())
+
+
+class RouteHours(AuditTestCase):
+    """Routes in #paths that state hours must equal the modules they list (efforts 2, 3, 4)."""
+
+    def page(self, *routes):
+        html, _ = wire.wire(draft({1: ["Book A", "Book B", "Book B"], 2: ["Book C"], 3: ["Book D", "Book B"]},
+                                  ["Book A", "Book B", "Book C", "Book D"], efforts={1: 2, 2: 3, 3: 4},
+                                  routes=routes))
+        return html
+
+    def test_correct_route_passes(self):
+        result = self.audit(self.page("<strong>Working knowledge (≈5 h):</strong> M01, M02. The core."))
+        self.assertEqual(result.fails, [])
+
+    def test_drifted_route_fails(self):
+        self.assertFails(self.page("<strong>Working knowledge (≈4 h):</strong> M01, M02. The core."),
+                         "route 'Working knowledge' says ≈4 h, its modules sum to 5")
+
+    def test_the_above_plus_accumulates(self):
+        ok = self.page("<strong>Short (≈2 h):</strong> M01. Start here.",
+                       "<strong>Longer (≈6 h):</strong> the above plus M03. Then this.")
+        self.assertEqual(self.audit(ok).fails, [])
+        self.assertFails(self.page("<strong>Short (≈2 h):</strong> M01. Start here.",
+                                   "<strong>Longer (≈4 h):</strong> the above plus M03. Then this."),
+                         "route 'Longer' says ≈4 h, its modules sum to 6")
+
+    def test_route_without_a_module_list_fails(self):
+        self.assertFails(self.page("<strong>Quick tour (≈3 h):</strong> the interesting bits."),
+                         "does not open with its module list")
+
+    def test_route_listing_a_missing_module_fails(self):
+        self.assertFails(self.page("<strong>Odd (≈5 h):</strong> M01, M09."), "modules that do not exist: [9]")
+
+    def test_routes_without_hours_are_not_checked(self):
+        result = self.audit(self.page("<strong>Already working in this area:</strong> start at M02."))
+        self.assertEqual(result.fails, [])
 
 
 class MarkupRules(AuditTestCase):
