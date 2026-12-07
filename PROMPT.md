@@ -255,3 +255,29 @@ AI-04 (22, 107), `generative-models-beyond-language` AI-05 (22, 124).
 `information-theory`'s `#next` gained links to AI-02, AI-03 and AI-05, where it
 had been discussing statistical learning theory, the information bottleneck and
 the rate–distortion reading of the ELBO as unlinked prose.
+
+---
+
+## 2026-12-07 — World Models (AI-06)
+
+> Plan to add a topic on world models.
+
+Then, as a comment on the plan's claim that the topic had two lineages:
+
+> what about jepa? wouldn't latent approaches count as a separate lineage?
+
+and, once the revised plan was up:
+
+> work on the plan.
+
+Read as learned models of environment dynamics in machine learning, not the
+cognitive-science sense. The comment was right and changed the plan's spine:
+the page is organised around four lineages — control and model-based RL,
+joint-embedding prediction, generative simulation, explicit simulation — with
+JEPA given two modules of its own, and "latent versus pixel" treated as an axis
+that cuts across the lineages rather than as a fifth one.
+
+→ `world-models` AI-06: 22 modules, 190 resources, 219 citations, ≈127 h, in the
+`Artificial intelligence` catalog group. `classical-ai`, `deep-learning`,
+`generative-models-beyond-language` and `large-language-models` each gained a
+`#next` link to it, with their updated dates bumped.
