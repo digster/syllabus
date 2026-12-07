@@ -31,6 +31,9 @@ PROMPT.md                     ← log of what was asked for; append an entry eac
 LEARNINGS.md                  ← accumulated gotchas; read before starting a page
 README.md
 templates/topic-template.html ← copy this to start a page (never published)
+tools/wire.py                 ← generates a page's citation graph from resource titles
+tools/audit.py                ← checks pages against this file's contract mechanically
+tools/tests/                  ← tests for both; run them before changing either
 docs/                         ← the entire published site
   .nojekyll                   ← keep; stops GitHub Pages running Jekyll
   index.html                  ← the catalog; update it every time you add a topic
@@ -57,11 +60,14 @@ docs/                         ← the entire published site
    usually right there. If you have confirmed it exists but the URL won't answer
    an automated check, **keep it** and say so in brackets. See *Inaccessible ≠
    unciteable* under Resource rules.
-4. **Write the page** from `templates/topic-template.html`.
+4. **Write the page** from `templates/topic-template.html`, with every citation's
+   link text equal to its resource's title and placeholder numbers, then wire it:
+   `python3 tools/wire.py draft.html docs/<slug>/index.html` (see `ARCHITECTURE.md`).
 5. **Update `docs/index.html`** — a card inside the right `.cat-group`, between the
    `CATALOG:START` / `CATALOG:END` markers. Remove the `.empty-state` paragraph if
    it's still there.
-6. **Verify** against the pre-flight checklist at the bottom of this file.
+6. **Verify**: `python3 tools/audit.py <slug>` must report 0 fail; then work through
+   the pre-flight checklist at the bottom of this file for what no script can check.
 7. **Report** in chat: topic, slug, module count, resource count, anything you
    deliberately left out, any resource you kept but could not reach, and any
    resource you could not confirm at all. The last two are different — keep them
@@ -176,7 +182,7 @@ Sections in this order, with these `id`s. Don't reorder, don't rename, don't ski
 | — | Hero | eyebrow = category, `h1`, 2–3 sentence lede, meta row |
 | `about` | What this topic is | **the short description**: 120–200 words, two paragraphs |
 | `before-you-start` | Prerequisites, audience, explicit non-goals | link a resource for each gap |
-| `paths` | At least two routes through the material | short route + full route |
+| `paths` | At least two routes through the material | short route + full route; a route that states hours opens with its module list, and the hours are those modules' sum (audited) |
 | `outcomes` | Capability statements | "you can derive/build/debug…", never "you will learn about…" |
 | `syllabus` | The modules | `<article class="module" id="mN">` each |
 | `capstone` | One or two integrative projects | must need several modules at once |
@@ -319,6 +325,8 @@ dependency order just to avoid the renumber.
 
 Run this before you tell me it's done.
 
+- [ ] `python3 tools/audit.py <slug>` reports 0 fail — it checks every item below
+      that a script can, plus hours, dates and the catalog card.
 - [ ] Every `href="#r-NN"` resolves to a resource that exists on the page.
 - [ ] Every `data-code` matches its target's visible `R-NN`.
 - [ ] Every resource has at least one back-reference in `r-used`, and those
@@ -338,7 +346,7 @@ Run this before you tell me it's done.
 - [ ] Page renders at 380 px and with JS disabled.
 - [ ] No `<style>` block, no inline styles, no absolute internal links.
 
-Quick greps:
+Quick greps, for when you want one number rather than the whole audit:
 
 ```bash
 # citations with no target
@@ -346,7 +354,7 @@ grep -o 'href="#r-[0-9]*"' docs/<slug>/index.html | sort -u
 grep -o 'id="r-[0-9]*"'   docs/<slug>/index.html | sort -u
 # module count vs rail count
 grep -c 'class="module"' docs/<slug>/index.html
-grep -c 'rail-item'      docs/<slug>/index.html
+grep -c 'class="rail-item"><a href="#m[0-9]' docs/<slug>/index.html
 ```
 
 ## Anti-patterns

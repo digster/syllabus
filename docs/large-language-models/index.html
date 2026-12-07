@@ -7,7 +7,7 @@
 <meta name="description" content="A sequenced study plan for large language models: tokenisation, modern architecture decisions, pretraining data and scaling, distributed training, evaluation and its failures, supervised fine-tuning and LoRA, preference optimisation from RLHF to DPO to GRPO, reasoning and RLVR, inference and KV caching, long context, in-context learning, retrieval, agents and tool use, decoding, interpretability, jailbreaks and prompt injection, hallucination, distillation, and serving economics.">
 <meta name="syllabus:modules" content="22">
 <meta name="syllabus:resources" content="107">
-<meta name="syllabus:updated" content="2026-08-09">
+<meta name="syllabus:updated" content="2026-12-07">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@
       <span class="meta">107 resources</span>
       <span class="meta">≈132 hours</span>
       <span class="meta">Intermediate → Advanced</span>
-      <span class="meta">Updated 2026-08-09</span>
+      <span class="meta">Updated 2026-12-07</span>
     </div>
   </div>
 
@@ -98,10 +98,10 @@
       <section class="section" id="paths">
         <h2 class="section-title">How to use this</h2>
         <ul>
-          <li><strong>Working knowledge (≈35 h):</strong> M01–M03, M07, M08, M11, M13, M14, M21. What a model is, how to judge one, how to adapt one, and what it costs to run. This is the path if you build products on models you did not train.</li>
-          <li><strong>The training route (≈65 h):</strong> M01–M10, M20. Everything from tokeniser to post-training, ending with distillation. <a class="cite" href="#r-06" data-code="R-06">CS336: Language Modeling from Scratch</a> is the same syllabus as a course with assignments, and is the best possible companion.</li>
-          <li><strong>The systems route (≈45 h):</strong> M01–M03, M06, M11, M12, M20, M21. Pretraining and serving, skipping post-training entirely. Heavy on the memory arithmetic and the throughput/latency tradeoff.</li>
-          <li><strong>The applications route (≈50 h):</strong> M01, M07, M08, M11, M13–M16, M18, M19. Everything between a served model and a working product, including the two failure modes — injection and hallucination — that decide whether it can be deployed.</li>
+          <li><strong>Working knowledge (≈56 h):</strong> M01–M03, M07, M08, M11, M13, M14, M21. What a model is, how to judge one, how to adapt one, and what it costs to run. This is the path if you build products on models you did not train.</li>
+          <li><strong>The training route (≈68 h):</strong> M01–M10, M20. Everything from tokeniser to post-training, ending with distillation. <a class="cite" href="#r-06" data-code="R-06">CS336: Language Modeling from Scratch</a> is the same syllabus as a course with assignments, and is the best possible companion.</li>
+          <li><strong>The systems route (≈47 h):</strong> M01–M03, M06, M11, M12, M20, M21. Pretraining and serving, skipping post-training entirely. Heavy on the memory arithmetic and the throughput/latency tradeoff.</li>
+          <li><strong>The applications route (≈62 h):</strong> M01, M07, M08, M11, M13–M16, M18, M19. Everything between a served model and a working product, including the two failure modes — injection and hallucination — that decide whether it can be deployed.</li>
           <li><strong>Full course (≈132 h):</strong> every module in order. M17 and M20 are the two you can skip without breaking anything downstream.</li>
           <li><strong>Already working in this area:</strong> start at M07, then M09, then M10. Practitioners are usually strongest on prompting and application code and weakest on what evaluation actually establishes, on why the post-training algorithm changed three times, and on what RLVR does and does not produce.</li>
         </ul>
@@ -1597,6 +1597,7 @@
           <li><strong><a href="../classical-ai/">Classical Artificial Intelligence</a></strong> — the necessary counterweight to M15. Search, planning and the evidence on whether language models can plan; also the MDP foundations underneath M09's reinforcement learning.</li>
           <li><strong><a href="../classical-machine-learning/">Classical Machine Learning</a></strong> — where M07's evaluation problems and M19's calibration material come from, in a setting where they can actually be solved.</li>
           <li><strong><a href="../information-theory/">Information Theory</a></strong> — M01's prediction–compression equivalence is a theorem there, not an analogy, and the coding-theoretic view of cross-entropy is developed properly.</li>
+          <li><strong><a href="../world-models/">World Models</a></strong> — M17's interpretability methods turned on one question — whether a language model contains a coherent model of the world it describes — with probes, coherence metrics and inductive-bias probes, together with language models used as explicit simulators for planning.</li>
           <li><strong>Information retrieval</strong> — M14 is one module on a discipline with fifty years of literature: indexing, learning to rank, query understanding and evaluation methodology are the continuation, and they predate and outlast the current interest in them.</li>
           <li><strong>AI safety and alignment</strong> — M18 and M19 are two of its technical faces. Scalable oversight, dangerous-capability evaluation, and the control problem the Classical AI page frames are the wider field.</li>
           <li><strong>Accelerator programming</strong> — M11 stopped at the serving abstractions. CUDA and Triton, kernel fusion, and the memory-hierarchy analysis behind FlashAttention and paged attention are the layer beneath.</li>
@@ -2982,7 +2983,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-08-09 · 22 modules · 107 resources</span>
+    <span>Updated 2026-12-07 · 22 modules · 107 resources</span>
   </footer>
 
 </div>

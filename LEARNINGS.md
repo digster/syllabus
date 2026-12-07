@@ -62,8 +62,8 @@ return bot-challenge codes rather than real 404s:
 | Wiley, Cambridge, APS, MIT Press | 403 | Crossref: `https://api.crossref.org/works/<DOI>` returns title, year, publisher |
 | IEEE Xplore | 202 | same — Crossref by DOI |
 | Simon & Schuster (and trade publishers generally) | 403 on every path | no DOI; use OpenLibrary `https://openlibrary.org/search.json?q=isbn:<ISBN>` for title/authors/year/pages, and Wikipedia's REST summary for the subtitle |
-| GitHub (curl) | 403 | WebFetch works; the REST API does not |
-| YouTube | 429 to **WebFetch only** | curl with a normal browser UA returns 200 for `/watch?v=`, `/@channel` and `/playlist` — see the note below |
+| GitHub (curl) | 403 | `raw.githubusercontent.com/<owner>/<repo>/HEAD/README.md` answers curl and is the quickest identity check; WebFetch also works; the REST API does not |
+| YouTube | 429 to WebFetch; 429 to curl on `/watch?v=` after a burst of requests | curl with a browser UA returns 200 until about twenty search-page hits in one session, then `/watch` stays 429 for hours. `/oembed?format=json&url=…` keeps answering with title and channel — see the 2026-12-07 note |
 | itsoc.org, encode.su | 403 (Cloudflare) | search results only |
 
 Crossref confirms *the work is what you think it is* — title, year, container —
@@ -258,6 +258,12 @@ by simply not being seen. Second, requiring `r-used` to match the set of citing
 modules *exactly* in both directions, not merely to be non-empty; on a 21-module
 page the back-references drift as modules get edited, and "cited by M06 but
 `r-used` omits it" is invisible to any grep.
+
+**Update, 2026-12-07: committed.** After a fourth from-scratch rebuild, `audit.py`
+and `wire.py` now live in `tools/`, with a unittest suite in `tools/tests/` whose
+`test_site.py` audits every published page and re-wires every exact-title page
+byte for byte. Stop rebuilding them in the scratchpad; change them through the
+tests.
 
 ## Generate the citation graph; do not maintain it by hand
 
@@ -521,3 +527,107 @@ and add the bracketed refusal note for the automated check. Do **not** reach for
 the tag would tell the reader something false. Watch for redirects while you are
 there: `comfyanonymous/ComfyUI` now resolves to `Comfy-Org/ComfyUI`, which the
 fetch reveals and a status check never would.
+
+## YouTube throttles after a burst; oEmbed does not (2026-12-07)
+
+The table above used to say curl with a browser user agent always gets 200 from
+YouTube. It does, until a session has sent enough requests: after roughly twenty
+searches through `youtube.com/results` while hunting for talks, every `/watch?v=`
+request returned 429 and was still 429 hours later. Playlist pages kept
+answering, and so did the oEmbed endpoint:
+
+```bash
+curl -sS "https://www.youtube.com/oembed?format=json&url=https://www.youtube.com/watch?v=<ID>"
+```
+
+It returns the exact title and the channel name, which is what identity needs.
+Use it as the identity check from the start rather than fetching watch pages, and
+run search queries in one batch rather than a dozen small ones. Publish dates are
+not in oEmbed; the search page's relative dates ("8y ago") plus the paper's date
+were enough for a byline year. A video whose embedding is disabled answers oEmbed
+with `Unauthorized` — confirm it another way (the CS25 course page did here).
+
+## raw.githubusercontent.com is the curl route into GitHub
+
+`github.com` still 403s curl, but `raw.githubusercontent.com/<owner>/<repo>/HEAD/README.md`
+does not, and reading the README's first lines confirms a repository's identity
+without WebFetch. It also catches a failure a project page cannot: the Oasis
+project page links `etched-ai/open-oasis`, and the README 404s on every branch —
+the link outlived the repository. A project page linking to a repo is not proof
+the repo is still there.
+
+## Open-access status: ask OpenAlex, not Unpaywall
+
+To tag `tag--free` / `tag--paid` honestly for DOI-bearing papers, Unpaywall needs
+a real email address in the query and rejects placeholders — and the user's
+address must not be sent. OpenAlex needs none:
+
+```bash
+curl -sS "https://api.openalex.org/works/doi:<DOI>?select=doi,open_access,publication_year"
+```
+
+`open_access.is_oa` and `oa_status` settled seven paywall tags on the world-models
+page; a Nature paper from 2025 came back open, a 1993 MIT Press paper closed.
+
+## arXiv title search: prefixes and renamed papers
+
+Two new ways for the title-search method above to go wrong, both from one session:
+
+- **A short title is a prefix of a follow-up's.** `ti:"LeWorldModel"` returned
+  *Fast LeWorldModel*, a different paper by different authors. Search on the full
+  title including the subtitle, and read the authors back, not just the title.
+- **Titles change between versions.** *Critique of World Model* became *Critiques
+  of World Models*; Richens et al.'s *General agents need world models* (ICML) is
+  *General agents contain world models* on arXiv; Physics-IQ's arXiv title does not
+  contain "Physics-IQ". Title search misses all three. Resolve by id from a
+  trustworthy listing, publish the title the API returns, and name the other title
+  in the note so a reader searching for it finds the entry.
+
+## Read the abstract before writing the sentence about a recent paper
+
+For 2024–2026 papers, memory and search summaries were wrong in ways that would
+have shipped: a robustness study summarised as "world-action models beat VLAs"
+says VLAs match on some tasks at higher training cost; a model-free method
+summarised as having "matched" DreamerV3 says "competitive". One batched call
+returns forty abstracts:
+
+```bash
+curl -sS "https://export.arxiv.org/api/query?max_results=40&id_list=<id>,<id>,..."
+```
+
+Reading them before writing the module text cost minutes and changed a dozen
+sentences. For older classics this matters less; for anything from the last two
+years, do it every time.
+
+## Hero hours drift from the module sum
+
+The hero's "≈N hours" is hand-written on most pages, and three have drifted from
+the sum of their module efforts: `blockchain-systems` 205 vs 217,
+`defi-and-onchain-economics` 185 vs 181, `information-theory` 160 vs 156. Nothing
+checked it. The 2026-12-07 `audit.py` warns on it, and that session's `wire.py`
+fills `{{N_HOURS}}` from the module efforts so the two cannot disagree on a new
+page. The three existing mismatches were reported, not fixed.
+
+**Update, same day: fixed.** The three hero totals and their "Full course" lines
+now equal the module sums, and `tools/audit.py` fails — not warns — on either
+drifting again.
+
+**Then the routes, also the same day.** The partial routes in `#paths`
+("Working knowledge (≈40 h): M01–M07…") had the same disease on every page
+written before `world-models`: 22 routes across eight pages, all but one
+understated, by up to 38 h (`blockchain-systems`' working-knowledge route said
+≈70 h for 108 h of modules). The likely cause is that route hours were estimated
+before the module efforts were written, and never reconciled. They now equal
+their modules' sums, and the audit fails on any route that states hours without
+opening with its module list or whose hours drift from it. The format that makes
+this checkable is the one every page already used — a leading list such as
+"M01–M05, M07, then M13", or "the above plus M10, M11" — and the template's
+comment now asks for it.
+
+## Short hyphenated titles break at the hyphen in `.assigned` rows
+
+A corollary of the flex-row entry above. A one-word citation such as `jepa-wms`
+is shrunk to its min-content in the flex row, and the hyphen is a break
+opportunity, so it rendered as "jepa-" over "wms". Give code and dataset
+resources a descriptive title ("jepa-wms (code and checkpoints)") — it reads
+better in the resource list too.

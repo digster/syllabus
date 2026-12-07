@@ -7,7 +7,7 @@
 <meta name="description" content="A sequenced study plan for generative modelling outside text: the density-estimation problem, autoregressive models and VQ-VAE, variational autoencoders, normalizing flows, GANs, energy-based models and score matching, DDPM and the score-SDE view, samplers and classifier-free guidance, flow matching and rectified flow, consistency models and few-step distillation, U-Net and DiT and latent diffusion, text-to-image, video, audio codecs, NeRF and Gaussian splatting, protein and molecule design, editing and control, preference tuning, evaluation, and watermarking and memorisation.">
 <meta name="syllabus:modules" content="22">
 <meta name="syllabus:resources" content="124">
-<meta name="syllabus:updated" content="2026-08-09">
+<meta name="syllabus:updated" content="2026-12-07">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -35,7 +35,7 @@
       <span class="meta">124 resources</span>
       <span class="meta">≈131 hours</span>
       <span class="meta">Intermediate → Advanced</span>
-      <span class="meta">Updated 2026-08-09</span>
+      <span class="meta">Updated 2026-12-07</span>
     </div>
   </div>
 
@@ -98,10 +98,10 @@
       <section class="section" id="paths">
         <h2 class="section-title">How to use this</h2>
         <ul>
-          <li><strong>Working knowledge (≈35 h):</strong> M01, M03, M06–M09, M12, M13. Straight to diffusion by the shortest honest route, ending with a full text-to-image system. Skips the pre-diffusion lineage, at the cost of several things later looking arbitrary.</li>
-          <li><strong>The full theory route (≈60 h):</strong> M01–M12. Every family in order, ending at flow matching and distillation. This is the path if you intend to do research, and <a class="cite" href="#r-01" data-code="R-01">An Introduction to Flow Matching and Diffusion Models</a> is the companion text throughout.</li>
-          <li><strong>The applications route (≈55 h):</strong> M01, M07–M09, M12, M13, M18–M21. Enough mechanism to use the models seriously, then everything about controlling, tuning, evaluating and deploying them.</li>
-          <li><strong>The science route (≈45 h):</strong> M01, M03, M06–M10, M17, M22. Generative modelling for molecules and proteins, where the constraints are equivariance and physical validity rather than perceptual quality.</li>
+          <li><strong>Working knowledge (≈52 h):</strong> M01, M03, M06–M09, M12, M13. Straight to diffusion by the shortest honest route, ending with a full text-to-image system. Skips the pre-diffusion lineage, at the cost of several things later looking arbitrary.</li>
+          <li><strong>The full theory route (≈76 h):</strong> M01–M12. Every family in order, ending at flow matching and distillation. This is the path if you intend to do research, and <a class="cite" href="#r-01" data-code="R-01">An Introduction to Flow Matching and Diffusion Models</a> is the companion text throughout.</li>
+          <li><strong>The applications route (≈61 h):</strong> M01, M07–M09, M12, M13, M18–M21. Enough mechanism to use the models seriously, then everything about controlling, tuning, evaluating and deploying them.</li>
+          <li><strong>The science route (≈57 h):</strong> M01, M03, M06–M10, M17, M22. Generative modelling for molecules and proteins, where the constraints are equivariance and physical validity rather than perceptual quality.</li>
           <li><strong>Full course (≈131 h):</strong> every module in order. M14, M15 and M16 are the three you can skip without breaking anything later; M17 is skippable unless the science route is why you are here.</li>
           <li><strong>Already working in this area:</strong> start at M06, then M10, then M11. Practitioners who came in through Stable Diffusion usually have a solid grasp of the sampler and the API and a shaky one of score matching, of why flow matching displaced the DDPM parameterisation, and of what distillation actually trades away.</li>
         </ul>
@@ -1549,6 +1549,7 @@
           <li><strong><a href="../classical-machine-learning/">Classical Machine Learning</a></strong> — where the density-estimation background and the EM algorithm behind M03's variational machinery live, and where the evaluation discipline M20 needs was first established.</li>
           <li><strong><a href="../information-theory/">Information Theory</a></strong> — the ELBO is a compression bound, score matching has an information-theoretic reading, and rate–distortion theory is the right frame for M12's autoencoder ceiling. That page develops all three properly.</li>
           <li><strong><a href="../classical-ai/">Classical Artificial Intelligence</a></strong> — M17's verification pipeline and M19's reward hacking are both instances of the specification problem that page's decision-theory and alignment modules formalise.</li>
+          <li><strong><a href="../world-models/">World Models</a></strong> — M14's world-model claim followed all the way through: making a video generator causal, real-time and stable, learning actions from unlabelled video with Genie, testing whether a video model can be used for decisions rather than only watched, and the joint-embedding alternative to predicting pixels at all.</li>
           <li><strong>Stochastic calculus and numerical methods for SDEs</strong> — M08 used Itô calculus and solvers without proving anything. The underlying discipline is where the higher-order samplers and the convergence guarantees come from.</li>
           <li><strong>Optimal transport</strong> — the Wasserstein distance in M05 and the couplings in M10 are the entry points to a deep field, and the Benamou–Brenier dynamic formulation is exactly the object flow matching learns.</li>
           <li><strong>Computer graphics and inverse rendering</strong> — M16 is one module on a discipline. Differentiable rendering, the rendering equation, and physically based materials are what a serious 3D generation system has to sit on top of.</li>
@@ -3146,7 +3147,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-08-09 · 22 modules · 124 resources</span>
+    <span>Updated 2026-12-07 · 22 modules · 124 resources</span>
   </footer>
 
 </div>

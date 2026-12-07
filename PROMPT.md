@@ -255,3 +255,61 @@ AI-04 (22, 107), `generative-models-beyond-language` AI-05 (22, 124).
 `information-theory`'s `#next` gained links to AI-02, AI-03 and AI-05, where it
 had been discussing statistical learning theory, the information bottleneck and
 the rate–distortion reading of the ELBO as unlinked prose.
+
+---
+
+## 2026-12-07 — World Models (AI-06)
+
+> Plan to add a topic on world models.
+
+Then, as a comment on the plan's claim that the topic had two lineages:
+
+> what about jepa? wouldn't latent approaches count as a separate lineage?
+
+and, once the revised plan was up:
+
+> work on the plan.
+
+Read as learned models of environment dynamics in machine learning, not the
+cognitive-science sense. The comment was right and changed the plan's spine:
+the page is organised around four lineages — control and model-based RL,
+joint-embedding prediction, generative simulation, explicit simulation — with
+JEPA given two modules of its own, and "latent versus pixel" treated as an axis
+that cuts across the lineages rather than as a fifth one.
+
+→ `world-models` AI-06: 22 modules, 190 resources, 219 citations, ≈127 h, in the
+`Artificial intelligence` catalog group. `classical-ai`, `deep-learning`,
+`generative-models-beyond-language` and `large-language-models` each gained a
+`#next` link to it, with their updated dates bumped.
+
+---
+
+## 2026-12-07 — hour totals, and the tools committed
+
+> fix the hours and commit the scripts
+
+Two follow-ups from the World Models report: three pages whose stated total
+hours had drifted from their module efforts, and the wiring and audit scripts
+that four sessions had rebuilt from scratch in a scratchpad.
+
+→ `blockchain-systems` ≈205 → ≈217 h, `defi-and-onchain-economics` ≈185 → ≈181 h,
+`information-theory` ≈160 → ≈156 h, in the hero and the "Full course" route, with
+dates bumped. `tools/wire.py`, `tools/audit.py` and a 44-test suite in
+`tools/tests/`; the audit now fails on hours drift. README, ARCHITECTURE and the
+CLAUDE.md workflow, repo map and pre-flight point at the tools.
+
+---
+
+## 2026-12-07 — route hours, and a check for them
+
+> yes, fix the routes and add the check
+
+The previous report had found 22 partial routes in `#paths`, across every page
+written before `world-models`, whose stated hours disagreed with the modules they
+list — all but one understated.
+
+→ All 22 set to their modules' sums (largest change: `blockchain-systems`
+working knowledge ≈70 → ≈108 h), `classical-machine-learning` re-dated.
+`tools/audit.py` now fails on any route whose hours drift from its listed modules
+or that states hours without listing them; it reproduced exactly the 22
+hand-verified discrepancies before the fix, and 10 new tests cover it (54 total).
