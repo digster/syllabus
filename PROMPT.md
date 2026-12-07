@@ -281,3 +281,19 @@ that cuts across the lineages rather than as a fifth one.
 `Artificial intelligence` catalog group. `classical-ai`, `deep-learning`,
 `generative-models-beyond-language` and `large-language-models` each gained a
 `#next` link to it, with their updated dates bumped.
+
+---
+
+## 2026-12-07 — hour totals, and the tools committed
+
+> fix the hours and commit the scripts
+
+Two follow-ups from the World Models report: three pages whose stated total
+hours had drifted from their module efforts, and the wiring and audit scripts
+that four sessions had rebuilt from scratch in a scratchpad.
+
+→ `blockchain-systems` ≈205 → ≈217 h, `defi-and-onchain-economics` ≈185 → ≈181 h,
+`information-theory` ≈160 → ≈156 h, in the hero and the "Full course" route, with
+dates bumped. `tools/wire.py`, `tools/audit.py` and a 44-test suite in
+`tools/tests/`; the audit now fails on hours drift. README, ARCHITECTURE and the
+CLAUDE.md workflow, repo map and pre-flight point at the tools.

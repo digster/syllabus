@@ -259,6 +259,12 @@ modules *exactly* in both directions, not merely to be non-empty; on a 21-module
 page the back-references drift as modules get edited, and "cited by M06 but
 `r-used` omits it" is invisible to any grep.
 
+**Update, 2026-12-07: committed.** After a fourth from-scratch rebuild, `audit.py`
+and `wire.py` now live in `tools/`, with a unittest suite in `tools/tests/` whose
+`test_site.py` audits every published page and re-wires every exact-title page
+byte for byte. Stop rebuilding them in the scratchpad; change them through the
+tests.
+
 ## Generate the citation graph; do not maintain it by hand
 
 Written on the 2026-08-06 blockchain rebuild, and it should be the default from
@@ -601,6 +607,13 @@ the sum of their module efforts: `blockchain-systems` 205 vs 217,
 checked it. The 2026-12-07 `audit.py` warns on it, and that session's `wire.py`
 fills `{{N_HOURS}}` from the module efforts so the two cannot disagree on a new
 page. The three existing mismatches were reported, not fixed.
+
+**Update, same day: fixed.** The three hero totals and their "Full course" lines
+now equal the module sums, and `tools/audit.py` fails — not warns — on either
+drifting again. Still open: the hour figures on *partial* routes in `#paths`
+("Working knowledge (≈40 h): M01–M07…") disagree with the modules they list on
+every page written before `world-models`. They are free text, so the audit cannot
+check them; a decision on correcting them was put to the user.
 
 ## Short hyphenated titles break at the hyphen in `.assigned` rows
 

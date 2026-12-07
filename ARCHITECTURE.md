@@ -17,6 +17,12 @@ actual work easier. The cost is that consistency across pages is a convention
 enforced by review, not by a compiler — which is why the pre-flight checklist in
 `CLAUDE.md` exists and why every page is verified with a script before shipping.
 
+The scripts live in `tools/`: two standard-library Python files and their tests.
+They are authoring aids, not a build step — they edit and check files that are
+committed as written, nothing runs at deploy time, and the site does not depend on
+them. They were rebuilt from scratch in four sessions before being committed on
+2026-12-07; change them through their tests rather than rewriting them.
+
 ```
 CLAUDE.md                       the editorial brief and the page contract
 PROMPT.md                       log of what was asked for, one entry per session
@@ -25,6 +31,9 @@ LEARNINGS.md                    accumulated gotchas; read before starting a page
 README.md                       orientation and publishing notes
 memory/YYYY-MM-DD.md            per-session work log
 templates/topic-template.html   copy this to start a page; never published
+tools/wire.py                   generates a page's citation graph from resource titles
+tools/audit.py                  checks pages against the contract in CLAUDE.md
+tools/tests/                    unittest suite for both, including the real pages
 docs/                           the entire published site
   .nojekyll                     stops GitHub Pages running Jekyll over /docs
   index.html                    the catalog
@@ -77,6 +86,18 @@ across all nine resource groups in page order, so **renumbering is all-or-nothin
 — either retire an id and leave the gap, or renumber the whole list and fix every
 citation and every `data-code` in the same commit.
 
+**Generate the graph, do not maintain it.** Write each citation with the
+resource's title as its link text and placeholder numbers (`href="#r-00"
+data-code="R-00"`, `<span class="r-used">USED</span>`), then run
+`python3 tools/wire.py draft.html docs/<slug>/index.html`. It numbers resources
+in document order, resolves citations by title (or through an alias file for short
+labels), regenerates every back-reference, fills the `{{N_MODULES}}`,
+`{{N_RESOURCES}}` and `{{N_HOURS}}` placeholders, and writes nothing if a title
+is duplicated, a citation resolves to nothing, or a resource is cited by no
+module. Because nothing points at a number until wiring, inserting a resource
+mid-list costs nothing. It does not rewrite resource codes written in prose
+("read R-19 first"); the audit warns about those.
+
 Why anchors rather than direct links: it keeps the syllabus readable as prose,
 forces every recommendation through one vetted, annotated list, makes the
 "is this resource actually used" question mechanically checkable, and means a
@@ -96,15 +117,41 @@ reader would actually type, not just the ones in the title.
 
 ## Verifying a page
 
-There is no test suite, so verification is a script you run before committing.
-Serve the site and drive a browser:
+Two halves. The contract is checked mechanically:
+
+```bash
+python3 tools/audit.py <slug>   # or no slug: every topic page
+```
+
+It fails on anything structural — module parts and their order, one citation per
+work-through item, the rail, gapless resource ids, `data-code` agreement,
+back-references equal to the set of citing modules, dangling anchors, counts in
+meta tags, hero, footer and catalog card, hours against the module sum, dates,
+style rules, external links above `#resources`, leftover placeholders — and warns
+about resource codes in prose. Its docstring lists exactly what it checks.
+
+Before changing either script, run the suite:
+
+```bash
+python3 -m unittest discover -s tools/tests
+# or: uv run --no-project python -m unittest discover -s tools/tests
+```
+
+`test_site.py` audits every published page and re-wires every page whose citations
+use exact titles, byte for byte, both idempotently and from placeholders. A change
+that breaks a known-good page fails there, which is what makes a green result mean
+something (`LEARNINGS.md`, "Verify the page against a page that is known good").
+
+Rendering is the other half, and no script in `tools/` covers it. Serve the site
+and drive a browser:
 
 ```bash
 python3 -m http.server -d docs 8765
 ```
 
 Playwright's browsers are pre-installed but the npm package may not match; launch
-with an explicit path (see `LEARNINGS.md`):
+with an explicit path if a plain `chromium.launch()` fails (it needed none in the
+2026-12-07 environment; see `LEARNINGS.md`):
 
 ```js
 chromium.launch({ executablePath: '/opt/pw-browsers/chromium-1194/chrome-linux/chrome' })
@@ -115,10 +162,8 @@ What to assert, at 380/768/1280 px and with JavaScript both on and off:
 - `document.documentElement.scrollWidth <= clientWidth` — no horizontal scroll.
   380 px is the binding case and it has caught real bugs twice.
 - every `a[href^="#"]` resolves to an element that exists.
-- rail order matches module order; the counts in `meta[name="syllabus:*"]`, the
-  hero meta row and the footer all match the real number of modules and resources.
-- no `<style>` block, no inline `style` beyond the template's one, no absolute
-  internal links.
+- rail order matches module order (the audit checks this too, without a browser).
+- on the catalog, the filter finds the new card by the words a reader would type.
 
 Expect two harmless console errors locally: a favicon 404, and
 `ERR_CONNECTION_RESET` for the Google Fonts stylesheet, which is unreachable from
