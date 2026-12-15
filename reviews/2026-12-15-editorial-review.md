@@ -277,7 +277,8 @@ every page. The problems are of four kinds.
   AI-01 two, and one each on AI-02, CS-01, EF-01 — say which offering's
   recordings and assignments were actually checked. Bylines with no year and no
   status: AI-02 R-24 to R-28; AI-03 R-09, R-10, R-83; MA-01 R-18, R-23, R-92,
-  R-103, R-104; AI-01 R-25. In module prose, "now" and "currently" appear 14–35
+  R-103, R-104; AI-01 R-25; AI-06 R-11, R-12, R-164, R-166, R-169 to R-172,
+  R-174, R-177, R-179, R-182, R-189. In module prose, "now" and "currently" appear 14–35
   times a page ("now the dominant on-policy method", "now standard in frontier
   models", "the central design argument in lending right now"). *Rule:* a claim
   about the present carries its date or a dated source.

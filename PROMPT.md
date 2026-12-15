@@ -332,3 +332,17 @@ identity check of all 1,039 resource entries, a ranked list of topics the pages
 point at and the library lacks, the decisions that need the owner, and a
 suggested order of work. No topic page, stylesheet, template or tool was edited.
 
+---
+
+## 2026-12-15 — review of the brief itself
+
+> Similarly, also give a feedback/improvements for the project's claude file. Do
+> not update it yet.
+
+Read as: the same kind of findings document, about `CLAUDE.md`, with the file
+left untouched.
+
+→ `reviews/2026-12-15-claude-md-review.md`: 30 items (`CM-01`…`CM-30`) with line
+references, evidence from the nine pages and the tools, and draft wording for
+each proposed rule. `CLAUDE.md` was not edited.
+
