@@ -313,3 +313,22 @@ working knowledge ≈70 → ≈108 h), `classical-machine-learning` re-dated.
 `tools/audit.py` now fails on any route whose hours drift from its listed modules
 or that states hours without listing them; it reproduced exactly the 22
 hand-verified discrepancies before the fix, and 10 new tests cover it (54 total).
+
+---
+
+## 2026-12-15 — editorial review of every topic
+
+> Think of yourself as an editor and go through the repo and see if there are any
+> improvements or updates that can be done to the various topics. Do not edit but
+> create a new feedback document/artifact which can be worked on by an AI model
+> later on to act on the feedback.
+
+Read as: review the nine published pages against the brief, change nothing in
+`docs/`, and leave a work order a later session can act on item by item.
+
+→ `reviews/2026-12-15-editorial-review.md`: 106 findings with ids and priorities
+(33 P1, 52 P2, 21 P3) — 16 cross-cutting, the rest per page — plus a link and
+identity check of all 1,039 resource entries, a ranked list of topics the pages
+point at and the library lacks, the decisions that need the owner, and a
+suggested order of work. No topic page, stylesheet, template or tool was edited.
+

@@ -34,6 +34,7 @@ templates/topic-template.html   copy this to start a page; never published
 tools/wire.py                   generates a page's citation graph from resource titles
 tools/audit.py                  checks pages against the contract in CLAUDE.md
 tools/tests/                    unittest suite for both, including the real pages
+reviews/YYYY-MM-DD-*.md         editorial reviews: findings with ids, to be worked through
 docs/                           the entire published site
   .nojekyll                     stops GitHub Pages running Jekyll over /docs
   index.html                    the catalog

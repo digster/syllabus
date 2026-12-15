@@ -15,6 +15,7 @@ templates/topic-template.html the page skeleton (not published)
 tools/wire.py                 builds a page's citation graph from resource titles
 tools/audit.py                checks pages against the contract in CLAUDE.md
 tools/tests/                  tests for both tools
+reviews/                      dated editorial reviews of the pages (not published)
 docs/                         the published site
   .nojekyll
   index.html                  catalog

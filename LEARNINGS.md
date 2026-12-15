@@ -631,3 +631,47 @@ is shrunk to its min-content in the flex row, and the hyphen is a break
 opportunity, so it rendered as "jepa-" over "wms". Give code and dataset
 resources a descriptive title ("jepa-wms (code and checkpoints)") — it reads
 better in the resource list too.
+
+## Web fonts load now, and any inline element in an `.assigned li` is a flex item (2026-12-15)
+
+Two facts that together hid a bug. The entries above say Google Fonts is
+unreachable from the sandbox, so local renders use fallback fonts. On 2026-12-15
+the fonts loaded (`document.fonts` reported Fraunces, IBM Plex Mono and Source
+Serif 4, with no failed requests), and with the real metrics three pages scrolled
+horizontally at 380 px that every earlier check had passed.
+
+The cause is the flex-row rule again, in its general form. The earlier entries
+say "one work-through item takes one citation" and "short hyphenated titles
+break". The actual rule is wider: **every inline element inside the row — an
+`<em>`, a `<code>`, a second link — is its own flex item**, and splits the
+description into further anonymous items that cannot wrap. Eleven rows on five
+pages have one; four overflow. Detect them without a browser:
+
+```python
+rest = re.sub(r'<a class="cite"[^>]*>.*?</a>', '', li, count=1, flags=re.S)
+if re.search(r'<(em|code|strong|a|i|b|span)\b', rest): ...   # an extra flex item
+```
+
+and in a browser, wait for `document.fonts.ready` before measuring, and report
+which families loaded — a pass on fallback fonts is not a pass. Nothing was
+fixed in that session; `reviews/2026-12-15-editorial-review.md`, item X-01, has
+the list and the two ways to fix it.
+
+## A link that answers 200 can still be wrong: follow the redirect and read the title (2026-12-15)
+
+A status-code check passed these, and all are defects: a book chapter that now
+redirects to the publisher's blog index, a course page that redirects to a
+company homepage, a book page that redirects to its author's staff profile, and
+six sites that had been renamed outright (L2Beat → ETHBEAT, LMArena → Arena,
+a16z crypto → a16z Frontier among them). What caught them:
+
+```bash
+curl -sS -L -A '<browser UA>' -o body.html -w '%{http_code} %{url_effective}' "<url>"
+```
+
+then compare the final host and path with the original and read `<title>`. A
+cross-host redirect, or a path much shorter than the one requested, is a finding
+even at 200. For identity, batch arXiv ids through `export.arxiv.org/api/query`
+(forty per call, three seconds apart) and compare returned titles with the page's;
+Crossref rate-limits concurrent lookups and returns an empty body, so query DOIs
+one at a time before concluding one is wrong.
