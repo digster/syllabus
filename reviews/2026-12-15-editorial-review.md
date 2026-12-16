@@ -549,6 +549,12 @@ recency pass, not a finding in itself.
   docs/<slug>/index.html`) and confirm with `git diff` that only the labels
   changed. `tools/tests/test_site.py` picks the page up from then on. The audit
   prints the labels; `LEARNINGS.md` has the history.
+
+  → done 2026-12-16: all 80 mismatched citations now carry their resource's
+  full title, and the Ethereum Yellow Paper's title gained "(Yellow Paper)" so
+  the label people search for is in it. Each of the six pages was wired onto
+  itself and came out byte-identical, and `test_site.py` now round-trips all
+  nine pages instead of three.
 - **X-18 · P2 · structure · Seventy-three why-paragraphs do not say which module they need.**
   The contract now reads: "The `module-why` says which earlier modules this one
   needs and what it unlocks, by number (`M01` needs none)." Of the 185 modules
@@ -603,6 +609,13 @@ recency pass, not a finding in itself.
   AI-06 none. IT-08 raised this for MA-01 alone. *Action:* convert each to a
   `cite` anchor in the same visit as X-17, before any change that renumbers the
   page.
+
+  → done 2026-12-16: 160 occurrences (112 distinct codes on eight pages)
+  became `cite` anchors carrying the resource's title — almost all in resource
+  notes and group intros. Two sat inside work-through rows, which may hold one
+  citation only, and became plain text (AI-02 M16's "Rudin's 2019 paper";
+  EF-01 M12's "the lead author of Flash Boys 2.0"). The audit's prose-code
+  warning is now clear on every page.
 - **X-22 · P3 · titles · Nine code and data resources are titled with one hyphenated word.**
   The brief says such a title "breaks at the hyphen in a work-through row; give
   it a descriptive title". AI-01 R-112 aima-python and R-118 ARC-AGI; AI-04 R-95
@@ -922,6 +935,9 @@ before starting a page.
   → 2026-12-16, after the brief changed: now a rule on every page (X-21). On
   this page it has to follow X-17: the page cannot be re-wired at all until
   its 23 citation labels match their titles.
+
+  → done 2026-12-16: 75 occurrences converted with X-21, after X-17 made the
+  page re-wirable.
 
 - **IT-09 · P1 · markup · Fourteen tags have a malformed class and render as bare text (added 2026-12-16).**
   `class="tagtag--free"` — a missing space — on R-24, R-25 and R-26 (Courses)

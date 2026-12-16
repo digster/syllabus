@@ -530,7 +530,7 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-22" data-code="R-22">Denoising Diffusion Probabilistic Models</a> — the paper that made diffusion work. Read the derivation in section 3 and then section 3.2, where the simplified objective is introduced with an honest note that it is not the bound.</li>
             <li><a class="cite" href="#r-23" data-code="R-23">Understanding Diffusion Models: A Unified Perspective</a> — Calvin Luo's tutorial, which derives the variational and score views side by side and is the single best explanation for a reader who has done M03 and M06.</li>
-            <li><a class="cite" href="#r-82" data-code="R-82">What Are Diffusion Models?</a> — Lilian Weng's post, the standard reference implementation of the mathematics in prose, with every equation numbered and derived.</li>
+            <li><a class="cite" href="#r-82" data-code="R-82">What are Diffusion Models?</a> — Lilian Weng's post, the standard reference implementation of the mathematics in prose, with every equation numbered and derived.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">An Introduction to Flow Matching and Diffusion Models</a> — Chapters 2–3, which is the MIT course's treatment and the most rigorous free source.</li>
             <li><a class="cite" href="#r-24" data-code="R-24">Improved Denoising Diffusion Probabilistic Models</a> — the cosine schedule, learned variances, and the ablations that established several current defaults.</li>
             <li><a class="cite" href="#r-68" data-code="R-68">What are Diffusion Models? (video explainer)</a> — twenty animated minutes on the forward and reverse processes. Use it to make the DDPM notation legible; it will not give you the derivation.</li>
@@ -655,7 +655,7 @@
             <li><a class="cite" href="#r-28" data-code="R-28">Classifier-Free Diffusion Guidance</a> — three pages, one equation, and the technique that everything downstream depends on.</li>
             <li><a class="cite" href="#r-29" data-code="R-29">Diffusion Models Beat GANs on Image Synthesis</a> — classifier guidance and the architectural ablations, and the paper that ended the GAN era.</li>
             <li><a class="cite" href="#r-26" data-code="R-26">Elucidating the Design Space of Diffusion-Based Generative Models</a> — reread here for the sampler and schedule analysis specifically.</li>
-            <li><a class="cite" href="#r-94" data-code="R-94">Diffusers</a> — its scheduler implementations, which are the practical index of every sampler in this module with consistent interfaces.</li>
+            <li><a class="cite" href="#r-94" data-code="R-94">Diffusers documentation</a> — its scheduler implementations, which are the practical index of every sampler in this module with consistent interfaces.</li>
             <li><a class="cite" href="#r-84" data-code="R-84">Guidance: a cheat code for diffusion models</a> — why classifier-free guidance works, why it is not a Bayesian update on anything, and why a technique with no principled justification became mandatory in production.</li>
             <li><a class="cite" href="#r-73" data-code="R-73">Denoising Diffusion-based Generative Modeling: Foundations and Applications</a> — the sampler section, which lays out the whole design space with the tradeoffs named rather than one sampler at a time.</li>
             <li><a class="cite" href="#r-96" data-code="R-96">EDM reference implementation</a> — read generate.py against the paper's Algorithm 2. The second-order correction is four lines, and seeing that is the fastest cure for treating samplers as mystical.</li>
@@ -785,7 +785,7 @@
             <li><a class="cite" href="#r-33" data-code="R-33">Progressive Distillation for Fast Sampling of Diffusion Models</a> — the halving procedure and the v-parameterisation, which is where that parameterisation comes from.</li>
             <li><a class="cite" href="#r-34" data-code="R-34">Consistency Models</a> — the self-consistency property, both training routes, and the multi-step sampling option.</li>
             <li><a class="cite" href="#r-08" data-code="R-08">CVPR 2026 Tutorial on Principles of Diffusion Models</a> — for the flow-map framing that unifies consistency models, CTM and MeanFlow into one family, which is the current organising view.</li>
-            <li><a class="cite" href="#r-94" data-code="R-94">Diffusers</a> — the LCM and turbo pipelines, for running few-step models and comparing them against their teachers directly.</li>
+            <li><a class="cite" href="#r-94" data-code="R-94">Diffusers documentation</a> — the LCM and turbo pipelines, for running few-step models and comparing them against their teachers directly.</li>
             <li><a class="cite" href="#r-86" data-code="R-86">The paradox of diffusion distillation</a> — if a one-step student matches a fifty-step teacher, what were the other forty-nine steps for? The answer reframes distillation as evidence about optimisation, not a trick.</li>
           </ul>
 
@@ -849,7 +849,7 @@
             <li><a class="cite" href="#r-36" data-code="R-36">Scalable Diffusion Models with Transformers</a> — DiT, and specifically the scaling analysis that justified abandoning the U-Net.</li>
             <li><a class="cite" href="#r-32" data-code="R-32">Scaling Rectified Flow Transformers for High-Resolution Image Synthesis</a> — for MMDiT and the current architecture at scale.</li>
             <li><a class="cite" href="#r-37" data-code="R-37">Simple Diffusion: End-to-End Diffusion for High Resolution Images</a> — the counter-argument that pixel-space diffusion can work with the right adjustments, which is worth reading against the latent consensus.</li>
-            <li><a class="cite" href="#r-94" data-code="R-94">Diffusers</a> — read the U-Net and DiT model source alongside the papers; the conditioning plumbing is clearer in code.</li>
+            <li><a class="cite" href="#r-94" data-code="R-94">Diffusers documentation</a> — read the U-Net and DiT model source alongside the papers; the conditioning plumbing is clearer in code.</li>
             <li><a class="cite" href="#r-88" data-code="R-88">Generative modelling in latent space</a> — what the autoencoder is actually buying — perceptual compression, not information compression — and how the latent regularisation choice propagates into the generator's failures.</li>
             <li><a class="cite" href="#r-87" data-code="R-87">Diffusion is spectral autoregression</a> — why the reverse process resolves low spatial frequencies first, and therefore why a noise schedule tuned at one resolution is wrong at another.</li>
             <li><a class="cite" href="#r-78" data-code="R-78">Coding Stable Diffusion from scratch in PyTorch</a> — five hours writing the whole latent-diffusion stack — VAE, text encoder, cross-attention U-Net, samplers, guidance. Do it with an editor open.</li>
@@ -1112,7 +1112,7 @@
             <li><a class="cite" href="#r-46" data-code="R-46">NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis</a> — the paper that started the field. The positional-encoding ablation is the part that explains why it works.</li>
             <li><a class="cite" href="#r-47" data-code="R-47">3D Gaussian Splatting for Real-Time Radiance Field Rendering</a> — the explicit representation that displaced neural fields for most reconstruction work, and the differentiable rasteriser behind it.</li>
             <li><a class="cite" href="#r-48" data-code="R-48">DreamFusion: Text-to-3D Using 2D Diffusion</a> — score distillation sampling. Read the derivation of the SDS gradient; it is the transferable idea.</li>
-            <li><a class="cite" href="#r-94" data-code="R-94">Diffusers</a> — its 3D pipelines, for running the methods rather than only reading them.</li>
+            <li><a class="cite" href="#r-94" data-code="R-94">Diffusers documentation</a> — its 3D pipelines, for running the methods rather than only reading them.</li>
             <li><a class="cite" href="#r-76" data-code="R-76">Neural Fields in Computer Vision (CVPR 2022 tutorial)</a> — the taxonomy — coordinate encoding, architecture, forward map, supervision — with NeRF as one point in it. Then ask why an explicit primitive later beat the implicit one.</li>
             <li><a class="cite" href="#r-108" data-code="R-108">3D Gaussian Splatting reference implementation</a> — train it on your own photographs and watch adaptive densification. The heuristic deciding where Gaussians split is where the quality actually comes from.</li>
             <li><a class="cite" href="#r-99" data-code="R-99">Nerfstudio documentation</a> — the camera conventions and data-format pages, which is where 3D reconstruction breaks first for anyone arriving from 2D generation.</li>
@@ -1240,7 +1240,7 @@
             <li><a class="cite" href="#r-54" data-code="R-54">DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation</a> — including the prior-preservation loss and the language-drift failure it prevents.</li>
             <li><a class="cite" href="#r-55" data-code="R-55">Null-Text Inversion for Editing Real Images Using Guided Diffusion Models</a> — for why inversion under guidance is hard and how it is repaired.</li>
             <li><a class="cite" href="#r-56" data-code="R-56">Prompt-to-Prompt Image Editing with Cross-Attention Control</a> — editing by manipulating attention maps, which is the most direct evidence of what cross-attention is doing.</li>
-            <li><a class="cite" href="#r-94" data-code="R-94">Diffusers</a> — the ControlNet, inpainting and IP-Adapter pipelines, for running all of this.</li>
+            <li><a class="cite" href="#r-94" data-code="R-94">Diffusers documentation</a> — the ControlNet, inpainting and IP-Adapter pipelines, for running all of this.</li>
             <li><a class="cite" href="#r-101" data-code="R-101">ComfyUI</a> — the node graph makes the pipeline's separable parts explicit. Swap a scheduler, insert a ControlNet, change the guidance scale, and watch what each one actually controls.</li>
             <li><a class="cite" href="#r-124" data-code="R-124">r/StableDiffusion</a> — where control and personalisation recipes get tested at scale weeks before anyone writes them up. No evaluation discipline whatsoever — take the techniques, verify the claims.</li>
           </ul>
@@ -1473,7 +1473,7 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-67" data-code="R-67">Discrete Diffusion Modeling by Estimating the Ratios of the Data Distribution</a> — score entropy for discrete spaces, the most principled discrete-diffusion formulation.</li>
             <li><a class="cite" href="#r-08" data-code="R-08">CVPR 2026 Tutorial on Principles of Diffusion Models</a> — the current unified view of the field, and the best single snapshot of where the frontier sits.</li>
-            <li><a class="cite" href="#r-118" data-code="R-118">arXiv cs.CV</a> — follow specific groups rather than the listing; this literature moves by lab.</li>
+            <li><a class="cite" href="#r-118" data-code="R-118">arXiv cs.CV recent listings</a> — follow specific groups rather than the listing; this literature moves by lab.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">An Introduction to Flow Matching and Diffusion Models</a> — its closing chapters, which are honest about which parts of the framework are settled and which are conjecture.</li>
             <li><a class="cite" href="#r-89" data-code="R-89">Diffusion language models</a> — written before discrete diffusion worked, and useful for that: it enumerates why text resists the continuous formulation, which is the checklist any new result must clear.</li>
             <li><a class="cite" href="#r-121" data-code="R-121">Hugging Face Papers</a> — for discovery with an artefact attached — weights or a demo the same day, so you can check a claim rather than a figure. Popularity-ranked, so never read it as importance.</li>
@@ -1563,7 +1563,7 @@
 
         <div class="resource-group">
           <h3>Books</h3>
-          <p>R-01 is the spine and is free — it teaches flow matching first and diffusion as a special case, which is the order this page follows. The rest are references for the pre-diffusion families and the mathematical background.</p>
+          <p><a class="cite" href="#r-01" data-code="R-01">An Introduction to Flow Matching and Diffusion Models</a> is the spine and is free — it teaches flow matching first and diffusion as a special case, which is the order this page follows. The rest are references for the pre-diffusion families and the mathematical background.</p>
           <ol class="resource-list">
             <li class="resource" id="r-01">
               <span class="r-code">R-01</span>
@@ -1639,7 +1639,7 @@
               <span class="r-code">R-06</span>
               <span class="r-title"><a href="https://diffusion.csail.mit.edu/">MIT 6.S184: Flow Matching and Diffusion Models</a></span>
               <span class="r-byline">— MIT, current offering</span>
-              <p class="r-note">The course R-01 accompanies, with labs that build flow matching and diffusion from scratch. It builds the mathematical framework from first principles rather than presenting recipes, and the labs are the best structured practice for M07 through M10.</p>
+              <p class="r-note">The course <a class="cite" href="#r-01" data-code="R-01">An Introduction to Flow Matching and Diffusion Models</a> accompanies, with labs that build flow matching and diffusion from scratch. It builds the mathematical framework from first principles rather than presenting recipes, and the labs are the best structured practice for M07 through M10.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
                 <span class="tag tag--free">Free</span>
@@ -1676,7 +1676,7 @@
               <span class="r-code">R-09</span>
               <span class="r-title"><a href="https://kellyyutonghe.github.io/10799S26/schedule/">CMU 10-799: Diffusion and Flow Matching</a></span>
               <span class="r-byline">— Carnegie Mellon, current offering</span>
-              <p class="r-note">A seminar-style course working through the primary literature paper by paper, with a reading list that is itself a good map of the field. Useful after R-06 when you want to read the papers with a structure rather than at random.</p>
+              <p class="r-note">A seminar-style course working through the primary literature paper by paper, with a reading list that is itself a good map of the field. Useful after <a class="cite" href="#r-06" data-code="R-06">MIT 6.S184: Flow Matching and Diffusion Models</a> when you want to read the papers with a structure rather than at random.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
@@ -1732,7 +1732,7 @@
               <span class="r-code">R-13</span>
               <span class="r-title"><a href="https://arxiv.org/abs/1906.02691">An Introduction to Variational Autoencoders</a></span>
               <span class="r-byline">— Diederik P. Kingma &amp; Max Welling, 2019</span>
-              <p class="r-note">The authors' own tutorial, six years later — clearer than the original paper, with the pathologies and the subsequent developments covered. Read this rather than R-12 if you want to understand VAEs, and R-12 if you want to see the idea arrive.</p>
+              <p class="r-note">The authors' own tutorial, six years later — clearer than the original paper, with the pathologies and the subsequent developments covered. Read this rather than <a class="cite" href="#r-12" data-code="R-12">Auto-Encoding Variational Bayes</a> if you want to understand VAEs, and <a class="cite" href="#r-12" data-code="R-12">Auto-Encoding Variational Bayes</a> if you want to see the idea arrive.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
                 <span class="tag tag--free">Free</span>
@@ -2400,7 +2400,7 @@
               <span class="r-code">R-66</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2305.20086">Understanding and Mitigating Copying in Diffusion Models</a></span>
               <span class="r-byline">— Gowthami Somepalli, Vasu Singla, Micah Goldblum, Jonas Geiping &amp; Tom Goldstein, 2023</span>
-              <p class="r-note">The constructive companion to R-65: caption duplication drives memorisation more than image duplication does, and caption diversification is an effective and cheap mitigation. Practical, measured, and the paper to act on.</p>
+              <p class="r-note">The constructive companion to <a class="cite" href="#r-65" data-code="R-65">Extracting Training Data from Diffusion Models</a>: caption duplication drives memorisation more than image duplication does, and caption diversification is an effective and cheap mitigation. Practical, measured, and the paper to act on.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
