@@ -173,6 +173,16 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   The root-cause decision is still open: the brief wrote the content rule, and
   a stylesheet change would make that rule unnecessary. `ARCHITECTURE.md` now
   says to measure after `document.fonts.ready`.
+
+  → done 2026-12-16: both halves, as the owner decided. The inline elements
+  are gone from all eleven rows (the text is kept), and `.assigned li` is now
+  a block with a hanging indent instead of a flex line, so a row wraps like
+  prose and no inline element can push the page sideways again. Measured in
+  Chromium after document.fonts.ready: classical-machine-learning M06 went
+  from 430 px to 380 px at a 380 px viewport. The look changed a little — the
+  description now flows after the citation instead of sitting in a column
+  beside it. LEARNINGS.md records the reversal of its August conclusion; the
+  brief keeps the one-citation, plain-text rule as a reading rule.
 - **X-02 · P1 · freshness · "Updated 2026-12-07" does not mean what a reader takes it to mean.**
   The meta tag, hero, footer and catalog card of all nine pages carry 2026-12-07.
   For eight of them that date records the correction of route hours; their
@@ -202,6 +212,14 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   year, so "not overdue" does not mean "current". Still open: whether the
   catalog card should show the reviewed date instead of the updated one (the
   audit expects updated).
+
+  → done 2026-12-16: every page now carries `syllabus:reviewed` and a hero
+  "Reviewed" date, set to the date its content was last researched (CS-01 and
+  EF-01 2026-08-06, MA-01 2026-08-07, AI-01 to AI-05 2026-08-09, AI-06
+  2026-12-07); a page re-researched in this session gets 2026-12-16 when its
+  visit ends, and its note in the page section says so. The catalog card keeps
+  the updated date, which is what the audit expects; the owner can still
+  change that.
 - **X-03 · P1 · resources · Six Talks & video groups are mostly not talks.**
   The brief says a thin group is a research result that the report must explain;
   the report for the five pages built on 2026-08-09 (`memory/2026-08-09.md`) says
@@ -353,6 +371,24 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   are free at the address linked and become `Free`; green ones stay `Paid` and
   the note says where the free copy is. Fourteen of MA-01's cost tags are
   malformed as well — IT-09.
+
+  → done 2026-12-16: all of it. 549 tags renamed to `Free`/`Paid`; AI-02's
+  "Free to audit" and AI-03's "Free tier" are free at the address linked and
+  became `Free`; AI-02 R-07's "Free materials" turned out to be understated —
+  the authors' page carries MIT Press's official free PDF of the whole book,
+  so it is `Free` and the note says so. OpenAlex was re-queried: the 23 bronze
+  and hybrid entries are now `Free`; the green ones stay `Paid` and nine notes
+  now say where the legal free copy is (arXiv, HAL, Columbia and Utrecht
+  repositories, LeCun's own site) — three green copies were not cited because
+  the repository upload is not clearly the author's (Turing 1950, Lloyd 1982,
+  Cybenko 1989). Of the five tagged free and listed as closed: AI-01 R-28
+  stays `Free` (ACM's 1951–2000 backfile has been free since April 2022),
+  AI-02 R-29 and R-43 stay `Free` (Project Euclid opens IMS articles after
+  three years), each with a bracket saying OpenAlex disagrees; AI-02 R-34 and
+  MA-01 R-48 become `Paid` with the free copy named (Caruana's Cornell page;
+  the ICLR 2018 version on OpenReview). AI-06's 31 "Introductory" level tags
+  are now `Beginner`. The audit's cost and tag warnings are clear on all nine
+  pages.
 - **X-09 · P2 · contract · The "refused an automated check" bracket was never applied backwards.**
   The rule entered the brief after CS-01, EF-01 and MA-01 were written. The AI
   pages bracket every GitHub and publisher refusal; the three older pages have
@@ -362,6 +398,11 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   → 2026-12-16, after the brief changed: the brief now carries the rule this
   item quotes from `LEARNINGS.md`, as its section *When this file changes*.
   The list is unchanged.
+
+  → done 2026-12-16: brackets added to 21 notes: GitHub (12), Wiley (3),
+  rate-limit pages on Cyfrin and solana.com (4), Cloudflare on DefiLlama and
+  BIRS (2), and the IACR archive. CS-01 R-15 (zkhack.dev) now answers 200 and
+  needs none. AI-04 R-102 is handled with the Arena rename (LLM-10).
 - **X-10 · P2 · structure · Routes that skip a module the page says is required.**
   The audit checks a route's hours against its module list; nothing checks the
   list against the dependencies the modules declare. Three cases: MA-01's
@@ -376,6 +417,13 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   from the one it skips." The three cases stand. A script cannot check it
   until the why-paragraphs name their modules by number, so do X-18 on a page
   before re-reading its routes.
+
+  → done 2026-12-16: the three cases fixed by adding the skipped modules:
+  MA-01's machine-learning route gains M06 (≈79 h) and its communications
+  route M04 (≈78 h); AI-03's working-knowledge route gains M08 (≈57 h) and its
+  systems route M08 (≈63 h); AI-01's working-knowledge route gains M14 (≈64
+  h). The audit re-checked every sum. A full pass of every route against its
+  modules' stated needs follows X-18 on each page.
 - **X-11 · P2 · structure · Twenty-two modules in one flat rail.** Every page has
   20–22 modules and a single ungrouped rail list. The brief's own test: "if the
   rail has become an undifferentiated wall, the problem is grouping and titling".
@@ -396,6 +444,15 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   fixed today in `#paths` and prose with no stylesheet change, and the audit's
   rail test already accepts several lists. Still the owner's: the spacing rule
   in `style.css`, and whether pages without declared parts should adopt them.
+
+  → done 2026-12-16: as the owner decided: `world-models` names its five parts
+  in `#paths` and groups its rail under them (WM-01); the other pages keep a
+  flat rail until they declare parts. `style.css` gained `.rail-list +
+  .rail-label { margin-top: 1.25rem }`, and `site.js` now collects module
+  links from every rail list — it used `querySelector('.rail-list')`, which
+  would have left Parts II–V without scroll-spy. Checked in Chromium at 380
+  and 1280 px: no horizontal scroll, and the active item follows the module in
+  view in all five parts.
 - **X-12 · P3 · contract · Three places where the pages and the contract disagree, uniformly.**
   `#about` is specified at 120–200 words; seven pages run 213–272 (only AI-06,
   177, and EF-01, 194, comply). `#mastery` is specified as "~10 testable claims";
@@ -411,6 +468,9 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   claims on CS-01 and 19 on EF-01 begin "I can". Nothing has checked that each
   claim maps to a different module. LLM-12 is withdrawn, and so are the
   `#about` halves of BS-11 and IT-05.
+
+  → done 2026-12-16: the voice: CS-01's 16 and EF-01's 19 mastery claims now
+  begin "You can".
 - **X-13 · P2 · coverage · Subjects no page owns.** Each is raised under a page;
   collected here because the fix may be a new module, a new page or an explicit
   non-goal: speech and audio recognition (DL-05; zero mentions library-wide);
@@ -625,6 +685,11 @@ recency pass, not a finding in itself.
   X-01 rows for the other one). Rename when the page is next wired; the
   citations change with the titles. Found by a one-off script and a read of its
   hits, not by the audit.
+
+  → done 2026-12-16: all nine renamed with a descriptive parenthesis — e.g.
+  "aima-python (code for the AIMA algorithms)", "ARC-AGI-3 (interactive
+  reasoning benchmark)" — and their citations with them; the four pages
+  re-wire cleanly.
 - **X-23 · P2 · depth · Eight frontier modules are lists of topics, not of disagreements.**
   The brief now says: "The frontier module is a list of named disagreements.
   For each: the strongest position on each side with its primary source and
@@ -723,6 +788,11 @@ before starting a page.
 **Overall.** The most carefully argued page: nearly every module states a theorem, the step of the proof that matters, and a practice with a falsifiable finish line. The sequencing calls (SAT after CSP; the frame problem before probability) hold up. One outright factual error, two practice exercises whose acceptance conditions will not occur as written, and a final module that stops a year and a half before the page's date.
 
 - **CAI-01 · P1 · accuracy · M05's arc-consistency counterexample is wrong.** "An arc-consistent CSP can still be unsatisfiable, and the 3-colouring of a triangle with domains {R,G,B} is the two-line counterexample." A triangle is 3-colourable — that CSP has six solutions. The standard counterexample is **2**-colouring a triangle (domains {R,G}: every arc is consistent, no solution exists), or 3-colouring K₄. Fix the bullet; check the same example is not echoed in the checkpoint or mastery list.
+
+  → done 2026-12-16: M05 now uses 2-colouring a triangle with domains {R,G},
+  says why every arc is consistent and no assignment exists, and notes that
+  the three-colour counterexample is K₄. Neither the checkpoint nor the
+  mastery list repeated the old example.
 - **CAI-02 · P1 · staleness · M22 ("the module the rest of the page was building toward") leaves its own crux unanswered.** It calls the Mystery-Blocksworld obfuscation result "the crux", then says reasoning-trained models brought "real improvement on the standard domains" — and never says what happened on the obfuscated ones, which is the only number that bears on the argument. Its newest primary source is from 2024; three of nine work-through items are venue home pages (R-119 ICAPS, R-121 IJCAI, R-125 JAIR). Missing evidence that bears directly on "where the boundary sits": the PlanBench re-runs on reasoning models (lead: Valmeekam, Stechly & Kambhampati 2024, *LLMs Still Can't Plan; Can LRMs?*, and any 2025–26 follow-up); the neuro-symbolic systems that actually shipped results (leads: AlphaGeometry, *Nature* 2024; AlphaProof, 2024–25; FunSearch/AlphaEvolve as LLM-plus-evaluator loops — the LLM-Modulo pattern at scale); and the 2025 International Mathematical Olympiad results obtained *without* a formal verifier in the loop, which is the strongest available counter-evidence to the module's thesis and so must be on the page. Also named and unsourced: learned branching for SAT/MIP (leads: NeuroSAT; Gasse et al. 2019), SMT-based network verification (lead: Reluplex). *Action:* rebuild M22 around dated results on both sides; state the obfuscated-domain numbers with their date; coordinate with AI-04 M15 and AI-06 M16, which point here.
 - **CAI-03 · P2 · accuracy · Two practice exercises have finish lines that will not happen.**
   - M06: "You are done when… all three solvers fail on the pigeonhole formulas [PHP(n) for n up to 10]". A competition CDCL solver finishes PHP at these sizes — slowly. The resolution lower bound shows up as exponential growth in n, not as failure at n ≤ 10. Rewrite as "plot time against n for all three and show exponential growth; find the n at which each exceeds your time budget". Run it before fixing the numbers.
@@ -734,6 +804,9 @@ before starting a page.
 - **CAI-08 · P2 · resources · Talks & video.** Nine entries; four are "X's talks and papers" home pages (R-83 Biere, R-87 Nau, R-88 Brown, R-89 Kaelbling) and R-81 duplicates R-22 (the same MIT 6.034 course filed once as a course and once as its videos). Seven of 22 modules cite no talk or course (M04, M08, M10, M12, M14, M20, M22). The citing modules already name the specific talk in two cases ("his Simons Institute talk *A Personal History of Practical SAT Solving*") — make that the resource. *Leads:* that Biere talk; a Helmert or Geffner ICAPS tutorial for M10; CS 188 lecture recordings by number for M13/M14; Koller's PGM course; a Kambhampati talk for M22.
 - **CAI-09 · P2 · tags · Paywall tags disagree with OpenAlex on 19 entries.** See X-08; this page has the most. Examples: R-27 (Turing 1950), R-63 (Q-learning), R-62 (TD), R-61, R-52–R-56, R-76 are tagged Paywalled while a publisher-free or repository copy exists; R-28 is tagged free and OpenAlex reports it closed.
 - **CAI-10 · P3 · routes.** "Working knowledge" includes M16 and omits M14, but M16's POMDP half is "updated by exactly the filtering equation from M14". Say the reader takes the MDP half only, or add M14 (the audit will check the hours). R-25 (CS 343) has no year; R-21 says "current offering".
+
+  → done in part 2026-12-16: routes: M14 added to the working-knowledge route
+  (≈64 h). Bylines: see X-14.
 
 ### AI-02 · `classical-machine-learning` — Classical Machine Learning
 
@@ -757,6 +830,10 @@ before starting a page.
   now contract violations as well as weak citations (X-19).
 - **CML-07 · P2 · metadata.** Courses R-24–R-28 have no year. R-15 and R-60 need the link fixes in the link section. Five `http://` links. Core is on 37 of 91.
 - **CML-08 · P3 · `#mastery` says "four kinds of leakage"; M06 teaches five** (preprocessing, target, group, temporal, duplicate); M06's checkpoint and the catalog card also say "four". Make them agree.
+
+  → done 2026-12-16: M06's checkpoint and the mastery list now say five kinds
+  of leakage, matching the five M06 teaches; the catalog card is corrected
+  with it.
 - **CML-09 · P3 · Practice and Communities are thin (4 and 5).** R-86 (the scikit-learn gallery) is documentation; R-85 (ML Contests) is a report. Leads: the ESL/ISL exercise solutions; Kaggle's "Playground" tabular series as graded practice; Hugging Face TabArena/OpenML tasks as self-benchmarks.
 
 ### AI-03 · `deep-learning` — Deep Learning
@@ -777,6 +854,9 @@ before starting a page.
 - **DL-04 · P2 · coverage · Self-distillation is under-weighted in M13.** DINO and JEPA share one closing bullet, yet the DINOv2/v3 line is the default frozen vision backbone across current robotics, world-model and VLM work (AI-06 builds two modules on it and cites DINOv2 itself). M13 should give the self-distillation family its own concept block and cite Caron et al. 2021 and Oquab et al. 2023; the uniformity/alignment diagnostic it names (Wang & Isola 2020) is also uncited. Hand JEPA off to AI-06 M11 in one sentence, as the boundary table intended.
 - **DL-05 · P2 · coverage · Two gaps nothing in the library owns.** (a) **Speech and audio recognition** — CTC, wav2vec 2.0/HuBERT, Whisper appear on no page (grep: zero hits across `docs/`); AI-05 M15 covers audio *generation* only. (b) **Dense prediction after 2020** — DETR and Segment Anything appear on no page; M07's "beyond classification" stops at Faster R-CNN/YOLO and M14 covers only classification and CLIP. Also M14: "LLaVA-style… now the dominant recipe" is named and uncited, SigLIP is absent, and "Audio and video encoders following the same template" is a dead bullet. *Action:* extend M14 (dense prediction, VLM connectors with a citation) and either add a short audio/speech block to M14 or record the gap in `#before-you-start`'s non-goals and in `#next`.
 - **DL-06 · P2 · structure · A route contradicts the page's own dependency claim.** "Working knowledge (≈52 h): M01–M07, M09, M20" skips M08, but M08's own why-line says "attention is unintelligible without the problem it solved" and M09 tells the reader the paper "assumes the seq2seq context from M08". Either add M08 (→ ≈57 h, and the audit will check the sum) or say in the route what the reader loses. The systems route has the same skip.
+
+  → done 2026-12-16: M08 added to the working-knowledge route (≈57 h) and to
+  the systems route (≈63 h).
 - **DL-07 · P2 · tags and metadata.** Core is on 55 of 99 entries. R-63 (*AI Models Collapse…*, *Nature* 2024) is tagged Paywalled — check OpenAlex; this article is believed open access. R-09 (Fleuret) and R-83 (Tuning Playbook) have no year; R-06, R-07, R-69, R-92 say "current offering".
 - **DL-08 · P2 · staleness.** R-89 (see link table) no longer exists as described. R-95 now redirects to a different document. M18 says sparse autoencoders are "currently the main tool"; AI-04 M17 already mentions attribution graphs and circuit tracing — bring M18 level with it (transcoders/attribution graphs, and the 2025 debate about SAE usefulness) and cross-link instead of letting the two pages drift. M10 "MoE is now standard in frontier models" and M04's optimiser bullet need "as of" dates.
 - **DL-09 · P3 · M15 placement.** The page says M15 (GNNs) can be skipped and nothing depends on it; by the brief's dependency test that makes it "misplaced or optional — say so and move it". It is said; consider moving it after M16 so the optional module does not sit between two that the routes use, or tie it forward (AI-05 M17 on molecules needs equivariant message passing — a one-line forward reference would give it a dependant).
@@ -858,6 +938,12 @@ before starting a page.
   under the page contract), and the fix needs no stylesheet change: name the
   five parts and their modules in `#paths` and keep the eight references.
   Grouping the rail as well still waits on X-11.
+
+  → done 2026-12-16: `#paths` now opens by naming the five parts and their
+  modules — Part I Foundations (M01–M03), Part II The RL lineage (M04–M10),
+  Part III Other lineages (M11–M16), Part IV Evaluation and theory (M17–M18),
+  Part V Applications (M19–M22) — which is where the eight existing references
+  already pointed, and the rail is grouped under the same labels (X-11).
 - **WM-02 · P2 · sourcing · M19's central comparison cites only one side.** "World-action models against vision-language-action models" is called "the central live comparison", and the module cites three WAM papers, a WAM tutorial and a robustness study — but no VLA paper. A reader cannot check what a VLA is from this page (grep: no RT-2, OpenVLA or π0 anywhere). *Action:* add one or two canonical VLA sources (leads: Brohan et al. 2023 RT-2; Kim et al. 2024 OpenVLA; Black et al. 2024 π0) and whichever VLA the robustness study (R-106) actually used as its baseline.
 - **WM-03 · P2 · coverage · M20 names the open-loop failure and the non-reactive middle ground but not the reactive closed-loop simulators.** "The remaining limit is that other road users do not react" — the systems built to remove that limit (leads: Waymax; nuPlan's reactive agents; CARLA-based closed-loop benchmarks such as Bench2Drive) are not named, so the evaluation ladder the module builds stops one rung short.
 - **WM-04 · P2 · maintenance · Schedule a re-check rather than an edit.** These sentences were true on 2026-12-07 and are the ones that will go stale first: M14 Genie 4's "stated limits"; M19 "Runway's Praxis-1… benchmark numbers are the vendor's own" and "Cosmos 3 (2026)"; M20 GAIA-4 and the Waymo World Model; M21 "ARC-AGI-3… frontier AI systems scored below 1% at launch" and SIMA 2 as "an initial step"; M22 "the comparisons do not exist yet". When any is revisited, look specifically for independent replications of the vendor-reported results — the page's own M17 standard. `wayve.ai` (R-157, R-158) still answers 520 and Meta's blog (R-145) 400; the brackets are in place.
@@ -917,6 +1003,9 @@ before starting a page.
   - *Communications and coding route* = "M01–M03, M05, M08–M12, M14". It omits M04, whose why-line says "You need this module before M09's Gaussian capacity", and M09's derivation is "two lines, given M04".
   - *Applied machine learning route* = "M01–M05, M07, M13, then M16–M18". It omits M06, but M07's compressor↔predictor equivalence is defined "via arithmetic coding" and M07's practice begins "use its next-token probabilities to drive the arithmetic coder you wrote in M06".
   Add the modules (the audit will require the hours to be re-summed: +6 h and +9 h) or say in each route what to read of the skipped module.
+
+  → done 2026-12-16: both routes now include the module they skipped: the
+  communications route M04 (≈78 h), the machine-learning route M06 (≈79 h).
 - **IT-02 · P2 · accuracy · Three claims to check against the primary source before the next edit.**
   - M10: "The BEC has zero dispersion in a case worth knowing; the BSC does not." In Polyanskiy–Poor–Verdú (R-44) the BEC's dispersion is δ(1−δ), not zero; what the BEC lacks is the ½·log n third-order term that the BSC has. The bullet appears to conflate the two. Re-read R-44's BSC and BEC theorems and restate.
   - M10's trap says "at n = 128 the normal approximation may already sit 20–30% below capacity", and M08's trap says "off by 30%". For the module's own worked example — BSC(0.11), ε = 10⁻³, n = 128 — the normal approximation gives R ≈ 0.24–0.27 against C = 0.5, a loss of about 46–52% (V ≈ 0.89, Q⁻¹(10⁻³) ≈ 3.09). Either change the example or the prose so the exercise and the callout agree; 20–30% is right for longer blocks or higher ε.
@@ -948,6 +1037,9 @@ before starting a page.
   not at the classes inside them; it now warns on an unknown tag class and on a
   resource with no cost tag. *Action:* `class="tag tag--free"`, and the text
   `Free` (X-08). Small, visible, and a two-minute fix.
+
+  → done 2026-12-16: `class="tag tag--free"` on all fourteen, with the text
+  `Free`.
 
 ## Candidate new topics
 

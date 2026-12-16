@@ -55,9 +55,13 @@ use is a class in `docs/assets/style.css`, and the file's header says so. A page
 that needs a pattern the stylesheet lacks adds the class *there*, with a comment
 explaining why, rather than introducing a `<style>` block or an inline style. The
 one permitted inline style in the whole repo is the rail's `margin-top` on the
-second `rail-label`, and it is in the template.
+"Also" `rail-label`, and it is in the template. A page organised in parts groups
+its rail as one `rail-label` + `rail-list` pair per part, spaced by the
+stylesheet's `.rail-list + .rail-label` rule (`world-models` is the only one as of
+2026-12-16). Work-through rows (`.assigned li`) are blocks with a hanging indent,
+not flex lines, since 2026-12-16 — see `LEARNINGS.md`.
 
-**JavaScript is decoration.** `site.js` adds rail scroll-spy on topic pages and a
+**JavaScript is decoration.** `site.js` adds rail scroll-spy on topic pages (across every rail list, so grouped rails work) and a
 substring filter on the catalog. Both degrade to nothing: with JS off the rail is
 a list of working anchors and the catalog shows every card. No page may depend on
 it, and every page is verified with `javaScriptEnabled: false`.

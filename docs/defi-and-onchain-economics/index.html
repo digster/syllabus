@@ -7,7 +7,8 @@
 <meta name="description" content="A sequenced study plan for what was built on top of blockchains: automated market makers and LP economics, lending and liquidation, stablecoins, oracles, on-chain derivatives, MEV as a market, NFTs, DAO governance, public-goods funding, regulation, and the empirical record of what actually worked.">
 <meta name="syllabus:modules" content="22">
 <meta name="syllabus:resources" content="80">
-<meta name="syllabus:updated" content="2026-12-07">
+<meta name="syllabus:updated" content="2026-12-16">
+<meta name="syllabus:reviewed" content="2026-08-06">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -35,7 +36,8 @@
       <span class="meta">80 resources</span>
       <span class="meta">≈181 hours</span>
       <span class="meta">Intermediate → Advanced</span>
-      <span class="meta">Updated 2026-12-07</span>
+      <span class="meta">Reviewed 2026-08-06</span>
+      <span class="meta">Updated 2026-12-16</span>
     </div>
   </div>
 
@@ -229,7 +231,7 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-57" data-code="R-57">Ethereum Improvement Proposals</a> — ERC-20, ERC-721, ERC-1155, ERC-2612 and ERC-4626, including each one's rationale and security sections.</li>
-            <li><a class="cite" href="#r-58" data-code="R-58">OpenZeppelin Contracts documentation</a> — the ERC-20, ERC-4626 and <code>SafeERC20</code> implementations, read as source rather than as API docs.</li>
+            <li><a class="cite" href="#r-58" data-code="R-58">OpenZeppelin Contracts documentation</a> — the ERC-20, ERC-4626 and SafeERC20 implementations, read as source rather than as API docs.</li>
             <li><a class="cite" href="#r-12" data-code="R-12">Cyfrin Updraft</a> — the token and vault sections, if you have not implemented these before.</li>
             <li><a class="cite" href="#r-14" data-code="R-14">SoK: Decentralized Finance (DeFi) Attacks</a> — the sections on token-level and accounting bugs.</li>
           </ul>
@@ -1587,25 +1589,25 @@
       <section class="section" id="mastery">
         <h2 class="section-title">Mastery check</h2>
         <ul class="checklist">
-          <li>I can derive the constant-product output formula with fees and compute slippage for any trade size.</li>
-          <li>I can explain loss-versus-rebalancing, say why it is a better benchmark than impermanent loss, and name who receives the money.</li>
-          <li>I can explain why Curve's amplification coefficient produces the right curve shape for a stablecoin pair.</li>
-          <li>I can compute the liquidation price of a lending position and explain how a protocol accrues bad debt while over-collateralised.</li>
-          <li>I can describe the three stablecoin designs and reconstruct the UST collapse as a mechanism.</li>
-          <li>I can explain why USDC depegged in March 2023 despite being fully backed.</li>
-          <li>I can compute the cost of manipulating a TWAP over a given window and compare it to the profit downstream.</li>
-          <li>I can explain how a perpetual's funding rate anchors it to spot and when that anchoring fails.</li>
-          <li>I can identify a sandwich attack in a block and say who paid for it.</li>
-          <li>I can reconstruct a flash-loan exploit and state the invariant it violated.</li>
-          <li>I can name the payer for any advertised yield, and say whether it survives when emissions stop.</li>
-          <li>I can distinguish fees, protocol revenue and token-holder revenue, and explain why TVL is not a performance metric.</li>
-          <li>I can place an NFT collection on the metadata-permanence ladder by reading its contract.</li>
-          <li>I can explain why ERC-2981 royalties collapsed, in terms of who was enforcing them.</li>
-          <li>I can produce a DAO's governance map and state who could change the protocol tomorrow.</li>
-          <li>I can explain the Beanstalk attack and the two changes that defeat it.</li>
-          <li>I can state the quadratic funding formula and the two assumptions it requires.</li>
-          <li>I can apply Howey to a token, both sides, and say what the GENIUS Act requires of a stablecoin issuer.</li>
-          <li>I can state the strongest empirical evidence against this field and the strongest for it, with sources.</li>
+          <li>You can derive the constant-product output formula with fees and compute slippage for any trade size.</li>
+          <li>You can explain loss-versus-rebalancing, say why it is a better benchmark than impermanent loss, and name who receives the money.</li>
+          <li>You can explain why Curve's amplification coefficient produces the right curve shape for a stablecoin pair.</li>
+          <li>You can compute the liquidation price of a lending position and explain how a protocol accrues bad debt while over-collateralised.</li>
+          <li>You can describe the three stablecoin designs and reconstruct the UST collapse as a mechanism.</li>
+          <li>You can explain why USDC depegged in March 2023 despite being fully backed.</li>
+          <li>You can compute the cost of manipulating a TWAP over a given window and compare it to the profit downstream.</li>
+          <li>You can explain how a perpetual's funding rate anchors it to spot and when that anchoring fails.</li>
+          <li>You can identify a sandwich attack in a block and say who paid for it.</li>
+          <li>You can reconstruct a flash-loan exploit and state the invariant it violated.</li>
+          <li>You can name the payer for any advertised yield, and say whether it survives when emissions stop.</li>
+          <li>You can distinguish fees, protocol revenue and token-holder revenue, and explain why TVL is not a performance metric.</li>
+          <li>You can place an NFT collection on the metadata-permanence ladder by reading its contract.</li>
+          <li>You can explain why ERC-2981 royalties collapsed, in terms of who was enforcing them.</li>
+          <li>You can produce a DAO's governance map and state who could change the protocol tomorrow.</li>
+          <li>You can explain the Beanstalk attack and the two changes that defeat it.</li>
+          <li>You can state the quadratic funding formula and the two assumptions it requires.</li>
+          <li>You can apply Howey to a token, both sides, and say what the GENIUS Act requires of a stablecoin issuer.</li>
+          <li>You can state the strongest empirical evidence against this field and the strongest for it, with sources.</li>
         </ul>
       </section>
 
@@ -1634,7 +1636,7 @@
               <span class="r-code">R-01</span>
               <span class="r-title"><a href="https://www.wiley.com/en-us/DeFi+and+the+Future+of+Finance-p-9781119836018">DeFi and the Future of Finance</a></span>
               <span class="r-byline">— Campbell R. Harvey, Ashwin Ramachandran &amp; Joey Santoro, Wiley, 2021</span>
-              <p class="r-note">The one treatment written by a finance academic who takes the mechanisms seriously. Short, clear on what problem each primitive solves, and dated on specifics — it predates concentrated liquidity's empirical record, the 2022 failures and the current regulation. Read it for framing and take the numbers from live sources.</p>
+              <p class="r-note">The one treatment written by a finance academic who takes the mechanisms seriously. Short, clear on what problem each primitive solves, and dated on specifics — it predates concentrated liquidity's empirical record, the 2022 failures and the current regulation. Read it for framing and take the numbers from live sources. (Wiley returns 403 to automated link checks; opens normally in a browser.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
                 <span class="tag tag--paid">Paid</span>
@@ -1722,7 +1724,7 @@
               <span class="r-byline">— Arvind Narayanan, Joseph Bonneau, Edward Felten, Andrew Miller &amp; Steven Goldfeder, Princeton University Press, 2016</span>
               <p class="r-note">Used here for chapters 4 and 10 only — key management, wallets, and what a cryptocurrency is as an economic object. The full treatment is on the sibling page's reading list; this is the prerequisite patch for readers arriving without one.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~300 pp</span>
               </div>
@@ -1742,7 +1744,7 @@
               <p class="r-note">Lectures from the researchers who wrote several of the papers in this list, covering AMMs, lending, oracles, MEV and stablecoins. Free video, slides and assignments. Dated on specifics after 2022 — particularly regulation — and structurally the closest thing to a course for this page.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~25 h</span>
               </div>
@@ -1754,7 +1756,7 @@
               <span class="r-byline">— Dan Boneh, Stanford University, taught annually</span>
               <p class="r-note">Mostly protocol material, but the later lectures on AMMs, oracles and DeFi security are taught with more rigour than the ecosystem's own material. Check the current year's page; the DeFi content has grown steadily.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~40 h</span>
               </div>
@@ -1766,7 +1768,7 @@
               <span class="r-byline">— Gary Gensler, MIT OpenCourseWare, 2018</span>
               <p class="r-note">The institutional and regulatory framing, taught by someone who then spent four years as SEC chair enforcing a version of it. Technically light and dated on specifics; valuable as a primary source on how the regulatory analysis in M21 was constructed. Lectures 1–4 and 20–24.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">24 lectures</span>
               </div>
@@ -1776,9 +1778,9 @@
               <span class="r-code">R-12</span>
               <span class="r-title"><a href="https://updraft.cyfrin.io/">Cyfrin Updraft</a></span>
               <span class="r-byline">— Cyfrin, ongoing</span>
-              <p class="r-note">The prerequisite patch for readers who cannot yet write Solidity, and the most current free curriculum for it. The DeFi and stablecoin tracks build a lending protocol and a CDP stablecoin from scratch, which is the fastest way to make M08 and M09 concrete.</p>
+              <p class="r-note">The prerequisite patch for readers who cannot yet write Solidity, and the most current free curriculum for it. The DeFi and stablecoin tracks build a lending protocol and a CDP stablecoin from scratch, which is the fastest way to make M08 and M09 concrete. (The site answers automated link checks with a 429 rate-limit page; it opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Advanced</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -1798,7 +1800,7 @@
               <p class="r-note">The systematisation the field cites: primitives, protocol types, and a risk taxonomy that separates technical, economic and governance risk cleanly. Read sections 1–3 first for the vocabulary, then return for the risk sections when you reach M14. Predates the 2022 failures, so read it with M22 afterwards.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Survey</span>
               </div>
@@ -1811,7 +1813,7 @@
               <p class="r-note">A taxonomy of real incidents with a dataset behind it, which makes it the reference for M13 and a useful base rate for M14's risk adjustment. The distinction it draws between technical bugs and economic exploits is the one worth internalising.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Survey</span>
               </div>
@@ -1824,7 +1826,7 @@
               <p class="r-note">Ten pages that define the constant-product AMM as deployed, plus the TWAP oracle design that M10 depends on. Read the oracle section carefully — the cumulative-price accumulator is a small, elegant trick with large consequences. (Uniswap's host rate-limits automated link checks; the PDF loads normally in a browser.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~10 pp</span>
               </div>
@@ -1837,7 +1839,7 @@
               <p class="r-note">Concentrated liquidity, ticks, and the √P parameterisation. Sections 1–6 contain the mathematics; work the virtual-reserve derivation rather than accepting it, because M07's empirical findings only make sense once you see how narrow a position's earning window is.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~10 pp</span>
               </div>
@@ -1849,7 +1851,7 @@
               <span class="r-byline">— Uniswap Labs, 2023</span>
               <p class="r-note">The singleton architecture, flash accounting and hooks. Read it as a platform design rather than an AMM design — the interesting content is what it lets third parties change about a pool, and therefore what risk moves out of the audited core.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~10 pp</span>
               </div>
@@ -1862,7 +1864,7 @@
               <p class="r-note">The formal argument that a CFMM's price tracks the external market because arbitrage makes it profitable to correct — and the conditions under which it does not. This is the paper that makes the arbitrageur's role rigorous rather than intuitive, and M07 and M12 both depend on it.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~25 pp</span>
               </div>
@@ -1874,7 +1876,7 @@
               <span class="r-byline">— Guillermo Angeris &amp; Tarun Chitra, 2020</span>
               <p class="r-note">Generalises constant product, constant sum, StableSwap and weighted pools into one framework, and derives properties for the whole family. Read this once and the proliferation of AMM designs stops looking like a list and starts looking like a parameter choice.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~14 pp</span>
               </div>
@@ -1887,7 +1889,7 @@
               <p class="r-note">The most important paper on this page. Replaces the impermanent-loss folk theory with a benchmark that identifies exactly what arbitrageurs extract from liquidity providers, and derives a closed form scaling with σ²/8 for constant product. Work the derivation; everything in M07 and half of M12 follows from it.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -1899,7 +1901,7 @@
               <span class="r-byline">— Andrey Fadeev, 2021</span>
               <p class="r-note">Works the divergence-loss mathematics for concentrated liquidity explicitly, which the v3 whitepaper leaves to the reader. Use it to check your own derivation before trusting your M07 calculations.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~10 pp</span>
               </div>
@@ -1912,7 +1914,7 @@
               <p class="r-note">The empirical answer to whether concentrated liquidity provision pays. Read the distribution of outcomes rather than the headline: the finding is not that LPs lose on average but that most individual positions do, which is a different and more useful claim.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~14 pp</span>
               </div>
@@ -1924,7 +1926,7 @@
               <span class="r-byline">— Kaihua Qin, Liyi Zhou, Pablo Gamito, Philipp Jovanovic &amp; Arthur Gervais, 2021</span>
               <p class="r-note">How liquidations behave in production: who runs them, what they earn, and how the fixed-bonus design over-pays liquidators relative to what is needed. The section on liquidator competition explains why M08's bot exercise is harder than it looks.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -1937,7 +1939,7 @@
               <p class="r-note">Dissects the bZx attacks and then goes further, framing attack construction as an optimisation problem and showing the original attackers left money on the table. That framing — an exploit as a parameter search — is the mental model M13 wants.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~18 pp</span>
               </div>
@@ -1950,7 +1952,7 @@
               <p class="r-note">The systematisation of oracle designs and the attacks against each. The taxonomy of manipulation costs is the practical part — it is what turns "is this oracle safe" into an arithmetic question.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Survey</span>
               </div>
@@ -1962,7 +1964,7 @@
               <span class="r-byline">— Songrun He, Asaf Manela, Omri Ross &amp; Victor von Wachter, 2022</span>
               <p class="r-note">Derives the no-arbitrage pricing of perpetuals and tests it against data across venues. The funding-rate mechanism is usually described and rarely derived; this does the derivation, which is what M11 and M14's basis-trade exercise need.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~40 pp</span>
               </div>
@@ -1975,7 +1977,7 @@
               <p class="r-note">Named MEV and measured it, and then made the argument most readers skip: that ordering revenue can destabilise consensus itself. Read the whole thing; it is the founding document for both this module and its counterpart on the sibling page.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~19 pp</span>
               </div>
@@ -1987,7 +1989,7 @@
               <span class="r-byline">— Kaihua Qin, Liyi Zhou &amp; Arthur Gervais, 2021</span>
               <p class="r-note">Measures extraction empirically across sandwiches, liquidations and arbitrage, with a transaction-replay methodology you can reimplement. Read for the method — the totals date fast, and the method is what lets you check anyone's numbers including your own.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~18 pp</span>
               </div>
@@ -1999,7 +2001,7 @@
               <span class="r-byline">— Yujin Kwon, Kornrapat Pongmala, Chaining Wang &amp; Dawn Song, 2023</span>
               <p class="r-note">Empirical analysis of depegging across designs, which is more useful than any single post-mortem because it lets you see which mechanisms are fragile rather than which ones happened to fail. Pairs directly with M09's Terra reconstruction.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2012,7 +2014,7 @@
               <p class="r-note">Applies statistical detection — Benford's law, trade-size clustering, round-number distributions — to exchange volume and finds enormous fractions of it fabricated on unregulated venues. The tests are the transferable part and they generalise to the NFT case in M17.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~60 pp</span>
               </div>
@@ -2024,7 +2026,7 @@
               <span class="r-byline">— Victor von Wachter, Johannes Rude Jensen, Ferdinand Regner &amp; Omri Ross, 2022</span>
               <p class="r-note">Closed-cycle detection applied to NFT transfers, with concrete magnitude estimates. Short, and the methodology section is directly reimplementable for M17's exercise.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~10 pp</span>
               </div>
@@ -2037,7 +2039,7 @@
               <p class="r-note">The current systematic measurement of DAO voting concentration and turnout across a large sample. Use it for the numbers in M19 rather than the ones quoted in commentary, and note that its findings replicate a direction established by several earlier studies.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Survey</span>
               </div>
@@ -2049,7 +2051,7 @@
               <span class="r-byline">— Xin Wan &amp; Austin Adams, 2023</span>
               <p class="r-note">What vote-escrow actually produced: concentration among a few large lockers and a functioning bribe market. Read it as the empirical test of a mechanism design and as the clearest instance of governance power becoming a tradeable commodity.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2062,7 +2064,7 @@
               <p class="r-note">Quadratic funding, published under this title after circulating as "Liberal Radicalism". The optimality result is real and the assumptions are the interesting part — work out precisely where Sybils and collusion break it, because that is M20's whole content.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~40 pp</span>
               </div>
@@ -2074,7 +2076,7 @@
               <span class="r-byline">— Agostino Capponi &amp; Ruizhe Jia, 2021</span>
               <p class="r-note">Compares on-chain and centralised execution quality with a model and data, which is the empirical grounding M04 needs before M06 makes claims about AMMs being competitive. The slippage-versus-latency trade is stated precisely here.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -2087,7 +2089,7 @@
               <p class="r-note">The central-bank analysis, and the source of the "decentralisation illusion" framing: every protocol has a group that sets parameters and holds keys, therefore every protocol is regulable. It is the most rigorous sceptical position available and you should be able to answer it rather than dismiss it.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2100,7 +2102,7 @@
               <p class="r-note">The federal payment-stablecoin statute: 1:1 reserve requirements in cash and short-dated instruments, monthly disclosure, a licensing path for bank and non-bank issuers, and exclusion of compliant payment stablecoins from securities treatment. Read the statute rather than commentary — it is more specific and narrower than most summaries suggest. Linked at GovInfo because congress.gov refuses automated link checks.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2112,7 +2114,7 @@
               <span class="r-byline">— European Securities and Markets Authority, fully applicable since 30 December 2024</span>
               <p class="r-note">The EU framework, and the first comprehensive one anywhere. The asset-referenced and e-money token titles are what changed which stablecoins European venues can list; the service-provider authorisation regime is what changed who can operate there. Read alongside <a class="cite" href="#r-37" data-code="R-37">GENIUS Act (Public Law 119-27)</a> to see two very different regulatory philosophies applied to the same object.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2131,7 +2133,7 @@
               <span class="r-byline">— Ethereum Foundation, 2014–</span>
               <p class="r-note">Searchable video of every Devcon talk. The DeFi, governance and economics tracks contain design rationale a year or more before it is written up anywhere. Use it as a search tool for a specific mechanism rather than browsing.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Archive</span>
               </div>
@@ -2143,7 +2145,7 @@
               <span class="r-byline">— Laura Shin, 2016–</span>
               <p class="r-note">Interviews and reporting from the journalist who wrote <a class="cite" href="#r-04" data-code="R-04">The Cryptopians: Idealism, Greed, Lies, and the Making of the First Big Cryptocurrency Craze</a>, including several with principals during or immediately after major failures. The post-mortem episodes on Terra, FTX and the large exploits are the most useful ones for this page.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -2155,7 +2157,7 @@
               <span class="r-byline">— Brian Fabian Crain, Sébastien Couture and others, 2013–</span>
               <p class="r-note">The longest-running technical interview series in the field, and unusually willing to press guests on mechanism details. Search the archive by protocol; the episodes with AMM and lending designers cover trade-offs the whitepapers omit.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -2167,7 +2169,7 @@
               <span class="r-byline">— Phil Daian, Flashbots, 2022</span>
               <p class="r-note">The lead author of <a class="cite" href="#r-27" data-code="R-27">Flash Boys 2.0: Frontrunning, Transaction Reordering, and Consensus Instability in Decentralized Exchanges</a> on what MEV looks like three years after naming it: the supply chain as built, what centralised, and what he thinks the mitigations have to be. Read the written adaptation on the Flashbots blog alongside it — the talk is franker about the trade-offs than the paper.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~30 min</span>
               </div>
@@ -2180,7 +2182,7 @@
               <p class="r-note">Long-form episodes that derive mechanisms rather than describing them. "Perpetual Swaps 101" is the single best spoken explanation of the funding-rate mechanism in M11, and the AMM and governance episodes with Tarun Chitra cover trade-offs the protocol documentation omits. Ended in 2022, so the archive is a fixed and unusually dense corpus.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Archive</span>
               </div>
@@ -2192,7 +2194,7 @@
               <span class="r-byline">— Blockworks, 2022–</span>
               <p class="r-note">Season-length arguments about a single thesis, tested against practitioners — DeFi's value proposition, stablecoin market structure, the institutional turn. The most useful current source for M15 and M22, and openly an industry podcast with industry incentives, which is worth holding while listening.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -2204,7 +2206,7 @@
               <span class="r-byline">— Ryan Sean Adams &amp; David Hoffman, 2019–</span>
               <p class="r-note">The largest DeFi interview show, and the place protocol founders go to explain a launch. Use it as a primary source on what teams claim about their own mechanisms, then check the claims against M14's decomposition — the gap between the pitch and the arithmetic is the exercise.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -2224,7 +2226,7 @@
               <p class="r-note">Forty thousand words that take both the mechanisms and the objections seriously, by someone who understands derivatives and is funny about it. The best single explanation of what a token is as a financial object, and the sections on DeFi lending and on "number go up technology" are the ones to reread. (Bloomberg returns 403 to automated link checks; the page opens normally in a browser.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">~4 h</span>
               </div>
@@ -2236,7 +2238,7 @@
               <span class="r-byline">— Paradigm, ongoing</span>
               <p class="r-note">Mechanism-design writing from a fund whose researchers publish real work — TWAMM, batch auctions, oracle designs and LVR mitigations. They are investors in much of what they analyse, which is worth holding in mind and does not make the mathematics wrong.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -2248,7 +2250,7 @@
               <span class="r-byline">— Molly White, 2021–</span>
               <p class="r-note">A dated, sourced timeline of every significant failure, hack, rug and collapse, with running loss totals. Openly hostile in tone and rigorous about facts. Use it as a dataset for M22's base rates rather than as commentary — the citations are the value.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">Live data</span>
               </div>
@@ -2260,7 +2262,7 @@
               <span class="r-byline">— Chainalysis, 2026</span>
               <p class="r-note">The annual measurement of illicit flows, exploit totals and market manipulation, from the firm whose data most regulators use. Methodology is proprietary and the firm sells to law enforcement — read the numbers as the best available estimate rather than as ground truth, and note their proportional as well as absolute figures.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Annual</span>
               </div>
@@ -2270,10 +2272,10 @@
               <span class="r-code">R-50</span>
               <span class="r-title"><a href="https://defillama.com/">DefiLlama</a></span>
               <span class="r-byline">— DefiLlama, ongoing</span>
-              <p class="r-note">TVL, fees, revenue and yields across every chain and protocol, with an explicit methodology and open data. The yields section is the input to M14's decomposition exercise. Note its own warnings about double-counting across composed protocols — most sources quoting it omit them.</p>
+              <p class="r-note">TVL, fees, revenue and yields across every chain and protocol, with an explicit methodology and open data. The yields section is the input to M14's decomposition exercise. Note its own warnings about double-counting across composed protocols — most sources quoting it omit them. (Cloudflare challenges automated link checks; opens normally in a browser.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">Live data</span>
               </div>
@@ -2285,7 +2287,7 @@
               <span class="r-byline">— a16z crypto, annual</span>
               <p class="r-note">The industry's own annual account of itself, with real data underneath a promotional frame. Valuable precisely as a primary source on what the best-funded participants believe and want you to believe — read it against <a class="cite" href="#r-45" data-code="R-45">Bankless</a> and <a class="cite" href="#r-36" data-code="R-36">DeFi risks and the decentralisation illusion</a> rather than alone.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">Annual</span>
               </div>
@@ -2297,7 +2299,7 @@
               <span class="r-byline">— Flashbots, 2020–</span>
               <p class="r-note">The primary source on MEV infrastructure, order-flow auctions and protected transactions, from the organisation that built most of it. They benefit from the arrangements they describe, which makes the posts both the best available documentation and an interested account.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -2309,7 +2311,7 @@
               <span class="r-byline">— ENS Labs, ongoing</span>
               <p class="r-note">Registry, resolver, renewal and the namehash algorithm. Worth reading because ENS is the clearest case on this page of an NFT whose token is load-bearing for a working service, which is the test M03, M16 and M17 all apply.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2322,7 +2324,7 @@
               <p class="r-note">A critique of token-weighted voting written by the person most associated with the ecosystem that uses it: vote buying, plutocracy, and the specific ways coin voting fails. Read it before the empirical papers so you know which failures were predicted rather than discovered.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~30 min</span>
               </div>
@@ -2334,7 +2336,7 @@
               <span class="r-byline">— Vitalik Buterin, 2022</span>
               <p class="r-note">Argues that decentralisation in governance should be justified as fault tolerance and censorship resistance rather than as efficiency or democracy — which reframes M18's mechanisms usefully and explains why some DAOs should be centralised and say so.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 min</span>
               </div>
@@ -2353,7 +2355,7 @@
               <span class="r-byline">— Snapshot Labs, ongoing</span>
               <p class="r-note">Off-chain voting with signed messages and pluggable voting-power strategies. Read the strategies section specifically: how voting power is computed is a governance decision hiding in a configuration file, and it is where delegation, vote-escrow and multi-chain balances get resolved.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2366,7 +2368,7 @@
               <p class="r-note">The token standards this page is built on: ERC-20, ERC-721, ERC-1155, ERC-2612, ERC-2981 and ERC-4626. Read each one's Rationale and Security Considerations sections — they name the sharp edges M02 and M16 spend their time on, and almost nobody reads them.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2379,7 +2381,7 @@
               <p class="r-note">The reference implementations of every standard here plus Governor and TimelockController, which is what most on-chain governance actually runs. Read the ERC-4626 implementation's inflation-attack mitigation and the Governor's voting-power snapshot logic as source, not as API documentation.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2392,7 +2394,7 @@
               <p class="r-note">Risk parameters, the interest-rate strategy with its kink, health factors, liquidation penalties, isolation mode and the safety module. The most complete public documentation of a lending protocol's risk machinery; read it with a live market's parameters open.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2400,11 +2402,11 @@
             </li>
             <li class="resource" id="r-60">
               <span class="r-code">R-60</span>
-              <span class="r-title"><a href="https://docs.compound.finance/">Compound documentation</a></span>
+              <span class="r-title"><a href="https://docs.compound.xyz/">Compound documentation</a></span>
               <span class="r-byline">— Compound Labs, ongoing</span>
               <p class="r-note">The original pooled-lending design that most later protocols forked, and worth reading against <a class="cite" href="#r-56" data-code="R-56">Snapshot documentation</a> for what the two teams decided differently about isolation and rate curves. The comptroller model is the ancestor of a large amount of deployed code.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2416,7 +2418,7 @@
               <span class="r-byline">— Curve, ongoing</span>
               <p class="r-note">The StableSwap invariant with its amplification coefficient, plus the veCRV gauge system. Two things worth having: the invariant that makes stablecoin swaps cheap, and the governance mechanism that turned emissions direction into a market (M03).</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2428,7 +2430,7 @@
               <span class="r-byline">— Sky (formerly MakerDAO), ongoing</span>
               <p class="r-note">The reference CDP stablecoin: vaults, the stability fee, the savings rate, liquidation auctions and the peg stability module. Read the PSM section specifically — it is where the decentralisation argument in M09 becomes concrete and uncomfortable.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2440,7 +2442,7 @@
               <span class="r-byline">— Chainlink Labs, ongoing</span>
               <p class="r-note">The push-oracle architecture: node operators, aggregation, deviation thresholds and heartbeats. Note what the integration guides say about staleness checks being the consumer's responsibility — that sentence is the source of a recurring exploit class.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2452,7 +2454,7 @@
               <span class="r-byline">— Pyth Data Association, ongoing</span>
               <p class="r-note">The pull model with first-party publishers, and a confidence interval alongside each price — genuinely useful metadata that most oracles do not provide and most integrators ignore. Read it against <a class="cite" href="#r-60" data-code="R-60">Compound documentation</a> as the two live architectures.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2464,7 +2466,7 @@
               <span class="r-byline">— Uniswap Labs, ongoing</span>
               <p class="r-note">Design rationale for v3 and v4, and the fee-switch governance discussions — the best-documented instance of a protocol deciding in public whether to become a business. Read the v4 hooks posts alongside <a class="cite" href="#r-17" data-code="R-17">Uniswap v4 Core</a>.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -2476,7 +2478,7 @@
               <span class="r-byline">— Safe Ecosystem Foundation, ongoing</span>
               <p class="r-note">The multisig that holds most DAO treasuries and most protocol upgrade keys, plus its module and guard system. Reading this is how you evaluate the sentence "controlled by a 5-of-9 multisig" instead of repeating it.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2488,7 +2490,7 @@
               <span class="r-byline">— Hyperliquid, ongoing</span>
               <p class="r-note">A fully on-chain central limit order book with its own chain: margin, funding, liquidation and the vault that backstops it. The clearest current documentation of order-book perpetuals on-chain, and worth reading for what running the matching engine as consensus costs.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2500,7 +2502,7 @@
               <span class="r-byline">— GMX, ongoing</span>
               <p class="r-note">The pool-as-counterparty perpetual design. Read the liquidity-provider sections asking one question throughout: what is the pool short? The answer — the aggregate P&amp;L of every trader — is a genuinely different risk from AMM liquidity provision and has been exploited as such.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2508,11 +2510,11 @@
             </li>
             <li class="resource" id="r-69">
               <span class="r-code">R-69</span>
-              <span class="r-title"><a href="https://docs.dydx.exchange/">dYdX documentation</a></span>
+              <span class="r-title"><a href="https://docs.dydx.xyz/">dYdX documentation</a></span>
               <span class="r-byline">— dYdX, ongoing</span>
               <p class="r-note">The app-chain order-book design, and the third point of comparison for M11. Its migration from an Ethereum rollup to its own chain is documented and is a useful case study in what an application gives up and gains by owning its consensus.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2531,7 +2533,7 @@
               <span class="r-byline">— Token Terminal, ongoing</span>
               <p class="r-note">Protocol financials with consistent definitions: fees, revenue, token incentives, treasury. The consistency is the value — it lets you compare protocols that report differently. Check its definitions page before using a number, because "revenue" means something specific here.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Live data</span>
               </div>
@@ -2544,7 +2546,7 @@
               <p class="r-note">SQL over decoded blockchain data, with a large library of public dashboards you can fork and inspect. The right habit is to fork a dashboard and read its query rather than trusting its chart — most of this page's empirical exercises are Dune queries. (Cloudflare challenges automated link checks; the site opens normally in a browser.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Live data</span>
               </div>
@@ -2557,7 +2559,7 @@
               <p class="r-note">Every major on-chain loss ranked by size, each with a post-mortem. Use it as the dataset behind M13 and M14: pick incidents, classify each as a code bug, an economic exploit or a key compromise, and derive your own base rates rather than quoting someone else's.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Live data</span>
               </div>
@@ -2569,7 +2571,7 @@
               <span class="r-byline">— Etherscan, ongoing</span>
               <p class="r-note">Verified source, internal-transaction traces and state diffs — which is how you actually read an exploit rather than reading about one. Every M13 reconstruction starts here. (Cloudflare challenges automated link checks; the site opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Advanced</span>
                 <span class="tag">Live data</span>
               </div>
@@ -2589,7 +2591,7 @@
               <p class="r-note">Flash loans, oracle manipulation, governance capture and vault accounting, each as a Foundry challenge you must actually exploit. These are protocol-logic bugs rather than syntax bugs, which is exactly the class M13 is about. Do them before reading any solution.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2602,7 +2604,7 @@
               <p class="r-note">Mainnet forking pinned to a specific block is the tool that makes M13's exploit reconstruction possible, and invariant fuzzing is how you find the bug rather than confirm it. The invariant-testing chapter of the Foundry Book is the highest-leverage reading here.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2614,7 +2616,7 @@
               <span class="r-byline">— Ivan Kuznetsov, ongoing</span>
               <p class="r-note">Builds a concentrated-liquidity AMM from scratch, deriving the tick mathematics and the √P representation as you go. The fastest route from reading <a class="cite" href="#r-16" data-code="R-16">Uniswap v3 Core</a> to believing it, and the only way most people ever really understand v3's virtual reserves.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2626,7 +2628,7 @@
               <span class="r-byline">— EAS, ongoing</span>
               <p class="r-note">Schemas, on- and off-chain attestations, and resolver contracts — the general-purpose primitive for making structured claims about addresses. Build a toy reputation schema with it for M20; the mechanism is sound and the missing piece is issuers anyone trusts, which is the point.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2645,7 +2647,7 @@
               <span class="r-byline">— Ethereum Foundation, ongoing</span>
               <p class="r-note">Protocol and mechanism research argued in public before it becomes a proposal. The economics and MEV categories are the relevant ones here — several results in M12 and M20 appeared as forum posts a year before publication.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -2657,7 +2659,7 @@
               <span class="r-byline">— The Block, ongoing</span>
               <p class="r-note">Charts with stated methodology across exchange volumes, stablecoin supply, DEX share and NFT activity. Useful precisely because the methodology is published — which lets you apply M22's six questions to it rather than accepting the chart.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">Live data</span>
               </div>
@@ -2669,7 +2671,7 @@
               <span class="r-byline">— Board of Governors of the Federal Reserve System, ongoing</span>
               <p class="r-note">Short research notes, several of which analyse stablecoins, tokenisation and DeFi with actual data and no position to sell. The most reliable non-industry source for the M09 and M21 material, and it will tell you what the regulators are actually worried about before the rules appear.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -2684,7 +2686,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-12-07 · 22 modules · 80 resources</span>
+    <span>Updated 2026-12-16 · 22 modules · 80 resources</span>
   </footer>
 
 </div>

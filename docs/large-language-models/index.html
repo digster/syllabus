@@ -7,7 +7,8 @@
 <meta name="description" content="A sequenced study plan for large language models: tokenisation, modern architecture decisions, pretraining data and scaling, distributed training, evaluation and its failures, supervised fine-tuning and LoRA, preference optimisation from RLHF to DPO to GRPO, reasoning and RLVR, inference and KV caching, long context, in-context learning, retrieval, agents and tool use, decoding, interpretability, jailbreaks and prompt injection, hallucination, distillation, and serving economics.">
 <meta name="syllabus:modules" content="22">
 <meta name="syllabus:resources" content="107">
-<meta name="syllabus:updated" content="2026-12-07">
+<meta name="syllabus:updated" content="2026-12-16">
+<meta name="syllabus:reviewed" content="2026-08-09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -35,7 +36,8 @@
       <span class="meta">107 resources</span>
       <span class="meta">≈132 hours</span>
       <span class="meta">Intermediate → Advanced</span>
-      <span class="meta">Updated 2026-12-07</span>
+      <span class="meta">Reviewed 2026-08-09</span>
+      <span class="meta">Updated 2026-12-16</span>
     </div>
   </div>
 
@@ -563,7 +565,7 @@
             <li><a class="cite" href="#r-26" data-code="R-26">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a> — the paper that established the practice and quantified its biases in the same document.</li>
             <li><a class="cite" href="#r-102" data-code="R-102">LMArena</a> — the live leaderboard; read its methodology notes on style control rather than the rankings.</li>
             <li><a class="cite" href="#r-103" data-code="R-103">HELM</a> — the running results, useful as an index of which benchmarks are still discriminating.</li>
-            <li><a class="cite" href="#r-95" data-code="R-95">lm-evaluation-harness</a> — the standard harness; read its documentation on prompt formatting, because that is where reproducibility is won or lost.</li>
+            <li><a class="cite" href="#r-95" data-code="R-95">lm-evaluation-harness (EleutherAI evaluation framework)</a> — the standard harness; read its documentation on prompt formatting, because that is where reproducibility is won or lost.</li>
           
             <li><a class="cite" href="#r-04" data-code="R-04">AI Engineering</a> — the evaluation chapters, which are the most practical treatment in print of this module's problems.</li>
             <li><a class="cite" href="#r-105" data-code="R-105">ACL Anthology</a> — where evaluation methodology gets the peer review the preprint firehose does not provide.</li>
@@ -1620,7 +1622,7 @@
               <p class="r-note">Free, continuously updated, and the standard NLP textbook. For this page use Chapters 3 (n-gram models), 7 (neural language models) and the transformer and pretraining chapters — it is the only source here that puts modern language models in the context of fifty years of computational linguistics, which is worth having.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
               </div>
               <span class="r-used">Used in <a href="#m1">M01</a></span>
@@ -1632,7 +1634,7 @@
               <p class="r-note">Free online and the only book-length treatment of post-training, written by someone who has run these pipelines rather than only read about them. It covers RLHF, DPO and its variants, GRPO and reasoning training, and — most usefully — the practical lore about what breaks, which the papers omit. Updated as the field moves.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a> <a href="#m10">M10</a> <a href="#m22">M22</a></span>
@@ -1667,7 +1669,7 @@
               <span class="r-byline">— Simon J. D. Prince, 2023</span>
               <p class="r-note">Free from the author, and the prerequisite reference for this page — Chapter 12 for the transformer and Chapters 6–7 for the optimisation and initialisation that M06 assumes. Keep it open if any part of the architecture is unfamiliar rather than trying to pick it up from the papers.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~540 pp</span>
               </div>
@@ -2727,7 +2729,7 @@
             </li>
             <li class="resource" id="r-88">
               <span class="r-code">R-88</span>
-              <span class="r-title"><a href="https://docs.sglang.ai/">SGLang documentation</a></span>
+              <span class="r-title"><a href="https://docs.sglang.io/">SGLang documentation</a></span>
               <span class="r-byline">— SGLang project, ongoing</span>
               <p class="r-note">The second serving stack, and the reference for structured output and prefix-cache reuse. Worth reading alongside vLLM's docs because the two make different tradeoffs, and the differences are where you learn what the tradeoffs are.</p>
               <div class="r-tags">
@@ -2814,7 +2816,7 @@
             </li>
             <li class="resource" id="r-95">
               <span class="r-code">R-95</span>
-              <span class="r-title"><a href="https://github.com/EleutherAI/lm-evaluation-harness">lm-evaluation-harness</a></span>
+              <span class="r-title"><a href="https://github.com/EleutherAI/lm-evaluation-harness">lm-evaluation-harness (EleutherAI evaluation framework)</a></span>
               <span class="r-byline">— EleutherAI, ongoing</span>
               <p class="r-note">The standard evaluation harness, and the thing that makes reported numbers comparable at all. Read its documentation on prompt formatting and answer extraction — those decisions move scores by several points, which is exactly M07's argument. (GitHub 403s curl; opens normally in a browser.)</p>
               <div class="r-tags">
@@ -2983,7 +2985,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-12-07 · 22 modules · 107 resources</span>
+    <span>Updated 2026-12-16 · 22 modules · 107 resources</span>
   </footer>
 
 </div>

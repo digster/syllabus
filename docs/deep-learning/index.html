@@ -7,7 +7,8 @@
 <meta name="description" content="A sequenced study plan for neural networks: backpropagation as reverse-mode autodiff, optimisers and normalisation, the generalisation puzzle, convolutional and recurrent architectures, the transformer in full mechanical detail, efficient attention and state-space models, distributed training and the memory arithmetic, scaling laws, self-supervised and multimodal learning, graph networks, deep reinforcement learning, NTK and implicit bias, mechanistic interpretability, adversarial robustness, and how to debug a training run.">
 <meta name="syllabus:modules" content="21">
 <meta name="syllabus:resources" content="99">
-<meta name="syllabus:updated" content="2026-12-07">
+<meta name="syllabus:updated" content="2026-12-16">
+<meta name="syllabus:reviewed" content="2026-08-09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -35,7 +36,8 @@
       <span class="meta">99 resources</span>
       <span class="meta">≈119 hours</span>
       <span class="meta">Intermediate → Advanced</span>
-      <span class="meta">Updated 2026-12-07</span>
+      <span class="meta">Reviewed 2026-08-09</span>
+      <span class="meta">Updated 2026-12-16</span>
     </div>
   </div>
 
@@ -97,9 +99,9 @@
       <section class="section" id="paths">
         <h2 class="section-title">How to use this</h2>
         <ul>
-          <li><strong>Working knowledge (≈52 h):</strong> M01–M07, M09, M20. The mechanism plus one architecture family plus the ability to debug, which is what most applied work requires. Do the M03 autodiff project; it is the single exercise that converts framework use into understanding.</li>
+          <li><strong>Working knowledge (≈57 h):</strong> M01–M09, M20. The mechanism plus one architecture family plus the ability to debug, which is what most applied work requires. Do the M03 autodiff project; it is the single exercise that converts framework use into understanding.</li>
           <li><strong>The architectures route (≈69 h):</strong> M01–M10, M13, M14. Everything about what the models are, nothing about how they are trained at scale. This is the path toward research or toward reading papers fluently.</li>
-          <li><strong>The systems route (≈58 h):</strong> M01–M05, M09, M10, M11, M12, M20. Light on theory, heavy on what makes a large run finish. <a class="cite" href="#r-80" data-code="R-80">How to Scale Your Model</a> is the continuation.</li>
+          <li><strong>The systems route (≈63 h):</strong> M01–M05, M08–M12, M20. Light on theory, heavy on what makes a large run finish. <a class="cite" href="#r-80" data-code="R-80">How to Scale Your Model</a> is the continuation.</li>
           <li><strong>Full course (≈119 h):</strong> every module in order. M15 is the one you can skip without breaking anything later; M16 is skippable if you have no interest in control problems.</li>
           <li><strong>Already working in this area:</strong> start at M06, then M11, M17 and M18. Practitioners are usually strongest on architectures and weakest on the generalisation debate, on the memory arithmetic of a distributed run, and on what interpretability has actually established.</li>
         </ul>
@@ -165,7 +167,7 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-11" data-code="R-11">Deep Learning (Nature review)</a> — the LeCun, Bengio and Hinton <em>Nature</em> review, which is the field's own account of what happened and why.</li>
+            <li><a class="cite" href="#r-11" data-code="R-11">Deep Learning (Nature review)</a> — the LeCun, Bengio and Hinton Nature review, which is the field's own account of what happened and why.</li>
             <li><a class="cite" href="#r-02" data-code="R-02">Deep Learning</a> — Chapter 1, for the historical framing and the representation-learning argument.</li>
             <li><a class="cite" href="#r-12" data-code="R-12">ImageNet Classification with Deep Convolutional Neural Networks</a> — AlexNet. Read section 3 and notice how much of it is engineering rather than novelty.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">Understanding Deep Learning</a> — Chapter 1, which is the clearest modern statement of what the field is trying to do.</li>
@@ -294,7 +296,7 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-65" data-code="R-65">Neural Networks: Zero to Hero</a> — the micrograd video, in which Karpathy builds a scalar autodiff engine in about a hundred lines. Do it alongside him rather than watching.</li>
             <li><a class="cite" href="#r-02" data-code="R-02">Deep Learning</a> — Chapter 6 sections 6.5, which is the careful general treatment of backpropagation over computation graphs.</li>
-            <li><a class="cite" href="#r-14" data-code="R-14">Learning Representations by Back-Propagating Errors</a> — the 1986 <em>Nature</em> paper. Two pages, and worth reading for what they thought the contribution was.</li>
+            <li><a class="cite" href="#r-14" data-code="R-14">Learning Representations by Back-Propagating Errors</a> — the 1986 Nature paper. Two pages, and worth reading for what they thought the contribution was.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">Understanding Deep Learning</a> — Chapter 7, which is unusually clear on the memory cost of the backward pass.</li>
             <li><a class="cite" href="#r-82" data-code="R-82">PyTorch documentation</a> — the autograd mechanics page, for what the framework is actually doing to your graph.</li>
           
@@ -1597,7 +1599,7 @@
               <p class="r-note">Free from the author, current, and the best-illustrated textbook in the field — the figures on piecewise-linear regions, on residual paths and on attention are worth the download by themselves. Chapters 3–7 for the foundations, 10–12 for architectures, 20 for the honest account of what remains unexplained. This is the one to read cover to cover.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~540 pp</span>
               </div>
@@ -1610,7 +1612,7 @@
               <p class="r-note">Free online, and comprehensively out of date on architectures — it predates the transformer entirely. Read Part I (linear algebra, probability, information theory) and Chapters 6 and 8, which remain the best treatment of backpropagation over computation graphs and of why deep optimisation is hard. Ignore Part III unless you want the historical view of generative models.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~780 pp</span>
               </div>
@@ -1635,7 +1637,7 @@
               <p class="r-note">Free, interactive, and every concept arrives with runnable code in PyTorch, JAX and TensorFlow. Its strength is the implementation-alongside-explanation format: Chapters 7–8 build the convolutional lineage model by model, and Chapters 9–11 do the same for recurrence and attention. Use it as the lab manual for this page.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
               </div>
               <span class="r-used">Used in <a href="#m2">M02</a> <a href="#m7">M07</a> <a href="#m8">M08</a></span>
@@ -1646,7 +1648,7 @@
               <span class="r-byline">— Kevin P. Murphy, 2023</span>
               <p class="r-note">Free from the author. For this page it is the reference for the generalisation-theory material in M06 and M17 — interpolation, implicit regularisation and the modern bounds — which no other textbook assembles in one place. A reference, not a read.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~1,300 pp</span>
               </div>
@@ -1731,7 +1733,7 @@
               <span class="r-byline">— Yann LeCun, Yoshua Bengio &amp; Geoffrey Hinton, <em>Nature</em>, 2015</span>
               <p class="r-note">The field's own account of what happened, written by three of the people it happened to, at the moment it became mainstream. Useful for M01 as a statement of what the participants thought the contribution was — and readable in an hour. (Nature answers 403 to automated checks; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~9 pp</span>
               </div>
@@ -1756,7 +1758,7 @@
               <span class="r-byline">— George Cybenko, <em>Mathematics of Control, Signals and Systems</em>, 1989</span>
               <p class="r-note">The universal approximation theorem in the original. Worth reading precisely because it is so much narrower than its reputation: an existence result about a single hidden layer of unbounded width, silent on depth, learnability and generalisation. (Springer 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~12 pp</span>
               </div>
@@ -1768,7 +1770,7 @@
               <span class="r-byline">— David E. Rumelhart, Geoffrey E. Hinton &amp; Ronald J. Williams, <em>Nature</em>, 1986</span>
               <p class="r-note">Two pages that popularised backpropagation. Read it for what the authors thought was interesting — that the hidden units learn useful internal representations, which is the representation-learning claim stated twenty-six years before it worked at scale. (Nature 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~2 pp</span>
               </div>
@@ -1879,9 +1881,9 @@
               <span class="r-code">R-23</span>
               <span class="r-title"><a href="https://doi.org/10.1109/5.726791">Gradient-Based Learning Applied to Document Recognition</a></span>
               <span class="r-byline">— Yann LeCun, Léon Bottou, Yoshua Bengio &amp; Patrick Haffner, <em>Proceedings of the IEEE</em>, 1998</span>
-              <p class="r-note">LeNet-5, and the case for convolutions argued from first principles — local receptive fields, weight sharing and subsampling as responses to the structure of images. Long; read sections I–III. The graph-transformer-network material at the end is historical. (IEEE Xplore answers 202; Crossref confirms the record.)</p>
+              <p class="r-note">LeNet-5, and the case for convolutions argued from first principles — local receptive fields, weight sharing and subsampling as responses to the structure of images. Long; read sections I–III. The graph-transformer-network material at the end is historical. LeCun's own site carries a free copy (lecun-01a.pdf in his publications list). (IEEE Xplore answers 202; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~46 pp</span>
               </div>
@@ -1893,7 +1895,7 @@
               <span class="r-byline">— Sepp Hochreiter &amp; Jürgen Schmidhuber, <em>Neural Computation</em>, 1997</span>
               <p class="r-note">Read section 3 for the constant error carousel — an additive path through time with gated writes, which is structurally the same idea as a residual connection and arrives eighteen years earlier. The vanishing-gradient analysis that motivates it is the part most retellings omit. (MIT Press 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~32 pp</span>
               </div>
@@ -2208,7 +2210,7 @@
               <p class="r-note">DQN. Read the methods section for the replay buffer and the target network — both are direct mitigations of the deadly triad, and understanding them that way rather than as tricks is what makes the rest of deep RL legible. (Nature 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~13 pp</span>
               </div>
@@ -2384,7 +2386,7 @@
               <span class="r-byline">— Ilia Shumailov et al., <em>Nature</em>, 2024</span>
               <p class="r-note">Training successive generations on generated data degrades distribution coverage, with the tails disappearing first — demonstrated across language models, VAEs and Gaussian mixtures, so it is a property of the recursion rather than of one architecture. The real constraint on synthetic data as an answer to data exhaustion. (Nature 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~8 pp</span>
               </div>
@@ -2435,7 +2437,7 @@
             </li>
             <li class="resource" id="r-67">
               <span class="r-code">R-67</span>
-              <span class="r-title"><a href="https://www.3blue1brown.com/topics/neural-networks">Neural Networks</a></span>
+              <span class="r-title"><a href="https://www.3blue1brown.com/?topic=neural-networks">Neural Networks</a></span>
               <span class="r-byline">— Grant Sanderson (3Blue1Brown), ongoing</span>
               <p class="r-note">The visual explanation of gradient descent and backpropagation, and more recently of attention and transformers. Nothing else conveys the geometry of a high-dimensional loss surface or the shape of an attention pattern as directly. Watch before M03 and again before M09.</p>
               <div class="r-tags">
@@ -2630,7 +2632,7 @@
           <ol class="resource-list">
             <li class="resource" id="r-82">
               <span class="r-code">R-82</span>
-              <span class="r-title"><a href="https://pytorch.org/docs/stable/index.html">PyTorch documentation</a></span>
+              <span class="r-title"><a href="https://docs.pytorch.org/docs/stable/index.html">PyTorch documentation</a></span>
               <span class="r-byline">— PyTorch developers, ongoing</span>
               <p class="r-note">Read three sections properly rather than looking things up: autograd mechanics (what the tape actually records, and what <code>detach</code> and <code>no_grad</code> do to it), the FSDP and distributed guides for M11, and the reproducibility notes for M20. The common-pitfalls page is also worth an hour.</p>
               <div class="r-tags">
@@ -2654,7 +2656,7 @@
             </li>
             <li class="resource" id="r-84">
               <span class="r-code">R-84</span>
-              <span class="r-title"><a href="https://jax.readthedocs.io/">JAX documentation</a></span>
+              <span class="r-title"><a href="https://docs.jax.dev/en/latest/">JAX documentation</a></span>
               <span class="r-byline">— JAX developers, ongoing</span>
               <p class="r-note">Worth reading even if you use PyTorch, because JAX makes the functional structure explicit: <code>grad</code>, <code>vmap</code>, <code>jit</code> and <code>pmap</code> as composable transformations of pure functions. The sharp-bits page and the autodiff cookbook together teach more about what differentiation is than any framework tutorial.</p>
               <div class="r-tags">
@@ -2710,7 +2712,7 @@
               <span class="r-byline">— Weights &amp; Biases, ongoing</span>
               <p class="r-note">Experiment tracking — metrics, gradients, activations, configuration and environment logged automatically per run. The tool matters less than the practice: a run you cannot reconstruct is a run you cannot debug, and M20's diagnostic ladder assumes you have per-layer gradient norms from every run to compare against.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free tier</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
@@ -2867,7 +2869,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-12-07 · 21 modules · 99 resources</span>
+    <span>Updated 2026-12-16 · 21 modules · 99 resources</span>
   </footer>
 
 </div>

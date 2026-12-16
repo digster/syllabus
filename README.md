@@ -72,4 +72,4 @@ The left rail is the module spine; the numbered resource cards at the bottom are
 the other half of the same idea, and the `R-07` codes are what let a syllabus
 point at a reading without dragging the reader off the page.
 
-Set your repo URL in the header of `docs/index.html` (`USERNAME/REPO`).
+The header's "Source" link in `docs/index.html` points at `github.com/digster/syllabus`; change it if the repository moves.

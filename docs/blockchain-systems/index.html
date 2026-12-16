@@ -7,7 +7,8 @@
 <meta name="description" content="A sequenced study plan for the engineering of permissionless blockchains: cryptographic primitives, Nakamoto and Byzantine consensus, the EVM, contract security, rollups and data availability, zero-knowledge proofs, alternative L1 architectures, and the governance process that ships all of it.">
 <meta name="syllabus:modules" content="22">
 <meta name="syllabus:resources" content="115">
-<meta name="syllabus:updated" content="2026-12-07">
+<meta name="syllabus:updated" content="2026-12-16">
+<meta name="syllabus:reviewed" content="2026-08-06">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -35,7 +36,8 @@
       <span class="meta">115 resources</span>
       <span class="meta">≈217 hours</span>
       <span class="meta">Intermediate → Advanced</span>
-      <span class="meta">Updated 2026-12-07</span>
+      <span class="meta">Reviewed 2026-08-06</span>
+      <span class="meta">Updated 2026-12-16</span>
     </div>
   </div>
 
@@ -1689,22 +1691,22 @@
       <section class="section" id="mastery">
         <h2 class="section-title">Mastery check</h2>
         <ul class="checklist">
-          <li>I can state the three Bitcoin Backbone properties and explain which one confirmation depth is a statement about.</li>
-          <li>I can derive the n &gt; 3f bound for Byzantine agreement and explain why crash faults need only n &gt; 2f.</li>
-          <li>I can explain what FLP forbids and name the specific escape each of PBFT, Tendermint and Nakamoto consensus used.</li>
-          <li>I can explain why Gasper composes two protocols, and what each one contributes.</li>
-          <li>I can state what weak subjectivity is, why proof of stake needs it, and why that is a permanent property rather than a bug.</li>
-          <li>I can compute the storage slot of a mapping entry by hand and read the value out of a live contract.</li>
-          <li>I can explain what <code>DELEGATECALL</code> changes about execution context and how it enabled both proxies and the Parity freeze.</li>
-          <li>I can describe read-only re-entrancy and explain why a reentrancy guard on the victim does not stop it.</li>
-          <li>I can explain what an optimistic rollup's challenge window is measuring, and why a validity proof does not remove the need for data availability.</li>
-          <li>I can explain how erasure coding plus random sampling converts data availability into a detectable property, and state the assumption the argument rests on.</li>
-          <li>I can distinguish succinctness from zero-knowledge and say which one rollups actually use.</li>
-          <li>I can describe the MEV supply chain hop by hop and name who can censor at each hop.</li>
-          <li>I can compare Sealevel, Block-STM and Sui's object model as three answers to parallel execution, and name where each degrades.</li>
-          <li>I can evaluate a bridge's trust model by naming the specific parties who must be honest.</li>
-          <li>I can explain why a supermajority client is a safety risk, not just a liveness risk.</li>
-          <li>I can explain why a soft fork needs only a producer majority and a hard fork needs universal upgrade.</li>
+          <li>You can state the three Bitcoin Backbone properties and explain which one confirmation depth is a statement about.</li>
+          <li>You can derive the n &gt; 3f bound for Byzantine agreement and explain why crash faults need only n &gt; 2f.</li>
+          <li>You can explain what FLP forbids and name the specific escape each of PBFT, Tendermint and Nakamoto consensus used.</li>
+          <li>You can explain why Gasper composes two protocols, and what each one contributes.</li>
+          <li>You can state what weak subjectivity is, why proof of stake needs it, and why that is a permanent property rather than a bug.</li>
+          <li>You can compute the storage slot of a mapping entry by hand and read the value out of a live contract.</li>
+          <li>You can explain what <code>DELEGATECALL</code> changes about execution context and how it enabled both proxies and the Parity freeze.</li>
+          <li>You can describe read-only re-entrancy and explain why a reentrancy guard on the victim does not stop it.</li>
+          <li>You can explain what an optimistic rollup's challenge window is measuring, and why a validity proof does not remove the need for data availability.</li>
+          <li>You can explain how erasure coding plus random sampling converts data availability into a detectable property, and state the assumption the argument rests on.</li>
+          <li>You can distinguish succinctness from zero-knowledge and say which one rollups actually use.</li>
+          <li>You can describe the MEV supply chain hop by hop and name who can censor at each hop.</li>
+          <li>You can compare Sealevel, Block-STM and Sui's object model as three answers to parallel execution, and name where each degrades.</li>
+          <li>You can evaluate a bridge's trust model by naming the specific parties who must be honest.</li>
+          <li>You can explain why a supermajority client is a safety risk, not just a liveness risk.</li>
+          <li>You can explain why a soft fork needs only a producer majority and a hard fork needs universal upgrade.</li>
         </ul>
       </section>
 
@@ -1736,7 +1738,7 @@
               <p class="r-note">Still the best academic treatment of the fundamentals, and the free draft is complete. Chapters 1–3 and 5 are the spine; chapter 6 on anonymity remains the clearest account of why pseudonymity fails. Everything about the ecosystem is a decade stale — read it for mechanisms, not for what exists.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~300 pp</span>
               </div>
@@ -1746,10 +1748,10 @@
               <span class="r-code">R-02</span>
               <span class="r-title"><a href="https://github.com/bitcoinbook/bitcoinbook">Mastering Bitcoin: Programming the Open Blockchain</a></span>
               <span class="r-byline">— Andreas M. Antonopoulos &amp; David A. Harding, O'Reilly, 2023, 3rd edition</span>
-              <p class="r-note">The reference for Bitcoin as an implemented system. Get the third edition specifically — it covers SegWit and Taproot, which the widely-circulated second edition does not. Chapters 6–8 are the ones this syllabus leans on. Full text is free under CC-BY-SA in the repository.</p>
+              <p class="r-note">The reference for Bitcoin as an implemented system. Get the third edition specifically — it covers SegWit and Taproot, which the widely-circulated second edition does not. Chapters 6–8 are the ones this syllabus leans on. Full text is free under CC-BY-SA in the repository. (GitHub returns 403 to curl; opens normally in a browser.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~400 pp</span>
               </div>
@@ -1759,9 +1761,9 @@
               <span class="r-code">R-03</span>
               <span class="r-title"><a href="https://github.com/ethereumbook/ethereumbook">Mastering Ethereum: Building Smart Contracts and DApps</a></span>
               <span class="r-byline">— Andreas M. Antonopoulos &amp; Gavin Wood, O'Reilly, 2018</span>
-              <p class="r-note">Pre-Merge and pre-rollup, so treat every consensus and scaling chapter as historical. The EVM, account-model and contract chapters (6, 7, 13) have not been bettered as prose and are why it is still here. Free in the repository.</p>
+              <p class="r-note">Pre-Merge and pre-rollup, so treat every consensus and scaling chapter as historical. The EVM, account-model and contract chapters (6, 7, 13) have not been bettered as prose and are why it is still here. Free in the repository. (GitHub returns 403 to curl; opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~400 pp</span>
               </div>
@@ -1771,9 +1773,9 @@
               <span class="r-code">R-04</span>
               <span class="r-title"><a href="https://github.com/jimmysong/programmingbitcoin">Programming Bitcoin</a></span>
               <span class="r-byline">— Jimmy Song, O'Reilly, 2019</span>
-              <p class="r-note">Builds finite-field arithmetic, secp256k1, ECDSA, transaction parsing and script evaluation from nothing, in Python, with exercises. The only route this syllabus knows to making M02 concrete rather than notional. Chapters 1–4 are the essential part.</p>
+              <p class="r-note">Builds finite-field arithmetic, secp256k1, ECDSA, transaction parsing and script evaluation from nothing, in Python, with exercises. The only route this syllabus knows to making M02 concrete rather than notional. Chapters 1–4 are the essential part. (GitHub returns 403 to curl; opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -1785,7 +1787,7 @@
               <span class="r-byline">— Kalle Rosenbaum, Manning, 2019</span>
               <p class="r-note">Builds Bitcoin up one problem at a time — start with a spreadsheet of balances, discover each attack, add the mechanism that fixes it. If M03 feels like a list of facts, read this instead and the list becomes a derivation. Free from the author's site.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~450 pp</span>
               </div>
@@ -1797,7 +1799,7 @@
               <span class="r-byline">— Jonathan Bier, 2021</span>
               <p class="r-note">A blow-by-blow account of the 2015–17 fight over Bitcoin's block size, which is the best-documented governance crisis in the field. Read it for the mechanics of how a decision with no formal decision procedure actually got made. The author serialised the whole book free on the BitMEX Research blog; the original standalone site is gone.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~250 pp</span>
               </div>
@@ -1810,7 +1812,7 @@
               <p class="r-note">The definitive reference on the beacon chain, written by someone who implemented it, and continuously updated. Parts 2 and 3 annotate the specification line by line. Nothing else covers Gasper, the incentive structure and the fork-choice rule at this depth, and it is free.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -1823,7 +1825,7 @@
               <p class="r-note">The reference text for the whole SNARK/STARK area, free from the author's page. Chapters 1–5 build interactive proofs and the sum-check protocol; 8–10 cover polynomial commitments and the modern constructions. Assumes comfort with polynomials over finite fields and repays the effort several times over.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~550 pp</span>
               </div>
@@ -1835,7 +1837,7 @@
               <span class="r-byline">— Dan Boneh &amp; Victor Shoup, ongoing draft</span>
               <p class="r-note">Use as the prerequisite patch and the lookup reference, not as a read-through. Chapters 8 (hash functions), 13 (signatures) and 15 (elliptic curves) cover everything this page needs. Skip the security proofs on a first pass; the definitions are the part that matters here.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -1867,7 +1869,7 @@
               <p class="r-note">The best-balanced course in the field: real cryptography, real consensus, real contract security, taught by someone who does research in all three. Slides and problem sets are public. Check the current year's page — the syllabus changes materially each time, which is itself informative about the field.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~40 h</span>
               </div>
@@ -1880,7 +1882,7 @@
               <p class="r-note">A theory course that treats consensus protocols as objects with provable properties, from a computer scientist who came to this from algorithmic game theory. The lectures on longest-chain security and on the impossibility results are the clearest bridge between the informal and formal accounts. Full video series and notes, free.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 h</span>
               </div>
@@ -1892,7 +1894,7 @@
               <span class="r-byline">— Gary Gensler, MIT OpenCourseWare, 2018</span>
               <p class="r-note">The institutional and regulatory framing from someone who went on to chair the SEC, which makes it a useful primary source on how regulators were thinking. Technically light and now dated on specifics; watch lectures 1–4 and 20–24 and read the rest as history.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">24 lectures</span>
               </div>
@@ -1905,7 +1907,7 @@
               <p class="r-note">Lectures by the people who built these systems, covering theory through to production proving systems and applications. Pairs with Thaler's book as the spoken version of the same material. Free video, slides and homework.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 h</span>
               </div>
@@ -1917,7 +1919,7 @@
               <span class="r-byline">— ZK Hack with Dan Boneh and others, 2022–</span>
               <p class="r-note">Whiteboard explanations of the SNARK pipeline, one concept per session, aimed at engineers rather than cryptographers. The gentler on-ramp before Thaler. Sessions 1–5 cover arithmetization through polynomial commitments.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~8 h</span>
               </div>
@@ -1927,9 +1929,9 @@
               <span class="r-code">R-16</span>
               <span class="r-title"><a href="https://updraft.cyfrin.io/">Cyfrin Updraft</a></span>
               <span class="r-byline">— Cyfrin, ongoing</span>
-              <p class="r-note">The most current free Solidity and Foundry curriculum, maintained by a security firm, so the security emphasis is real rather than bolted on. Use the Solidity and Foundry tracks as the M10 prerequisite; the advanced security track overlaps M12 usefully.</p>
+              <p class="r-note">The most current free Solidity and Foundry curriculum, maintained by a security firm, so the security emphasis is real rather than bolted on. Use the Solidity and Foundry tracks as the M10 prerequisite; the advanced security track overlaps M12 usefully. (The site answers automated link checks with a 429 rate-limit page; it opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Advanced</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -1941,7 +1943,7 @@
               <span class="r-byline">— BuidlGuidl, ongoing</span>
               <p class="r-note">A sequence of build-this challenges — staking app, token, NFT, DEX, multisig — each shipped end to end with a frontend. Best used as the practical counterweight while reading M09 and M10; it will not teach you the protocol, and it will make the protocol concrete.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -1953,7 +1955,7 @@
               <span class="r-byline">— Ethereum Foundation, ongoing</span>
               <p class="r-note">The study material for the Foundation's protocol fellowship: a structured map of the execution layer, consensus layer, and current research areas, with pointers into specifications rather than blog posts. The best organised index of open protocol work that exists.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -1973,7 +1975,7 @@
               <p class="r-note">Nine pages, and worth reading twice: once for the construction, once noting everything it leaves unspecified — no fee market, no difficulty-adjustment analysis, no treatment of propagation delay, and a security argument that assumes an honest majority rather than deriving one. Section 11 is the calculation to reproduce.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">9 pp</span>
               </div>
@@ -1986,7 +1988,7 @@
               <p class="r-note">The Yellow Paper: the formal definition of the state transition function and the EVM. Dense, notation-heavy, and the authoritative answer when an implementation and a blog post disagree. Sections 2–4 and 9 plus appendix H are what M09 needs. The consensus sections are pre-Merge.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~40 pp</span>
               </div>
@@ -1998,7 +2000,7 @@
               <span class="r-byline">— Vitalik Buterin, 2014</span>
               <p class="r-note">The argument for a general-purpose chain, written when the alternative was application-specific altcoins. Read it for the reasoning about why scripting should be Turing-complete and what gas is for — the part that has aged well — and ignore the roadmap.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -2010,7 +2012,7 @@
               <span class="r-byline">— Adam Back, 2002</span>
               <p class="r-note">Proof of work as an anti-spam postage stamp, five years before anyone chained it. Read sections 1–3 and note carefully that the work is priced per message and never accumulates — the absence is the point of the exercise in M01.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~10 pp</span>
               </div>
@@ -2022,7 +2024,7 @@
               <span class="r-byline">— Wei Dai, 1998</span>
               <p class="r-note">Two pages proposing broadcast-based money with proof-of-work issuance, cited in the Bitcoin whitepaper. The exercise is to find the sentence where the set of servers maintaining the ledger is assumed rather than derived — that gap is exactly what Nakamoto closed.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">2 pp</span>
               </div>
@@ -2034,7 +2036,7 @@
               <span class="r-byline">— Nick Szabo, 2005</span>
               <p class="r-note">The other close near-miss: chained proof-of-work puzzles as unforgeable costly bits, with a Byzantine-quorum registry left as an exercise. Read directly against b-money and list what each has that the other lacks.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~5 pp</span>
               </div>
@@ -2046,7 +2048,7 @@
               <span class="r-byline">— Nick Szabo, 1996</span>
               <p class="r-note">Where the term comes from, two decades before anything could execute one. The vending-machine framing and the emphasis on making breach expensive rather than illegal are the ideas that survived; the specific proposals did not. Worth reading to see how much of the current vocabulary predates the technology.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2058,7 +2060,7 @@
               <span class="r-byline">— Arvind Narayanan &amp; Jeremy Clark, <em>ACM Queue</em>, 2017</span>
               <p class="r-note">Traces every component of Bitcoin to its prior literature — linked timestamping to Haber and Stornetta 1991, proof of work to Dwork and Naor 1992, and so on — and isolates what was actually novel. The best possible first reading for anyone who thinks this field began in 2008. (ACM Queue returns 403 to automated link checks; the page opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~9 pp</span>
               </div>
@@ -2071,7 +2073,7 @@
               <p class="r-note">The paper that gave Nakamoto consensus a security statement. Chain growth, chain quality and common prefix are the vocabulary the entire field now uses. Read the model section as carefully as the theorems — the synchrony assumption is doing enormous work and the later literature is largely about relaxing it.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~40 pp</span>
               </div>
@@ -2084,7 +2086,7 @@
               <p class="r-note">Selfish mining: a miner with well under half the hash power can earn more than their share by withholding blocks. It broke the honest-majority assumption five years after everyone had accepted it. Work the revenue algebra and pay attention to γ, the fraction of honest miners who adopt the attacker's block in a race.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~18 pp</span>
               </div>
@@ -2097,7 +2099,7 @@
               <p class="r-note">FLP. Nine pages, one of the most important results in distributed computing, and constantly misquoted. Reconstruct the bivalent-configuration argument on paper — the point is that termination is impossible, not that safety is, and every protocol on this page is an escape from it.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~9 pp</span>
               </div>
@@ -2109,7 +2111,7 @@
               <span class="r-byline">— Cynthia Dwork, Nancy Lynch &amp; Larry Stockmeyer, <em>Journal of the ACM</em>, 1988</span>
               <p class="r-note">Defines the partial-synchrony model that almost every deployed BFT protocol lives in, and derives the resilience bounds for each timing model. Sections 1–3 are the most-cited part and the ones worth working through. DOI 10.1145/42282.42283, confirmed via Crossref.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~35 pp</span>
               </div>
@@ -2122,7 +2124,7 @@
               <p class="r-note">The protocol every later BFT design is measured against, and the source of the pre-prepare/prepare/commit structure. Read the view-change section most carefully — it is the expensive part and the thing HotStuff exists to fix. (The MIT PMG server refuses automated link checks; the PDF opens normally in a browser and the paper is also in the OSDI '99 proceedings.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~14 pp</span>
               </div>
@@ -2134,7 +2136,7 @@
               <span class="r-byline">— Maofan Yin, Dahlia Malkhi, Michael K. Reiter, Guy Golan Gueta &amp; Ittai Abraham, 2018</span>
               <p class="r-note">Linear view change and a pipelined three-phase commit, which is what made large-validator-set BFT practical. Diem, Aptos and Sui all descend from it. Sections 1–5; the value is in seeing exactly what the extra phase buys.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~23 pp</span>
               </div>
@@ -2146,7 +2148,7 @@
               <span class="r-byline">— Vitalik Buterin &amp; Virgil Griffith, 2017</span>
               <p class="r-note">Where Ethereum's two slashing conditions come from, with the accountable-safety proof. Sections 2–4. The conditions look arbitrary until you see the proof, and then they look inevitable — that transition is the reason to read it rather than a summary.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~10 pp</span>
               </div>
@@ -2159,7 +2161,7 @@
               <p class="r-note">Gasper, which is the actual consensus protocol Ethereum runs: LMD-GHOST for fork choice, Casper FFG for finality, and the composition rules between them. This is the source the specification implements, and reading it is the difference between describing Ethereum's consensus and understanding it.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -2171,7 +2173,7 @@
               <span class="r-byline">— Aggelos Kiayias, Alexander Russell, Bernardo David &amp; Roman Oliynykov, 2016</span>
               <p class="r-note">The proof-of-stake design that started from provable security as a constraint rather than adding proofs afterwards, with epoch-based leader election from a coin-flipping protocol. Sections 1–4. Read as the contrast that shows how much of Gasper's shape is a consequence of Ethereum's engineering constraints.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~40 pp</span>
               </div>
@@ -2183,7 +2185,7 @@
               <span class="r-byline">— Yossi Gilad, Rotem Hemo, Silvio Micali, Georgios Vlachos &amp; Nickolai Zeldovich, 2016</span>
               <p class="r-note">VRF-based cryptographic sortition: you learn you are a leader privately, prove it when you act, and an adversary cannot target you in advance. A genuinely different third answer to leader election, and the clearest practical use of VRFs in this space.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2195,7 +2197,7 @@
               <span class="r-byline">— Caspar Schwarz-Schilling, Joachim Neu, Barnabé Monnot, Aditya Asgaonkar, Ertem Nusret Tas &amp; David Tse, 2021</span>
               <p class="r-note">Balancing and ex-ante reorg attacks on LMD-GHOST, found by combining two previously separate attack ideas. The paper changed the specification — proposer boost is the response — which makes it the best available example of adversarial analysis feeding directly into a live protocol.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~18 pp</span>
               </div>
@@ -2207,7 +2209,7 @@
               <span class="r-byline">— Ulysse Pavloff, Yackolley Amoussou-Guenou &amp; Sara Tucci-Piergiovanni, 2022</span>
               <p class="r-note">A systematic examination of what Gasper's properties actually are, including cases where the informal claims and the protocol diverge. Useful as the sceptical companion to <a class="cite" href="#r-34" data-code="R-34">Combining GHOST and Casper</a> — read them together rather than separately.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~10 pp</span>
               </div>
@@ -2219,7 +2221,7 @@
               <span class="r-byline">— Caspar Schwarz-Schilling, Fahad Saleh, Thomas Thiery, Jennifer Pan, Nihar Shah &amp; Barnabé Monnot, 2023</span>
               <p class="r-note">Proposers can delay block release to capture more MEV at the cost of attestation reliability, and measurably do. The cleanest demonstration on this page that reward structure drives behaviour the protocol never specified, and a useful counter to the idea that incentives are a solved sub-problem.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2231,7 +2233,7 @@
               <span class="r-byline">— Ethan Heilman, Alison Kendler, Aviv Zohar &amp; Sharon Goldberg, USENIX Security, 2015</span>
               <p class="r-note">Monopolise a node's connections and you own its view of the chain — with double-spend and mining-amplification consequences. Read the countermeasures section too: the fixes were unglamorous address-management changes, which is the realistic shape of most p2p hardening.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~17 pp</span>
               </div>
@@ -2243,7 +2245,7 @@
               <span class="r-byline">— Gleb Naumenko, Gregory Maxwell, Pieter Wuille, Alexandra Fedorova &amp; Ivan Beschastnikh, 2019</span>
               <p class="r-note">Erlay: replace most flooding with set reconciliation and cut relay bandwidth substantially, at a latency cost. Sections 1–4 quantify what naive gossip actually costs, which is the number most people have never seen.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2256,7 +2258,7 @@
               <p class="r-note">The foundational data-availability-sampling paper: erasure code the block, sample randomly, detect withholding with high probability. Everything in M14 and much of M13 descends from it. Sections 1–4 for the core argument, the rest for the 2D construction.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -2266,9 +2268,9 @@
               <span class="r-code">R-43</span>
               <span class="r-title"><a href="https://www.iacr.org/archive/asiacrypt2010/6477178/6477178.pdf">Constant-Size Commitments to Polynomials and Their Applications</a></span>
               <span class="r-byline">— Aniket Kate, Gregory M. Zaverucha &amp; Ian Goldberg, ASIACRYPT, 2010</span>
-              <p class="r-note">KZG commitments, published eight years before anyone in this ecosystem needed them. Constant-size commitment and constant-size opening at any point is exactly the property blob sampling requires. Sections 1–3; the trusted-setup requirement is the price.</p>
+              <p class="r-note">KZG commitments, published eight years before anyone in this ecosystem needed them. Constant-size commitment and constant-size opening at any point is exactly the property blob sampling requires. Sections 1–3; the trusted-setup requirement is the price. (The IACR archive returns 403 to automated link checks; opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~19 pp</span>
               </div>
@@ -2280,7 +2282,7 @@
               <span class="r-byline">— Jens Groth, 2016</span>
               <p class="r-note">Groth16: three group elements, the smallest practical SNARK proof, at the cost of a per-circuit trusted setup. Still deployed wherever the circuit is fixed and on-chain verification cost dominates. Read after the pipeline in Thaler's book is familiar, not before.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~28 pp</span>
               </div>
@@ -2292,7 +2294,7 @@
               <span class="r-byline">— Ariel Gabizon, Zachary J. Williamson &amp; Oana Ciobotaru, 2019</span>
               <p class="r-note">A universal, updatable trusted setup and an arithmetization that accommodates custom gates and lookups — the combination that made SNARKs usable by ordinary engineering teams. Sections 1–4. Most production proving systems are a PLONK variant.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -2304,7 +2306,7 @@
               <span class="r-byline">— Eli Ben-Sasson, Iddo Bentov, Yinon Horesh &amp; Michael Riabzev, 2018</span>
               <p class="r-note">The STARK paper: no trusted setup, hash-based so plausibly post-quantum, larger proofs, better proving asymptotics. Sections 1–3 for the design goals and the trade against pairing-based systems, which is the comparison that actually decides architecture choices.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~80 pp</span>
               </div>
@@ -2316,7 +2318,7 @@
               <span class="r-byline">— Eli Ben-Sasson, Alessandro Chiesa, Christina Garman, Matthew Green, Ian Miers, Eran Tromer &amp; Madars Virza, 2014</span>
               <p class="r-note">The commitment-tree-plus-nullifier construction that every shielded pool since has copied, including Tornado Cash. Sections 1–4. Understanding why the nullifier is necessary is the single most transferable idea in on-chain privacy.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~56 pp</span>
               </div>
@@ -2328,7 +2330,7 @@
               <span class="r-byline">— George Danezis, Lefteris Kokoris-Kogias, Alberto Sonnino &amp; Alexander Spiegelman, 2021</span>
               <p class="r-note">Separates data dissemination from ordering: Narwhal builds a certified DAG of batches, Tusk orders it. The separation is the main structural idea distinguishing recent high-throughput designs from the PBFT lineage. Sections 1–4.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~17 pp</span>
               </div>
@@ -2340,7 +2342,7 @@
               <span class="r-byline">— Alexander Spiegelman, Neil Giridharan, Alberto Sonnino &amp; Lefteris Kokoris-Kogias, 2022</span>
               <p class="r-note">Orders Narwhal's DAG with zero additional messages by making the ordering rule a deterministic function of the DAG structure. Read directly after <a class="cite" href="#r-48" data-code="R-48">Narwhal and Tusk: A DAG-based Mempool and Efficient BFT Consensus</a>; the pair is what Sui and several others run.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~18 pp</span>
               </div>
@@ -2352,7 +2354,7 @@
               <span class="r-byline">— Rati Gelashvili, Alexander Spiegelman, Zhuolun Xiang, George Danezis, Zekun Li, Yu Xia, Dahlia Malkhi &amp; Runtian Zhou, 2022</span>
               <p class="r-note">Optimistic parallel execution with software transactional memory and deterministic re-execution — the counterpart to Solana's pessimistic declare-everything approach. The evaluation section's contention analysis is the honest part and the reason to read this rather than a summary.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~12 pp</span>
               </div>
@@ -2362,9 +2364,9 @@
               <span class="r-code">R-51</span>
               <span class="r-title"><a href="https://solana.com/solana-whitepaper.pdf">Solana: A New Architecture for a High Performance Blockchain</a></span>
               <span class="r-byline">— Anatoly Yakovenko, 2017</span>
-              <p class="r-note">Proof of History as a verifiable passage-of-time construction that removes a round of communication from ordering. The whitepaper is dated relative to the deployed system, so read it for the core argument and take the current architecture from the documentation.</p>
+              <p class="r-note">Proof of History as a verifiable passage-of-time construction that removes a round of communication from ordering. The whitepaper is dated relative to the deployed system, so read it for the core argument and take the current architecture from the documentation. (The site answers automated link checks with a 429 rate-limit page; it opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -2376,7 +2378,7 @@
               <span class="r-byline">— Alexei Zamyatin, Mustafa Al-Bassam, Dionysis Zindros, Eleftherios Kokoris-Kogias, Pedro Moreno-Sanchez, Aggelos Kiayias &amp; William J. Knottenbelt, 2019</span>
               <p class="r-note">The taxonomy the bridge literature uses, built around the observation that cross-chain communication is impossible without a trusted third party in the general case — so every design is a choice about which party and what bonds them. Read this before evaluating any specific bridge.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Survey</span>
               </div>
@@ -2388,7 +2390,7 @@
               <span class="r-byline">— Karl Wüst &amp; Arthur Gervais, 2017</span>
               <p class="r-note">A decision tree for when a blockchain is the right tool, which almost always concludes it is not. Six pages, and the most efficient inoculation available against enterprise blockchain proposals. Cite it in meetings.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~6 pp</span>
               </div>
@@ -2400,7 +2402,7 @@
               <span class="r-byline">— Dan Boneh, Joseph Bonneau, Benedikt Bünz &amp; Ben Fisch, 2018</span>
               <p class="r-note">A function that provably takes a set wall-clock time to evaluate and is fast to verify — the primitive that would fix randomness manipulation in leader election. Read for why unbiasable randomness is hard on-chain, which is a recurring obstacle in M07 and M22.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~24 pp</span>
               </div>
@@ -2412,7 +2414,7 @@
               <span class="r-byline">— Yulin Liu, Yuxuan Lu, Kartik Nayak, Fan Zhang, Luyao Zhang &amp; Yinhong Zhao, 2022</span>
               <p class="r-note">What EIP-1559 actually changed after deployment: fee variability fell, average fees did not, and waiting times improved. The empirical antidote to the persistent belief that 1559 was a fee cut.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~16 pp</span>
               </div>
@@ -2425,7 +2427,7 @@
               <p class="r-note">The paper that named MEV and, more importantly, showed that ordering revenue can destabilise consensus itself — the undercutting and time-bandit analysis in the later sections is the part most readers skip and the part that mattered most for the roadmap.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~19 pp</span>
               </div>
@@ -2437,7 +2439,7 @@
               <span class="r-byline">— Kaihua Qin, Liyi Zhou &amp; Arthur Gervais, 2021</span>
               <p class="r-note">Measures extractable value empirically across sandwich attacks, liquidations and arbitrage, and introduces the transaction-replay methodology the field now uses. Read for the method as much as the totals; the totals date quickly and the method does not.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~18 pp</span>
               </div>
@@ -2456,7 +2458,7 @@
               <span class="r-byline">— Ethereum Foundation Consensus R&amp;D, 2022</span>
               <p class="r-note">The whiteboard version of the sampling argument, from the people who designed it. Watch after reading <a class="cite" href="#r-42" data-code="R-42">Fraud and Data Availability Proofs: Maximising Light Client Security and Scaling Blockchains with Dishonest Majorities</a> — the paper gives you the construction, this gives you the intuition for why the parameters are what they are.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~90 min</span>
               </div>
@@ -2468,7 +2470,7 @@
               <span class="r-byline">— Ethereum Foundation, 2014–</span>
               <p class="r-note">Every Devcon talk, indexed by track and searchable. The Layer 1 Protocol and Cryptography tracks are where research appears a year before anyone writes it up. Use it as a search tool for a specific topic rather than browsing.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Archive</span>
               </div>
@@ -2480,7 +2482,7 @@
               <span class="r-byline">— Ethereum Foundation, ongoing</span>
               <p class="r-note">All Core Devs execution and consensus calls, recorded. Watch one in full for M21: this is the actual governance process, and seeing how an EIP gets deferred in real time is worth more than any description of it. (YouTube refuses automated link checks; the channel resolves normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -2492,7 +2494,7 @@
               <span class="r-byline">— Anna Rose, 2018–</span>
               <p class="r-note">Long-form interviews with cryptographers and protocol researchers, and the most reliable way to hear what people working on proof systems think before it is published. Search the archive by topic; the Boneh and Thaler episodes pair well with M15.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -2505,7 +2507,7 @@
               <p class="r-note">The full video series behind <a class="cite" href="#r-12" data-code="R-12">Foundations of Blockchains</a>, indexed on the author's own page rather than only as a playlist. Lectures 2–7 are a self-contained bootcamp on classical consensus — Dolev–Strong, FLP, Tendermint — and are the best spoken treatment of M06's material anywhere. His later Columbia course, <em>The Science of Blockchains</em>, is linked from the same page and covers transaction-fee mechanism design in more depth.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 h</span>
               </div>
@@ -2517,7 +2519,7 @@
               <span class="r-byline">— Justin Drake, Ethereum Foundation, November 2024</span>
               <p class="r-note">The proposal to rebuild the consensus layer around SNARKs, with four-second slots and a smaller minimum stake. Worth watching precisely because it is a proposal rather than a plan — it shows how a roadmap item enters the discourse, which is what M22 is about. Treat every number in it as provisional.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~25 min</span>
               </div>
@@ -2529,7 +2531,7 @@
               <span class="r-byline">— Andreas M. Antonopoulos, 2013–</span>
               <p class="r-note">Several hundred short, ad-free talks and Q&amp;A answers on Bitcoin's security model, key management, forks and the Lightning Network, indexed by topic on the author's own site. The security-model and "what is a fork" talks are the ones that pair with M03 and M21; the explanations are unusually careful about what is and is not guaranteed.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">Archive</span>
               </div>
@@ -2541,7 +2543,7 @@
               <span class="r-byline">— Dan Boneh, Stanford Online webinar, 2023</span>
               <p class="r-note">An hour-long overview of what a succinct proof is, what it costs and where the applications actually are, from the cryptographer who co-taught <a class="cite" href="#r-14" data-code="R-14">Zero Knowledge Proofs MOOC</a>. The right thing to watch before starting M15 if the paper stack looks forbidding — it establishes the pipeline shape without any of the algebra.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~60 min</span>
               </div>
@@ -2561,7 +2563,7 @@
               <p class="r-note">Still the clearest single explanation of the rollup design space: what goes on-chain, what the proof system is for, and where optimistic and validity approaches diverge. Some numbers are stale post-4844; the reasoning is not.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~30 min</span>
               </div>
@@ -2573,7 +2575,7 @@
               <span class="r-byline">— Flashbots, 2020–</span>
               <p class="r-note">Primary sources on MEV from the organisation that built most of the infrastructure, including the mev-boost design rationale and the relay trust model. Read with the awareness that they are describing a system they operate and benefit from — which is exactly why it is worth reading.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -2585,7 +2587,7 @@
               <span class="r-byline">— Vitalik Buterin, 2021</span>
               <p class="r-note">The argument that block production centralises regardless of architecture, so the design goal must be cheap and universal <em>validation</em> rather than decentralised production. Short, and it is the organising principle behind M13, M14 and M20 — read it early even though it is cited late.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~15 min</span>
               </div>
@@ -2597,7 +2599,7 @@
               <span class="r-byline">— Vitalik Buterin, 2022</span>
               <p class="r-note">The clearest plain-language account of what a powers-of-tau ceremony produces, what the toxic waste is, and why the 1-of-n honesty assumption is weaker than "trustless" and stronger than "trusted party". Read before forming a view on trusted setups.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 min</span>
               </div>
@@ -2605,11 +2607,11 @@
             </li>
             <li class="resource" id="r-70">
               <span class="r-code">R-70</span>
-              <span class="r-title"><a href="https://a16zcrypto.com/posts/article/zero-knowledge-canon/">Zero Knowledge Canon</a></span>
-              <span class="r-byline">— Elena Burger, Justin Thaler, Ali Yahya &amp; Sonal Chokshi, a16z crypto, 2022</span>
+              <span class="r-title"><a href="https://a16zfrontier.com/posts/article/zero-knowledge-canon/">Zero Knowledge Canon</a></span>
+              <span class="r-byline">— Elena Burger, Justin Thaler, Ali Yahya &amp; Sonal Chokshi, a16z crypto (since renamed a16z Frontier), 2022</span>
               <p class="r-note">A curated, layered reading list for ZK — introductions, then the foundational papers, then implementation. Use it as the index for going deeper on any one branch of M15 rather than reading it as an article.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2621,7 +2623,7 @@
               <span class="r-byline">— Vitalik Buterin, 2022</span>
               <p class="r-note">Why blobs are shaped the way they are: separate fee market, pruned after a fixed window, invisible to the EVM. Answers the design questions that EIP-4844 itself only implies. The single best explanation of the current data layer.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~40 min</span>
               </div>
@@ -2633,7 +2635,7 @@
               <span class="r-byline">— ethereum.org, ongoing</span>
               <p class="r-note">The destination architecture — 2D sampling across the full blob matrix with proposers who never hold all the data — kept current as the design changes. Read alongside <a class="cite" href="#r-67" data-code="R-67">Flashbots Writings</a> for where this is going rather than where it is.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2645,7 +2647,7 @@
               <span class="r-byline">— Ethereum Foundation, 2026</span>
               <p class="r-note">Where the Foundation currently places its engineering priorities, which differ instructively from the 2022 roadmap. The most current statement of what is considered urgent — check for a newer one before quoting this.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 min</span>
               </div>
@@ -2657,7 +2659,7 @@
               <span class="r-byline">— ethereum.org, ongoing</span>
               <p class="r-note">What shipped in Fusaka in December 2025: column sampling instead of full blob download, and the blob-parameter-only fork mechanism that ramps capacity afterwards. The authoritative statement of the current data-availability layer.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2669,7 +2671,7 @@
               <span class="r-byline">— ethereum.org, 2026</span>
               <p class="r-note">What has actually been adopted rather than merely specified — useful precisely because adoption lags specification by years. Read it as a reality check against the roadmap documents.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">~20 min</span>
               </div>
@@ -2681,7 +2683,7 @@
               <span class="r-byline">— Vitalik Buterin, 2024</span>
               <p class="r-note">A multi-part series covering the Surge, Scourge, Verge, Purge and Splurge — the most structured statement available of what remains open and why. Read the Verge and Purge parts for M20, the whole series for M22.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~3 h</span>
               </div>
@@ -2693,7 +2695,7 @@
               <span class="r-byline">— Vitalik Buterin, 2021</span>
               <p class="r-note">Why witness size rather than lookup speed is the binding constraint on statelessness, and how vector commitments shrink it by roughly an order of magnitude against a Merkle Patricia trie. The design direction has since shifted toward binary trees with hash-based commitments for post-quantum reasons — read this for the argument, then check the current roadmap for the answer.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~25 min</span>
               </div>
@@ -2713,7 +2715,7 @@
               <p class="r-note">The maintained overview of every layer, kept current through upgrades in a way that no book is. Use the networking, node-architecture and account-abstraction sections here; go to the specs when you need exact behaviour.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2725,7 +2727,7 @@
               <span class="r-byline">— ethereum.org, ongoing</span>
               <p class="r-note">The current shipped-and-planned state, updated as things change — which they do. Treat every date as a guess and every unshipped item as provisional; the value is in the dependency structure between items, not the schedule.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2738,7 +2740,7 @@
               <p class="r-note">The specification of every change, with a Rationale section that is usually the best explanation of why the design is what it is. Read EIP-1 first for the process itself. EIP-1559, 2929, 4337, 4844, 7702, 7732 and 7805 are the ones this syllabus assigns.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2748,9 +2750,9 @@
               <span class="r-code">R-81</span>
               <span class="r-title"><a href="https://github.com/ethereum/execution-specs">Ethereum execution specs</a></span>
               <span class="r-byline">— Ethereum Foundation, ongoing</span>
-              <p class="r-note">The state transition function as executable Python, one directory per fork. Far more readable than the Yellow Paper for implementation questions, and it is the artefact clients are tested against. Diff two forks to see exactly what an upgrade changed.</p>
+              <p class="r-note">The state transition function as executable Python, one directory per fork. Far more readable than the Yellow Paper for implementation questions, and it is the artefact clients are tested against. Diff two forks to see exactly what an upgrade changed. (GitHub returns 403 to curl; opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2760,9 +2762,9 @@
               <span class="r-code">R-82</span>
               <span class="r-title"><a href="https://github.com/ethereum/consensus-specs">Ethereum consensus specs</a></span>
               <span class="r-byline">— Ethereum Foundation, ongoing</span>
-              <p class="r-note">The beacon chain specification, including the light-client protocol and the fork-choice rule as executable pseudocode. Read alongside <a class="cite" href="#r-07" data-code="R-07">Upgrading Ethereum: A Technical Handbook on Ethereum's Move to Proof of Stake and Beyond</a>, which annotates it — the specs alone are terse to the point of hostility.</p>
+              <p class="r-note">The beacon chain specification, including the light-client protocol and the fork-choice rule as executable pseudocode. Read alongside <a class="cite" href="#r-07" data-code="R-07">Upgrading Ethereum: A Technical Handbook on Ethereum's Move to Proof of Stake and Beyond</a>, which annotates it — the specs alone are terse to the point of hostility. (GitHub returns 403 to curl; opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2772,9 +2774,9 @@
               <span class="r-code">R-83</span>
               <span class="r-title"><a href="https://github.com/bitcoin/bips">Bitcoin Improvement Proposals</a></span>
               <span class="r-byline">— Bitcoin community, ongoing</span>
-              <p class="r-note">BIP-32 and BIP-39 for the wallet stack, BIP-141 for SegWit, BIP-340/341/342 for Schnorr and Taproot, BIP-152 for compact blocks. BIP-340's design-rationale section is unusually good and worth reading even if you never touch Bitcoin.</p>
+              <p class="r-note">BIP-32 and BIP-39 for the wallet stack, BIP-141 for SegWit, BIP-340/341/342 for Schnorr and Taproot, BIP-152 for compact blocks. BIP-340's design-rationale section is unusually good and worth reading even if you never touch Bitcoin. (GitHub returns 403 to curl; opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2786,7 +2788,7 @@
               <span class="r-byline">— Bitcoin community, ongoing</span>
               <p class="r-note">Transaction format, script opcodes, RPC reference and the p2p message types. A lookup resource rather than a read-through; use it while doing M03's raw-transaction exercise.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2798,7 +2800,7 @@
               <span class="r-byline">— Solidity team, ongoing</span>
               <p class="r-note">The language reference, and specifically the "Security Considerations" and "Layout of State Variables in Storage" pages, which are short, dense and directly load-bearing for M10 and M12. Pin the version — semantics changed materially at 0.8.0.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2810,7 +2812,7 @@
               <span class="r-byline">— ethereum.org, ongoing</span>
               <p class="r-note">A maintained index into the primary security literature — bug classes, tooling, audit practices — rather than a tutorial. Use it as a coverage check on your own review checklist and follow the outbound links.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2822,7 +2824,7 @@
               <span class="r-byline">— OpenZeppelin, ongoing</span>
               <p class="r-note">The de-facto standard library, and more usefully a set of well-audited reference implementations for proxies, access control and token standards. Read the proxy source before using a proxy; the documentation explains the storage-slot design that M10 depends on.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2834,7 +2836,7 @@
               <span class="r-byline">— ongoing</span>
               <p class="r-note">Minimal, correct, runnable examples of every common pattern and several common attacks, one page each. The fastest way to check a pattern you half-remember, and the attack examples are compact enough to read in a minute.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2846,7 +2848,7 @@
               <span class="r-byline">— OWASP, updated annually</span>
               <p class="r-note">The current consensus list of the most damaging contract vulnerability classes, with loss figures. Use it as a coverage check rather than a curriculum — checklists find the previous year's bugs, which is necessary and not sufficient.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2858,7 +2860,7 @@
               <span class="r-byline">— Offchain Labs, ongoing</span>
               <p class="r-note">The "Inside Arbitrum" section documents multi-round interactive fraud proofs and the delayed inbox in genuine detail — the best available description of a working optimistic-rollup dispute protocol. The bridging section is the reference for how a canonical rollup bridge differs from a third-party one.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2870,7 +2872,7 @@
               <span class="r-byline">— Optimism Collective, ongoing</span>
               <p class="r-note">The derivation pipeline and fault-proof pages, which document a deliberately different implementation of the same idea as <a class="cite" href="#r-85" data-code="R-85">Solidity documentation</a>. Reading the two side by side is the fastest way to see which parts of a rollup are essential and which are one team's choices.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2880,9 +2882,9 @@
               <span class="r-code">R-92</span>
               <span class="r-title"><a href="https://solana.com/docs">Solana documentation</a></span>
               <span class="r-byline">— Solana Foundation, ongoing</span>
-              <p class="r-note">The accounts model and transaction-processing pages are where Sealevel's declare-your-state-access design becomes concrete. Read these rather than the whitepaper for how the deployed system works — the two have diverged considerably.</p>
+              <p class="r-note">The accounts model and transaction-processing pages are where Sealevel's declare-your-state-access design becomes concrete. Read these rather than the whitepaper for how the deployed system works — the two have diverged considerably. (The site answers automated link checks with a 429 rate-limit page; it opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2894,7 +2896,7 @@
               <span class="r-byline">— Interchain Foundation, ongoing</span>
               <p class="r-note">The application-specific-chain thesis as an actual framework: modules, ABCI, and the separation between the state machine and CometBFT underneath. The architecture overview is the part that matters for M17.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2906,7 +2908,7 @@
               <span class="r-byline">— Interchain Foundation, ongoing</span>
               <p class="r-note">The light-client and packet-lifecycle specifications for the one widely-deployed trust-minimised interoperability protocol. This is the security benchmark M18 measures other bridges against, so read the light-client spec specifically rather than the overview.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2918,7 +2920,7 @@
               <span class="r-byline">— Move community, ongoing</span>
               <p class="r-note">Move's linear resource types are the most interesting language-level answer to contract safety that exists, and the abilities and resources chapters are where that becomes clear. Read those two even if you never write Move — they change how you read Solidity.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2930,7 +2932,7 @@
               <span class="r-byline">— Mysten Labs, ongoing</span>
               <p class="r-note">The object model and consensus pages document the owned-versus-shared object distinction that lets some transactions bypass consensus entirely. That is the single most unusual design decision among current L1s and it is explained clearly here.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2950,7 +2952,7 @@
               <p class="r-note">Tests written in Solidity, a fast local node in <code>anvil</code>, raw RPC in <code>cast</code>, and mainnet forking that makes integration tests real. The invariant-testing chapter of the Foundry Book is the highest-leverage reading in the whole toolchain.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2962,7 +2964,7 @@
               <span class="r-byline">— smlXL, ongoing</span>
               <p class="r-note">Every opcode with its gas cost, stack effect and fork history, plus an interactive playground that steps through execution showing stack, memory and storage. The fastest way to make M09 concrete, and the reference you will keep open while writing assembly.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2974,7 +2976,7 @@
               <span class="r-byline">— Ethereum Foundation, ongoing</span>
               <p class="r-note">A browser IDE with a step-through EVM debugger that shows stack and storage per opcode. Worse than Foundry for real projects and better than anything for the first time you want to watch a transaction execute instruction by instruction.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2984,9 +2986,9 @@
               <span class="r-code">R-100</span>
               <span class="r-title"><a href="https://github.com/crytic/slither">Slither</a></span>
               <span class="r-byline">— Trail of Bits, ongoing</span>
-              <p class="r-note">Static analysis for Solidity: fast, catches known patterns, noisy. Its real value is the printers — inheritance graphs, function summaries, storage layouts — which give you a map of an unfamiliar codebase in seconds. Run it on your own code and read the false positives too.</p>
+              <p class="r-note">Static analysis for Solidity: fast, catches known patterns, noisy. Its real value is the printers — inheritance graphs, function summaries, storage layouts — which give you a map of an unfamiliar codebase in seconds. Run it on your own code and read the false positives too. (GitHub returns 403 to curl; opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2998,7 +3000,7 @@
               <span class="r-byline">— iden3, ongoing</span>
               <p class="r-note">A circuit language with a shallow enough learning curve to get a working proof in an afternoon, plus snarkjs for setup, proving and Solidity verifier generation. The practical on-ramp for M15's exercise; not what you would choose for a production zkEVM.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -3011,7 +3013,7 @@
               <p class="r-note">The best-maintained empirical source in the ecosystem: per-rollup risk analysis, stage classification, upgrade-key inventories and proof-system status, all with contract addresses. Check it before believing any decentralisation claim, including ones in this syllabus.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Live data</span>
               </div>
@@ -3023,7 +3025,7 @@
               <span class="r-byline">— Ethereum community, ongoing</span>
               <p class="r-note">Current execution- and consensus-client distribution against the safety thresholds, with the argument for why supermajority clients are a safety problem rather than a preference. The number to check before making any claim about M20.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">Live data</span>
               </div>
@@ -3035,7 +3037,7 @@
               <span class="r-byline">— Toni Wahrstätter, ongoing</span>
               <p class="r-note">Live builder and relay market share, censorship rates and payment distributions. Concentration in block building is an empirical claim and this is where you check it — the figures move, so look rather than quoting M16.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Live data</span>
               </div>
@@ -3047,7 +3049,7 @@
               <span class="r-byline">— Etherscan, ongoing</span>
               <p class="r-note">The block explorer, and specifically its verified-source view, internal-transaction traces and state-diff panels — which is where you actually read an exploit transaction. Its centrality is itself a fact worth noticing about M20's RPC problem. (Cloudflare challenges automated link checks; opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Advanced</span>
                 <span class="tag">Live data</span>
               </div>
@@ -3067,7 +3069,7 @@
               <p class="r-note">A sequence of deliberately vulnerable contracts you must exploit from a browser console. It is the fastest route from knowing what re-entrancy is to being able to spot it, and the later levels on delegatecall and storage collisions map directly onto M09 and M10.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -3080,7 +3082,7 @@
               <p class="r-note">Protocol-logic exploitation rather than syntax bugs: flash loans, oracle manipulation, governance capture, each as a Foundry challenge. Harder and more realistic than Ethernaut, and the closest free approximation of what auditing actually involves.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -3092,7 +3094,7 @@
               <span class="r-byline">— rekt, ongoing</span>
               <p class="r-note">Every major on-chain loss, ranked by size, each with a post-mortem. Use it as a dataset: pick four bridge failures and classify each as a code bug, a key compromise or an operational failure. The distribution will surprise you and it should change where you look first.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Live data</span>
               </div>
@@ -3104,7 +3106,7 @@
               <span class="r-byline">— Thomas Ptacek, Sean Devlin, Alex Balducci &amp; Marcin Wielgoszewski, ongoing</span>
               <p class="r-note">Break real cryptography by implementing the attacks. Sets 1–2 and 8 are the relevant ones here — set 8 includes elliptic-curve attacks and is the best available companion to M02's nonce-reuse exercise. Not blockchain-specific, and better for it.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -3116,7 +3118,7 @@
               <span class="r-byline">— ZK Hack, ongoing</span>
               <p class="r-note">Puzzles that require breaking a deliberately flawed ZK construction — weak Fiat–Shamir transcripts, under-constrained circuits, bad randomness. The under-constrained-circuit puzzles are the important ones: that bug class is the leading cause of real ZK failures and is invisible to ordinary testing.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -3128,7 +3130,7 @@
               <span class="r-byline">— Rajeev Gopalakrishna, ongoing</span>
               <p class="r-note">The Epoch 0 slide decks are a dense, well-organised survey of everything a contract auditor needs, and the RACE quizzes are calibrated harder than most real audits. Use the quizzes as a diagnostic before deciding you have finished M12.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -3148,7 +3150,7 @@
               <p class="r-note">Where protocol research is posted and argued before it becomes an EIP. The threads on issuance, ePBS, inclusion lists and single-slot finality are the live versions of M08, M16 and M22. Read the disagreements rather than the summaries — the summaries are always downstream of these.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -3160,7 +3162,7 @@
               <span class="r-byline">— Ethereum community, ongoing</span>
               <p class="r-note">Where EIPs are debated by the people who will implement them. Pick a contentious proposal and read the thread end to end for M21 — this is what "rough consensus" looks like from the inside, and it is messier and more legitimate than either its critics or its defenders suggest.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -3172,7 +3174,7 @@
               <span class="r-byline">— Bitcoin Optech, 2018–</span>
               <p class="r-note">A weekly newsletter plus a topic index that is the best-organised reference on Bitcoin's mempool policy, relay behaviour and soft-fork activation anywhere. The Topics pages are the ones M03 and M05 assign; the archive across an activation period is the M21 reading.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Weekly</span>
               </div>
@@ -3184,7 +3186,7 @@
               <span class="r-byline">— Ethereum Foundation, 2014–</span>
               <p class="r-note">Official announcements, upgrade specifications and the annual protocol-priorities posts. The lowest-noise source for what has actually shipped and when, which matters because secondary coverage of upgrades is unreliable about scope and timing.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -3199,7 +3201,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-12-07 · 22 modules · 115 resources</span>
+    <span>Updated 2026-12-16 · 22 modules · 115 resources</span>
   </footer>
 
 </div>

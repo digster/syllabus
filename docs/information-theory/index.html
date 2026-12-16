@@ -7,7 +7,8 @@
 <meta name="description" content="A sequenced study plan for Shannon's theory of information: entropy and divergence, compression, channel capacity, the codes that ship in 5G, rate–distortion, network and quantum information, and the modern crossover into statistics and machine learning.">
 <meta name="syllabus:modules" content="21">
 <meta name="syllabus:resources" content="108">
-<meta name="syllabus:updated" content="2026-12-07">
+<meta name="syllabus:updated" content="2026-12-16">
+<meta name="syllabus:reviewed" content="2026-08-07">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -35,7 +36,8 @@
       <span class="meta">108 resources</span>
       <span class="meta">≈156 hours</span>
       <span class="meta">Beginner → Advanced</span>
-      <span class="meta">Updated 2026-12-07</span>
+      <span class="meta">Reviewed 2026-08-07</span>
+      <span class="meta">Updated 2026-12-16</span>
     </div>
   </div>
 
@@ -98,8 +100,8 @@
         <h2 class="section-title">How to use this</h2>
         <ul>
           <li><strong>Working knowledge (≈65 h):</strong> M01–M08, then M13. That is the classical core — entropy, divergence, compression, capacity, and the lossy version — and it is enough to read most applied papers that invoke information theory without embarrassing yourself. Do the M06 compressor project; it is the single exercise that converts belief into understanding.</li>
-          <li><strong>Applied machine learning route (≈70 h):</strong> M01–M05, M07, M13, then M16–M18. Skips the channel-coding half entirely. This is the path if you came here because a paper you were reading used mutual information as a loss and you wanted to know whether that was legitimate. <a class="cite" href="#r-03" data-code="R-03">Information Theory: From Coding to Learning</a> is written for exactly this reader.</li>
-          <li><strong>Communications and coding route (≈72 h):</strong> M01–M03, M05, M08–M12, M14. Heavy on channels, light on statistics. Pair it with <a class="cite" href="#r-06" data-code="R-06">Modern Coding Theory</a>.</li>
+          <li><strong>Applied machine learning route (≈79 h):</strong> M01–M07, M13, then M16–M18. Skips the channel-coding half entirely. This is the path if you came here because a paper you were reading used mutual information as a loss and you wanted to know whether that was legitimate. <a class="cite" href="#r-03" data-code="R-03">Information Theory: From Coding to Learning</a> is written for exactly this reader.</li>
+          <li><strong>Communications and coding route (≈78 h):</strong> M01–M05, M08–M12, M14. Heavy on channels, light on statistics. Pair it with <a class="cite" href="#r-06" data-code="R-06">Modern Coding Theory</a>.</li>
           <li><strong>Full course (≈156 h):</strong> every module in order, every checkpoint answered out loud before moving on. M19 is the one module you can skip without breaking anything later.</li>
           <li><strong>Already working in this area:</strong> start at M10. The gap between what a first course teaches and what the field actually knows is widest at finite blocklength, at estimation (M18), and at the quantum boundary (M20) — those three are where a working practitioner most often has a hole.</li>
         </ul>
@@ -420,7 +422,7 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-01" data-code="R-01">Elements of Information Theory</a> — Chapter 3 entire, then Chapter 11 sections 11.1–11.2 for the method of types.</li>
-            <li><a class="cite" href="#r-04" data-code="R-04">Information Theory: Coding Theorems for Discrete Memoryless Systems</a> — Chapter 2. This book <em>is</em> the method of types; even reading the first twenty pages changes how you see the rest of the field.</li>
+            <li><a class="cite" href="#r-04" data-code="R-04">Information Theory: Coding Theorems for Discrete Memoryless Systems</a> — Chapter 2. This book is the method of types; even reading the first twenty pages changes how you see the rest of the field.</li>
             <li><a class="cite" href="#r-18" data-code="R-18">Stanford EE376A: Information Theory</a> — the AEP lectures, for a second pass at a different pace.</li>
             <li><a class="cite" href="#r-92" data-code="R-92">EE376A: Information Theory — scribed lecture notes</a> — the typicality sections, which work the ε-bookkeeping at the level of detail a lecture uses and a textbook compresses away.</li>
             <li><a class="cite" href="#r-103" data-code="R-103">Stanford EE376A homework</a> — the typicality problems; do these before the channel-coding sets in M08.</li>
@@ -1682,7 +1684,7 @@
               <span class="r-code">R-01</span>
               <span class="r-title"><a href="https://www.wiley.com/en-us/Elements+of+Information+Theory,+2nd+Edition-p-9780471241959">Elements of Information Theory</a></span>
               <span class="r-byline">— Thomas M. Cover &amp; Joy A. Thomas, Wiley, 2006, 2nd edition</span>
-              <p class="r-note">The standard graduate text and the one whose chapter order most courses follow. Chapters 2–3, 5, 7–11 are the spine of this syllabus; Chapters 6 and 16 on gambling and portfolios are excellent and almost never assigned. Its treatment of differential entropy (Chapter 8) is brisker than the topic deserves — supplement with <a class="cite" href="#r-03" data-code="R-03">Information Theory: From Coding to Learning</a> there.</p>
+              <p class="r-note">The standard graduate text and the one whose chapter order most courses follow. Chapters 2–3, 5, 7–11 are the spine of this syllabus; Chapters 6 and 16 on gambling and portfolios are excellent and almost never assigned. Its treatment of differential entropy (Chapter 8) is brisker than the topic deserves — supplement with <a class="cite" href="#r-03" data-code="R-03">Information Theory: From Coding to Learning</a> there. (Wiley returns 403 to automated link checks; opens normally in a browser.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
                 <span class="tag tag--paid">Paid</span>
@@ -1698,7 +1700,7 @@
               <p class="r-note">The best book to learn from rather than refer to, and free from the author's own site. MacKay refuses to separate coding from inference, which makes Chapters 9–11 and 47–48 unusually good preparation for M12 and M17. Exercises are graded by difficulty and the solutions are in the book; do the ones marked as recommended and skip the neural-network chapters, which have aged.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Advanced</span>
                 <span class="tag">640 pp</span>
               </div>
@@ -1760,7 +1762,7 @@
               <span class="r-byline">— Venkatesan Guruswami, Atri Rudra &amp; Madhu Sudan, draft, ongoing</span>
               <p class="r-note">A free book-length draft written for computer scientists, so it develops the finite-field background instead of assuming it. Chapters 1–6 cover M11; the later list-decoding chapters go well past what this syllabus needs and are the natural continuation if M11 was the module you enjoyed.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~500 pp</span>
               </div>
@@ -1794,7 +1796,7 @@
               <span class="r-code">R-10</span>
               <span class="r-title"><a href="https://www.wiley.com/en-us/Information+Theory+and+Reliable+Communication-p-9780471290483">Information Theory and Reliable Communication</a></span>
               <span class="r-byline">— Robert G. Gallager, Wiley, 1968</span>
-              <p class="r-note">Sixty years old and still the clearest derivation of the random-coding error exponent, which is Chapter 5 and the reason to own it. Chapter 8 on continuous channels handles the limits more carefully than modern texts bother to. The notation has aged; the arguments have not.</p>
+              <p class="r-note">Sixty years old and still the clearest derivation of the random-coding error exponent, which is Chapter 5 and the reason to own it. Chapter 8 on continuous channels handles the limits more carefully than modern texts bother to. The notation has aged; the arguments have not. (Wiley returns 403 to automated link checks; opens normally in a browser.)</p>
               <div class="r-tags">
                 <span class="tag tag--paid">Paid</span>
                 <span class="tag">Advanced</span>
@@ -1845,7 +1847,7 @@
               <p class="r-note">The book M20 is built around, and free in its arXiv form. It deliberately develops each quantum result immediately after its classical counterpart, which is exactly the reading order this page wants — keep M02–M13 in mind as you go. Parts I–III for the formalism and entropies, then the capacity chapters.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~750 pp</span>
               </div>
@@ -1869,7 +1871,7 @@
               <span class="r-byline">— John Watrous, Cambridge University Press, 2018</span>
               <p class="r-note">The mathematician's reference, free from the author's page. Use it when you want a statement proved properly — the treatment of channel representations and of entropy inequalities is more careful than any other source here. Not a book to learn the subject from.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~600 pp</span>
               </div>
@@ -1889,7 +1891,7 @@
               <p class="r-note">A graduate course with complete lecture notes by Polyanskiy and Wu — the precursor to <a class="cite" href="#r-03" data-code="R-03">Information Theory: From Coding to Learning</a>, and free. It starts from divergence rather than entropy and includes finite-blocklength and strong data-processing material that first courses skip. Problem sets and solutions are posted (<a class="cite" href="#r-102" data-code="R-102">MIT 6.441 problem sets</a>).</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~40 h</span>
               </div>
@@ -1901,7 +1903,7 @@
               <span class="r-byline">— Tsachy Weissman, Stanford University; now taught as EE276</span>
               <p class="r-note">A gentler route through the same classical core, assuming only a first probability course. The scribed lecture notes (<a class="cite" href="#r-92" data-code="R-92">EE376A: Information Theory — scribed lecture notes</a>) are the deliverable; the course site also carries the homework (<a class="cite" href="#r-103" data-code="R-103">Stanford EE376A homework</a>) and the outreach projects, which are unusually good exercises in explaining the material.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">~30 h</span>
               </div>
@@ -1913,7 +1915,7 @@
               <span class="r-byline">— David J. C. MacKay, University of Cambridge, 2012</span>
               <p class="r-note">Sixteen lectures following <a class="cite" href="#r-02" data-code="R-02">Information Theory, Inference, and Learning Algorithms</a>, and the best lecturing on this subject that exists on video. Lectures 1–8 cover M02–M08; the coding lectures late in the series are the fastest way into M12. MacKay derives rather than states, so watch with paper.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Advanced</span>
                 <span class="tag">16 lectures</span>
               </div>
@@ -1925,7 +1927,7 @@
               <span class="r-byline">— Yihong Wu, lecture notes, UIUC ECE 598 and Yale S&amp;DS 677, updated 2020</span>
               <p class="r-note">The minimax chapters here work more examples than <a class="cite" href="#r-03" data-code="R-03">Information Theory: From Coding to Learning</a> does, which is what you want the first time you apply Fano's method yourself. The author notes that most of it is now subsumed by <a class="cite" href="#r-03" data-code="R-03">Information Theory: From Coding to Learning</a> except Chapters 22–26 — those are the ones to read even if you own the book.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~300 pp</span>
               </div>
@@ -1937,7 +1939,7 @@
               <span class="r-byline">— Maxim Raginsky, University of Illinois Urbana-Champaign, 2018</span>
               <p class="r-note">Notes from someone who works on both the coding and the learning-theory sides, which makes the course useful precisely at the M16/M17 boundary. The lecture notes on concentration and on information-theoretic generalisation are the direct background to <a class="cite" href="#r-49" data-code="R-49">Information-theoretic analysis of generalization capability of learning algorithms</a>.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 h</span>
               </div>
@@ -1950,7 +1952,7 @@
               <p class="r-note">Chapter 10, "Quantum Shannon Theory", is ~100 pages and is the single best-paced treatment of M20's material anywhere. It develops the classical results it needs as it goes, so it also works as a review of M02–M08 from an unfamiliar angle. Chapters 7 and 9 cover error correction and topological codes.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~100 pp (ch. 10)</span>
               </div>
@@ -1962,7 +1964,7 @@
               <span class="r-byline">— Simons Institute for the Theory of Computing, UC Berkeley</span>
               <p class="r-note">Workshop talk videos and slides from a semester-long programme, free and archived. Use it the way researchers do: pick a workshop whose title matches an open problem from M21 and watch the survey talk, which will be more current than any textbook.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -1974,7 +1976,7 @@
               <span class="r-byline">— Tsachy Weissman &amp; Shubham Chandak, Stanford University; lecture videos recorded 2023</span>
               <p class="r-note">The compression course <a class="cite" href="#r-18" data-code="R-18">Stanford EE376A: Information Theory</a> has no room to be. Lecture 5 is the clearest video derivation of the AEP anywhere; lectures 6 and 7 take arithmetic coding and ANS down to the level where you can write one; the back half is lossy — JPEG, video codecs, then learned image compression — which is exactly M13's material with working code attached. Slides, notes and Colab problem sets on the course site, with the 2023 lecture playlist linked from it.</p>
               <div class="r-tags">
-                <span class="tagtag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 lectures</span>
               </div>
@@ -1986,7 +1988,7 @@
               <span class="r-byline">— Mark M. Wilde, Louisiana State University, Fall 2021</span>
               <p class="r-note"><a class="cite" href="#r-14" data-code="R-14">From Classical to Quantum Shannon Theory</a> lectured by the person who wrote it, in the book's own order — which makes it the practical way through a 750-page text. Lectures 1–10 install the state and channel formalism and the entropies; the typicality and quantum-Stein's-lemma lectures in the second half are M20's spine. It assumes the classical results rather than proving them, so it is the right speed only once M02–M08 are behind you.</p>
               <div class="r-tags">
-                <span class="tagtag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~25 lectures</span>
               </div>
@@ -1998,7 +2000,7 @@
               <span class="r-byline">— Richard W. Hamming, Naval Postgraduate School, recorded 1995</span>
               <p class="r-note">Thirty lectures from the end of Hamming's career; the coding theory and error-correcting code lectures are the ones for this page. He builds the (7,4) code the way he found it at Bell Labs — from the cost of a rerun on a weekend batch job, not from a parity-check matrix — and is unusually blunt about the gap between what Shannon's theorem promises and what an engineer can build. NPS hosts the restored recordings and the digitised chapter material.</p>
               <div class="r-tags">
-                <span class="tagtag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">30 lectures</span>
               </div>
@@ -2090,7 +2092,7 @@
               <span class="r-byline">— Ian H. Witten, Radford M. Neal &amp; John G. Cleary, <em>Communications of the ACM</em>, 1987</span>
               <p class="r-note">The paper that turned arithmetic coding from an idea into an implementable technique, with working C and the finite-precision handling — renormalisation, underflow, carry propagation — that the idea needs to survive contact with a computer. If you write one coder from a paper in this syllabus, write this one. (ACM page returns 403 to automated link checks; DOI record confirmed via Crossref.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paid</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~19 pp</span>
               </div>
@@ -2102,7 +2104,7 @@
               <span class="r-byline">— Jarosław Duda, arXiv, 2013</span>
               <p class="r-note">The ANS paper. Sections 1–3 give rANS and tANS; the rest is variants and can be skipped. Duda deliberately placed the work in the public domain after watching arithmetic coding's patent history hold the field back, which is why zstd, LZFSE and Draco could all adopt it freely.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~24 pp</span>
               </div>
@@ -2148,7 +2150,7 @@
               <span class="r-code">R-38</span>
               <span class="r-title"><a href="https://doi.org/10.1109/TIT.2009.2021379">Channel Polarization: A Method for Constructing Capacity-Achieving Codes for Symmetric Binary-Input Memoryless Channels</a></span>
               <span class="r-byline">— Erdal Arıkan, <em>IEEE Transactions on Information Theory</em>, 2009</span>
-              <p class="r-note">The first explicit construction proved to achieve capacity with low-complexity encoding and decoding — the gap M08 opened in 1948, closed constructively. Sections I–IV; the martingale argument for polarisation is the part to sit with. Adopted for 5G control channels seven years after publication. (IEEE Xplore returns 202 to automated link checks; DOI record confirmed via Crossref.)</p>
+              <p class="r-note">The first explicit construction proved to achieve capacity with low-complexity encoding and decoding — the gap M08 opened in 1948, closed constructively. Sections I–IV; the martingale argument for polarisation is the part to sit with. Adopted for 5G control channels seven years after publication. The arXiv preprint (0807.3917) is free. (IEEE Xplore returns 202 to automated link checks; DOI record confirmed via Crossref.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
                 <span class="tag tag--paid">Paid</span>
@@ -2187,7 +2189,7 @@
               <span class="r-byline">— Abbas El Gamal &amp; Young-Han Kim, arXiv, 2010</span>
               <p class="r-note">The free precursor to <a class="cite" href="#r-05" data-code="R-05">Network Information Theory</a>, covering the same territory with less exposition and no exercises. If you only need M14 rather than the whole subject, this is enough — and it is the version to keep open while reading papers, because the notation matches the modern literature.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~640 pp</span>
               </div>
@@ -2236,7 +2238,7 @@
               <span class="r-byline">— Junyuan Gao et al., arXiv, 2025</span>
               <p class="r-note">A recent survey of where finite-blocklength theory went after <a class="cite" href="#r-44" data-code="R-44">Channel Coding Rate in the Finite Blocklength Regime</a> — multi-user extensions, source coding, and the parts that remain open. Use it as a map rather than a text: its value is the open-problems discussion and the pointers into a literature that is scattered across fifteen years of conference papers.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Survey</span>
               </div>
@@ -2248,7 +2250,7 @@
               <span class="r-byline">— Naftali Tishby, Fernando C. Pereira &amp; William Bialek, arXiv, 2000</span>
               <p class="r-note">The original formulation: compress X into T while preserving I(T;Y), solved by a Blahut–Arimoto-style iteration. As a clustering and representation objective this is sound and still useful — read it on its own terms before meeting the deep-learning claims of <a class="cite" href="#r-47" data-code="R-47">Opening the Black Box of Deep Neural Networks via Information</a>, which are a separate and much weaker proposition.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~11 pp</span>
               </div>
@@ -2260,7 +2262,7 @@
               <span class="r-byline">— Ravid Shwartz-Ziv &amp; Naftali Tishby, arXiv, 2017</span>
               <p class="r-note">The paper that claimed deep networks undergo a fitting phase followed by a compression phase, and that compression explains generalisation. Read it for the information-plane visualisation, which is genuinely a good idea, and then read <a class="cite" href="#r-48" data-code="R-48">On the information bottleneck theory of deep learning</a> immediately — reading this one alone will leave you believing something the evidence does not support.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~19 pp</span>
               </div>
@@ -2270,10 +2272,10 @@
               <span class="r-code">R-48</span>
               <span class="r-title"><a href="https://doi.org/10.1088/1742-5468/ab3985">On the information bottleneck theory of deep learning</a></span>
               <span class="r-byline">— Andrew M. Saxe et al., <em>J. Stat. Mech.</em>, 2019 (ICLR 2018)</span>
-              <p class="r-note">The rebuttal, and a model of how to do one. It takes the three claims separately and shows each fails in general: compression is an artefact of saturating nonlinearities and of the binning used to make I(T;X) finite, it happens under full-batch gradient descent so it is not SGD noise, and networks that never compress still generalise. Read it as a lesson in measurement as much as in deep learning.</p>
+              <p class="r-note">The rebuttal, and a model of how to do one. It takes the three claims separately and shows each fails in general: compression is an artefact of saturating nonlinearities and of the binning used to make I(T;X) finite, it happens under full-batch gradient descent so it is not SGD noise, and networks that never compress still generalise. Read it as a lesson in measurement as much as in deep learning. The ICLR 2018 version is free on OpenReview.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~34 pp</span>
               </div>
@@ -2285,7 +2287,7 @@
               <span class="r-byline">— Aolin Xu &amp; Maxim Raginsky, arXiv, 2017</span>
               <p class="r-note">The bound that survived: generalisation gap controlled by √(I(S;W)/2n), where S is the sample and W the learned hypothesis. Short, and the proof is a clean application of the sub-Gaussian machinery. Its weakness — vacuity for deterministic algorithms — is exactly what the CMI framework in <a class="cite" href="#r-50" data-code="R-50">Generalization Bounds: Perspectives from Information Theory and PAC-Bayes</a> was built to fix.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~10 pp</span>
               </div>
@@ -2297,7 +2299,7 @@
               <span class="r-byline">— Fredrik Hellström, Giuseppe Durisi, Benjamin Guedj &amp; Maxim Raginsky, <em>Foundations and Trends in Machine Learning</em>, 2025</span>
               <p class="r-note">The current reference, and the first treatment of the information-theoretic and PAC-Bayesian traditions as one subject rather than two. Chapters 1–4 for the unified framework, then the conditional-mutual-information chapter, which is where the field now is. Long, but it replaces a decade of scattered papers.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~220 pp</span>
               </div>
@@ -2309,7 +2311,7 @@
               <span class="r-byline">— Ben Poole, Sherjil Ozair, Aäron van den Oord, Alexander A. Alemi &amp; George Tucker, arXiv, 2019</span>
               <p class="r-note">Organises MINE, InfoNCE, NWJ and the rest into a single family and shows the bias–variance tradeoff running through them. This is the paper that makes contrastive objectives legible as information estimators — and shows why the ones with low variance have high bias.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~12 pp</span>
               </div>
@@ -2321,7 +2323,7 @@
               <span class="r-byline">— David McAllester &amp; Karl Stratos, arXiv, 2018</span>
               <p class="r-note">The ceiling result: any distribution-free high-confidence lower bound on mutual information from n samples cannot exceed log n. Read it directly after <a class="cite" href="#r-51" data-code="R-51">On Variational Bounds of Mutual Information</a> — together they say that contrastive objectives work while their information-theoretic interpretation does not license the numbers reported.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~10 pp</span>
               </div>
@@ -2333,7 +2335,7 @@
               <span class="r-byline">— Alexander Kraskov, Harald Stögbauer &amp; Peter Grassberger, <em>Physical Review E</em>, 2004</span>
               <p class="r-note">The KSG estimator, still the default for continuous variables twenty years on. Read the derivation rather than the recipe: the bias cancellation between the joint and marginal k-nearest-neighbour terms is the whole idea, and understanding it tells you exactly when the estimator fails. (APS returns 403 to automated link checks; DOI record confirmed via Crossref.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paid</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~16 pp</span>
               </div>
@@ -2345,7 +2347,7 @@
               <span class="r-byline">— Jiantao Jiao, Kartik Venkat, Yanjun Han &amp; Tsachy Weissman, arXiv, 2014; <em>IEEE Trans. Inf. Theory</em>, 2015</span>
               <p class="r-note">The result that entropy estimation needs Θ(k/log k) samples rather than Θ(k), achieved by best-polynomial-approximation estimators in the small-count regime. Sections I–III for the statement and why it is true; the practical takeaway is that the naive analysis of how much data you need is off by a log factor in your favour.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~40 pp</span>
               </div>
@@ -2357,7 +2359,7 @@
               <span class="r-byline">— Yochai Blau &amp; Tomer Michaeli, arXiv, 2019</span>
               <p class="r-note">Adds realism as a third axis to rate and distortion, and proves that constraining the output distribution to match the source costs rate even at fixed distortion. This is the theory behind the observation that generative codecs look better and score worse on PSNR. Read it after the classical R(D) material, not before.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~12 pp</span>
               </div>
@@ -2370,7 +2372,7 @@
               <p class="r-note">The cleanest modern statement of the predictor↔compressor equivalence, with numbers: Chinchilla 70B compresses ImageNet patches to 43.4% and LibriSpeech to 16.4%, beating PNG and FLAC despite being a text model. Read the tokenisation and scaling-law discussion carefully, and note what the headline figures exclude — the model itself.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~19 pp</span>
               </div>
@@ -2440,7 +2442,7 @@
               <span class="r-code">R-62</span>
               <span class="r-title"><a href="https://doi.org/10.1109/18.651037">The capacity of the quantum channel with general signal states</a></span>
               <span class="r-byline">— Alexander S. Holevo, <em>IEEE Transactions on Information Theory</em>, 1998</span>
-              <p class="r-note">The other half of HSW. Holevo's earlier 1973 bound on accessible information is the result M20 leans on hardest; this paper is where the capacity theorem itself lands. Terse. (IEEE Xplore returns 202 to automated link checks; DOI record confirmed via Crossref.)</p>
+              <p class="r-note">The other half of HSW. Holevo's earlier 1973 bound on accessible information is the result M20 leans on hardest; this paper is where the capacity theorem itself lands. Terse. The arXiv preprint (quant-ph/9611023) is free. (IEEE Xplore returns 202 to automated link checks; DOI record confirmed via Crossref.)</p>
               <div class="r-tags">
                 <span class="tag tag--paid">Paid</span>
                 <span class="tag">Advanced</span>
@@ -2454,7 +2456,7 @@
               <span class="r-byline">— Charles H. Bennett, Peter W. Shor, John A. Smolin &amp; Ashish V. Thapliyal, arXiv, 2001; <em>IEEE Trans. Inf. Theory</em>, 2002</span>
               <p class="r-note">The one quantum capacity with a clean single-letter formula — the quantum mutual information — because free entanglement makes the theory behave the way classical intuition expects. That contrast is the point: it tells you the non-additivity elsewhere is caused by the absence of shared entanglement, not by quantumness as such.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~28 pp</span>
               </div>
@@ -2467,7 +2469,7 @@
               <p class="r-note">Superactivation: two channels each with zero quantum capacity, combined, have strictly positive capacity — a Horodecki channel plus a symmetric channel giving more than 0.01 qubits per use. Two pages, no classical analogue, and it means quantum capacity is not a property you can measure once per channel and then add. If you read one paper from M20, read this.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~9 pp</span>
               </div>
@@ -2479,7 +2481,7 @@
               <span class="r-byline">— Charles H. Bennett &amp; Gilles Brassard, 1984; reprinted in <em>Theoretical Computer Science</em>, 2014</span>
               <p class="r-note">BB84, in the original conference form, reprinted thirty years later because the original proceedings were hard to find. Read it for how little machinery the protocol needs; the security proofs and the post-processing pipeline that make it deployable all came afterwards, and are the part M15 prepares you for.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~8 pp</span>
               </div>
@@ -2503,7 +2505,7 @@
               <span class="r-byline">— A. Robert Calderbank &amp; Peter W. Shor, arXiv, 1995; <em>Physical Review A</em>, 1996</span>
               <p class="r-note">The CSS construction: take two classical linear codes with a nesting condition and get a quantum code. This is M11's parity-check machinery lifted directly, and it is the cleanest place to see that the quantum coding problem is not built from scratch but assembled from classical parts.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~24 pp</span>
               </div>
@@ -2515,7 +2517,7 @@
               <span class="r-byline">— Austin G. Fowler, Matteo Mariantoni, John M. Martinis &amp; Andrew N. Cleland, arXiv, 2012; <em>Physical Review A</em>, 2012</span>
               <p class="r-note">The engineering-facing treatment of the code family every fault-tolerance roadmap is costed against: local checks on a 2D lattice, a threshold near 1%, and an honest accounting of the physical-qubit overhead that follows. Sections I–IV. Long, and the figures do most of the work.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~54 pp</span>
               </div>
@@ -2546,7 +2548,7 @@
               <span class="r-byline">— Brit Cruise (Art of the Problem), Khan Academy, 2014</span>
               <p class="r-note">Twenty short animated videos that build the subject the way it happened — smoke signals, the telegraph, Markov's letter statistics, symbol rate, then entropy and channel capacity. It is the one resource here that will make sense before M02, and the capacity episodes are worth a second viewing after M08 as a check that the algebra still means what the picture meant. No proofs, and it does not pretend otherwise. (Khan Academy answers automated link checks with a Cloudflare challenge page; it opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tagtag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~2 h</span>
               </div>
@@ -2558,7 +2560,7 @@
               <span class="r-byline">— Nokia Bell Labs, Murray Hill, April 2016</span>
               <p class="r-note">The centenary conference, held in the building where the 1948 paper was written, with Sergio Verdú on Shannon's life and work and Dave Forney, Elwyn Berlekamp and Bob Metcalfe on what the field did with it afterwards. Use it as M21's counterweight to a reading list: these are the people who know which seventy-year-old problems are still open, and they say which.</p>
               <div class="r-tags">
-                <span class="tagtag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~10 talks</span>
               </div>
@@ -2570,7 +2572,7 @@
               <span class="r-byline">— Grant Sanderson (3Blue1Brown), 2022</span>
               <p class="r-note">Entropy used as a decision rule instead of defined as a formula: every candidate guess is scored by the expected number of bits its colour pattern reveals, and the greedy one-step rule then visibly loses to a two-step one. Half an hour that makes H(X) and the information gained from an observation feel like the same object, which is the thing M02 and M03 are otherwise asking you to take on trust. Watch the follow-up video too — it corrects the priors.</p>
               <div class="r-tags">
-                <span class="tagtag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~45 min</span>
               </div>
@@ -2582,7 +2584,7 @@
               <span class="r-byline">— Art of the Problem with the IEEE Information Theory Society, from 2017</span>
               <p class="r-note">Short films on single landmark results — Lempel–Ziv, Markov models, LDPC codes, network coding — commissioned by the Society and reviewed in draft by the authors of the papers concerned, which is why the history is right where popular explainers usually garble it. Watch the network-coding episode before M14 — it gets the butterfly network, and why no routing scheme can match it, across in a few minutes.</p>
               <div class="r-tags">
-                <span class="tagtag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">~10 min each</span>
               </div>
@@ -2594,7 +2596,7 @@
               <span class="r-byline">— Jack Rae, OpenAI; Stanford MLSys Seminar #76, February 2023</span>
               <p class="r-note">The clearest talk-length statement of the compressor–predictor equivalence M07 builds on: a language model plus an arithmetic coder is a lossless compressor, the parameters need not be part of the message if you transmit the training trajectory, and description length is therefore a training objective rather than a metaphor. Listed with its recording on the seminar's index page. Treat the AGI framing as a claim to argue with.</p>
               <div class="r-tags">
-                <span class="tagtag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~60 min</span>
               </div>
@@ -2606,7 +2608,7 @@
               <span class="r-byline">— Grant Sanderson (3Blue1Brown), 2020</span>
               <p class="r-note">Two videos deriving Hamming codes as a discovery rather than presenting them as a construction. The insight that the syndrome literally <em>is</em> the binary numeral of the error position is much easier to see animated than written, which is why this sits ahead of the algebra in M11. Watch both parts.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~40 min</span>
               </div>
@@ -2614,11 +2616,11 @@
             </li>
             <li class="resource" id="r-76">
               <span class="r-code">R-76</span>
-              <span class="r-title"><a href="https://simons.berkeley.edu/talks/erdal-arikan-2015-01-14">Polar Codes I–III</a></span>
+              <span class="r-title"><a href="https://simons.berkeley.edu/talks/polar-codes-i">Polar Codes I–III</a></span>
               <span class="r-byline">— Erdal Arıkan, Bilkent University; Information Theory Boot Camp, Simons Institute, January 2015</span>
               <p class="r-note">Three hours from the person who found channel polarisation, given in the order he found it: sequential decoding and the cutoff-rate problem first, then the recursive construction, then successive-cancellation decoding and where the shipped variants depart from the proof. Video and slides on the talk page; sessions II and III are linked from the same event. Watch it after <a class="cite" href="#r-38" data-code="R-38">Channel Polarization: A Method for Constructing Capacity-Achieving Codes for Symmetric Binary-Input Memoryless Channels</a>'s Sections I–IV — the martingale argument lands better the second time.</p>
               <div class="r-tags">
-                <span class="tagtag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~3 h</span>
               </div>
@@ -2630,7 +2632,7 @@
               <span class="r-byline">— organised by Stephan Mandt, Robert Bamler, Yingzhen Li, Christopher Schroers, Yang Yang, Max Welling &amp; Taco Cohen; ICLR 2021</span>
               <p class="r-note">A day of recorded talks at the seam this page cares about — Johannes Ballé on entropy models and nonlinear transform coding, Fabian Mentzer on what actually ships in a learned image codec, Jonathan Ho on the generative side. The videos sit on the ICLR virtual page. Watch the keynotes after M13 to see rate–distortion theory when the codebook is a network and the distortion measure is contested.</p>
               <div class="r-tags">
-                <span class="tagtag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~6 h</span>
               </div>
@@ -2642,7 +2644,7 @@
               <span class="r-byline">— Cynthia Dwork, Harvard University; Simons Institute, May 2017</span>
               <p class="r-note">One of differential privacy's inventors on which parts of the definition survived contact with deployment and what composition actually costs when it does. Watch it against M15's leakage picture: DP is a worst-case guarantee over neighbouring datasets, not an average-case bound on mutual information, and the talk is precise about why that difference is the entire design rather than a technicality.</p>
               <div class="r-tags">
-                <span class="tagtag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~50 min</span>
               </div>
@@ -2654,7 +2656,7 @@
               <span class="r-byline">— Alon Orlitsky, UC San Diego; Information Theory Boot Camp, Simons Institute, January 2015</span>
               <p class="r-note">The estimation half of this page taught by someone who works on sample complexity for a living: how many samples it takes to learn a distribution, why entropy and support size are strictly harder to estimate than the distribution itself, and where the estimators that beat plug-in come from. This is the lecture version of the polynomial-approximation machinery behind <a class="cite" href="#r-54" data-code="R-54">Minimax Estimation of Functionals of Discrete Distributions</a>.</p>
               <div class="r-tags">
-                <span class="tagtag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~3 h</span>
               </div>
@@ -2666,7 +2668,7 @@
               <span class="r-byline">— Naftali Tishby, Hebrew University of Jerusalem; Stanford EE380 Computer Systems Colloquium, April 2018</span>
               <p class="r-note">Tishby making the information-bottleneck case in person, a year after <a class="cite" href="#r-47" data-code="R-47">Opening the Black Box of Deep Neural Networks via Information</a> and after the first rebuttals had landed. It is worth an hour precisely because it is advocacy: you can hear which claims are theorems, which are observations about tanh networks, and which are neither — a distinction <a class="cite" href="#r-47" data-code="R-47">Opening the Black Box of Deep Neural Networks via Information</a> and <a class="cite" href="#r-48" data-code="R-48">On the information bottleneck theory of deep learning</a> make you work for on paper. The colloquium page carries the abstract and the recording link.</p>
               <div class="r-tags">
-                <span class="tagtag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~75 min</span>
               </div>
@@ -2678,7 +2680,7 @@
               <span class="r-byline">— Sean Carroll's Mindscape, episode 266, February 2024</span>
               <p class="r-note">Eighty minutes of a physicist who applies information theory to genomes being pressed on exactly the question M19's trap warns about — what are the random variables. Adami's working definition (information is what lets you predict better than chance; it is maximum entropy minus actual entropy) is the discipline the loose "life feeds on negative entropy" arguments never supply. Full transcript on the page.</p>
               <div class="r-tags">
-                <span class="tagtag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">~80 min</span>
               </div>
@@ -2690,7 +2692,7 @@
               <span class="r-byline">— IEEE Information Theory Society, annual since 1972</span>
               <p class="r-note">The field's highest honour comes with a plenary lecture at ISIT, and the recipient traditionally surveys their subfield rather than their own work. Several are the best available overview of an area — pick one whose citation matches an M21 open problem. (Site is behind a Cloudflare challenge that returns 403 to automated link checks; it opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~60 min each</span>
               </div>
@@ -2709,7 +2711,7 @@
               <span class="r-byline">— Christopher Olah, 2015</span>
               <p class="r-note">The geometric picture of entropy, cross-entropy, KL divergence and mutual information, built up with interactive diagrams. Read it in one sitting before M02; the area-decomposition figure for joint and conditional entropy is the mental model most people end up keeping.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~30 min</span>
               </div>
@@ -2717,11 +2719,11 @@
             </li>
             <li class="resource" id="r-84">
               <span class="r-code">R-84</span>
-              <span class="r-title"><a href="http://fastcompression.blogspot.com/2013/12/finite-state-entropy-new-breed-of.html">Finite State Entropy: a new breed of entropy coder</a></span>
+              <span class="r-title"><a href="https://fastcompression.blogspot.com/2013/12/finite-state-entropy-new-breed-of.html">Finite State Entropy: a new breed of entropy coder</a></span>
               <span class="r-byline">— Yann Collet, 2013</span>
               <p class="r-note">The implementer's account of turning Duda's tANS into production code, by the author of zstd and LZ4. This is where the paper's construction becomes a table and a loop, and where the practical constraints — state size, table construction, symbol ordering — get discussed. Follow the blog's subsequent ANS posts in order.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 min</span>
               </div>
@@ -2733,7 +2735,7 @@
               <span class="r-byline">— Matt Mahoney, updated 2013</span>
               <p class="r-note">A book-length free text on compression written by someone who competes on benchmarks, which makes it unusually honest about what actually wins: context mixing, not clever coders. The sections on modelling and on the Hutter Prize are the ones M07 needs. Weak on the theory, which is what <a class="cite" href="#r-01" data-code="R-01">Elements of Information Theory</a> is for.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~100 pp</span>
               </div>
@@ -2745,7 +2747,7 @@
               <span class="r-byline">— Natalie Wolchover, <em>Quanta Magazine</em>, 2017</span>
               <p class="r-note">Listed as a case study, not as a reference. This is how the information-bottleneck claim reached a wide audience within months, well before <a class="cite" href="#r-48" data-code="R-48">On the information bottleneck theory of deep learning</a> tested it. Read it after both papers and note which parts of the article the rebuttal leaves standing — the answer is a useful calibration on how to read science journalism about your own field.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~15 min</span>
               </div>
@@ -2757,7 +2759,7 @@
               <span class="r-byline">— Brian Keng, 2018</span>
               <p class="r-note">A worked derivation of rANS from first principles with runnable code, which is the missing middle between Duda's paper and Collet's implementation notes. Use it if <a class="cite" href="#r-34" data-code="R-34">Asymmetric numeral systems: entropy coding combining speed of Huffman coding with compression rate of arithmetic coding</a> loses you in the first three pages — it builds the same construction slowly, with the numeric examples the paper omits.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~45 min</span>
               </div>
@@ -2788,7 +2790,7 @@
               <span class="r-byline">— 3rd Generation Partnership Project, ongoing releases</span>
               <p class="r-note">The 5G channel-coding specification: LDPC base graphs for the data channel, CRC-aided polar coding for control, and the rate-matching machinery around both. Read sections 5.3.1–5.4 to see how little of a deployed coding scheme is the code itself. This is M12's theory as a normative document.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2800,7 +2802,7 @@
               <span class="r-byline">— Yann Collet &amp; Murray Kucherawy, IETF, 2018</span>
               <p class="r-note">The zstd format specification, including the FSE (tANS) entropy-coding stage in normative detail — the bit-level layout, the table-construction procedure, and the Huffman fallback. This is the shortest path from <a class="cite" href="#r-34" data-code="R-34">Asymmetric numeral systems: entropy coding combining speed of Huffman coding with compression rate of arithmetic coding</a>'s mathematics to a byte format you can implement against.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Reference</span>
               </div>
@@ -2812,7 +2814,7 @@
               <span class="r-byline">— arXiv, daily</span>
               <p class="r-note">Where the field publishes first. Skim the new-submissions listing weekly for a month and you will learn the current distribution of topics faster than from any survey — and you will notice how much of it is now statistics and learning rather than channels.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Daily</span>
               </div>
@@ -2824,7 +2826,7 @@
               <span class="r-byline">— Tsachy Weissman and students, Stanford University</span>
               <p class="r-note">Student-scribed notes for the whole course in one PDF. Less polished than a textbook and better for exactly that reason: the worked examples are at the level of detail a lecture uses, which is where the AEP and typicality arguments in M05 become concrete.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">~200 pp</span>
               </div>
@@ -2841,9 +2843,9 @@
               <span class="r-code">R-93</span>
               <span class="r-title"><a href="https://github.com/facebook/zstd">zstd</a></span>
               <span class="r-byline">— Yann Collet and contributors, Meta, ongoing</span>
-              <p class="r-note">Production source for a modern compressor, and the reference tANS implementation in the <code>lib/common/fse*</code> and <code>lib/compress/</code> files. Read the FSE code against <a class="cite" href="#r-84" data-code="R-84">Finite State Entropy: a new breed of entropy coder</a> and <a class="cite" href="#r-90" data-code="R-90">RFC 8478: Zstandard Compression and the application/zstd Media Type</a> — three views of the same algorithm at three levels of abstraction is the fastest way to actually understand it.</p>
+              <p class="r-note">Production source for a modern compressor, and the reference tANS implementation in the <code>lib/common/fse*</code> and <code>lib/compress/</code> files. Read the FSE code against <a class="cite" href="#r-84" data-code="R-84">Finite State Entropy: a new breed of entropy coder</a> and <a class="cite" href="#r-90" data-code="R-90">RFC 8478: Zstandard Compression and the application/zstd Media Type</a> — three views of the same algorithm at three levels of abstraction is the fastest way to actually understand it. (GitHub returns 403 to curl; opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2855,7 +2857,7 @@
               <span class="r-byline">— Matt Mahoney, ongoing since 2006</span>
               <p class="r-note">Around 200 compressors ranked on the first 10<sup>9</sup> bytes of English Wikipedia, with sizes reported including the decompressor. That last detail is the whole point: it is the only widely used benchmark that closes the loophole M07 warns about, where model size is quietly excluded.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Live data</span>
               </div>
@@ -2867,7 +2869,7 @@
               <span class="r-byline">— Sebastian Deorowicz, Silesian University of Technology, 2003</span>
               <p class="r-note">The modern standard corpus: twelve files of realistic size and variety (databases, medical images, XML, executables) chosen because the older corpora had become too small and too easy. Use it so your bits-per-character numbers in M02 mean the same thing as everyone else's.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~200 MB</span>
               </div>
@@ -2879,7 +2881,7 @@
               <span class="r-byline">— Ross Arnold &amp; Tim Bell, University of Canterbury, 1997</span>
               <p class="r-note">The classic small benchmark, and still the one most historical results are quoted against — which is why it is here despite being superseded by <a class="cite" href="#r-95" data-code="R-95">Silesia compression corpus</a> for serious measurement. Its files are small enough to inspect by hand, which makes it the right corpus for debugging a coder rather than benchmarking one.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~3 MB</span>
               </div>
@@ -2889,9 +2891,9 @@
               <span class="r-code">R-97</span>
               <span class="r-title"><a href="https://github.com/dit/dit">dit: discrete information theory</a></span>
               <span class="r-byline">— Ryan G. James and contributors, ongoing</span>
-              <p class="r-note">A Python package covering far more discrete measures than the usual entropy-and-MI pair — common informations, partial information decomposition, and the multivariate generalisations that other libraries omit. Use it for the discrete side of M18, and read its documentation on why there are several inequivalent multivariate mutual informations.</p>
+              <p class="r-note">A Python package covering far more discrete measures than the usual entropy-and-MI pair — common informations, partial information decomposition, and the multivariate generalisations that other libraries omit. Use it for the discrete side of M18, and read its documentation on why there are several inequivalent multivariate mutual informations. (GitHub returns 403 to curl; opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2901,9 +2903,9 @@
               <span class="r-code">R-98</span>
               <span class="r-title"><a href="https://github.com/gregversteeg/NPEET">NPEET: Non-parametric Entropy Estimation Toolbox</a></span>
               <span class="r-byline">— Greg Ver Steeg, ongoing</span>
-              <p class="r-note">The reference KSG implementation for continuous and mixed variables, in a few hundred lines of NumPy and SciPy — short enough to read entirely, which you should, because M18's failure modes are visible in the code. It also ships the permutation-based significance test that M18's trap says you must run.</p>
+              <p class="r-note">The reference KSG implementation for continuous and mixed variables, in a few hundred lines of NumPy and SciPy — short enough to read entirely, which you should, because M18's failure modes are visible in the code. It also ships the permutation-based significance test that M18's trap says you must run. (GitHub returns 403 to curl; opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2913,9 +2915,9 @@
               <span class="r-code">R-99</span>
               <span class="r-title"><a href="https://github.com/aff3ct/aff3ct">AFF3CT: A Fast Forward Error Correction Toolbox</a></span>
               <span class="r-byline">— IMS Laboratory, University of Bordeaux, ongoing</span>
-              <p class="r-note">Simulation and implementation of LDPC, polar, turbo and RS codes with real decoders, fast enough to produce publication-quality BER curves. Use it to check the M12 practice against a reference implementation before concluding your own decoder is broken — which, the first time, it will be.</p>
+              <p class="r-note">Simulation and implementation of LDPC, polar, turbo and RS codes with real decoders, fast enough to produce publication-quality BER curves. Use it to check the M12 practice against a reference implementation before concluding your own decoder is broken — which, the first time, it will be. (GitHub returns 403 to curl; opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2925,9 +2927,9 @@
               <span class="r-code">R-100</span>
               <span class="r-title"><a href="https://github.com/InterDigitalInc/CompressAI">CompressAI</a></span>
               <span class="r-byline">— InterDigital, ongoing</span>
-              <p class="r-note">PyTorch implementations of the main learned-compression architectures with pretrained models and rate–distortion evaluation built in. The entropy-model code is the clearest statement available of how a neural codec is actually assembled, and it makes M13's R(D) curve something you can plot for a real system.</p>
+              <p class="r-note">PyTorch implementations of the main learned-compression architectures with pretrained models and rate–distortion evaluation built in. The entropy-model code is the clearest statement available of how a neural codec is actually assembled, and it makes M13's R(D) curve something you can plot for a real system. (GitHub returns 403 to curl; opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2939,7 +2941,7 @@
               <span class="r-byline">— QuTiP developers, ongoing</span>
               <p class="r-note">Density matrices, partial traces, von Neumann entropy and channel simulation with a sane API, which is all M20's practice needs. Being able to type out a Bell state and read off S(A|B) = −1 makes the negativity concrete in a way no amount of reading does.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2958,7 +2960,7 @@
               <span class="r-byline">— Yury Polyanskiy, MIT OpenCourseWare, 2016</span>
               <p class="r-note">Graduate problem sets with solutions, matched to <a class="cite" href="#r-17" data-code="R-17">MIT 6.441: Information Theory</a>'s notes. The channel-coding and converse problems are the ones that reveal whether you can actually use Fano rather than recite it. Attempt each before opening the solution; the gap between recognising a proof and constructing it is the whole point.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2970,7 +2972,7 @@
               <span class="r-byline">— Tsachy Weissman, Stanford University</span>
               <p class="r-note">Gentler than <a class="cite" href="#r-102" data-code="R-102">MIT 6.441 problem sets</a> and better as a first set — more computation, fewer proofs, and several problems that ask you to simulate rather than derive. The typicality problems are the right accompaniment to M05.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner → Intermediate</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2982,7 +2984,7 @@
               <span class="r-byline">— David J. C. MacKay, University of Cambridge</span>
               <p class="r-note">The course built around <a class="cite" href="#r-02" data-code="R-02">Information Theory, Inference, and Learning Algorithms</a>, with past exam papers, worked examples and the exercise recommendations that tell you which of the book's several hundred problems are the load-bearing ones. The maximum-entropy and inference exercises are the best available practice for M04.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Hands-on</span>
               </div>
@@ -2994,7 +2996,7 @@
               <span class="r-byline">— Marcus Hutter, ongoing since 2006</span>
               <p class="r-note">A standing prize for compressing 1 GB of Wikipedia, scored on the total size of the compressed file <em>plus</em> the decompressor. Its stated premise — that compression and intelligence are the same problem — is exactly M07's thesis, and its scoring rule is the honest accounting that most language-model compression claims omit. A capstone-scale project.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -3013,7 +3015,7 @@
               <span class="r-byline">— IEEE, founded 1951</span>
               <p class="r-note">The field's professional body: ISIT is the annual conference and effectively the field's centre of gravity, and the society's newsletter carries survey columns and historical pieces that are not published anywhere else. Its "Best Readings" curated lists are a good second opinion on this page's paper selection. (Site is behind a Cloudflare challenge that returns 403 to automated link checks; it opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -3025,7 +3027,7 @@
               <span class="r-byline">— UC San Diego, annually in February</span>
               <p class="r-note">The other meeting that matters, and deliberately broader than ISIT — it is where the statistics and machine-learning crossover of M16–M18 gets aired. Talks are frequently posted, and the programme each year is a good indicator of which direction the field is currently drifting.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Annual</span>
               </div>
@@ -3037,7 +3039,7 @@
               <span class="r-byline">— community forum, ongoing</span>
               <p class="r-note">Where the people who actually write compressors argue, including Duda's own threads working through ANS variants in public. Unacademic, occasionally cranky, and the only place several practical results were ever written down. The counterweight to a resource list that would otherwise be all journals. (Site is behind a Cloudflare challenge that returns 403 to automated link checks; it opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Ongoing</span>
               </div>
@@ -3052,7 +3054,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-12-07 · 21 modules · 108 resources</span>
+    <span>Updated 2026-12-16 · 21 modules · 108 resources</span>
   </footer>
 
 </div>

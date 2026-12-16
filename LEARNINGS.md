@@ -238,7 +238,8 @@ five, and it pushed `information-theory` into 14 px of horizontal scroll:
 
 This is not a stylesheet bug and the fix is not a stylesheet change: every
 `.assigned li` on the existing pages already carries exactly one citation, so
-splitting the item restores the house pattern. When you want to tell the reader
+splitting the item restores the house pattern. **Reversed 2026-12-16** — see
+"Work-through rows are no longer flex lines" below. When you want to tell the reader
 to read two things together, say so in the second item's note.
 
 The detector is the same one from the earlier overflow bugs — the last element in
@@ -745,3 +746,31 @@ in the same session if a script can see it at all — as a WARN while the old
 pages still break it, so the audit keeps passing and the warning list is the
 work order. And a measurement made once in a scratchpad is gone by the next
 session; the count that matters is the one the committed tool prints.
+
+## Work-through rows are no longer flex lines (2026-12-16)
+
+The conclusion above — "the fix is not a stylesheet change" — did not survive a
+third recurrence. Once Google Fonts loaded in the sandbox, four rows on three
+pages overflowed at 380 px because of an `<em>` or `<code>` in the description,
+and seven more were within a few pixels. Each recurrence was a different inline
+element, which is what a layout bug looks like rather than an authoring one.
+
+`.assigned li` is now a block with a hanging indent: `padding-left` and a
+matching negative `text-indent`, with the arrow as an `inline-block` of the same
+width. Text-indent keeps the arrow on the first line's baseline without any
+positioning. The row wraps like prose, so a second link or an inline element can
+no longer push the page sideways. The look changed slightly: the description used
+to sit in a column beside the citation and now flows after it, which reads better
+at 380 px, where the old column was a few words wide (an inline `<code>` in it
+broke "Pipeline" over four lines).
+
+The brief keeps the one-citation, plain-text rule anyway, as a reading rule rather
+than a layout workaround, and the audit still enforces it.
+
+Two things went with it. The rail could be grouped into parts once
+`.rail-list + .rail-label` had a margin; and `site.js` had to stop using
+`querySelector(".rail-list")`, which finds only the first list — on a grouped
+rail the scroll-spy would have lit up Part I and nothing after it. When testing
+the scroll-spy, scroll with `{behavior: "instant"}`: the page sets smooth
+scrolling, and a check that reads the active item 300 ms after a smooth scroll
+reads the previous module.

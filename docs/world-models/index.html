@@ -7,7 +7,8 @@
 <meta name="description" content="A sequenced study plan for learned world models across their four lineages: what the term means and the axes that separate its uses, system identification and model predictive control, Dyna and compounding error, ensembles and model exploitation, latent dynamics from pixels and the RSSM, Dreamer, MuZero and TD-MPC, transformer and diffusion world models, exploration and offline model-based RL, joint-embedding predictive architectures and V-JEPA, latent planning with DINO-WM and LeWorldModel, causal real-time video generation and drift, latent actions and Genie, object-centric and 3D world models, implicit world models in language models, evaluating a world model, the theory of when one is necessary, world-action models for robots, driving simulators, training agents inside learned worlds, and the open debates.">
 <meta name="syllabus:modules" content="22">
 <meta name="syllabus:resources" content="190">
-<meta name="syllabus:updated" content="2026-12-07">
+<meta name="syllabus:updated" content="2026-12-16">
+<meta name="syllabus:reviewed" content="2026-12-07">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -35,18 +36,22 @@
       <span class="meta">190 resources</span>
       <span class="meta">≈127 hours</span>
       <span class="meta">Intermediate → Advanced</span>
-      <span class="meta">Updated 2026-12-07</span>
+      <span class="meta">Reviewed 2026-12-07</span>
+      <span class="meta">Updated 2026-12-16</span>
     </div>
   </div>
 
   <div class="layout">
 
     <nav class="rail" aria-label="Modules">
-      <p class="rail-label">Modules</p>
+      <p class="rail-label">Part I · Foundations</p>
       <ul class="rail-list">
         <li class="rail-item"><a href="#m1"><span class="rail-code">M01</span><span class="rail-title">What a world model is</span></a></li>
         <li class="rail-item"><a href="#m2"><span class="rail-code">M02</span><span class="rail-title">Control theory's answer</span></a></li>
         <li class="rail-item"><a href="#m3"><span class="rail-code">M03</span><span class="rail-title">Model-based RL in the small</span></a></li>
+      </ul>
+      <p class="rail-label">Part II · The RL lineage</p>
+      <ul class="rail-list">
         <li class="rail-item"><a href="#m4"><span class="rail-code">M04</span><span class="rail-title">Uncertainty and exploitation</span></a></li>
         <li class="rail-item"><a href="#m5"><span class="rail-code">M05</span><span class="rail-title">Latent dynamics from pixels</span></a></li>
         <li class="rail-item"><a href="#m6"><span class="rail-code">M06</span><span class="rail-title">Dreamer: learning in imagination</span></a></li>
@@ -54,14 +59,23 @@
         <li class="rail-item"><a href="#m8"><span class="rail-code">M08</span><span class="rail-title">Transformer and diffusion WMs</span></a></li>
         <li class="rail-item"><a href="#m9"><span class="rail-code">M09</span><span class="rail-title">Exploration and offline MBRL</span></a></li>
         <li class="rail-item"><a href="#m10"><span class="rail-code">M10</span><span class="rail-title">Running one for real</span></a></li>
+      </ul>
+      <p class="rail-label">Part III · Other lineages</p>
+      <ul class="rail-list">
         <li class="rail-item"><a href="#m11"><span class="rail-code">M11</span><span class="rail-title">JEPA I: learning the latent</span></a></li>
         <li class="rail-item"><a href="#m12"><span class="rail-code">M12</span><span class="rail-title">JEPA II: planning in it</span></a></li>
         <li class="rail-item"><a href="#m13"><span class="rail-code">M13</span><span class="rail-title">Causal, real-time video</span></a></li>
         <li class="rail-item"><a href="#m14"><span class="rail-code">M14</span><span class="rail-title">Latent actions and Genie</span></a></li>
         <li class="rail-item"><a href="#m15"><span class="rail-code">M15</span><span class="rail-title">Objects, physics and 3D</span></a></li>
         <li class="rail-item"><a href="#m16"><span class="rail-code">M16</span><span class="rail-title">Language models as WMs</span></a></li>
+      </ul>
+      <p class="rail-label">Part IV · Evaluation and theory</p>
+      <ul class="rail-list">
         <li class="rail-item"><a href="#m17"><span class="rail-code">M17</span><span class="rail-title">Evaluating a world model</span></a></li>
         <li class="rail-item"><a href="#m18"><span class="rail-code">M18</span><span class="rail-title">Theory: is one necessary?</span></a></li>
+      </ul>
+      <p class="rail-label">Part V · Applications</p>
+      <ul class="rail-list">
         <li class="rail-item"><a href="#m19"><span class="rail-code">M19</span><span class="rail-title">Robots and world-action models</span></a></li>
         <li class="rail-item"><a href="#m20"><span class="rail-code">M20</span><span class="rail-title">Driving simulators</span></a></li>
         <li class="rail-item"><a href="#m21"><span class="rail-code">M21</span><span class="rail-title">Agents inside learned worlds</span></a></li>
@@ -98,6 +112,7 @@
 
       <section class="section" id="paths">
         <h2 class="section-title">How to use this</h2>
+        <p>The page is in five parts, and the prose refers to them by number. <strong>Part I, Foundations</strong> (M01–M03): what a world model is, the control-theory answer, and model-based RL in the small. <strong>Part II, The RL lineage</strong> (M04–M10): learned dynamics used for the four things a model buys an agent — experience, planning, imagination and value — from PETS and MBPO through Dreamer, MuZero and TD-MPC2 to running one for real. <strong>Part III, Other lineages</strong> (M11–M16): the families that grew up outside RL — joint-embedding prediction, causal video generators, latent actions, explicit 3D and physical structure, and language models read as world models. <strong>Part IV, Evaluation and theory</strong> (M17–M18): how to tell whether a world model is any good, and what the theory says one must contain. <strong>Part V, Applications</strong> (M19–M22): robot manipulation, driving, training agents inside learned worlds, and the open disagreements.</p>
         <ul>
           <li><strong>The agent-builder route (≈52 h):</strong> M01, M03–M10. Learned models for decision-making with a reward, from Dyna to Dreamer, MuZero and TD-MPC2, ending in the module that teaches you to debug one. Add M02 first if you have never written a model-predictive controller. Do the M06 and M10 practice; together they are the difference between having read about these agents and being able to make one work.</li>
           <li><strong>The simulator route (≈50 h):</strong> M01, M05, M08, M13–M15, M17, M20, M21. Interactive generative worlds — how a video model becomes causal, controllable and stable, where its actions come from, why its memory fails, and how to tell whether it is any use. <a class="cite" href="#r-10" data-code="R-10">CIS 6280: World Models</a> runs closest to this route and is the companion course.</li>
@@ -424,7 +439,7 @@
             <li><a class="cite" href="#r-29" data-code="R-29">When to Trust Your Model: Model-Based Policy Optimization</a> — MBPO. Section 4's bound, then the rollout-length experiments.</li>
             <li><a class="cite" href="#r-30" data-code="R-30">Objective Mismatch in Model-based Reinforcement Learning</a> — the correlation plots between likelihood and return are the part to remember.</li>
             <li><a class="cite" href="#r-142" data-code="R-142">Model-Based Reinforcement Learning: Theory and Practice</a> — the second half, the authors' own account of MBPO.</li>
-            <li><a class="cite" href="#r-167" data-code="R-167">MBRL-Lib</a> — tested PETS and MBPO implementations to run before writing your own.</li>
+            <li><a class="cite" href="#r-167" data-code="R-167">MBRL-Lib (model-based RL library)</a> — tested PETS and MBPO implementations to run before writing your own.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -849,7 +864,7 @@
             <li><a class="cite" href="#r-52" data-code="R-52">Benchmarking Model-Based Reinforcement Learning</a> — the failure-mode taxonomy in Section 5.</li>
             <li><a class="cite" href="#r-53" data-code="R-53">Bigger, Better, Faster: Human-level Atari with human-level efficiency</a> — the design-choice analysis, and the discussion of moving the goalposts on Atari 100k.</li>
             <li><a class="cite" href="#r-54" data-code="R-54">Towards General-Purpose Model-Free Reinforcement Learning</a> — MR.Q; read the comparison against DreamerV3 and TD-MPC2 for both score and run time.</li>
-            <li><a class="cite" href="#r-167" data-code="R-167">MBRL-Lib</a> — its diagnostics tooling for model error by horizon.</li>
+            <li><a class="cite" href="#r-167" data-code="R-167">MBRL-Lib (model-based RL library)</a> — its diagnostics tooling for model error by horizon.</li>
             <li><a class="cite" href="#r-25" data-code="R-25">Model-based Reinforcement Learning: A Survey</a> — the closing sections on open problems, read again now that you have run the methods.</li>
             <li><a class="cite" href="#r-189" data-code="R-189">TalkRL: The Reinforcement Learning Podcast</a> — interviews with the authors of most systems in Part II; the back catalogue is the fastest way to hear what did not make it into the papers.</li>
           </ul>
@@ -1695,7 +1710,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Train DreamerV3 on <a class="cite" href="#r-181" data-code="R-181">Crafter: Benchmarking the Spectrum of Agent Capabilities</a>, then evaluate its final policy twice per achievement — inside its own world model and in the real game — and list the achievements where imagined success exceeds real success. Then play three games of <a class="cite" href="#r-184" data-code="R-184">ARC-AGI-3</a> yourself and write down, for each, the model of the rules you had to build before you could act. You are done when you have the achievement table, one exploited model error you can describe precisely, and the three written models.</p>
+            <p>Train DreamerV3 on <a class="cite" href="#r-181" data-code="R-181">Crafter: Benchmarking the Spectrum of Agent Capabilities</a>, then evaluate its final policy twice per achievement — inside its own world model and in the real game — and list the achievements where imagined success exceeds real success. Then play three games of <a class="cite" href="#r-184" data-code="R-184">ARC-AGI-3 (interactive reasoning benchmark)</a> yourself and write down, for each, the model of the rules you had to build before you could act. You are done when you have the achievement table, one exploited model error you can describe precisely, and the three written models.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -1852,8 +1867,8 @@
               <p class="r-note">Chapter 8, "Planning and Learning with Tabular Methods", is the clearest treatment of Dyna, prioritised sweeping and the changing-maze experiments, and it is the right place to meet model-based RL before any neural network is involved. Chapters 3–4 patch any gap on MDPs.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">~550 pp</span>
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a></span>
@@ -1864,7 +1879,7 @@
               <span class="r-byline">— James B. Rawlings, David Q. Mayne &amp; Moritz M. Diehl, 2017, 2nd edition</span>
               <p class="r-note">The standard MPC text, free as a PDF from the authors. Chapter 1 is a self-contained introduction to receding-horizon control; the stability theory in later chapters is more than this page needs and can be skipped.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~700 pp</span>
               </div>
@@ -1876,7 +1891,7 @@
               <span class="r-byline">— Steven L. Brunton &amp; J. Nathan Kutz, 2022, 2nd edition, Cambridge University Press</span>
               <p class="r-note">Bridges machine learning and dynamical systems from the engineering side: the data-driven dynamics chapter (SINDy, Koopman, system identification) and the linear-control chapters are the ones M02 uses. The book is paid; the companion site's lecture videos and code in four languages are free.</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~610 pp</span>
               </div>
@@ -1889,7 +1904,7 @@
               <p class="r-note">MIT's course notes as a living textbook, with runnable notebooks. The LQR, trajectory-optimisation and system-identification chapters are the best free account of model-based control written for people who will implement it, and the contact chapters explain why simulators struggle.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Online text</span>
               </div>
@@ -1901,7 +1916,7 @@
               <span class="r-byline">— Dimitri P. Bertsekas, 2022</span>
               <p class="r-note">A short book that reads AlphaZero's online search as approximation in value space — MPC with a learned terminal cost and rollout policy — and uses that reading to connect game-playing search to classical control. The best single source for the bridge M02 and M07 rely on. Free from the author.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~230 pp</span>
               </div>
@@ -1913,7 +1928,7 @@
               <span class="r-byline">— Kevin P. Murphy, 2023</span>
               <p class="r-note">Free online. The state-space model, sequential latent-variable and variational-inference chapters give the filtering view of the sequential ELBO that M05 builds on, at a level of rigour the world-model papers assume and rarely state.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~1,300 pp</span>
               </div>
@@ -1925,7 +1940,7 @@
               <span class="r-byline">— Kevin P. Murphy, 2024, revised continuously</span>
               <p class="r-note">A monograph-length survey of modern RL, kept up to date on arXiv. Its model-based RL chapter is the most current single-author synthesis of world-model methods, from Dyna to Dreamer and MuZero, with consistent notation.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~200 pp</span>
               </div>
@@ -1937,7 +1952,7 @@
               <span class="r-byline">— Jonas Peters, Dominik Janzing &amp; Bernhard Schölkopf, 2017</span>
               <p class="r-note">Open access from MIT Press. Chapters 1–3 introduce structural causal models and interventional distributions from the machine-learning side, which is exactly what M18's confounding argument needs. (The publisher's page returns HTTP 403 to automated link checks; it opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~290 pp</span>
               </div>
@@ -1949,8 +1964,8 @@
               <span class="r-byline">— Andy Clark, 2016, Oxford University Press</span>
               <p class="r-note">The accessible book-length case for predictive processing — the brain as a prediction machine — which the field's position papers invoke as motivation. Read the introduction for M01; the rest is for readers following the cognitive-science thread out of this page. (The publisher's page returns HTTP 202 to automated link checks; it opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--paid">Paid</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">~400 pp</span>
               </div>
               <span class="r-used">Used in <a href="#m1">M01</a></span>
@@ -1969,7 +1984,7 @@
               <p class="r-note">The first full university course on this subject, with public slides, interactive decks and readings: latent world models, generative and video models, spatial and physical models, then robotics and agents. Its arc runs close to this page's, and its resource list is a good second opinion.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">23 lectures</span>
               </div>
@@ -1982,7 +1997,7 @@
               <p class="r-note">The standard graduate deep RL course, with full lecture videos. Its two model-based RL lectures are the best video treatment of M03 and M04, and its offline-RL and exploration lectures cover M09. Use the course page for the current offering's slides.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Video lectures</span>
               </div>
@@ -1994,8 +2009,8 @@
               <span class="r-byline">— Nathan Lambert, Hugging Face</span>
               <p class="r-note">A short bonus unit in a free course, written by a researcher whose own work (objective mismatch) appears in M04. Read it as orientation before the survey if model-based RL is new.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">~20 min</span>
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a></span>
@@ -2006,7 +2021,7 @@
               <span class="r-byline">— Yann LeCun &amp; Alfredo Canziani, New York University, 2021</span>
               <p class="r-note">Lectures, notes and notebooks. The energy-based models and self-supervised learning weeks are the programme behind JEPA, taught by its originator; they are the right preparation for M11.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Video lectures</span>
               </div>
@@ -2018,8 +2033,8 @@
               <span class="r-byline">— Steve Brunton, 2017</span>
               <p class="r-note">A short video series on linear control — state space, controllability, observability, LQR and the Kalman filter — at the whiteboard. The fastest way to fill the control background M02 and M05 assume.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">~6 h</span>
               </div>
               <span class="r-used">Used in <a href="#m2">M02</a></span>
@@ -2030,7 +2045,7 @@
               <span class="r-byline">— CVPR 2025 tutorial</span>
               <p class="r-note">Slides from a full-day tutorial running from text-to-video diffusion through interactive, physical world modelling and scaling world models for agents. It is the best overview of M13's material in one place; the talk decks are posted per speaker.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Slides</span>
               </div>
@@ -2042,7 +2057,7 @@
               <span class="r-byline">— CVPR 2026 tutorial</span>
               <p class="r-note">The vision community's 2026 tutorial on world models: foundations, learning dynamics from multimodal data, and planning, with per-talk slides. Read as a snapshot of where the computer-vision lineage thinks the field is.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Slides</span>
               </div>
@@ -2062,8 +2077,8 @@
               <p class="r-note">The paper that named the field, in its interactive web version with playable demos (the arXiv preprint is 1803.10122; the NeurIPS version is titled "Recurrent World Models Facilitate Policy Evolution"). Read it in full: the V–M–C split and the dream-temperature experiment recur throughout the page.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">Interactive</span>
               </div>
               <span class="r-used">Used in <a href="#m1">M01</a></span>
@@ -2074,7 +2089,7 @@
               <span class="r-byline">— Roger C. Conant &amp; W. Ross Ashby, 1970</span>
               <p class="r-note">The good regulator theorem, in the International Journal of Systems Science. Short, and much cited for more than it proves; M18 reads it with the assumptions written out. (The publisher returns HTTP 403 to automated link checks; identity confirmed via Crossref.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~10 pp</span>
               </div>
@@ -2086,8 +2101,8 @@
               <span class="r-byline">— Richard S. Sutton, 1991</span>
               <p class="r-note">Four pages in the SIGART Bulletin that set out the idea of using a learned model to generate training updates for a value function. The architecture diagram is still the cleanest picture of background planning. (ACM returns HTTP 403 to automated link checks; identity confirmed via Crossref.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--paid">Paid</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">4 pp</span>
               </div>
               <span class="r-used">Used in <a href="#m1">M01</a></span>
@@ -2099,7 +2114,7 @@
               <p class="r-note">The position paper behind the joint-embedding programme: an agent architecture built around a world model, the argument against generative prediction, energy-based training and hierarchical JEPA. Long and informal; read Sections 1–4 for M01 and the JEPA sections for M11.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~60 pp</span>
               </div>
@@ -2111,7 +2126,7 @@
               <span class="r-byline">— Xinyuan Chen et al., 2026</span>
               <p class="r-note">A long perspective that starts from the absence of consensus, proposes a definition, and lays out a staged roadmap. More useful as a census of positions across the lineages than as a settlement of the question.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~58 pp</span>
               </div>
@@ -2123,7 +2138,7 @@
               <span class="r-byline">— Grady Williams et al., 2017</span>
               <p class="r-note">MPPI: sampling-based MPC derived from path-integral control and an information-theoretic bound, run with a learned neural dynamics model on an aggressive driving platform. The weighting scheme is what TD-MPC2 uses. (IEEE Xplore returns HTTP 202 to automated link checks; identity confirmed via Crossref.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~8 pp</span>
               </div>
@@ -2135,7 +2150,7 @@
               <span class="r-byline">— Marc Peter Deisenroth &amp; Carl Edward Rasmussen, 2011</span>
               <p class="r-note">Gaussian-process dynamics with uncertainty propagated through the rollout, learning cart-pole swing-up from seconds of data. Its argument about model bias is the reason M04 exists. The institute's page links the ICML paper.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">8 pp</span>
               </div>
@@ -2147,8 +2162,8 @@
               <span class="r-byline">— Josh Tobin et al., 2017</span>
               <p class="r-note">Train in simulation with randomised textures and lighting until the real world is just another sample. Short; the origin of the standard answer to the reality gap.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">8 pp</span>
               </div>
               <span class="r-used">Used in <a href="#m2">M02</a></span>
@@ -2159,7 +2174,7 @@
               <span class="r-byline">— Thomas M. Moerland, Joost Broekens, Aske Plaat &amp; Catholijn M. Jonker, 2020</span>
               <p class="r-note">The most careful taxonomy of how planning and learning are combined, later published in Foundations and Trends in Machine Learning. Use its integration sections for M03 and its open-problems sections after M10.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~70 pp</span>
               </div>
@@ -2171,7 +2186,7 @@
               <span class="r-byline">— Kavosh Asadi, Dipendra Misra &amp; Michael L. Littman, 2018</span>
               <p class="r-note">Bounds multi-step prediction error and value error by the model's Lipschitz constant, which makes compounding error a property you can reason about rather than a complaint.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~10 pp</span>
               </div>
@@ -2183,7 +2198,7 @@
               <span class="r-byline">— Kurtland Chua, Roberto Calandra, Rowan McAllister &amp; Sergey Levine, 2018</span>
               <p class="r-note">PETS: probabilistic ensembles, trajectory sampling and CEM planning, matching model-free asymptotes with a small fraction of the samples. The uncertainty ablation is the part to study.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~14 pp</span>
               </div>
@@ -2195,7 +2210,7 @@
               <span class="r-byline">— Thanard Kurutach et al., 2018</span>
               <p class="r-note">The paper that made model exploitation concrete and showed that training a policy across an ensemble of models controls it.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2207,7 +2222,7 @@
               <span class="r-byline">— Michael Janner, Justin Fu, Marvin Zhang &amp; Sergey Levine, 2019</span>
               <p class="r-note">MBPO: short model rollouts branched from real states, with a bound that motivates them. The rollout-length experiments are the practical lesson.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2219,7 +2234,7 @@
               <span class="r-byline">— Nathan Lambert, Brandon Amos, Omry Yadan &amp; Roberto Calandra, 2020</span>
               <p class="r-note">Shows that one-step likelihood correlates weakly with control performance, so a better model can give a worse agent. The plots are the argument.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2231,7 +2246,7 @@
               <span class="r-byline">— Manuel Watter, Jost Tobias Springenberg, Joschka Boedecker &amp; Martin Riedmiller, 2015</span>
               <p class="r-note">An early latent world model whose dynamics are locally linear so that iLQR can plan in the latent space — the first paper to put M02's tools on learned state.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~9 pp</span>
               </div>
@@ -2244,7 +2259,7 @@
               <p class="r-note">PlaNet: the recurrent state-space model, latent overshooting, and CEM planning in latent space. Its ablations of the deterministic and stochastic paths are the justification for the architecture every Dreamer inherits.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2256,7 +2271,7 @@
               <span class="r-byline">— Danijar Hafner, Timothy Lillicrap, Jimmy Ba &amp; Mohammad Norouzi, 2020</span>
               <p class="r-note">Dreamer v1: actor–critic learning in imagination with value gradients backpropagated through the learned dynamics.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2268,7 +2283,7 @@
               <span class="r-byline">— Danijar Hafner, Timothy Lillicrap, Mohammad Norouzi &amp; Jimmy Ba, 2021</span>
               <p class="r-note">DreamerV2: categorical latents, KL balancing, and human-level Atari from a separately trained world model. The ablation table explains which change mattered.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2281,7 +2296,7 @@
               <p class="r-note">DreamerV3 in Nature (the 2023 preprint is titled "Mastering Diverse Domains through World Models"): one configuration across more than 150 tasks and diamonds in Minecraft from scratch. The Methods section justifies every robustness technique and is the part to keep. Open access.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -2293,7 +2308,7 @@
               <span class="r-byline">— Philipp Wu et al., 2022</span>
               <p class="r-note">Dreamer on real robots with no simulator: a quadruped learns to walk in about an hour. Short; the wall-clock numbers are the result.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2306,7 +2321,7 @@
               <p class="r-note">MuZero (published in Nature in 2020): a model trained only to predict reward, value and policy, with search on top. The Methods section on unrolled training targets is what M07 studies.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2318,7 +2333,7 @@
               <span class="r-byline">— Christopher Grimm, André Barreto, Satinder Singh &amp; David Silver, 2020</span>
               <p class="r-note">Formalises when two models are interchangeable for planning, and why a model need only be right about the policies and functions you care about.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2330,7 +2345,7 @@
               <span class="r-byline">— Weirui Ye, Shaohuai Liu, Thanard Kurutach, Pieter Abbeel &amp; Yang Gao, 2021</span>
               <p class="r-note">EfficientZero: MuZero plus a self-supervised consistency loss, value-prefix prediction and off-policy correction, above human median on Atari 100k. The consistency loss is a joint-embedding objective inside an RL agent.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2342,7 +2357,7 @@
               <span class="r-byline">— Max Schwarzer et al., 2021</span>
               <p class="r-note">SPR: predicting one's own future latents against a moving-average target as an auxiliary loss for a model-free agent. The ancestor of BBF and a close relative of JEPA.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2355,7 +2370,7 @@
               <p class="r-note">A decoder-free world model trained on consistency, reward and TD losses, planned with MPPI, run with one hyperparameter set across 104 tasks and scaled to a 317-million-parameter multitask agent.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -2367,7 +2382,7 @@
               <span class="r-byline">— Tianwei Ni et al., 2024</span>
               <p class="r-note">A unifying theory of self-predictive representation objectives: what they recover, why the stop-gradient prevents collapse in the analysis, and when predicting observations is still needed.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~40 pp</span>
               </div>
@@ -2379,7 +2394,7 @@
               <span class="r-byline">— Vincent Micheli, Eloi Alonso &amp; François Fleuret, 2023</span>
               <p class="r-note">IRIS: a discrete autoencoder plus a GPT over frame tokens as the world model, with the policy trained in imagination on Atari 100k.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2391,7 +2406,7 @@
               <span class="r-byline">— Eloi Alonso et al., 2024</span>
               <p class="r-note">DIAMOND: a diffusion world model in pixel space, with an analysis of the design choices — EDM over DDPM, few denoising steps — that make diffusion usable for imagination.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~25 pp</span>
               </div>
@@ -2403,7 +2418,7 @@
               <span class="r-byline">— Michael Janner, Qiyang Li &amp; Sergey Levine, 2021</span>
               <p class="r-note">The Trajectory Transformer: states, actions and rewards as one token sequence, with beam-search planning. The world model and planner in a single network.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2415,7 +2430,7 @@
               <span class="r-byline">— Michael Janner, Yilun Du, Joshua B. Tenenbaum &amp; Sergey Levine, 2022</span>
               <p class="r-note">Diffuser: generate whole trajectories by diffusion and plan by guidance and inpainting.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2428,7 +2443,7 @@
               <p class="r-note">Why mean and median scores over a few runs mislead, and the interquartile mean, bootstrap intervals and performance profiles that replace them. Applied to Atari 100k, it overturned published comparisons.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~25 pp</span>
               </div>
@@ -2440,7 +2455,7 @@
               <span class="r-byline">— Ramanan Sekar et al., 2020</span>
               <p class="r-note">Plan2Explore: optimise expected ensemble disagreement in imagination, then adapt zero- or few-shot when a reward arrives.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2452,7 +2467,7 @@
               <span class="r-byline">— Sergey Levine, Aviral Kumar, George Tucker &amp; Justin Fu, 2020</span>
               <p class="r-note">The standard introduction to offline RL; its model-based section and its account of distribution shift frame M09.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~40 pp</span>
               </div>
@@ -2464,7 +2479,7 @@
               <span class="r-byline">— Tianhe Yu et al., 2020</span>
               <p class="r-note">Penalise the learned model's reward by its uncertainty to get a pessimistic lower bound on return.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2476,7 +2491,7 @@
               <span class="r-byline">— Rahul Kidambi, Aravind Rajeswaran, Praneeth Netrapalli &amp; Thorsten Joachims, 2020</span>
               <p class="r-note">A pessimistic MDP in which uncertain state–action pairs lead to an absorbing halt state. Read straight after MOPO.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2488,7 +2503,7 @@
               <span class="r-byline">— Tingwu Wang et al., 2019</span>
               <p class="r-note">Eleven model-based and four model-free algorithms across eighteen environments under one protocol, with three named failure modes. Dated in its algorithms, not in its lessons.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~25 pp</span>
               </div>
@@ -2500,7 +2515,7 @@
               <span class="r-byline">— Max Schwarzer et al., 2023</span>
               <p class="r-note">BBF: a value-based agent that reaches super-human Atari 100k performance by scaling the network with resets and related tricks — the model-free answer to EfficientZero.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2512,7 +2527,7 @@
               <span class="r-byline">— Scott Fujimoto et al., 2025</span>
               <p class="r-note">MR.Q: model-based representations without planning or simulated rollouts, one hyperparameter set across benchmarks, and a direct comparison with DreamerV3 and TD-MPC2 on score and run time.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -2524,7 +2539,7 @@
               <span class="r-byline">— Yann LeCun, Sumit Chopra, Raia Hadsell, Marc'Aurelio Ranzato &amp; Fu Jie Huang, 2006</span>
               <p class="r-note">The framework the JEPA programme argues from: energies, loss functions, and why some losses need contrastive terms to avoid flat energy surfaces. Sections 1–3 are enough.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~60 pp</span>
               </div>
@@ -2536,7 +2551,7 @@
               <span class="r-byline">— Adrien Bardes, Jean Ponce &amp; Yann LeCun, 2022</span>
               <p class="r-note">Prevents collapse with explicit variance and covariance terms rather than architectural asymmetry; the ablation isolates which term does the work.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2548,7 +2563,7 @@
               <span class="r-byline">— Mahmoud Assran et al., 2023</span>
               <p class="r-note">I-JEPA: predict the embeddings of target blocks from a context block, without hand-crafted augmentations.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2560,7 +2575,7 @@
               <span class="r-byline">— Adrien Bardes et al., 2024</span>
               <p class="r-note">V-JEPA: feature prediction as the sole objective for video, evaluated with frozen backbones.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2573,7 +2588,7 @@
               <p class="r-note">Action-free pretraining on over a million hours of video, then V-JEPA 2-AC: an action-conditioned predictor trained on under 62 hours of robot video that plans zero-shot pick-and-place on real arms. The limitations paragraph is worth as much as the results.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~40 pp</span>
               </div>
@@ -2585,7 +2600,7 @@
               <span class="r-byline">— Randall Balestriero &amp; Yann LeCun, 2025</span>
               <p class="r-note">Argues that isotropic Gaussian embeddings are optimal for downstream prediction and introduces SIGReg to enforce them, replacing the stop-gradient and EMA heuristics with one hyperparameter.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~40 pp</span>
               </div>
@@ -2597,7 +2612,7 @@
               <span class="r-byline">— Etai Littwin et al., 2024</span>
               <p class="r-note">In deep linear models, joint-embedding training learns features in order of predictiveness while reconstruction learns them in order of variance — the theoretical version of the argument against pixels.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2609,7 +2624,7 @@
               <span class="r-byline">— Quentin Garrido et al., 2025</span>
               <p class="r-note">Violation-of-expectation tests on video models: representation-space predictors show object permanence and shape constancy, pixel-space predictors and multimodal language models sit near chance.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2622,7 +2637,7 @@
               <p class="r-note">An action-conditioned predictor over frozen DINOv2 patch features, planned with CEM toward image goals, solving six environments zero-shot without demonstrations or reward models.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2634,7 +2649,7 @@
               <span class="r-byline">— Vlad Sobal et al., 2025</span>
               <p class="r-note">A systematic comparison of JEPA latent planning against goal-conditioned model-free RL on offline data of varying quality: planning generalises better to new layouts and copes with poor data; model-free wins with abundant good data.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~25 pp</span>
               </div>
@@ -2646,7 +2661,7 @@
               <span class="r-byline">— Lucas Maes, Quentin Le Lidec, Damien Scieur, Yann LeCun &amp; Randall Balestriero, 2026</span>
               <p class="r-note">A JEPA world model trained end-to-end from pixels with two losses, fifteen million parameters and one GPU, planning far faster than foundation-model-based alternatives. The project page links code and checkpoints.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~25 pp</span>
               </div>
@@ -2658,7 +2673,7 @@
               <span class="r-byline">— Basile Terver, Tsung-Yen Yang, Jean Ponce, Adrien Bardes &amp; Yann LeCun, 2025</span>
               <p class="r-note">A controlled study of encoder, predictor, training objective and planner in latent world models, on simulated and real robot data, ending in a model that beats DINO-WM and V-JEPA 2-AC.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -2670,7 +2685,7 @@
               <span class="r-byline">— Mingu Kang et al., 2026</span>
               <p class="r-note">Shows that an isotropic Gaussian target can give a latent geometry that misranks outcomes for planning, and replaces it with a learned anisotropic target. Recent and not yet replicated.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~25 pp</span>
               </div>
@@ -2683,7 +2698,7 @@
               <p class="r-note">Independent per-token noise levels in a causal model, giving stable long rollouts and guidance over the future. The base recipe much of real-time video world modelling builds on.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -2695,7 +2710,7 @@
               <span class="r-byline">— Tianwei Yin et al., 2024</span>
               <p class="r-note">CausVid: a pretrained bidirectional video model converted to a causal few-step generator by asymmetric distribution-matching distillation.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2707,7 +2722,7 @@
               <span class="r-byline">— Xun Huang et al., 2025</span>
               <p class="r-note">Train on the model's own autoregressive rollouts with a video-level loss, closing the exposure-bias gap at a cost kept manageable by few-step generation and gradient truncation.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2719,7 +2734,7 @@
               <span class="r-byline">— Dani Valevski, Yaniv Leviathan, Moab Arar &amp; Shlomi Fruchter, 2024</span>
               <p class="r-note">GameNGen: DOOM simulated by a diffusion model at twenty frames per second on one TPU. The noise-augmentation ablation is the figure that matters.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2731,7 +2746,7 @@
               <span class="r-byline">— Zeqi Xiao et al., 2025</span>
               <p class="r-note">A memory bank of past frames with poses and timestamps, retrieved by state, so that revisited places reappear unchanged.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2743,7 +2758,7 @@
               <span class="r-byline">— Bowen Baker et al., 2022</span>
               <p class="r-note">An inverse dynamics model trained on a small labelled set pseudo-labels tens of thousands of hours of video for behaviour cloning in Minecraft. Section 4's data-efficiency comparison is the result to keep.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -2755,7 +2770,7 @@
               <span class="r-byline">— Dominik Schmidt &amp; Minqi Jiang, 2024</span>
               <p class="r-note">LAPO: latent actions from an inverse/forward model pair with a tight bottleneck, recovering the structure of the true action space from video alone.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2768,7 +2783,7 @@
               <p class="r-note">An 11-billion-parameter world model trained without action labels on internet video of platform games: video tokenizer, latent action model and dynamics model, playable from an image.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -2780,7 +2795,7 @@
               <span class="r-byline">— Sherry Yang et al., 2024</span>
               <p class="r-note">UniSim: one simulator learned from heterogeneous datasets with actions as text or controls, used to train planners and policies that deploy to real robots zero-shot.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~25 pp</span>
               </div>
@@ -2793,7 +2808,7 @@
               <p class="r-note">Dreamer 4: a real-time world model learned mostly from unlabelled video, with reinforcement learning inside it reaching diamonds in Minecraft from offline data alone.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -2805,7 +2820,7 @@
               <span class="r-byline">— Sherry Yang et al., 2024</span>
               <p class="r-note">Position paper: video generation as the unified interface for embodied decision-making. The open-problems section is a good checklist against which to read later systems.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2817,7 +2832,7 @@
               <span class="r-byline">— Peter W. Battaglia, Razvan Pascanu, Matthew Lai, Danilo Rezende &amp; Koray Kavukcuoglu, 2016</span>
               <p class="r-note">Objects and relations as a learned simulator, generalising to more objects than seen in training.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~12 pp</span>
               </div>
@@ -2829,7 +2844,7 @@
               <span class="r-byline">— Alvaro Sanchez-Gonzalez et al., 2020</span>
               <p class="r-note">Graph Network-based Simulators for fluids and granular material, with noise injection for stable rollouts.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2841,7 +2856,7 @@
               <span class="r-byline">— Thomas Kipf, Elise van der Pol &amp; Max Welling, 2020</span>
               <p class="r-note">C-SWM: object slots and a graph-network transition model trained contrastively in latent space, with no reconstruction.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2853,8 +2868,8 @@
               <span class="r-byline">— Peter W. Battaglia, Jessica B. Hamrick &amp; Joshua B. Tenenbaum, 2013</span>
               <p class="r-note">Human physical judgements predicted by noisy simulation in a physics engine — the cognitive-science case for explicit world models. Free via PubMed Central. (PNAS returns HTTP 403 to automated link checks; identity confirmed via Crossref.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">6 pp</span>
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a></span>
@@ -2865,7 +2880,7 @@
               <span class="r-byline">— Kenneth Li et al., 2023</span>
               <p class="r-note">Othello-GPT. The probing results are interesting; the intervention results in Section 4 are what make the paper evidence.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2878,7 +2893,7 @@
               <p class="r-note">Coherence metrics for implicit world models, and the Manhattan taxi map that looks right turn by turn and is impossible as a whole. The most important methods paper in M16.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -2890,7 +2905,7 @@
               <span class="r-byline">— Keyon Vafa et al., 2025</span>
               <p class="r-note">Inductive-bias probes, and a model of planetary orbits that predicts well but does not learn Newtonian mechanics.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~25 pp</span>
               </div>
@@ -2902,7 +2917,7 @@
               <span class="r-byline">— Shibo Hao et al., 2023</span>
               <p class="r-note">RAP: a language model as both agent and world model under Monte Carlo tree search.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2914,7 +2929,7 @@
               <span class="r-byline">— Ruoyao Wang et al., 2024</span>
               <p class="r-note">A benchmark of text-game state transitions on which GPT-4 proves an unreliable simulator; the breakdown of failure types is the useful part.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2926,7 +2941,7 @@
               <span class="r-byline">— Yu Gu et al., 2024</span>
               <p class="r-note">WebDreamer: a language model simulates the outcomes of candidate web actions for model-predictive planning.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2938,7 +2953,7 @@
               <span class="r-byline">— FAIR CodeGen team, 2025</span>
               <p class="r-note">A 32-billion-parameter open-weights model mid-trained on interpreter and container traces so that it models program execution — the case where text is the world's state.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~60 pp</span>
               </div>
@@ -2951,7 +2966,7 @@
               <p class="r-note">Physics-IQ: real filmed physics scenarios, and the finding that physical understanding is limited and unrelated to visual realism.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2963,7 +2978,7 @@
               <span class="r-byline">— Bingyi Kang et al., 2024</span>
               <p class="r-note">Controlled 2D physics: perfect in distribution, failure out of it, and generalisation by retrieving similar training cases rather than by learning the law.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~25 pp</span>
               </div>
@@ -2975,7 +2990,7 @@
               <span class="r-byline">— Florian Bordes et al., 2025</span>
               <p class="r-note">Violation-of-expectation benchmark covering permanence, immutability, spatio-temporal continuity and solidity, with current models far below humans.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2987,7 +3002,7 @@
               <span class="r-byline">— Luis S. Piloto, Ari Weinstein, Peter Battaglia &amp; Matthew Botvinick, 2022</span>
               <p class="r-note">PLATO in Nature Human Behaviour: an object-based model learning physical concepts from video, tested with probes taken from infant studies. Open access.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2999,7 +3014,7 @@
               <span class="r-byline">— Julian Quevedo et al., 2025</span>
               <p class="r-note">Robot policies evaluated inside an action-conditioned video model, with success correlating highly with the real world and rankings preserved across checkpoints.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -3011,7 +3026,7 @@
               <span class="r-byline">— Gemini Robotics Team, 2025</span>
               <p class="r-note">A frontier video model adapted for robot policy evaluation across nominal, out-of-distribution and safety scenarios, validated against real trials.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -3023,7 +3038,7 @@
               <span class="r-byline">— Bruce A. Francis &amp; W. Murray Wonham, 1976</span>
               <p class="r-note">The precise result in Automatica that robust regulation requires a model of the signal generator. Mathematically demanding; the statement and the integral-action example are what M18 needs.</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~12 pp</span>
               </div>
@@ -3036,7 +3051,7 @@
               <p class="r-note">A world model can be extracted from the policy of any agent that generalises across multi-step goal-directed tasks. Published at ICML 2025 as "General agents need world models". The conditions on the theorem are the thing to read carefully.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -3048,7 +3063,7 @@
               <span class="r-byline">— Pedro A. Ortega et al., 2021</span>
               <p class="r-note">Why a sequence model trained on expert data misreads its own actions as evidence, and the causal fix.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -3060,7 +3075,7 @@
               <span class="r-byline">— Pim de Haan, Dinesh Jayaraman &amp; Sergey Levine, 2019</span>
               <p class="r-note">Cases where more observed information makes behaviour cloning worse, and targeted interventions to fix it.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -3072,7 +3087,7 @@
               <span class="r-byline">— Bernhard Schölkopf et al., 2021</span>
               <p class="r-note">The programme of learning causal variables from data, and why interventions or assumptions are needed to identify them.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~25 pp</span>
               </div>
@@ -3084,7 +3099,7 @@
               <span class="r-byline">— Peter Dayan, 1993</span>
               <p class="r-note">The original successor representation, in Neural Computation: predicting future state occupancy as a middle way between model-free and model-based. (MIT Press returns HTTP 403 to automated link checks; identity confirmed via Crossref.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~12 pp</span>
               </div>
@@ -3096,8 +3111,8 @@
               <span class="r-byline">— Xiaoxiong Zhang, Xiong Zeng &amp; Wei Zhang, 2026</span>
               <p class="r-note">A deliberately short tutorial that defines world models and world-action models and compares World Labs, JEPA and Cosmos on one framework.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">~20 pp</span>
               </div>
               <span class="r-used">Used in <a href="#m19">M19</a></span>
@@ -3108,7 +3123,7 @@
               <span class="r-byline">— Yilun Du et al., 2023</span>
               <p class="r-note">UniPi: plan as text-conditioned video, act with an inverse dynamics model.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -3120,7 +3135,7 @@
               <span class="r-byline">— Moo Jin Kim et al., 2026</span>
               <p class="r-note">A pretrained video model turned into a robot policy in one post-training stage, with actions, future states and values encoded as latent frames.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~25 pp</span>
               </div>
@@ -3132,7 +3147,7 @@
               <span class="r-byline">— Seonghyeon Ye et al., 2026</span>
               <p class="r-note">DreamZero: a 14-billion-parameter world-action model with real-time closed-loop control and cross-embodiment transfer from video-only demonstrations.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -3144,7 +3159,7 @@
               <span class="r-byline">— Zhanguang Zhang et al., 2026</span>
               <p class="r-note">Head-to-head robustness of world-action models and VLAs under visual and language perturbations, with the nuance that VLAs can match on some tasks at a much higher training cost.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -3156,7 +3171,7 @@
               <span class="r-byline">— Joel Jang et al., 2025</span>
               <p class="r-note">Synthetic robot training data from a fine-tuned video model plus pseudo-action labelling; 22 new humanoid behaviours from one task's teleoperation data.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~25 pp</span>
               </div>
@@ -3168,7 +3183,7 @@
               <span class="r-byline">— NVIDIA, 2026</span>
               <p class="r-note">A mixture-of-transformers model over language, images, video, audio and actions, released with open weights. The rankings in the abstract are vendor-reported.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Technical report</span>
               </div>
@@ -3180,7 +3195,7 @@
               <span class="r-byline">— Anthony Hu et al., 2023</span>
               <p class="r-note">Video, text and action tokens to an autoregressive world model with a diffusion decoder; the first widely read generative driving simulator.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -3192,7 +3207,7 @@
               <span class="r-byline">— Lloyd Russell et al., 2025</span>
               <p class="r-note">Multi-camera latent diffusion with structured conditioning on ego dynamics, agents and road layout.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~25 pp</span>
               </div>
@@ -3204,7 +3219,7 @@
               <span class="r-byline">— Zhiqi Li et al., 2024</span>
               <p class="r-note">Shows that ego status alone carries open-loop nuScenes planning metrics, undermining a body of end-to-end planning results.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -3216,7 +3231,7 @@
               <span class="r-byline">— Daniel Dauner et al., 2024</span>
               <p class="r-note">Non-reactive simulation on real data with simulation-based metrics, as a middle ground between open-loop and full closed-loop evaluation.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~25 pp</span>
               </div>
@@ -3228,7 +3243,7 @@
               <span class="r-byline">— Wenzhao Zheng et al., 2023</span>
               <p class="r-note">Predicts future 3D occupancy and ego motion in a tokenised occupancy space — a structured-state driving world model.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -3240,7 +3255,7 @@
               <span class="r-byline">— Ze Yang et al., 2023</span>
               <p class="r-note">Reconstruct a real drive as neural feature fields and re-render camera and lidar for modified scenarios. Not to be confused with Yang et al.'s "Learning Interactive Real-World Simulators", also called UniSim.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -3252,7 +3267,7 @@
               <span class="r-byline">— Anssi Kanervisto et al., 2025</span>
               <p class="r-note">Muse, in Nature: a world model trained on human gameplay of one game and evaluated with designers for consistency, diversity and persistence. Open access.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -3264,7 +3279,7 @@
               <span class="r-byline">— Michael Dennis et al., 2020</span>
               <p class="r-note">PAIRED: an adversary designs environments that maximise regret between two agents, producing a curriculum and better zero-shot transfer.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -3276,8 +3291,8 @@
               <span class="r-byline">— Edward Hughes et al., 2024</span>
               <p class="r-note">A position paper defining open-endedness by novelty and learnability and arguing for foundation models plus open-ended algorithms.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">~15 pp</span>
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
@@ -3288,7 +3303,7 @@
               <span class="r-byline">— Maxence Faldor, Jenny Zhang, Antoine Cully &amp; Jeff Clune, 2024</span>
               <p class="r-note">Environments written as code by a language model and selected for interestingness — an open-ended generator whose world model is a program.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -3300,7 +3315,7 @@
               <span class="r-byline">— Eric Xing, Mingkai Deng &amp; Jinyu Hou, 2025</span>
               <p class="r-note">An essay that examines world-model design along data, representation, architecture, objective and usage, and proposes a generative latent prediction architecture. Later versions are titled "Critiques of World Models".</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -3312,7 +3327,7 @@
               <span class="r-byline">— Danijar Hafner, Kuang-Huei Lee, Ian Fischer &amp; Pieter Abbeel, 2022</span>
               <p class="r-note">Director: a manager that picks goals in the world model's latent space and a worker that reaches them. The clearest working example of hierarchy in a world-model agent.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -3324,7 +3339,7 @@
               <span class="r-byline">— David "davidad" Dalrymple et al., 2024</span>
               <p class="r-note">World model, safety specification and verifier as the components of provable safety guarantees; makes plain how much rests on the world model's fidelity.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~30 pp</span>
               </div>
@@ -3336,8 +3351,8 @@
               <span class="r-byline">— Yoshua Bengio et al., 2025</span>
               <p class="r-note">Proposes a non-agentic system that builds a model of the world and answers questions about it, as a safer alternative and a guardrail.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">~50 pp</span>
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
@@ -3355,8 +3370,8 @@
               <span class="r-byline">— Steve Brunton, 2018</span>
               <p class="r-note">Twelve minutes on the receding-horizon idea at the whiteboard, before the textbook derivations. (YouTube answered automated checks from this environment with HTTP 429 on 2026-12-07; the video's title and channel were confirmed through YouTube's oEmbed endpoint.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">12 min</span>
               </div>
               <span class="r-used">Used in <a href="#m2">M02</a></span>
@@ -3367,8 +3382,8 @@
               <span class="r-byline">— Yannic Kilcher, 2018</span>
               <p class="r-note">A twenty-minute walkthrough of Ha and Schmidhuber's agent: the VAE, the MDN-RNN and training in the dream. (YouTube answered automated checks from this environment with HTTP 429 on 2026-12-07; the video's title and channel were confirmed through YouTube's oEmbed endpoint.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">19 min</span>
               </div>
               <span class="r-used">Used in <a href="#m5">M05</a></span>
@@ -3379,7 +3394,7 @@
               <span class="r-byline">— Yannic Kilcher, 2021</span>
               <p class="r-note">An hour on DreamerV2, strongest on the categorical latents and the straight-through gradients. (YouTube answered automated checks from this environment with HTTP 429 on 2026-12-07; the video's title and channel were confirmed through YouTube's oEmbed endpoint.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">55 min</span>
               </div>
@@ -3391,7 +3406,7 @@
               <span class="r-byline">— TalkRL podcast with Danijar Hafner, 2025</span>
               <p class="r-note">The Dreamer author on scaling world models to real-world video and training agents offline inside them — the design reasoning behind M06 and M14.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Podcast</span>
               </div>
@@ -3403,7 +3418,7 @@
               <span class="r-byline">— Yannic Kilcher, 2019</span>
               <p class="r-note">Twenty minutes on MuZero's three functions and how they are trained. (YouTube answered automated checks from this environment with HTTP 429 on 2026-12-07; the video's title and channel were confirmed through YouTube's oEmbed endpoint.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">19 min</span>
               </div>
@@ -3415,7 +3430,7 @@
               <span class="r-byline">— Nicklas Hansen, 2025</span>
               <p class="r-note">TD-MPC2's author on what made the method work, how it scaled, and what research a small lab can still do in this field. (YouTube answered automated checks from this environment with HTTP 429 on 2026-12-07; the video's title and channel were confirmed through YouTube's oEmbed endpoint.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">63 min</span>
               </div>
@@ -3427,7 +3442,7 @@
               <span class="r-byline">— Yannic Kilcher, 2024</span>
               <p class="r-note">Fifty minutes on V-JEPA's masking strategy and frozen-backbone evaluation. (YouTube answered automated checks from this environment with HTTP 429 on 2026-12-07; the video's title and channel were confirmed through YouTube's oEmbed endpoint.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">50 min</span>
               </div>
@@ -3439,7 +3454,7 @@
               <span class="r-byline">— Yann LeCun at ETH Zürich, 2026</span>
               <p class="r-note">The joint-embedding programme's current argument in an hour: why not pixels, JEPA, latent planning, and what comes next. (YouTube answered automated checks from this environment with HTTP 429 on 2026-12-07; the video's title and channel were confirmed through YouTube's oEmbed endpoint.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">59 min</span>
               </div>
@@ -3451,7 +3466,7 @@
               <span class="r-byline">— Hazel Nam &amp; Lucas Maes, Stanford CS25 Transformers United V6, 2026</span>
               <p class="r-note">The 9 April 2026 session: from joint-embedding representation learning to latent prediction and planning, given by two Brown researchers — Maes is LeWorldModel's first author. The course page lists the session; the recording is on Stanford Online's YouTube channel.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">71 min</span>
               </div>
@@ -3463,7 +3478,7 @@
               <span class="r-byline">— Boyuan Chen, 2025</span>
               <p class="r-note">The first author's forty-minute talk on per-token noise levels and why they stabilise long rollouts. (YouTube answered automated checks from this environment with HTTP 429 on 2026-12-07; the video's title and channel were confirmed through YouTube's oEmbed endpoint.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">40 min</span>
               </div>
@@ -3475,7 +3490,7 @@
               <span class="r-byline">— TWIML AI Podcast #743 with Jack Parker-Holder &amp; Shlomi Fruchter, 2025</span>
               <p class="r-note">Genie 3's leads on what they mean by a world model, the challenges of real-time generation and visual memory, and agents trained in generated worlds.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Podcast</span>
               </div>
@@ -3487,7 +3502,7 @@
               <span class="r-byline">— Sherry Yang at the Kempner Institute, Harvard, 2026</span>
               <p class="r-note">UniSim's lead author on learning simulators from video, where they fail, and how to use them for agents and robots. (YouTube answered automated checks from this environment with HTTP 429 on 2026-12-07; the video's title and channel were confirmed through YouTube's oEmbed endpoint.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">66 min</span>
               </div>
@@ -3499,8 +3514,8 @@
               <span class="r-byline">— Josh Tenenbaum, MIT AGI lecture series, 2018</span>
               <p class="r-note">The intuitive-physics-engine view of human cognition, from its leading proponent; the argument the explicit-structure lineage draws on. (YouTube answered automated checks from this environment with HTTP 429 on 2026-12-07; the video's title and channel were confirmed through YouTube's oEmbed endpoint.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">95 min</span>
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a></span>
@@ -3511,8 +3526,8 @@
               <span class="r-byline">— Fei-Fei Li, TED, 2024</span>
               <p class="r-note">The spatial-intelligence thesis behind World Labs, in fifteen minutes. A statement of programme, not of results.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">15 min</span>
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a></span>
@@ -3523,7 +3538,7 @@
               <span class="r-byline">— Keyon Vafa, Formal Languages and Neural Networks seminar, 2025</span>
               <p class="r-note">The first author presenting "Evaluating the World Model Implicit in a Generative Model", with discussion of the metrics' assumptions. (YouTube answered automated checks from this environment with HTTP 429 on 2026-12-07; the video's title and channel were confirmed through YouTube's oEmbed endpoint.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">49 min</span>
               </div>
@@ -3535,8 +3550,8 @@
               <span class="r-byline">— Dwarkesh Podcast with Richard Sutton, 2025</span>
               <p class="r-note">Sutton's case that language models lack goals, ground truth and the ability to learn from experience, pushed back on in real time. Useful for M16 and M22 precisely because the interviewer disagrees.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">66 min</span>
               </div>
               <span class="r-used">Used in <a href="#m16">M16</a> <a href="#m22">M22</a></span>
@@ -3547,7 +3562,7 @@
               <span class="r-byline">— The Driverless Digest with Brandon Basso, 2026</span>
               <p class="r-note">Wayve's engineering lead on closed-loop generative simulation and how the company uses it for evaluation — the only detailed public account of GAIA-4 beyond the announcement. (YouTube answered automated checks from this environment with HTTP 429 on 2026-12-07; the video's title and channel were confirmed through YouTube's oEmbed endpoint.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">33 min</span>
               </div>
@@ -3559,8 +3574,8 @@
               <span class="r-byline">— Machine Learning Street Talk with Tim Rocktäschel, 2024</span>
               <p class="r-note">Open-endedness, environment generation and world models from a lead of the open-endedness work at Google DeepMind. (YouTube answered automated checks from this environment with HTTP 429 on 2026-12-07; the video's title and channel were confirmed through YouTube's oEmbed endpoint.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">55 min</span>
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
@@ -3578,8 +3593,8 @@
               <span class="r-byline">— World Labs, 2026</span>
               <p class="r-note">Sorts systems called world models into renderers, simulators and planners connected by the agent–environment loop. Test it against M01's two axes; they disagree usefully.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">~20 min</span>
               </div>
               <span class="r-used">Used in <a href="#m1">M01</a></span>
@@ -3590,7 +3605,7 @@
               <span class="r-byline">— Michael Janner, BAIR Blog, 2019</span>
               <p class="r-note">MBPO's first author on model error, rollout length and why short branched rollouts work. The best informal bridge from M03 to M04.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 min</span>
               </div>
@@ -3602,7 +3617,7 @@
               <span class="r-byline">— Nathan Lambert, 2021</span>
               <p class="r-note">A practitioner's list of what to tinker with and what to check when a model-based agent fails. Older than DreamerV3, and still the only write-up of its kind.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~25 min</span>
               </div>
@@ -3610,12 +3625,12 @@
             </li>
             <li class="resource" id="r-144">
               <span class="r-code">R-144</span>
-              <span class="r-title"><a href="https://www.furidamu.org/blog/2020/12/22/muzero-intuition/">MuZero Intuition</a></span>
+              <span class="r-title"><a href="https://www.julian.ac/blog/2020/12/22/muzero-intuition/">MuZero Intuition</a></span>
               <span class="r-byline">— Julian Schrittwieser, 2020</span>
               <p class="r-note">MuZero's first author explaining the model informally, including why the latent need not resemble the true state.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">~15 min</span>
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a></span>
@@ -3626,8 +3641,8 @@
               <span class="r-byline">— Meta AI, 2025</span>
               <p class="r-note">Announcement with robot videos and the three physical-reasoning benchmarks released alongside the model. (Meta's site returns HTTP 400 to automated link checks; it opens normally in a browser.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">Announcement</span>
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
@@ -3638,7 +3653,7 @@
               <span class="r-byline">— Sander Dieleman, 2025</span>
               <p class="r-note">A careful essay on why modern generative models work in learned latent spaces and what the encoder decides. Essential context for the pixels-versus-latents debate.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~45 min</span>
               </div>
@@ -3650,32 +3665,32 @@
               <span class="r-byline">— Decart &amp; Etched, 2024</span>
               <p class="r-note">Announcement and playable demo of a real-time Minecraft world model with open weights. Play it and look for the memory failure.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">Announcement</span>
               </div>
               <span class="r-used">Used in <a href="#m13">M13</a></span>
             </li>
             <li class="resource" id="r-148">
               <span class="r-code">R-148</span>
-              <span class="r-title"><a href="https://deepmind.google/discover/blog/genie-2-a-large-scale-foundation-world-model/">Genie 2: A large-scale foundation world model</a></span>
+              <span class="r-title"><a href="https://deepmind.google/blog/genie-2-a-large-scale-foundation-world-model/">Genie 2: A large-scale foundation world model</a></span>
               <span class="r-byline">— Google DeepMind, 2024</span>
               <p class="r-note">Announcement of the 3D Genie: capabilities, consistency of up to a minute, and use as an environment generator for agents.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">Announcement</span>
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a></span>
             </li>
             <li class="resource" id="r-149">
               <span class="r-code">R-149</span>
-              <span class="r-title"><a href="https://deepmind.google/discover/blog/genie-3-a-new-frontier-for-world-models/">Genie 3: A new frontier for world models</a></span>
+              <span class="r-title"><a href="https://deepmind.google/blog/genie-3-a-new-frontier-for-world-models/">Genie 3: A new frontier for world models</a></span>
               <span class="r-byline">— Google DeepMind, 2025</span>
               <p class="r-note">Real-time interaction, minute-scale visual memory and promptable world events, plus a candid limitations section. No technical paper accompanies it.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">Announcement</span>
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a> <a href="#m21">M21</a></span>
@@ -3686,8 +3701,8 @@
               <span class="r-byline">— Google DeepMind, 2026</span>
               <p class="r-note">The current Genie model's page: native audio, live language steering, and a limitations section naming physical contact, long-term consistency and spatial accuracy.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">Announcement</span>
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a> <a href="#m22">M22</a></span>
@@ -3698,8 +3713,8 @@
               <span class="r-byline">— World Labs, 2025</span>
               <p class="r-note">Announcement of persistent, editable, exportable generated 3D worlds — a renderer in M01's taxonomy, and a clear example of what explicit 3D state buys.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">Announcement</span>
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a></span>
@@ -3710,8 +3725,8 @@
               <span class="r-byline">— Kenneth Li, The Gradient, 2023</span>
               <p class="r-note">Othello-GPT's first author explaining the probing and intervention experiments for a general reader.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">~20 min</span>
               </div>
               <span class="r-used">Used in <a href="#m16">M16</a></span>
@@ -3722,7 +3737,7 @@
               <span class="r-byline">— Neel Nanda, 2023</span>
               <p class="r-note">Shows the board is linearly decodable in the right basis, and is a good model of how to do follow-up interpretability work.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~40 min</span>
               </div>
@@ -3734,8 +3749,8 @@
               <span class="r-byline">— Melanie Mitchell, 2025</span>
               <p class="r-note">The "bag of heuristics" reading of language-model world models, with the evidence set out clearly. Read Part 2 as well if Part 1 is useful.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">~20 min</span>
               </div>
               <span class="r-used">Used in <a href="#m16">M16</a></span>
@@ -3746,7 +3761,7 @@
               <span class="r-byline">— Runway, 2026</span>
               <p class="r-note">A 27-billion-parameter open-weight world-action model, with code and weights linked. Benchmark numbers are the company's own.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Announcement</span>
               </div>
@@ -3758,8 +3773,8 @@
               <span class="r-byline">— Waymo, 2026</span>
               <p class="r-note">A Genie 3-based driving simulator with camera and lidar output and control by actions, layout and language. Announcement, not evaluation.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">Announcement</span>
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
@@ -3770,7 +3785,7 @@
               <span class="r-byline">— Wayve, 2025</span>
               <p class="r-note">The technical post on Wayve's evaluation-focused world model: counterfactual scenarios, offline evaluation suites and embodiment transfer. (Wayve's site returned HTTP 520 to every automated request on 2026-12-07; the post's title and URL come from search results that index it.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Announcement</span>
               </div>
@@ -3782,7 +3797,7 @@
               <span class="r-byline">— Wayve, 2026</span>
               <p class="r-note">Wayve's post on its closed-loop world model. (Wayve's site returned HTTP 520 to every automated request on 2026-12-07; this URL is the one Penn's CIS 6280 resource list links, and the model is discussed in detail in the Driverless Digest interview above.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Announcement</span>
               </div>
@@ -3794,8 +3809,8 @@
               <span class="r-byline">— Google DeepMind, 2025</span>
               <p class="r-note">A Gemini-based agent that improves itself in Genie 3 worlds. The technical report is arXiv 2512.04797; the post is the readable version.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">Announcement</span>
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
@@ -3806,8 +3821,8 @@
               <span class="r-byline">— David Silver &amp; Richard S. Sutton, 2025</span>
               <p class="r-note">A short essay arguing that the next phase of AI learns from streams of its own experience with grounded rewards, with world models and planning at the centre.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">~10 pp</span>
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
@@ -3825,7 +3840,7 @@
               <span class="r-byline">— Jingtao Ding et al., 2024</span>
               <p class="r-note">A broad survey organised around the two goals named in its title. Its taxonomy figure and tables make a good index; reading it front to back is not the best use of time.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~40 pp</span>
               </div>
@@ -3837,7 +3852,7 @@
               <span class="r-byline">— Bohan Hou et al., 2026</span>
               <p class="r-note">The most current survey of world models in robotics, including world-action models; use it to find systems M19 did not have room for.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Survey</span>
               </div>
@@ -3849,7 +3864,7 @@
               <span class="r-byline">— Randall Balestriero et al., 2023</span>
               <p class="r-note">A practitioner's reference for self-supervised learning, with sections on collapse, evaluation and the hyperparameters that matter. Keep it open during M11's practice.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~70 pp</span>
               </div>
@@ -3861,7 +3876,7 @@
               <span class="r-byline">— Google DeepMind</span>
               <p class="r-note">The Overview and Computation chapters explain the simulator's contact model and its approximations — what a hand-written world model assumes.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Docs</span>
               </div>
@@ -3873,7 +3888,7 @@
               <span class="r-byline">— Community-maintained list</span>
               <p class="r-note">A curated, regularly updated index of world-model papers for autonomous driving. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Index</span>
               </div>
@@ -3892,19 +3907,19 @@
               <span class="r-byline">— Farama Foundation</span>
               <p class="r-note">The standard environment interface for RL, maintained successor to OpenAI Gym. Everything in M03's practice is written against it.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
                 <span class="tag">Library</span>
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a></span>
             </li>
             <li class="resource" id="r-167">
               <span class="r-code">R-167</span>
-              <span class="r-title"><a href="https://github.com/facebookresearch/mbrl-lib">MBRL-Lib</a></span>
+              <span class="r-title"><a href="https://github.com/facebookresearch/mbrl-lib">MBRL-Lib (model-based RL library)</a></span>
               <span class="r-byline">— Luis Pineda et al., Meta AI, 2021</span>
               <p class="r-note">A modular PyTorch library with PETS and MBPO implementations and model-error diagnostics. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Library</span>
               </div>
@@ -3916,7 +3931,7 @@
               <span class="r-byline">— Yuval Tassa et al., 2018</span>
               <p class="r-note">The continuous-control benchmark, with pixel observations, that most of Part II reports on.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Benchmark</span>
               </div>
@@ -3928,7 +3943,7 @@
               <span class="r-byline">— Danijar Hafner</span>
               <p class="r-note">The reference JAX implementation of DreamerV3. Read the configuration file before running it. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Code</span>
               </div>
@@ -3940,7 +3955,7 @@
               <span class="r-byline">— Nicklas Hansen</span>
               <p class="r-note">The reference PyTorch implementation of TD-MPC2, with released single-task and multitask checkpoints. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Code</span>
               </div>
@@ -3952,7 +3967,7 @@
               <span class="r-byline">— Eloi Alonso et al.</span>
               <p class="r-note">DIAMOND's code, with pretrained Atari world models and a playable Counter-Strike model. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Code</span>
               </div>
@@ -3964,7 +3979,7 @@
               <span class="r-byline">— Meta FAIR</span>
               <p class="r-note">Code, data and checkpoints for the JEPA world-model study, including DINO-WM and V-JEPA 2-AC baselines. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Code</span>
               </div>
@@ -3976,7 +3991,7 @@
               <span class="r-byline">— Decart &amp; Etched, 2024</span>
               <p class="r-note">MIT-licensed weights for the open Oasis model on Hugging Face. Access is gated: accept the terms and log in before downloading.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Model</span>
               </div>
@@ -3988,7 +4003,7 @@
               <span class="r-byline">— Google DeepMind</span>
               <p class="r-note">Dataset, evaluation code and leaderboard for the Physics-IQ benchmark. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Benchmark</span>
               </div>
@@ -4000,7 +4015,7 @@
               <span class="r-byline">— Kevin Zakka et al., 2025</span>
               <p class="r-note">GPU-accelerated MuJoCo environments for locomotion and manipulation, thousands in parallel — the fast-simulator case M10 and M15 discuss.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Library</span>
               </div>
@@ -4012,7 +4027,7 @@
               <span class="r-byline">— C. Daniel Freeman et al., 2021</span>
               <p class="r-note">An accelerator-native physics engine; the paper's discussion of when its gradients help is the reason it is here.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Library</span>
               </div>
@@ -4024,7 +4039,7 @@
               <span class="r-byline">— NVIDIA</span>
               <p class="r-note">Code and links to checkpoints for the Cosmos world foundation models. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Code</span>
               </div>
@@ -4036,7 +4051,7 @@
               <span class="r-byline">— Open X-Embodiment Collaboration, 2023</span>
               <p class="r-note">A pooled robot-learning dataset across many embodiments, and the evidence that cross-embodiment training helps.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Dataset</span>
               </div>
@@ -4048,7 +4063,7 @@
               <span class="r-byline">— Hugging Face</span>
               <p class="r-note">Open-source models, datasets and training code for real-world robotics; the practical toolchain for M19.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Library</span>
               </div>
@@ -4067,7 +4082,7 @@
               <span class="r-byline">— UC Berkeley, 2023</span>
               <p class="r-note">The last CS 285 offering whose fourth homework was model-based RL: dynamics ensembles, MPC with random shooting and CEM, and MBPO-style rollouts, with starter code. Current offerings replaced it.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Assignment</span>
               </div>
@@ -4079,7 +4094,7 @@
               <span class="r-byline">— Danijar Hafner, 2021</span>
               <p class="r-note">A 2D survival game with 22 achievements that runs on one GPU and still needs long-horizon behaviour — the right size for practising with world-model agents.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Benchmark</span>
               </div>
@@ -4091,7 +4106,7 @@
               <span class="r-byline">— 1X Technologies</span>
               <p class="r-note">Humanoid robot video with actions, and tracks for compression, sampling and — the stated goal — ranking policies inside a world model. The dataset and baselines are on GitHub.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Challenge</span>
               </div>
@@ -4103,7 +4118,7 @@
               <span class="r-byline">— OpenDriveLab, 2025</span>
               <p class="r-note">The NAVSIM challenge with test server and tooling; a ready-made setup for M20's open-loop versus simulation-based comparison.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Challenge</span>
               </div>
@@ -4111,11 +4126,11 @@
             </li>
             <li class="resource" id="r-184">
               <span class="r-code">R-184</span>
-              <span class="r-title"><a href="https://arcprize.org/arc-agi/3/">ARC-AGI-3</a></span>
+              <span class="r-title"><a href="https://arcprize.org/arc-agi/3/">ARC-AGI-3 (interactive reasoning benchmark)</a></span>
               <span class="r-byline">— ARC Prize Foundation, 2026</span>
               <p class="r-note">Interactive environments with no instructions, playable by people and by agents through an SDK. Play a few yourself before reading anything about them.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Benchmark</span>
               </div>
@@ -4134,7 +4149,7 @@
               <span class="r-byline">— ICLR 2025 workshop</span>
               <p class="r-note">Accepted papers and keynotes, including one on robust agents and world models by an author of the M18 theorem.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Workshop</span>
               </div>
@@ -4146,7 +4161,7 @@
               <span class="r-byline">— ICML 2025 workshop</span>
               <p class="r-note">A workshop specifically on evaluating world models — the community working on M17's problem.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Workshop</span>
               </div>
@@ -4158,7 +4173,7 @@
               <span class="r-byline">— NeurIPS 2025 workshop</span>
               <p class="r-note">Model-based RL, sim-to-real, interactive video simulation and video-language-action models for robots and agents.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Workshop</span>
               </div>
@@ -4170,7 +4185,7 @@
               <span class="r-byline">— Mila – Quebec AI Institute, February 2026</span>
               <p class="r-note">A three-day workshop organised to bring the self-supervised, generative, RL, robotics and language-model communities together, with streamed talks.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">Workshop</span>
               </div>
@@ -4182,7 +4197,7 @@
               <span class="r-byline">— Robin Chauhan</span>
               <p class="r-note">Long-form interviews with RL researchers since 2019, including several world-model authors; the back catalogue is a record of what the papers left out.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Podcast</span>
               </div>
@@ -4194,7 +4209,7 @@
               <span class="r-byline">— Community-maintained list</span>
               <p class="r-note">A maintained index of world-model papers across lineages. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">Index</span>
               </div>
@@ -4210,7 +4225,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-12-07 · 22 modules · 190 resources</span>
+    <span>Updated 2026-12-16 · 22 modules · 190 resources</span>
   </footer>
 
 </div>

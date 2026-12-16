@@ -143,6 +143,9 @@ a:focus-visible, button:focus-visible {
   margin: 0 0 0.75rem;
 }
 .rail-list { list-style: none; margin: 0; padding: 0; }
+/* A page organised in parts groups its rail: one label and list per part. Every
+   label after the first list gets the space the template's "Also" label has. */
+.rail-list + .rail-label { margin-top: 1.25rem; }
 .rail-item { border-left: 2px solid var(--rule); }
 .rail-item a {
   display: grid; grid-template-columns: 2.6rem 1fr; gap: 0.4rem;
@@ -216,17 +219,23 @@ a:focus-visible, button:focus-visible {
    flex line and pushes the whole page into horizontal scroll at 380 px — the
    same failure mode the .cite rule above exists to prevent. `anywhere` rather
    than `break-word`: only `anywhere` shrinks the element's min-content width,
-   and min-content is what sizes the flex line inside .assigned li. */
+   which is what sizes a narrow container such as a table cell. */
 code {
   font-family: var(--font-mono);
   font-size: 0.86em;
   overflow-wrap: anywhere;
 }
 
+/* Work-through rows: a hanging indent, not a flex line. As a flex container the
+   row made every inline element (a second link, an <em>, a <code>) into its own
+   item that could not wrap, and pages scrolled sideways at 380 px three times
+   before this changed (LEARNINGS.md). The arrow hangs in the indent through
+   text-indent, so it stays on the first line's baseline without positioning. */
 .assigned { list-style: none; padding-left: 0 !important; }
-.assigned li { display: flex; gap: 0.55rem; align-items: baseline; }
+.assigned li { padding-left: 1.2rem; text-indent: -1.2rem; }
 .assigned li::before {
   content: "→"; color: var(--muted); font-family: var(--font-mono); font-size: 0.8em;
+  display: inline-block; width: 1.2rem; text-indent: 0;
 }
 
 /* ---------- callouts ---------- */

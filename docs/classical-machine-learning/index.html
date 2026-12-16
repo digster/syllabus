@@ -7,7 +7,8 @@
 <meta name="description" content="A sequenced study plan for statistical machine learning: empirical risk minimisation, the bias–variance decomposition, regularised linear models, calibration, honest validation and leakage, kernels, random forests and gradient boosting, clustering, dimensionality reduction, Bayesian methods and Gaussian processes, statistical learning theory, causal inference, interpretability, distribution shift, and the tabular frontier.">
 <meta name="syllabus:modules" content="20">
 <meta name="syllabus:resources" content="91">
-<meta name="syllabus:updated" content="2026-12-07">
+<meta name="syllabus:updated" content="2026-12-16">
+<meta name="syllabus:reviewed" content="2026-08-09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -35,7 +36,8 @@
       <span class="meta">91 resources</span>
       <span class="meta">≈110 hours</span>
       <span class="meta">Beginner → Advanced</span>
-      <span class="meta">Updated 2026-12-07</span>
+      <span class="meta">Reviewed 2026-08-09</span>
+      <span class="meta">Updated 2026-12-16</span>
     </div>
   </div>
 
@@ -521,7 +523,7 @@
             <li><a class="cite" href="#r-01" data-code="R-01">The Elements of Statistical Learning</a> — Chapter 7 sections 7.10–7.12, including the famous "wrong way to do cross-validation" example with feature selection, which is worth reproducing.</li>
             <li><a class="cite" href="#r-35" data-code="R-35">Leakage in Data Mining: Formulation, Detection, and Avoidance</a> — Kaufman, Rosset and Perlich's taxonomy, with real competition examples where leaks decided the winner.</li>
             <li><a class="cite" href="#r-36" data-code="R-36">A Survey of Cross-Validation Procedures for Model Selection</a> — Arlot and Celisse, for the statistical properties of the estimator itself rather than the recipe.</li>
-            <li><a class="cite" href="#r-70" data-code="R-70">scikit-learn documentation</a> — the cross-validation and Pipeline guides. <code>Pipeline</code> exists precisely to make preprocessing leakage structurally impossible, and this is the argument for using it everywhere.</li>
+            <li><a class="cite" href="#r-70" data-code="R-70">scikit-learn documentation</a> — the cross-validation and Pipeline guides. Pipeline exists precisely to make preprocessing leakage structurally impossible, and this is the argument for using it everywhere.</li>
             <li><a class="cite" href="#r-75" data-code="R-75">Optuna</a> — for hyperparameter search with pruning; the ask-and-tell interface makes the search budget explicit rather than hidden.</li>
           
             <li><a class="cite" href="#r-68" data-code="R-68">Common pitfalls and recommended practices</a> — scikit-learn's own document, the most concentrated leakage advice available; read it before the exercise.</li>
@@ -540,7 +542,7 @@
 
           <div class="callout callout--check">
             <h4>Checkpoint</h4>
-            <p>You've got this when you can: be handed a dataset with patients, multiple visits each, timestamps and a diagnosis column, and design a validation scheme that survives all four leakage types — and say what each of the three obvious wrong schemes would have over-reported.</p>
+            <p>You've got this when you can: be handed a dataset with patients, multiple visits each, timestamps and a diagnosis column, and design a validation scheme that survives all five kinds of leakage — and say what each of the three obvious wrong schemes would have over-reported.</p>
           </div>
         </article>
 
@@ -1089,7 +1091,7 @@
             <li><a class="cite" href="#r-13" data-code="R-13">Feature Engineering and Selection: A Practical Approach for Predictive Models</a> — Chapters 5–8 and 11, free online, and the only book-length treatment of this material with real experiments in it.</li>
             <li><a class="cite" href="#r-21" data-code="R-21">Hands-On Machine Learning with Scikit-Learn, Keras and TensorFlow</a> — Chapter 2, which builds a preprocessing pipeline end to end and is the practical template.</li>
             <li><a class="cite" href="#r-45" data-code="R-45">CatBoost: Unbiased Boosting with Categorical Features</a> — reread section 3 here for the formal statement of target-encoding leakage.</li>
-            <li><a class="cite" href="#r-70" data-code="R-70">scikit-learn documentation</a> — the preprocessing and imputation guides, plus <code>ColumnTransformer</code>, which is the mechanism for keeping per-column logic inside the fold.</li>
+            <li><a class="cite" href="#r-70" data-code="R-70">scikit-learn documentation</a> — the preprocessing and imputation guides, plus ColumnTransformer, which is the mechanism for keeping per-column logic inside the fold.</li>
             <li><a class="cite" href="#r-09" data-code="R-09">Bayesian Data Analysis</a> — Chapter 18, for missing data treated as a modelling problem rather than a preprocessing step.</li>
           </ul>
 
@@ -1163,7 +1165,7 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-14" data-code="R-14">Forecasting: Principles and Practice</a> — Chapters 3, 5, 8 and 9. Free online, and the best forecasting text in print; Chapter 5.10 is the time-series cross-validation treatment.</li>
             <li><a class="cite" href="#r-74" data-code="R-74">statsmodels</a> — for ARIMA, ETS and the diagnostic plots; its time-series documentation doubles as a short course.</li>
-            <li><a class="cite" href="#r-70" data-code="R-70">scikit-learn documentation</a> — <code>TimeSeriesSplit</code>, and the note explaining why the ordinary splitters are wrong here.</li>
+            <li><a class="cite" href="#r-70" data-code="R-70">scikit-learn documentation</a> — TimeSeriesSplit, and the note explaining why the ordinary splitters are wrong here.</li>
             <li><a class="cite" href="#r-71" data-code="R-71">XGBoost documentation</a> — for the tabular-reframing route; combine it with lag features and rolling-origin validation.</li>
           </ul>
 
@@ -1557,7 +1559,7 @@
           <li>You can explain why the lasso produces exact zeros and ridge does not, geometrically.</li>
           <li>You can construct a model with excellent AUC and terrible calibration, and say which uses it breaks.</li>
           <li>You can design a validation scheme that survives grouped, temporal and duplicate structure.</li>
-          <li>You can name the four kinds of leakage and give a concrete example of each.</li>
+          <li>You can name the five kinds of leakage and give a concrete example of each.</li>
           <li>You can derive the SVM dual and explain what the kernel trick costs at a million rows.</li>
           <li>You can explain why more trees never overfit a random forest but do overfit a boosted ensemble.</li>
           <li>You can say what ordered boosting fixes and why naive target encoding leaks.</li>
@@ -1603,7 +1605,7 @@
               <p class="r-note">The spine of this page, free from Hastie's Stanford site. Chapter 2 for the framing, 3 for shrinkage, 7 for validation, 10 for boosting, 15 for random forests. Written by the people who invented several of the methods, which shows in the honesty about what does not work. It is a hard book: read it after the same chapter in <a class="cite" href="#r-20" data-code="R-20">Computer Age Statistical Inference: Algorithms, Evidence and Data Science</a> rather than instead of it.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~750 pp</span>
               </div>
@@ -1616,7 +1618,7 @@
               <p class="r-note">The same authors' accessible version, free, and available with both R and Python labs. It covers about 60% of <a class="cite" href="#r-01" data-code="R-01">The Elements of Statistical Learning</a>'s material with a quarter of the mathematics and much better figures. The right first pass through Chapters 2–8 if the full text is heavy going, and the labs are genuinely good exercises rather than transcription.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~600 pp</span>
               </div>
@@ -1629,7 +1631,7 @@
               <p class="r-note">The modern one-volume reference, free as a draft PDF from the author, and the book most graduate courses now assign. Its advantage over <a class="cite" href="#r-01" data-code="R-01">The Elements of Statistical Learning</a> is coverage — optimisation, distribution shift, causality and deep learning all appear in one consistent notation — and its disadvantage is that at 1,000 pages it is a reference rather than a read. Chapters 4, 8, 9, 10 and 19 are the ones this page uses.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~1,000 pp</span>
               </div>
@@ -1641,7 +1643,7 @@
               <span class="r-byline">— Kevin P. Murphy, 2023</span>
               <p class="r-note">The companion volume, also free, covering inference, generative models, and the theory of generalisation in modern models. For this page it is the reference for M19's interpolation and implicit-regularisation material, which no other textbook treats at length. Not a book to read linearly.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~1,300 pp</span>
               </div>
@@ -1654,7 +1656,7 @@
               <p class="r-note">Released free by Microsoft Research. Chapter 9 on EM and mixture models and Chapter 6 on kernels and Gaussian processes are the best expositions in print, and Chapter 3 is the standard Bayesian linear regression treatment. Thoroughly Bayesian in outlook, which makes it a useful counterweight to <a class="cite" href="#r-01" data-code="R-01">The Elements of Statistical Learning</a>'s frequentist framing rather than a substitute for it.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~740 pp</span>
               </div>
@@ -1667,7 +1669,7 @@
               <p class="r-note">Free from the authors, and the readable rigorous treatment of learning theory. Chapters 2–6 build PAC learning to the fundamental theorem without assuming measure theory, and Chapter 26 covers Rademacher complexity. This is the book for M13, and it is where to go when you want a proof rather than an intuition.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~410 pp</span>
               </div>
@@ -1677,9 +1679,9 @@
               <span class="r-code">R-07</span>
               <span class="r-title"><a href="https://cs.nyu.edu/~mohri/mlbook/">Foundations of Machine Learning</a></span>
               <span class="r-byline">— Mehryar Mohri, Afshin Rostamizadeh &amp; Ameet Talwalkar, 2018, 2nd edition</span>
-              <p class="r-note">Sharper than <a class="cite" href="#r-06" data-code="R-06">Understanding Machine Learning: From Theory to Algorithms</a> on the empirical-process side, and the better source for margin bounds and for the kernel theory in M07. The authors' page carries the full set of lecture slides and homework, which makes it usable as a course. Assumes more mathematical maturity than <a class="cite" href="#r-06" data-code="R-06">Understanding Machine Learning: From Theory to Algorithms</a> and rewards it.</p>
+              <p class="r-note">Sharper than <a class="cite" href="#r-06" data-code="R-06">Understanding Machine Learning: From Theory to Algorithms</a> on the empirical-process side, and the better source for margin bounds and for the kernel theory in M07. The authors' page carries the whole book as MIT Press's official free PDF (CC BY-NC-ND), and the full set of lecture slides and homework, which makes it usable as a course. Assumes more mathematical maturity than <a class="cite" href="#r-06" data-code="R-06">Understanding Machine Learning: From Theory to Algorithms</a> and rewards it.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free materials</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~500 pp</span>
               </div>
@@ -1699,12 +1701,12 @@
             </li>
             <li class="resource" id="r-09">
               <span class="r-code">R-09</span>
-              <span class="r-title"><a href="http://www.stat.columbia.edu/~gelman/book/">Bayesian Data Analysis</a></span>
+              <span class="r-title"><a href="https://sites.stat.columbia.edu/gelman/book/">Bayesian Data Analysis</a></span>
               <span class="r-byline">— Andrew Gelman, John Carlin, Hal Stern, David Dunson, Aki Vehtari &amp; Donald Rubin, 2013, 3rd edition</span>
               <p class="r-note">Free as a PDF from Gelman's page. Chapters 5 (hierarchical models) and 11–12 (MCMC and its diagnostics) are what M12 needs, and Chapter 18 treats missing data as a modelling problem rather than a preprocessing step, which is the framing M14 argues for. Applied throughout — the worked examples carry the argument. (Columbia's page 403s automated checks and opens normally in a browser.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~670 pp</span>
               </div>
@@ -1717,7 +1719,7 @@
               <p class="r-note">Free from the authors and definitive. Chapter 2 for regression, Chapter 4 for covariance functions — which is the practically decisive chapter, since kernel choice is model choice — and Chapter 5 for hyperparameter learning by marginal likelihood. Short and unusually well written for a book of this authority.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~250 pp</span>
               </div>
@@ -1729,7 +1731,7 @@
               <span class="r-byline">— Stephen Boyd &amp; Lieven Vandenberghe, 2004</span>
               <p class="r-note">Free from Boyd's page. For this syllabus you need Chapters 2–3 (convex sets and functions), Chapter 5 (duality and KKT — the one M07 depends on) and Chapter 9 (unconstrained methods). Everything else is optional. The exercise book is separate and also free.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~730 pp</span>
               </div>
@@ -1741,7 +1743,7 @@
               <span class="r-byline">— Trevor Hastie, Robert Tibshirani &amp; Martin Wainwright, 2015</span>
               <p class="r-note">Free from Hastie's page, and the deep treatment of everything M03 introduces: coordinate descent, the regularisation path, the group lasso, and the theory of when the lasso recovers the true support. Chapter 5 on proximal and coordinate methods is also the best short account of those algorithms anywhere.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~360 pp</span>
               </div>
@@ -1749,12 +1751,12 @@
             </li>
             <li class="resource" id="r-13">
               <span class="r-code">R-13</span>
-              <span class="r-title"><a href="http://www.feat.engineering/">Feature Engineering and Selection: A Practical Approach for Predictive Models</a></span>
+              <span class="r-title"><a href="https://feat.engineering/">Feature Engineering and Selection: A Practical Approach for Predictive Models</a></span>
               <span class="r-byline">— Max Kuhn &amp; Kjell Johnson, 2019</span>
               <p class="r-note">Free online, and the only book-length treatment of M14's material with actual experiments rather than folklore. Chapters 5–8 on encodings, interactions and missing data, and Chapter 11 on feature selection. Its consistent insistence on doing everything inside the resampling fold is the same argument M06 makes, worked through in code.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a></span>
@@ -1766,19 +1768,19 @@
               <p class="r-note">Free online and the best forecasting text in print, by the author of the standard software and a repeat M-competition organiser. Chapters 3, 5, 8 and 9 for decomposition, evaluation, ETS and ARIMA; section 5.10 is the time-series cross-validation treatment M15 is built on. Uses R, but the concepts transfer unchanged. (The site answers 202 to automated checks and opens normally in a browser.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a></span>
             </li>
             <li class="resource" id="r-15">
               <span class="r-code">R-15</span>
-              <span class="r-title"><a href="https://www.hsph.harvard.edu/miguel-hernan/causal-inference-book/">Causal Inference: What If</a></span>
+              <span class="r-title"><a href="https://miguelhernan.org/whatifbook">Causal Inference: What If</a></span>
               <span class="r-byline">— Miguel A. Hernán &amp; James M. Robins, 2020</span>
               <p class="r-note">Free from the authors. The clearest available statement of the identification-then-estimation split that M16 turns on: Part I for the potential-outcomes framework and the assumptions, Part II for estimation, Chapter 12 for inverse probability weighting. Epidemiological examples throughout, which are more concrete than the abstract treatments.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
                 <span class="tag">~310 pp</span>
               </div>
@@ -1786,7 +1788,7 @@
             </li>
             <li class="resource" id="r-16">
               <span class="r-code">R-16</span>
-              <span class="r-title"><a href="http://bayes.cs.ucla.edu/PRIMER/">Causal Inference in Statistics: A Primer</a></span>
+              <span class="r-title"><a href="https://bayes.cs.ucla.edu/PRIMER/">Causal Inference in Statistics: A Primer</a></span>
               <span class="r-byline">— Judea Pearl, Madelyn Glymour &amp; Nicholas P. Jewell, 2016</span>
               <p class="r-note">The short graphical route into causality, and the complement to <a class="cite" href="#r-15" data-code="R-15">Causal Inference: What If</a>'s potential-outcomes framing. Chapters 2–4 cover DAGs, colliders, the back-door criterion and do-calculus in about 100 pages with exercises. Read it for the collider material specifically — it is the part of M16 that changes how you build models.</p>
               <div class="r-tags">
@@ -1803,7 +1805,7 @@
               <p class="r-note">Free online and continuously updated. The reference for M17: one chapter per method, each with a worked example and — unusually — an explicit list of disadvantages. The chapters on partial dependence, ALE, LIME and Shapley values are the ones to read, and the disadvantages sections are where the value is.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
@@ -1815,7 +1817,7 @@
               <p class="r-note">Free online, by three researchers who did much of the technical work. Chapters 2–4 give the fairness criteria and the impossibility result precisely, and the book is careful to separate what mathematics can settle from what it cannot — which is the distinction M18 insists on. The COMPAS discussion is the best available account of that dispute.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
               </div>
               <span class="r-used">Used in <a href="#m18">M18</a></span>
@@ -1838,7 +1840,7 @@
               <span class="r-byline">— Bradley Efron &amp; Trevor Hastie, 2016</span>
               <p class="r-note">Free from Hastie's page. The book that situates everything on this page inside the statistical tradition it grew from — frequentist, Bayesian and empirical-Bayes ideas traced through the algorithms that implement them. Read Part III near the end of the syllabus; it is much more valuable once you know the methods it is placing.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~490 pp</span>
               </div>
@@ -1862,7 +1864,7 @@
               <span class="r-byline">— David Barber, 2012</span>
               <p class="r-note">Free from the author, and the alternative to <a class="cite" href="#r-05" data-code="R-05">Pattern Recognition and Machine Learning</a> for the probabilistic material. Its distinctive strength is treating inference algorithms as the unifying subject rather than as machinery under each model, which makes the EM/variational/message-passing family visibly one thing. Useful in M10 and M12 as a second explanation.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~660 pp</span>
               </div>
@@ -1919,7 +1921,7 @@
               <span class="r-byline">— Trevor Hastie &amp; Robert Tibshirani, Stanford Online</span>
               <p class="r-note">The authors' own free course following <a class="cite" href="#r-02" data-code="R-02">An Introduction to Statistical Learning</a> chapter by chapter, now self-paced. Worth taking specifically because Hastie and Tibshirani explain their own methods' limitations more frankly in lecture than in print — the segments on cross-validation and on the lasso's behaviour with correlated predictors are the standouts.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free to audit</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
                 <span class="tag">~15 h</span>
               </div>
@@ -1959,7 +1961,7 @@
               <span class="r-code">R-29</span>
               <span class="r-title"><a href="https://doi.org/10.1214/ss/1009213726">Statistical Modeling: The Two Cultures</a></span>
               <span class="r-byline">— Leo Breiman, <em>Statistical Science</em>, 2001</span>
-              <p class="r-note">The paper that named the split this page sits across, published with responses from Cox, Efron and Parzen and Breiman's rejoinder — read all of it, because the disagreement is the content. Twenty-five years on, its predictions about which culture would dominate applied work have aged remarkably well. (Project Euclid answers 403 to automated checks; Crossref confirms the record.)</p>
+              <p class="r-note">The paper that named the split this page sits across, published with responses from Cox, Efron and Parzen and Breiman's rejoinder — read all of it, because the disagreement is the content. Twenty-five years on, its predictions about which culture would dominate applied work have aged remarkably well. (Project Euclid opens Statistical Science articles after three years, although OpenAlex lists this one as closed. Project Euclid answers 403 to automated checks; Crossref confirms the record.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
                 <span class="tag tag--free">Free</span>
@@ -1974,7 +1976,7 @@
               <span class="r-byline">— David H. Wolpert, <em>Neural Computation</em>, 1996</span>
               <p class="r-note">No free lunch, stated by its author. Worth reading rather than quoting, because the theorem's premise — a uniform prior over target functions — is exactly the assumption that makes it inapplicable to real problems, and that nuance is lost in every secondhand version. (MIT Press 403s automated checks; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~50 pp</span>
               </div>
@@ -1986,7 +1988,7 @@
               <span class="r-byline">— Arthur E. Hoerl &amp; Robert W. Kennard, <em>Technometrics</em>, 1970</span>
               <p class="r-note">Where deliberately accepting bias to reduce variance was first argued in print, three decades before the machine-learning community rediscovered the tradeoff. The ridge trace plot they introduce is still the right diagnostic. (Taylor &amp; Francis 403s automated checks; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~14 pp</span>
               </div>
@@ -1999,7 +2001,7 @@
               <p class="r-note">The lasso, and still the clearest statement of why simultaneous shrinkage and selection is worth having. The geometric argument for why L1 produces exact zeros is in section 2 and is the thing to take away. (Wiley 403s automated checks; Crossref confirms the record.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~22 pp</span>
               </div>
@@ -2011,7 +2013,7 @@
               <span class="r-byline">— Hui Zou &amp; Trevor Hastie, <em>JRSS Series B</em>, 2005</span>
               <p class="r-note">Read it for section 2, which lists the lasso's three concrete failure modes — saturation at n variables when p ≫ n, arbitrary selection among correlated predictors, and worse prediction than ridge when predictors are highly correlated. The elastic net is the fix, but the diagnosis is the more useful half. (Wiley 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~20 pp</span>
               </div>
@@ -2021,10 +2023,10 @@
               <span class="r-code">R-34</span>
               <span class="r-title"><a href="https://doi.org/10.1145/1102351.1102430">Predicting Good Probabilities with Supervised Learning</a></span>
               <span class="r-byline">— Alexandru Niculescu-Mizil &amp; Rich Caruana, <em>ICML</em>, 2005</span>
-              <p class="r-note">The empirical study that made calibration a standard concern: which model families are miscalibrated, in which direction, and how well Platt scaling and isotonic regression repair each. The reliability diagrams for boosted trees and naive Bayes are the two figures worth remembering. (ACM 403s automated checks; Crossref confirms the record.)</p>
+              <p class="r-note">The empirical study that made calibration a standard concern: which model families are miscalibrated, in which direction, and how well Platt scaling and isotonic regression repair each. The reliability diagrams for boosted trees and naive Bayes are the two figures worth remembering. The authors' copy is free on Rich Caruana's Cornell page. (ACM 403s automated checks; Crossref confirms the record.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~8 pp</span>
               </div>
@@ -2037,7 +2039,7 @@
               <p class="r-note">The paper that gave leakage a taxonomy, written by people who ran data-mining competitions and watched leaks decide them. The case studies are the value — real competitions where the winning signal turned out to be an artefact of how the data was assembled. Read it before M06's exercise. (ACM 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~9 pp</span>
               </div>
@@ -2062,7 +2064,7 @@
               <p class="r-note">The soft-margin SVM in the original, including the dual derivation and the kernel substitution. Short, and the structural-risk motivation is stated more plainly here than in later textbook treatments. (Springer 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~25 pp</span>
               </div>
@@ -2075,7 +2077,7 @@
               <p class="r-note">Read it for the generalisation-error bound expressed in terms of individual tree strength and the correlation between trees — that decomposition is the whole design rationale for feature subsampling, and it is what makes random forests explicable rather than magical. (Springer 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~28 pp</span>
               </div>
@@ -2087,7 +2089,7 @@
               <span class="r-byline">— Leo Breiman, <em>Machine Learning</em>, 1996</span>
               <p class="r-note">The earlier and simpler paper, and the one to read first: it isolates the idea that averaging over bootstrap replicates reduces variance for <em>unstable</em> procedures and does nothing for stable ones. Breiman's discussion of instability is the part that explains why bagging trees works and bagging linear regression does not. (Springer 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~19 pp</span>
               </div>
@@ -2111,7 +2113,7 @@
               <span class="r-byline">— J. Ross Quinlan, <em>Machine Learning</em>, 1986</span>
               <p class="r-note">ID3, and the information-gain splitting criterion, from the tradition that ran parallel to CART. Read it for the discussion of the bias toward multi-valued attributes and the gain-ratio correction — the same bias that reappears as impurity importance's defect in M08. (Springer 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~26 pp</span>
               </div>
@@ -2123,7 +2125,7 @@
               <span class="r-byline">— Yoav Freund &amp; Robert E. Schapire, <em>JCSS</em>, 1997</span>
               <p class="r-note">AdaBoost, and the theoretical result that weak learners can be combined into a strong one — which was a surprising answer to an open question rather than an engineering improvement. The training-error bound in section 3 is what made the field take boosting seriously. (Elsevier 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~29 pp</span>
               </div>
@@ -2133,7 +2135,7 @@
               <span class="r-code">R-43</span>
               <span class="r-title"><a href="https://doi.org/10.1214/aos/1013203451">Greedy Function Approximation: A Gradient Boosting Machine</a></span>
               <span class="r-byline">— Jerome H. Friedman, <em>The Annals of Statistics</em>, 2001</span>
-              <p class="r-note">The functional-gradient framing that generalised boosting to any differentiable loss, which is why the method handles ranking, quantile and survival objectives with no new theory. Open access. Section 4's discussion of shrinkage and the learning-rate/rounds tradeoff is still the best account of it.</p>
+              <p class="r-note">The functional-gradient framing that generalised boosting to any differentiable loss, which is why the method handles ranking, quantile and survival objectives with no new theory. Open access. Section 4's discussion of shrinkage and the learning-rate/rounds tradeoff is still the best account of it. (Project Euclid opens Annals of Statistics articles after three years, although OpenAlex lists this one as closed; the site answers scripts with a browser check.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
                 <span class="tag tag--free">Free</span>
@@ -2187,7 +2189,7 @@
               <span class="r-byline">— Arthur P. Dempster, Nan M. Laird &amp; Donald B. Rubin, <em>JRSS Series B</em>, 1977</span>
               <p class="r-note">The paper that named EM and showed that a dozen apparently unrelated algorithms were the same procedure. Dense, and the monotonicity proof is the part to work through — it is what M10's checkpoint asks for. (Wiley 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~38 pp</span>
               </div>
@@ -2199,7 +2201,7 @@
               <span class="r-byline">— Stuart P. Lloyd, <em>IEEE Transactions on Information Theory</em>, 1982</span>
               <p class="r-note">The k-means algorithm, written at Bell Labs in 1957 and published twenty-five years later — and arriving from signal quantisation rather than from clustering, which is why the objective is a distortion measure. Worth knowing the provenance: k-means was never designed to find clusters. (IEEE Xplore answers 202; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~9 pp</span>
               </div>
@@ -2235,7 +2237,7 @@
               <span class="r-byline">— Leslie Valiant, <em>Communications of the ACM</em>, 1984</span>
               <p class="r-note">The paper that introduced PAC learning and won a Turing Award, and the origin of the idea that learnability is a computational question with a sample-complexity answer. Short and readable; read it before the formal treatment in <a class="cite" href="#r-06" data-code="R-06">Understanding Machine Learning: From Theory to Algorithms</a>. (ACM 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~9 pp</span>
               </div>
@@ -2245,9 +2247,9 @@
               <span class="r-code">R-52</span>
               <span class="r-title"><a href="https://doi.org/10.1080/01621459.2017.1319839">Estimation and Inference of Heterogeneous Treatment Effects Using Random Forests</a></span>
               <span class="r-byline">— Stefan Wager &amp; Susan Athey, <em>JASA</em>, 2018</span>
-              <p class="r-note">Causal forests: M08's ensembles adapted to estimate who benefits from a treatment rather than who has a high outcome, with asymptotic normality and valid confidence intervals. The honesty condition — separate subsamples for splitting and for estimation — is the technical device that makes inference possible and is worth understanding. (Taylor &amp; Francis 403s; Crossref confirms the record.)</p>
+              <p class="r-note">Causal forests: M08's ensembles adapted to estimate who benefits from a treatment rather than who has a high outcome, with asymptotic normality and valid confidence intervals. The honesty condition — separate subsamples for splitting and for estimation — is the technical device that makes inference possible and is worth understanding. The arXiv preprint (1510.04342) is free. (Taylor &amp; Francis 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~15 pp</span>
               </div>
@@ -2285,7 +2287,7 @@
               <p class="r-note">The strongest argument against the entire post-hoc explanation programme, and the one to read in full rather than in summary. Its central claim is empirical as well as ethical: on structured data the accuracy cost of an interpretable model is usually small, so the tradeoff people invoke to justify black boxes frequently does not exist. An arXiv preprint (1811.10154) is available if the journal is paywalled for you. (Nature 403s automated checks; Crossref confirms the record.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--paid">Paid</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~10 pp</span>
               </div>
@@ -2353,7 +2355,7 @@
               <span class="r-code">R-60</span>
               <span class="r-title"><a href="https://www.birs.ca/events/2018/5-day-workshops/18w5054/videos/watch/201801150907-Caruana.html">Friends Don't Let Friends Deploy Black-Box Models</a></span>
               <span class="r-byline">— Rich Caruana, BIRS workshop, 2018</span>
-              <p class="r-note">The pneumonia study worked through in full: a model that learned asthmatic patients had <em>lower</em> mortality risk, because they were triaged more aggressively — a real pattern in the data that would have killed people as a policy, and one that was only caught because the model was intelligible. The generalised additive models Caruana proposes are the concrete alternative M17 points at.</p>
+              <p class="r-note">The pneumonia study worked through in full: a model that learned asthmatic patients had <em>lower</em> mortality risk, because they were triaged more aggressively — a real pattern in the data that would have killed people as a policy, and one that was only caught because the model was intelligible. The generalised additive models Caruana proposes are the concrete alternative M17 points at. (Cloudflare challenges automated link checks; opens normally in a browser.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
                 <span class="tag tag--free">Free</span>
@@ -2757,7 +2759,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-12-07 · 20 modules · 91 resources</span>
+    <span>Updated 2026-12-16 · 20 modules · 91 resources</span>
   </footer>
 
 </div>

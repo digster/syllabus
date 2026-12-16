@@ -249,8 +249,8 @@ real sub-structure), `Work through` (the citation list), a `callout--practice`, 
 - **Parts.** If the page is organised in parts, show them: `#paths` names each
   part and its modules, prose uses the same names, and nothing refers to a part
   the page does not define. The rail may be grouped under part labels as well —
-  several `rail-label` + `rail-list` pairs, which the audit accepts — once
-  `style.css` has a spacing rule for the extra labels.
+  one `rail-label` + `rail-list` pair per part, which the audit, the stylesheet
+  and `site.js` all handle (`world-models` is the example).
 
 ## The citation contract
 
@@ -385,9 +385,11 @@ This is the mechanical rule the whole page hangs on.
 - Escape `&` as `&amp;` in titles. Use `—` and `→` directly, not entities.
 - Keep the `<meta name="syllabus:*">` values accurate — they're the audit trail.
 - **A work-through row is one citation followed by plain text** — no second
-  citation, no `<em>`, `<code>` or other inline element. The row is a flex line,
-  every inline element becomes an item that cannot wrap, and the page scrolls
-  sideways at 380 px. The audit fails a second citation and warns about the rest.
+  citation, no `<em>`, `<code>` or other inline element. A row is scanned, not
+  read: one thing to open, then what to take from it. (Rows were flex lines until
+  2026-12-16, and inline elements in them scrolled the page sideways at 380 px;
+  `LEARNINGS.md` has the history.) The audit fails a second citation and warns
+  about the rest.
 - Tag text is plain ASCII apart from `~`, `→`, `≈` and `×`. Scan the tag spans
   before wiring — a garbled tag passes every check.
 

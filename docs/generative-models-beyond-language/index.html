@@ -7,7 +7,8 @@
 <meta name="description" content="A sequenced study plan for generative modelling outside text: the density-estimation problem, autoregressive models and VQ-VAE, variational autoencoders, normalizing flows, GANs, energy-based models and score matching, DDPM and the score-SDE view, samplers and classifier-free guidance, flow matching and rectified flow, consistency models and few-step distillation, U-Net and DiT and latent diffusion, text-to-image, video, audio codecs, NeRF and Gaussian splatting, protein and molecule design, editing and control, preference tuning, evaluation, and watermarking and memorisation.">
 <meta name="syllabus:modules" content="22">
 <meta name="syllabus:resources" content="124">
-<meta name="syllabus:updated" content="2026-12-07">
+<meta name="syllabus:updated" content="2026-12-16">
+<meta name="syllabus:reviewed" content="2026-08-09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -35,7 +36,8 @@
       <span class="meta">124 resources</span>
       <span class="meta">≈131 hours</span>
       <span class="meta">Intermediate → Advanced</span>
-      <span class="meta">Updated 2026-12-07</span>
+      <span class="meta">Reviewed 2026-08-09</span>
+      <span class="meta">Updated 2026-12-16</span>
     </div>
   </div>
 
@@ -659,7 +661,7 @@
             <li><a class="cite" href="#r-84" data-code="R-84">Guidance: a cheat code for diffusion models</a> — why classifier-free guidance works, why it is not a Bayesian update on anything, and why a technique with no principled justification became mandatory in production.</li>
             <li><a class="cite" href="#r-73" data-code="R-73">Denoising Diffusion-based Generative Modeling: Foundations and Applications</a> — the sampler section, which lays out the whole design space with the tradeoffs named rather than one sampler at a time.</li>
             <li><a class="cite" href="#r-96" data-code="R-96">EDM reference implementation</a> — read generate.py against the paper's Algorithm 2. The second-order correction is four lines, and seeing that is the fastest cure for treating samplers as mystical.</li>
-            <li><a class="cite" href="#r-97" data-code="R-97">k-diffusion</a> — the sampler library the open-source ecosystem actually runs. The differences between DPM-Solver++ variants are three lines each; read them adjacently.</li>
+            <li><a class="cite" href="#r-97" data-code="R-97">k-diffusion (Katherine Crowson's sampler library)</a> — the sampler library the open-source ecosystem actually runs. The differences between DPM-Solver++ variants are three lines each; read them adjacently.</li>
             <li><a class="cite" href="#r-112" data-code="R-112">Hugging Face Diffusion Models Course</a> — unit 2's exercise — steering an unconditional model with a hand-written loss at sampling time — is the cheapest way to feel what guidance does before the formalism.</li>
           </ul>
 
@@ -853,7 +855,7 @@
             <li><a class="cite" href="#r-88" data-code="R-88">Generative modelling in latent space</a> — what the autoencoder is actually buying — perceptual compression, not information compression — and how the latent regularisation choice propagates into the generator's failures.</li>
             <li><a class="cite" href="#r-87" data-code="R-87">Diffusion is spectral autoregression</a> — why the reverse process resolves low spatial frequencies first, and therefore why a noise schedule tuned at one resolution is wrong at another.</li>
             <li><a class="cite" href="#r-78" data-code="R-78">Coding Stable Diffusion from scratch in PyTorch</a> — five hours writing the whole latent-diffusion stack — VAE, text encoder, cross-attention U-Net, samplers, guidance. Do it with an editor open.</li>
-            <li><a class="cite" href="#r-115" data-code="R-115">denoising-diffusion-pytorch</a> — read as a menu of what people actually turn on: self-conditioning, v-parameterisation, min-SNR weighting, each traceable to its paper via the commit history.</li>
+            <li><a class="cite" href="#r-115" data-code="R-115">denoising-diffusion-pytorch (reference implementation)</a> — read as a menu of what people actually turn on: self-conditioning, v-parameterisation, min-SNR weighting, each traceable to its paper via the commit history.</li>
             <li><a class="cite" href="#r-123" data-code="R-123">Hugging Face forums</a> — search before you post. The memory arithmetic and scheduler-behaviour questions recur, and the answers are usually more accurate than the tutorials that caused them.</li>
           </ul>
 
@@ -1359,7 +1361,7 @@
             <li><a class="cite" href="#r-62" data-code="R-62">Improved Precision and Recall Metric for Assessing Generative Models</a> — the fidelity/coverage decomposition, which is what you should report alongside or instead of FID.</li>
             <li><a class="cite" href="#r-63" data-code="R-63">GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment</a> — programmatic compositional evaluation using detection models.</li>
             <li><a class="cite" href="#r-64" data-code="R-64">On Aliased Resizing and Surprising Subtleties in GAN Evaluation</a> — the paper showing that resizing implementation alone changes FID by more than many reported improvements.</li>
-            <li><a class="cite" href="#r-102" data-code="R-102">clean-fid</a> — resizing implementation and JPEG quantisation move FID by more than most papers' claimed improvements. This is the evidence, and it should be your default computation.</li>
+            <li><a class="cite" href="#r-102" data-code="R-102">clean-fid (a consistent FID implementation)</a> — resizing implementation and JPEG quantisation move FID by more than most papers' claimed improvements. This is the evidence, and it should be your default computation.</li>
             <li><a class="cite" href="#r-98" data-code="R-98">TorchMetrics: Fréchet Inception Distance</a> — read as documentation of a metric's assumptions: feature extractor, normalisation, sample-count bias. Note where it disagrees with clean-fid, and why that matters.</li>
             <li><a class="cite" href="#r-105" data-code="R-105">GenEval</a> — object-focused scoring — counting, spatial relations, attribute binding — with a detector instead of a distribution distance. The concrete answer to what FID cannot see.</li>
             <li><a class="cite" href="#r-119" data-code="R-119">OpenReview (ICLR)</a> — read the review thread of a diffusion paper you know well. The objections about baselines, guidance scales and FID protocols are the ones this module says you should raise.</li>
@@ -1424,7 +1426,7 @@
             <li><a class="cite" href="#r-66" data-code="R-66">Understanding and Mitigating Copying in Diffusion Models</a> — the caption-duplication analysis and the practical mitigations, which is the constructive companion.</li>
             <li><a class="cite" href="#r-100" data-code="R-100">C2PA Content Credentials specification</a> — the provenance specification; read the threat model, which is clearer than most commentary about what it does not do.</li>
             <li><a class="cite" href="#r-40" data-code="R-40">LAION-5B: An Open Large-Scale Dataset for Training Next Generation Image-Text Models</a> — reread here for what is actually in an open training set and how it was assembled.</li>
-            <li><a class="cite" href="#r-104" data-code="R-104">LAION-5B</a> — the release page's filtering methodology, read against the memorisation results. The duplication that drives verbatim reproduction is a property of decisions documented here.</li>
+            <li><a class="cite" href="#r-104" data-code="R-104">LAION-5B (dataset release announcement)</a> — the release page's filtering methodology, read against the memorisation results. The duplication that drives verbatim reproduction is a property of decisions documented here.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1572,7 +1574,7 @@
               <p class="r-note">The MIT course's lecture notes, free, self-contained, and the best available text on this material. It develops the stochastic-calculus background from scratch, teaches flow matching before diffusion, and is explicit about which results are settled. Read Chapters 1–4 alongside M01, M06, M07 and M10.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~90 pp</span>
               </div>
@@ -1584,7 +1586,7 @@
               <span class="r-byline">— Ian Goodfellow, Yoshua Bengio &amp; Aaron Courville, 2016</span>
               <p class="r-note">Free online. Predates diffusion entirely, which makes Part III the best account of the pre-diffusion generative landscape written by people who built much of it — Chapter 18 on the partition function and Chapter 20 on the model families are the ones this page uses. Goodfellow invented GANs, so Chapter 20.10 is a primary source.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~780 pp</span>
               </div>
@@ -1610,7 +1612,7 @@
               <p class="r-note">Free from the author. The prerequisite reference — Chapters 10 and 12 for the U-Net and transformer this page uses as backbones, and Chapters 17–18, which cover VAEs, GANs and diffusion with the clearest figures of any textbook.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
                 <span class="tag">~540 pp</span>
               </div>
@@ -1622,7 +1624,7 @@
               <span class="r-byline">— Christopher M. Bishop, 2006</span>
               <p class="r-note">Free from Microsoft Research. Chapters 9 and 10 are the variational-inference foundations underneath M03's ELBO, and they are the best treatment in print — read them if the bound's derivation does not feel inevitable.</p>
               <div class="r-tags">
-                <span class="tag tag--free">Free online</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~740 pp</span>
               </div>
@@ -2203,7 +2205,7 @@
               <p class="r-note">Diffusion over protein backbones, fine-tuned from a structure-prediction network, generating novel folds and binders under functional-site constraints — with experimental validation, which almost nothing else on this page has. Read the conditioning section for how constraints enter. (Nature 403s automated checks; Crossref confirms the record.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~10 pp</span>
               </div>
@@ -2215,7 +2217,7 @@
               <span class="r-byline">— John B. Ingraham et al., <em>Nature</em>, 2023</span>
               <p class="r-note">Chroma, a generative model over whole protein space with a conditioning interface for symmetry, shape, and natural-language function descriptions. The programmability framing is the interesting contribution — generation as a constrained-sampling API rather than a single task. (Nature 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~11 pp</span>
               </div>
@@ -2227,7 +2229,7 @@
               <span class="r-byline">— John Jumper et al., <em>Nature</em>, 2021</span>
               <p class="r-note">The context for M17: solving the forward problem — sequence to structure — well enough that the inverse problem became worth attacking. Read the architecture at a high level and the accuracy assessment carefully; the latter is what made the field believe it. (Nature 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paywalled</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~12 pp</span>
               </div>
@@ -2802,7 +2804,7 @@
             </li>
             <li class="resource" id="r-97">
               <span class="r-code">R-97</span>
-              <span class="r-title"><a href="https://github.com/crowsonkb/k-diffusion">k-diffusion</a></span>
+              <span class="r-title"><a href="https://github.com/crowsonkb/k-diffusion">k-diffusion (Katherine Crowson's sampler library)</a></span>
               <span class="r-byline">— Katherine Crowson, 2022–</span>
               <p class="r-note">The sampler library the open-source image ecosystem actually uses: Karras-schedule samplers, DPM-Solver and DPM-Solver++ variants, ancestral and non-ancestral versions side by side. The reason to read it rather than the papers is that the differences between samplers are three lines each, and seeing them adjacent kills the belief that sampler choice is mystical. (GitHub returns 403 to curl; opens normally in a browser.)</p>
               <div class="r-tags">
@@ -2864,7 +2866,7 @@
             </li>
             <li class="resource" id="r-102">
               <span class="r-code">R-102</span>
-              <span class="r-title"><a href="https://github.com/GaParmar/clean-fid">clean-fid</a></span>
+              <span class="r-title"><a href="https://github.com/GaParmar/clean-fid">clean-fid (a consistent FID implementation)</a></span>
               <span class="r-byline">— Gaurav Parmar, Richard Zhang &amp; Jun-Yan Zhu, 2022</span>
               <p class="r-note">The library that documented how much of the FID literature is incomparable: resizing implementation and JPEG quantisation alone move the score by several points, more than most papers' claimed improvements. Use it as the default in M20, and read the README as the evidence for why a reported FID without a stated pipeline means very little. (GitHub returns 403 to curl; opens normally in a browser.)</p>
               <div class="r-tags">
@@ -2887,7 +2889,7 @@
             </li>
             <li class="resource" id="r-104">
               <span class="r-code">R-104</span>
-              <span class="r-title"><a href="https://laion.ai/blog/laion-5b/">LAION-5B</a></span>
+              <span class="r-title"><a href="https://laion.ai/blog/laion-5b/">LAION-5B (dataset release announcement)</a></span>
               <span class="r-byline">— LAION, 2022</span>
               <p class="r-note">The dataset release page for the corpus most open text-to-image models were trained on, including the CLIP-filtering methodology and the safety tagging. Read it in M13 alongside the memorisation results in M21 — the filtering choices described here are upstream of both the capability and the duplication problem, and the page is candid about being a research artefact rather than a curated product.</p>
               <div class="r-tags">
@@ -3021,7 +3023,7 @@
             </li>
             <li class="resource" id="r-115">
               <span class="r-code">R-115</span>
-              <span class="r-title"><a href="https://github.com/lucidrains/denoising-diffusion-pytorch">denoising-diffusion-pytorch</a></span>
+              <span class="r-title"><a href="https://github.com/lucidrains/denoising-diffusion-pytorch">denoising-diffusion-pytorch (reference implementation)</a></span>
               <span class="r-byline">— Phil Wang, 2020–</span>
               <p class="r-note">The other end of the scale from minDiffusion: a maintained implementation that has absorbed a decade of tricks — self-conditioning, v-parameterisation, min-SNR loss weighting, 1D and video variants — with each traceable to its paper. Use it as a menu of what people actually turn on, and read the commit history for how each addition was justified. (GitHub returns 403 to curl; opens normally in a browser.)</p>
               <div class="r-tags">
@@ -3147,7 +3149,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-12-07 · 22 modules · 124 resources</span>
+    <span>Updated 2026-12-16 · 22 modules · 124 resources</span>
   </footer>
 
 </div>
