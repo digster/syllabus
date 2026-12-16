@@ -859,27 +859,92 @@ before starting a page.
   1207.1403) and cited from M04. In passing: the free-copy pointer added to
   that study's note on 2026-12-16 named the wrong paper and was corrected.
 - **CML-02 · P1 · staleness · M19 and the page's headline claim about trees need re-testing.** `#about` says boosted trees "have survived every serious attempt to displace them"; M09 repeats it from a 2022 benchmark (R-46); M19 cites the 2022 TabPFN paper (R-59) and says "later versions extend the envelope substantially" without a source. Since then: the second-generation TabPFN (lead: Hollmann et al., *Nature* 2025), other in-context tabular models (lead: TabICL), a living benchmark built to settle exactly this (lead: TabArena, 2025), and McElfresh et al. 2023 on *when* neural nets beat boosted trees. The module's own caution ("benchmark suites overlap heavily with the synthetic priors") must be applied to the new evidence, not used instead of it. Likewise "a well-tuned gradient-boosted model is usually within noise of [AutoML systems]" should be checked against the AutoML Benchmark (Gijsbers et al. 2024). *Action:* rewrite M19's tabular-foundation-model block with dated results and row-count regimes, then reconcile `#about`, the hero lede, M09's closing block and M19's decision-rule checkpoint so they say the same thing.
+
+  → done 2026-12-16: M22 is rewritten as three dated disagreements, each with
+  both sides, what would count against each, and a settling experiment.
+  Foundation models against tuned boosting: TabPFN v2 (Nature, January 2025),
+  TabICL (ICML 2025) and TabArena (June 2025) against TabArena's own boosting
+  result, McElfresh et al. 2023 and benchmark overlap, with the live TabArena
+  board added because 2026 secondary summaries disagree. Double descent:
+  Belkin et al. and Hastie et al. 2019 against Nakkiran et al. 2020. AutoML:
+  McElfresh against AMLB and TabArena's ensembling result. The about
+  paragraph, M11's closing bullet (with ML Contests' 2025 winners count) and
+  M22's checkpoint now say the same thing, dated.
 - **CML-03 · P1 · coverage · Three standard topics are missing, and one of them is promised by a sibling page.**
   - **Conformal prediction** — distribution-free prediction sets with a finite-sample coverage guarantee; zero mentions on the page. It belongs beside calibration (M04) or uncertainty (M12) and is now routine in applied work (leads: Angelopoulos & Bates 2021, *A Gentle Introduction to Conformal Prediction*; Vovk, Gammerman & Shafer; the MAPIE library).
   - **Nearest neighbours, kernel density estimation and the curse of dimensionality** — k-NN appears once, in passing, in M07's trap; KDE never. AI-05's `#before-you-start` says "kernel density estimation, mixture models, the curse of dimensionality… is on Classical Machine Learning and which M01 assumes". Either teach it here (a natural home is M01–M02: the first nonparametric method and the reason distance-based methods fail in high dimension; ESL §2.5) or correct AI-05's pointer.
   - **Anomaly and outlier detection** — one passing mention; isolation forests, one-class SVM and local outlier factor are absent although the page's running examples (fraud, equipment failure) are anomaly problems. A block in M10.
+
+  → done 2026-12-16: All three topics are now modules, which renumbers the
+  page to 23 modules; the one cross-page reference (AI-04's 'M06 is the
+  grounding', now M07) is fixed. New M03 covers nearest neighbours, kernel
+  density estimation and a computed curse of dimensionality (Cover & Hart,
+  Beyer et al., HNSW), which makes AI-05's pointer true. New M08 covers split
+  conformal prediction with its finite-sample guarantee worked for n = 999,
+  conditional-coverage limits, CQR, APS, covariate shift and adaptive
+  conformal (Angelopoulos & Bates, Vovk et al., MAPIE). New M14 covers anomaly
+  detection: LOF, isolation forest (c(256) ≈ 10.2, computed), one-class SVM
+  and reconstruction, with ADBench's findings and Campos et al. on evaluation.
+  Each new module has a mastery claim and an outcome.
 - **CML-04 · P2 · staleness · M15 has no pretrained forecasting models.** The module is the time-series twin of M19's story and stops at gradient boosting on lag features. Add the pretrained forecasters as a baseline class to be tested against seasonal-naive like anything else (leads: Chronos, TimesFM, Moirai, 2024; the GIFT-Eval benchmark), with the sceptical literature (lead: Zeng et al. 2022, *Are Transformers Effective for Time Series Forecasting?*). The M-competition findings the module leans on are uncited (leads: Makridakis et al. on M4 and M5), as is purged/embargoed cross-validation (López de Prado 2018). M15 has four citations, none of them a paper or a talk.
+
+  → done 2026-12-16: M18 gains pretrained forecasters as a baseline class:
+  Chronos, TimesFM and Moirai, their 2025 successors Chronos-2 and Moirai 2.0,
+  and GIFT-Eval. The sceptical side is Zeng et al. 2022, Meyer et al. 2025 on
+  leakage, and Hyndman's August 2026 post. M4 and M5 are now cited for the
+  M-competition findings, López de Prado for purged cross-validation, and the
+  2026 Pythonic FPP chapter on foundation forecasters is added. The practice
+  now includes a zero-shot forecaster. M18 goes from 4 citations to 17.
 - **CML-05 · P2 · sourcing · Claims that need their paper.**
   - M14 "the accumulating evidence that SMOTE's benefit largely disappears once probabilities are calibrated and thresholds are tuned" (leads: van den Goorbergh et al. 2022; Elor & Averbuch-Elor 2022). Also add van Buuren's free *Flexible Imputation of Missing Data* for the MICE material.
   - M18 "the impossibility theorem" and "the COMPAS dispute… both being correct" (Kleinberg, Mullainathan & Raghavan 2016; Chouldechova 2017; the ProPublica analysis and Northpointe's reply). The module's filler citations — the scikit-learn "model-persistence and inspection sections", R-90 SIGKDD, R-89 NeurIPS — should make way for these and for a shift source (leads: Koh et al. 2021 WILDS; Rabanser et al. 2019 *Failing Loudly*).
   - M16 double/debiased ML (Chernozhukov et al. 2018) and the meta-learners (Künzel et al. 2019) are taught and uncited; the module has no video (lead: Brady Neal's causal-inference course).
   - M06 "LOOCV has low bias and high variance" is stated as fact; it is contested for stable learners, and R-36 (Arlot & Celisse) is the place the nuance lives. Say so.
+
+  → done 2026-12-16: Every listed claim now cites its source. M17: Elor &
+  Averbuch-Elor and van den Goorbergh et al. for SMOTE, and van Buuren for
+  MICE. M21: Kleinberg et al., Chouldechova and ProPublica for the
+  impossibility and COMPAS; Northpointe's reply is given through Chouldechova,
+  because its own document now 404s. WILDS and Failing Loudly are added for
+  shift. M19: DML, the meta-learners and Brady Neal's course. M07's LOOCV
+  sentence now says the claim is contested and points to Arlot & Celisse. The
+  scikit-learn, NeurIPS and SIGKDD filler citations are gone.
 - **CML-06 · P2 · resources · Talks & video holds two deliveries of one talk.** R-60 and R-64 are the same Caruana talk, given in 2018 and 2022; R-61 and R-62 are "X's talks and papers" pages; R-63 is the StatQuest channel; R-65 (Harrell's *Statistical Thinking*) is a blog. Eleven of 20 modules cite no video or course (M06, M08–M11, M14–M16, M18–M20). Articles (4) cites the whole of *Distill* (R-69) for one article and the whole of Gelman's blog (R-67) for one argument. *Action:* replace with the specific items — Goh 2017 *Why Momentum Really Works*; Gelman & Loken 2013 *The Garden of Forking Paths*; the specific Hastie glmnet talk — and search for talks for M06, M09, M12, M16. *Leads:* Hastie/Tibshirani's ISL video lectures by chapter; a Tianqi Chen or Szilard Pafka talk on boosting; Richard McElreath's *Statistical Rethinking* lectures for M12 (also a missing book); Rob Hyndman forecasting talks for M15; Weinberger's CS4780 lectures by number for M08/M10.
 
   → 2026-12-16, after the brief changed: the Distill and Gelman entries are
   now contract violations as well as weak citations (X-19).
+
+  → done 2026-12-16: Talks: the duplicate 2022 Caruana delivery, Rudin's and
+  Hastie's index pages and StatQuest are removed. Hastie's page becomes his
+  2013 glmnet webinar (M04). Harrell's blog becomes 'Classification vs.
+  Prediction' (M05), Distill becomes Goh's 'Why Momentum Really Works' (M06),
+  and Gelman's blog becomes 'The garden of forking paths' (M07). Statistical
+  Learning is cited by ISL chapter from M02, M07, M10, M11, M12 and M13,
+  CS4780 from M03 and M09, and Brady Neal's course from M19. McElreath's
+  lectures were not added, because no stable 2026 playlist could be confirmed.
 - **CML-07 · P2 · metadata.** Courses R-24–R-28 have no year. R-15 and R-60 need the link fixes in the link section. Five `http://` links. Core is on 37 of 91.
+
+  → done 2026-12-16: Every course byline now names the offering checked: CS229
+  (Autumn 2018 recordings; site checked against the Summer 2026 offering),
+  Learning From Data (recorded 2012), CS4780 (Fall 2018), EE364a and Mohri
+  (ongoing, checked), and Statistical Learning (self-paced, checked). The link
+  fixes and http links were done earlier in this session. Core goes from 37 to
+  14 of 141.
 - **CML-08 · P3 · `#mastery` says "four kinds of leakage"; M06 teaches five** (preprocessing, target, group, temporal, duplicate); M06's checkpoint and the catalog card also say "four". Make them agree.
 
   → done 2026-12-16: M06's checkpoint and the mastery list now say five kinds
   of leakage, matching the five M06 teaches; the catalog card is corrected
   with it.
 - **CML-09 · P3 · Practice and Communities are thin (4 and 5).** R-86 (the scikit-learn gallery) is documentation; R-85 (ML Contests) is a report. Leads: the ESL/ISL exercise solutions; Kaggle's "Playground" tabular series as graded practice; Hugging Face TabArena/OpenML tasks as self-benchmarks.
+
+  → done in part 2026-12-16: ML Contests becomes its specific 2025 report and
+  moves to Articles; the scikit-learn gallery moves to Reference. ICML,
+  NeurIPS and SIGKDD (venues) are removed. JMLR stays, with a specific
+  instruction (its open-source software track) in M16. TabArena's leaderboard
+  is added to Tools. Practice remains thin. Searched and sparse: the
+  candidates (Kaggle's Playground series, Géron's exercise notebooks) could
+  not be confirmed by any route this session, so the book exercises remain the
+  practice.
 
 ### AI-03 · `deep-learning` — Deep Learning
 
