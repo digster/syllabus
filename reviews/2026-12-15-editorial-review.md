@@ -651,6 +651,13 @@ recency pass, not a finding in itself.
   gives a specific instruction for it (X-06). No script detects this: the list
   was made by reading titles and addresses, and more of the kind may remain, so
   read each Articles and Reference group when visiting its page.
+
+  → done in part 2026-12-16: CS-01: Flashbots Writings replaced by the
+  mev-boost design note. EF-01: Paradigm Research → the am-AMM paper;
+  Flashbots Writings → the MEV-Share design; the State of Crypto series → the
+  2025 report; Uniswap Blog removed in favour of the UNIfication proposal;
+  DefiLlama and Web3 is Going Just Great moved to Tools; ENS documentation to
+  Reference. Other pages in their own visits.
 - **X-20 · P2 · contract · Effort was never defined, and the pages estimate it differently.**
   The brief now defines it: the time "to do the reading as scoped in the
   work-through lines and to finish the practice — not to skim", the two
@@ -808,6 +815,19 @@ before starting a page.
 - **CAI-03 · P2 · accuracy · Two practice exercises have finish lines that will not happen.**
   - M06: "You are done when… all three solvers fail on the pigeonhole formulas [PHP(n) for n up to 10]". A competition CDCL solver finishes PHP at these sizes — slowly. The resolution lower bound shows up as exponential growth in n, not as failure at n ≤ 10. Rewrite as "plot time against n for all three and show exponential growth; find the n at which each exceeds your time budget". Run it before fixing the numbers.
   - M04: "Write down the number of steps min-conflicts took as a multiple of n — for this problem it is famously near-constant." The famous result (Minton et al. 1992) is that the number of repair steps is roughly *independent of n* (about 50 for a million queens) **after a greedy initial placement**; as a multiple of n it tends to zero, and with a random start or O(n) conflict counting the exercise will not finish. State the initialisation and the incremental conflict counters, and cite the paper — the module's four citations include neither it nor Kirkpatrick et al. 1983 on annealing nor Wolpert & Macready 1997 for the no-free-lunch claim it makes.
+
+  → done 2026-12-16: both exercises were run before their finish lines were
+  rewritten. n-queens, min-conflicts with incremental counters: from Minton's
+  greedy start, 60, 48 and 46 repairs at n = 1,000, 10,000 and 100,000; from
+  random rows, 0.79n, 0.68n and 0.63n. The practice now asks for both starts
+  at those three sizes, says why a million needs a cheaper start than a
+  quadratic greedy pass, and gives the measured counts. Pigeonhole, CaDiCaL
+  via PySAT: PHP(6) to PHP(10) took 0.00, 0.03, 0.26, 3.6 and 41 s — about
+  tenfold per hole. The practice now asks for the time-against-n curve and the
+  n at which each solver exceeds the reader's budget, and M06's concept bullet
+  no longer says a solver will "never do PHP(n)". Minton et al. 1992,
+  Kirkpatrick et al. 1983 and Wolpert and Macready 1997 are added and cited
+  from M04.
 - **CAI-04 · P2 · sourcing · M20 ("the evidence") cites no primary source for any deployed system except Cyc.** Its list — SAT in verification, CP in rostering, planning on spacecraft, spectrum auctions, Datalog in program analysis — is the page's central empirical claim and rests on a history book and three essays. *Leads:* Muscettola et al. 1998 (Remote Agent); Bresina et al. 2005 (MAPGEN); Biere et al. 1999 (bounded model checking); McDermott 1982 (R1/XCON); Leyton-Brown, Milgrom & Segal 2017 (the FCC incentive auction, solved with SAT — the single best modern example and it is absent); an AWS automated-reasoning paper for SMT in production. The practice already asks the reader to "find its primary paper"; give them two.
 - **CAI-05 · P2 · coverage · Multi-agent path finding is claimed and not taught.** M20 credits search with "warehouse robot fleets"; the algorithm that runs them (conflict-based search, Sharon et al. 2015, and the MAPF literature) appears nowhere. One concept block in M03 or M19. Smaller absences worth a bullet: probabilistic programming and relational/open-universe models (AIMA 4e gives them a chapter; M13 stops at static networks), and Lenat & Marcus's 2023 paper on what LLMs might take from Cyc, which is M09's story continued into M22.
 - **CAI-06 · P2 · contract · A prerequisite bullet links a resource that does not fill the gap.** "Algorithms and complexity, if graph traversal and big-O have gone rusty — Chapters 1–3 and 22 of [AIMA] assume them rather than teach them, so patch this first." The contract asks for a resource *that patches* each gap. Chapter 22 of the 4th edition is reinforcement learning, so the chapter list also looks wrong. Point at AIMA's Appendix A or add an algorithms text (leads: Erickson's free *Algorithms*; MIT 6.006 on OCW).
@@ -1117,21 +1137,95 @@ before starting a page.
 **Overall.** The most intellectually honest page in the library: M04 before M06 (microstructure before AMMs), LVR instead of "impermanent loss", the five-source yield decomposition in M14, and a final module that asks what replicated. Its mechanisms are durable. Its *cases* stop in 2023, its regulatory module describes the perimeter as of mid-2025, and it has the smallest and thinnest resource list in the library (80 entries; four groups of three or four).
 
 - **DEFI-01 · P1 · staleness · M21 ("the perimeter, as it currently stands") describes a perimeter that has moved.** The securities section rests on *Ripple* and *LBRY* (2023) and calls the case law "genuinely mixed"; the US enforcement posture changed in 2025 (major exchange and issuer cases dismissed or settled, new agency statements on which activities fall outside securities law) and none of that is on the page. "The CLARITY Act… remains pending in the Senate. Check its status" and "agency rulemaking… has run behind [the GENIUS deadline]" are both instructions to the reader that the page should now carry out. Also absent: who else legislated (leads: Hong Kong's stablecoin regime, the UK regime, the end of MiCA's transitional period in 2026), and names for "a theory that has been advanced in litigation" (leads: *CFTC v. Ooki DAO*; *Samuels v. Lido DAO*, 2024) and for the developer-liability cases (coordinate with BS-07). M18's legal wrappers omit the Wyoming DUNA, which became the common choice in 2025. *Action:* re-research the whole module from primary sources and date every sentence.
+
+  → done 2026-12-16: M22 (was M21) re-researched from 2025–26 sources and
+  every present-tense sentence dated: Ripple ended with both appeals dropped
+  in August 2025; the SEC's 2025 dismissals (The Block) and the May 2025 staff
+  view on protocol staking (Commissioner Peirce's statement, sec.gov) are
+  added; GENIUS's OCC rule was finalised on 2026-10-21 and takes effect
+  2027-01-18 (OCC release added); CLARITY cleared Senate Banking in May 2026
+  and failed cloture 49–50 on 2026-09-15 (DLA Piper analysis added); MiCA's
+  transition ended 2026-07-01 (ESMA statement added); Hong Kong's Stablecoins
+  Ordinance from 2025-08-01 (HKMA page added); Ooki DAO and Samuels v. Lido
+  DAO named (JD Supra analysis added); the Wyoming DUNA and Uniswap's DUNI
+  proposal in M19 (was M18). The UK regime was not added: no primary source
+  read. The module's opening sentence no longer says "now" without a date.
 - **DEFI-02 · P1 · staleness · The stress-event record ends in 2023.** Worked cases: Black Thursday (2020), Terra (2022), the 2022 unwind, the CRV position and the USDC depeg (2023). The largest liquidation event on record — October 2025 — is absent, and it is a single case that exercises four modules at once: cascades and bad debt (M08), a synthetic dollar mispriced on one venue (M09), a venue using its own order book as a collateral oracle (M10), and auto-deleveraging at scale (M11 names ADL as "the mechanism of last resort" with no example). Also absent: the 2025 synthetic-stablecoin failures that propagated through curated lending vaults (M08's "central design argument in lending right now" has no evidence from after the argument was tested; "curator" does not appear), the Bybit theft (M05 teaches "blind-signing" and uses Safe for its practice — this is the case), and the Compound governance capture attempt of 2024 (M19's attacks are Beanstalk and Tornado; a whale accumulating votes in the open market is the more common threat).
+
+  → done 2026-12-16: M12 (was M11) now uses 2025-10-10 — about 9 billion
+  liquidated in a day and Hyperliquid's first auto-deleveraging in over two
+  years (insights4vc reconstruction added) — and M10 adds the exchange that
+  priced collateral from its own order book and paid 83 million (The Block
+  added); M09 names USDe's /bin/bash.66 print on that venue. M08 adds the
+  November 2025 Stream Finance/xUSD contagion through curated vaults and the
+  end of Elixir's deUSD (The Block added). M05 adds the Bybit theft as the
+  blind-signing case (NCC analysis and an Unchained episode added). M20 (was
+  M19) adds Compound's July 2024 Proposal 289 (The Block added).
 - **DEFI-03 · P1 · coverage · Three of the period's largest on-chain activities are not on the page.**
   - **Prediction markets** — zero mentions. They are a mechanism-design subject in their own right, their settlement uses a fourth oracle architecture that M10's "the three architectures" omits (optimistic, dispute-based — lead: UMA), and their disputed resolutions are the best current cases of oracle manipulation by governance.
   - **Memecoins and launchpad bonding curves** — zero mentions. M03 analyses emissions, points and vote-escrow but not the token-launch mechanism that dominated 2024–25 by user count, and the wallet-level loss studies are exactly the evidence M22 wants.
   - **Synthetic dollars and yield tokenisation by name** — M09 and M14 describe "delta-neutral 'synthetic dollar' designs" and never name one (`Ethena`, `USDe`, `Pendle` return zero hits); the depth bar says name things, and M11's practice is literally this trade.
   Decide which are modules and which are concept blocks; prediction markets look like a module (after M10, before M11) by the dependency test.
+
+  → done 2026-12-16: prediction markets are a new module, M11, between oracles
+  and derivatives: LMSR and its b·ln n loss bound (Hanson 2003, author's
+  copy), what a price means (Wolfers and Zitzewitz 2004; Manski 2006), pm-AMM
+  (Paradigm 2024), optimistic resolution (UMA's docs) and the March 2025
+  disputed resolution (The Block), and the US regulatory path (Kalshi,
+  Polymarket's return). M10 gains the optimistic oracle as a fourth
+  architecture. Memecoin launchpads are a concept block in M03 with Mancino's
+  pump.fun study (fewer than 2% of tokens graduate); Ethena's USDe is named in
+  M09 and its docs added. Pendle was not named: no part of the page needed it
+  once synthetic dollars were named. Modules M11–M22 became M12–M23; the
+  blockchain page's pointer to the MEV module was updated.
 - **DEFI-04 · P1 · staleness · M15's central example may be resolved.** "The fee switch as the central governance decision", sourced to R-65 "as the best-documented instance of this decision being made in public". Uniswap governance was asked in late 2025 to activate protocol fees and restructure Labs and Foundation; if that passed, the module's open question has an answer and the first data on what it did to liquidity. Check, and check the wider 2025 turn to token buybacks, which changes M03's "four defensible jobs" discussion.
+
+  → done 2026-12-16: resolved: Uniswap's UNIfication passed on 2025-12-25 —
+  fee switch on v2/v3 mainnet pools, buyback and burn, a 100-million-UNI
+  retroactive burn (the proposal and the vote report added). M16 (was M15) now
+  states it, with buybacks as the 2025 answer to M03's question; what it did
+  to liquidity is set as an experiment in M23's disagreements rather than
+  claimed.
 - **DEFI-05 · P2 · resources · Thin groups, unreported.** Courses 4 (two are general blockchain courses), Tools 4, Practice 4 (R-77 is documentation, R-75 is a toolchain), Communities 3. Talks & video (7) is five podcast feeds or archives (R-39, R-40, R-41, R-44, R-45), one archived podcast cited for a named episode (R-43 — make the episode the resource), and one talk (R-42). R-44's link is dead. Eleven of 22 modules cite no talk or course. The 2026-08-06 session doubled this group and the result is still mostly feeds. *Leads:* Campbell Harvey's DeFi course (Duke/Coursera); the specific Berkeley DeFi MOOC lectures by number for M06–M11; Tim Roughgarden's LVR lecture; a16z crypto research talks on AMM design; Tarun Chitra or Guillermo Angeris on CFMMs; Devcon talks on oracle design and on liquidation design from `archive.devcon.org`; Tenderly and DefiLlama's API for Tools; Paradigm CTF and the DeFiHackLabs repository of reproduced exploits for Practice (M13's exercise is exactly that repository's format).
+
+  → done in part 2026-12-16: the feeds and archives are gone from Talks:
+  Devcon Archive, Epicenter, Bell Curve (dead) and Bankless are removed rather
+  than kept as channels; Unchained and Uncommon Core became the specific
+  episodes the modules meant (Bybit, Ep. 791; Perpetual Swaps 101). Talks now
+  holds three specific items — searched for M05, M06 and M11 only, so this is
+  not yet searched-and-sparse. DefiLlama and Web3 is Going Just Great moved to
+  Tools, ENS documentation to Reference; GG24 joined Communities. Courses and
+  Practice were not re-searched: the Duke DeFi course (Coursera) and
+  DeFiHackLabs (GitHub 403) were found but not added.
 - **DEFI-06 · P2 · sourcing · M04 teaches Glosten–Milgrom and cites a practitioner book.** The module has three citations; its named model (Glosten & Milgrom 1985), Kyle (1985) and anything on payment for order flow are absent, and `#next` then promises "inventory models, information-based models, optimal execution" as a future topic. One or two primary papers plus a free microstructure text would let M04 carry M06–M07 properly. M02 (four citations) and M16 (four) are similarly thin.
+
+  → done in part 2026-12-16: M04 now cites Glosten and Milgrom (1985) and Kyle
+  (1985), both confirmed via Crossref, and names Kyle's lambda. No free
+  microstructure text was added; M02 and M17 were not deepened.
 - **DEFI-07 · P2 · coverage · M16–M17 omit the one NFT development that tests M16's own ladder.** Bitcoin inscriptions put the asset fully on-chain by construction — the top rung of the "permanence ladder" — and produced a complete market cycle of their own; they are not mentioned (coordinate with BS-06). M17's "what survived" list should be re-checked against 2025–26 marketplace data.
+
+  → done in part 2026-12-16: M17 (was M16) puts Bitcoin inscriptions at the
+  top of the permanence ladder and links Blockchain Systems, which now owns
+  the mechanism (its new M22). M18's "what survived" list was not re-checked
+  against marketplace data.
 - **DEFI-08 · P3 · staleness.** M20: the biometric project the module alludes to without naming has been renamed and has a regulatory record worth citing; quadratic-funding and retro-funding programmes both changed operator or method in 2025, so "the evidence is not yet in" should be re-tested. M11's "options… remain unsolved" and M08's reference to current lending designs need a date.
+
+  → done 2026-12-16: M21 (was M20) names World's 2025 suspension in Indonesia
+  and the Kenyan High Court's deletion order (The Block added), Optimism's
+  2025 move to metrics-based retro funding and its own report of lost builder
+  trust (Optimism's post added), and Gitcoin's domain-based GG24 (its
+  allocation post added); the "evidence is not yet in" sentence now says what
+  the programmes publish as of 2026. M09's options sentence and M08's lending
+  sentence are dated.
 - **DEFI-09 · P3 · contract.** R-01 (Wiley), R-12 (Cyfrin), R-50 (DefiLlama) refuse automated checks without a bracketed note; R-04 and R-44 are dead links; R-51 now resolves to one year's report on a renamed site (see link section). `#mastery` uses "I can…" (as does CS-01); other pages use "You can…".
 
   → 2026-12-16, after the brief changed: the voice is decided — "You can…" —
   which is 19 claims to rewrite here (X-12).
+
+  → done 2026-12-16: done with X-09 and X-12; The Cryptopians now links its
+  Open Library record (the publisher page still redirects to the home page);
+  Bell Curve is removed; State of Crypto points at the 2025 report on a16z
+  Frontier. R-01's Wiley refusal is bracketed.
 
 ### MA-01 · `information-theory` — Information Theory
 
