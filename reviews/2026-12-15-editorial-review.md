@@ -812,6 +812,17 @@ before starting a page.
   the three-colour counterexample is K₄. Neither the checkpoint nor the
   mastery list repeated the old example.
 - **CAI-02 · P1 · staleness · M22 ("the module the rest of the page was building toward") leaves its own crux unanswered.** It calls the Mystery-Blocksworld obfuscation result "the crux", then says reasoning-trained models brought "real improvement on the standard domains" — and never says what happened on the obfuscated ones, which is the only number that bears on the argument. Its newest primary source is from 2024; three of nine work-through items are venue home pages (R-119 ICAPS, R-121 IJCAI, R-125 JAIR). Missing evidence that bears directly on "where the boundary sits": the PlanBench re-runs on reasoning models (lead: Valmeekam, Stechly & Kambhampati 2024, *LLMs Still Can't Plan; Can LRMs?*, and any 2025–26 follow-up); the neuro-symbolic systems that actually shipped results (leads: AlphaGeometry, *Nature* 2024; AlphaProof, 2024–25; FunSearch/AlphaEvolve as LLM-plus-evaluator loops — the LLM-Modulo pattern at scale); and the 2025 International Mathematical Olympiad results obtained *without* a formal verifier in the loop, which is the strongest available counter-evidence to the module's thesis and so must be on the page. Also named and unsourced: learned branching for SAT/MIP (leads: NeuroSAT; Gasse et al. 2019), SMT-based network verification (lead: Reluplex). *Action:* rebuild M22 around dated results on both sides; state the obfuscated-domain numbers with their date; coordinate with AI-04 M15 and AI-06 M16, which point here.
+
+  → done in part 2026-12-16: M22 is rewritten around two dated disagreements,
+  each with sides, what would count against each, and a settling experiment.
+  The crux now has its number: o1-preview solved 97.8% of Blocksworld, 52.8%
+  of Mystery Blocksworld and 37.3% of a fresh random obfuscation, against Fast
+  Downward's 100% in 0.27 s (Valmeekam et al., September 2024). The IMO 2025
+  natural-language gold (DeepMind, July 2025) is on the page as the strongest
+  counter-evidence. AlphaGeometry, FunSearch and AlphaEvolve stand for
+  verifier-in-the-loop systems, and learned branching folds into the same
+  disagreement. The ICAPS, IJCAI and JAIR home pages are removed.
+  Learned-branching papers are not cited individually.
 - **CAI-03 · P2 · accuracy · Two practice exercises have finish lines that will not happen.**
   - M06: "You are done when… all three solvers fail on the pigeonhole formulas [PHP(n) for n up to 10]". A competition CDCL solver finishes PHP at these sizes — slowly. The resolution lower bound shows up as exponential growth in n, not as failure at n ≤ 10. Rewrite as "plot time against n for all three and show exponential growth; find the n at which each exceeds your time budget". Run it before fixing the numbers.
   - M04: "Write down the number of steps min-conflicts took as a multiple of n — for this problem it is famously near-constant." The famous result (Minton et al. 1992) is that the number of repair steps is roughly *independent of n* (about 50 for a million queens) **after a greedy initial placement**; as a multiple of n it tends to zero, and with a random start or O(n) conflict counting the exercise will not finish. State the initialisation and the incremental conflict counters, and cite the paper — the module's four citations include neither it nor Kirkpatrick et al. 1983 on annealing nor Wolpert & Macready 1997 for the no-free-lunch claim it makes.
@@ -829,15 +840,52 @@ before starting a page.
   Kirkpatrick et al. 1983 and Wolpert and Macready 1997 are added and cited
   from M04.
 - **CAI-04 · P2 · sourcing · M20 ("the evidence") cites no primary source for any deployed system except Cyc.** Its list — SAT in verification, CP in rostering, planning on spacecraft, spectrum auctions, Datalog in program analysis — is the page's central empirical claim and rests on a history book and three essays. *Leads:* Muscettola et al. 1998 (Remote Agent); Bresina et al. 2005 (MAPGEN); Biere et al. 1999 (bounded model checking); McDermott 1982 (R1/XCON); Leyton-Brown, Milgrom & Segal 2017 (the FCC incentive auction, solved with SAT — the single best modern example and it is absent); an AWS automated-reasoning paper for SMT in production. The practice already asks the reader to "find its primary paper"; give them two.
+
+  → done 2026-12-16: M20's deployed systems now cite primary papers: bounded
+  model checking (Biere et al. 1999), Amazon's SMT checking (Cook 2018), the
+  FCC incentive auction (Leyton-Brown, Milgrom & Segal 2017), Remote Agent
+  (Muscettola et al. 1998) and R1 (McDermott 1982), each confirmed through
+  Crossref. MAPGEN has no primary paper, because none could be confirmed by
+  DOI.
 - **CAI-05 · P2 · coverage · Multi-agent path finding is claimed and not taught.** M20 credits search with "warehouse robot fleets"; the algorithm that runs them (conflict-based search, Sharon et al. 2015, and the MAPF literature) appears nowhere. One concept block in M03 or M19. Smaller absences worth a bullet: probabilistic programming and relational/open-universe models (AIMA 4e gives them a chapter; M13 stops at static networks), and Lenat & Marcus's 2023 paper on what LLMs might take from Cyc, which is M09's story continued into M22.
+
+  → done in part 2026-12-16: Multi-agent path finding is now taught in M20
+  through conflict-based search (Sharon et al. 2015), and Lenat & Marcus 2023
+  is cited from M09. Probabilistic programming did not get its bullet; AIMA's
+  chapter remains the pointer.
 - **CAI-06 · P2 · contract · A prerequisite bullet links a resource that does not fill the gap.** "Algorithms and complexity, if graph traversal and big-O have gone rusty — Chapters 1–3 and 22 of [AIMA] assume them rather than teach them, so patch this first." The contract asks for a resource *that patches* each gap. Chapter 22 of the 4th edition is reinforcement learning, so the chapter list also looks wrong. Point at AIMA's Appendix A or add an algorithms text (leads: Erickson's free *Algorithms*; MIT 6.006 on OCW).
+
+  → done 2026-12-16: The prerequisite now points at Erickson's free Algorithms
+  (chapters 5 and 6), which patches the gap. The wrong AIMA chapter list is
+  gone.
 - **CAI-07 · P2 · staleness · ARC.** M21 uses ARC as the instrument that "resists memorisation" and R-118 says "attempt five puzzles by hand". Since the page's sources were written, ARC-AGI-1 was largely solved at high compute (late 2024), ARC-AGI-2 followed (2025) and AI-06 M21 already discusses ARC-AGI-3 (2026). Say which version, date the claim, and align the two pages.
+
+  → done 2026-12-16: M21's ARC bullet is dated: o3 scored 75.7% on ARC-AGI-1
+  at the public limit and 87.5% at 172× compute (ARC Prize, December 2024),
+  ARC-AGI-2 followed (2025, paper cited), and ARC-AGI-3 is left to the
+  world-models page, which already covers it.
 - **CAI-08 · P2 · resources · Talks & video.** Nine entries; four are "X's talks and papers" home pages (R-83 Biere, R-87 Nau, R-88 Brown, R-89 Kaelbling) and R-81 duplicates R-22 (the same MIT 6.034 course filed once as a course and once as its videos). Seven of 22 modules cite no talk or course (M04, M08, M10, M12, M14, M20, M22). The citing modules already name the specific talk in two cases ("his Simons Institute talk *A Personal History of Practical SAT Solving*") — make that the resource. *Leads:* that Biere talk; a Helmert or Geffner ICAPS tutorial for M10; CS 188 lecture recordings by number for M13/M14; Koller's PGM course; a Kambhampati talk for M22.
+
+  → done in part 2026-12-16: Biere's index page becomes the specific Simons
+  talk, 'A Personal History of Practical SAT Solving' (13 May 2021). The
+  duplicate 6.034 video entry is merged into the course entry. The Nau, Brown
+  and Kaelbling home pages are removed without replacement: no single verified
+  talk was found for each this session, so M11, M18 and M19 lose a talk
+  citation.
 - **CAI-09 · P2 · tags · Paywall tags disagree with OpenAlex on 19 entries.** See X-08; this page has the most. Examples: R-27 (Turing 1950), R-63 (Q-learning), R-62 (TD), R-61, R-52–R-56, R-76 are tagged Paywalled while a publisher-free or repository copy exists; R-28 is tagged free and OpenAlex reports it closed.
+
+  → done 2026-12-16: Done in the cost-tag pass under X-08: every cost tag now
+  matches OpenAlex, green copies are named in notes, and R-28's ACM backfile
+  carries a bracket.
 - **CAI-10 · P3 · routes.** "Working knowledge" includes M16 and omits M14, but M16's POMDP half is "updated by exactly the filtering equation from M14". Say the reader takes the MDP half only, or add M14 (the audit will check the hours). R-25 (CS 343) has no year; R-21 says "current offering".
 
   → done in part 2026-12-16: routes: M14 added to the working-knowledge route
   (≈64 h). Bylines: see X-14.
+
+  → done 2026-12-16: R-25 (CS 343) and R-21 (CS 221) bylines now carry a
+  checked date, and the Pac-Man projects name the Spring 2026 offering. Core
+  goes from 40 to 14 of 136, and the card is down to 57 words with an
+  audience.
 
 ### AI-02 · `classical-machine-learning` — Classical Machine Learning
 
