@@ -313,3 +313,72 @@ working knowledge ≈70 → ≈108 h), `classical-machine-learning` re-dated.
 `tools/audit.py` now fails on any route whose hours drift from its listed modules
 or that states hours without listing them; it reproduced exactly the 22
 hand-verified discrepancies before the fix, and 10 new tests cover it (54 total).
+
+---
+
+## 2026-12-15 — editorial review of every topic
+
+> Think of yourself as an editor and go through the repo and see if there are any
+> improvements or updates that can be done to the various topics. Do not edit but
+> create a new feedback document/artifact which can be worked on by an AI model
+> later on to act on the feedback.
+
+Read as: review the nine published pages against the brief, change nothing in
+`docs/`, and leave a work order a later session can act on item by item.
+
+→ `reviews/2026-12-15-editorial-review.md`: 106 findings with ids and priorities
+(33 P1, 52 P2, 21 P3) — 16 cross-cutting, the rest per page — plus a link and
+identity check of all 1,039 resource entries, a ranked list of topics the pages
+point at and the library lacks, the decisions that need the owner, and a
+suggested order of work. No topic page, stylesheet, template or tool was edited.
+
+---
+
+## 2026-12-15 — review of the brief itself
+
+> Similarly, also give a feedback/improvements for the project's claude file. Do
+> not update it yet.
+
+Read as: the same kind of findings document, about `CLAUDE.md`, with the file
+left untouched.
+
+→ `reviews/2026-12-15-claude-md-review.md`: 30 items (`CM-01`…`CM-30`) with line
+references, evidence from the nine pages and the tools, and draft wording for
+each proposed rule. `CLAUDE.md` was not edited.
+
+
+---
+
+## 2026-12-15 — the brief reworked, and the topic review re-read against it
+
+> Work on the whole claude file feedback and after that review if it changes any
+> of the topic feedback that you had given.
+
+Read as: apply all thirty `CM-nn` items to `CLAUDE.md`, then say what the revised
+brief does to the page review — without editing a topic page.
+
+→ `CLAUDE.md` rewritten (3,537 → 5,279 words), with the template,
+`ARCHITECTURE.md` (an ownership table), `LEARNINGS.md` and `tools/audit.py`
+(warn-only checks for the new rules, 23 tests) changed to match; an outcome is
+recorded under each item of `reviews/2026-12-15-claude-md-review.md`.
+`reviews/2026-12-15-editorial-review.md` gained 27 notes, eight new items (X-17
+to X-23, IT-09), a decisions table, a revised order of work and Appendix C. No
+topic page was edited. Finished on 2026-12-16.
+
+## 2026-12-16 — work through the topic review
+
+> Work on the whole feedback for the topic fixes.
+
+(Then "continue" after a restart. Asked before starting, and answered: fix row
+overflow in content and stylesheet; group the rail into parts on world-models
+only; add all four proposed modules.)
+
+→ Every item of `reviews/2026-12-15-editorial-review.md` carries an outcome
+(114 items; 27 done in part, with what remains stated). Seven new modules
+(EF-01 prediction markets; CS-01 Bitcoin after Taproot; AI-02 nearest
+neighbours, conformal prediction and anomaly detection; AI-03 dense prediction
+and speech recognition), seven frontier modules rewritten as
+dated disagreements, six pages re-reviewed to 2026-12-16, the ownership table
+extended, two audit warnings added through tests (80 tests). Twelve commits on
+`claude/elegant-cerf-ditfhp`.
+

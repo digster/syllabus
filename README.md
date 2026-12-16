@@ -15,6 +15,7 @@ templates/topic-template.html the page skeleton (not published)
 tools/wire.py                 builds a page's citation graph from resource titles
 tools/audit.py                checks pages against the contract in CLAUDE.md
 tools/tests/                  tests for both tools
+reviews/                      dated editorial reviews of the pages (not published)
 docs/                         the published site
   .nojekyll
   index.html                  catalog
@@ -57,7 +58,10 @@ python3 -m http.server -d docs 8000                        # then open http://lo
 
 Both tools use only the Python standard library; `uv run --no-project python …`
 works as well as `python3`. The audit covers the citation graph, module structure,
-counts, hours, dates and style rules. Rendering at 380 px and with JavaScript
+counts, hours, dates and style rules, and prints a WARN for each rule in
+`CLAUDE.md` a page does not meet yet (tags, bylines, why-paragraphs, citation
+labels, plain-http links, talks that are really channels and the rest — a to-do
+list, not a failure). Rendering at 380 px and with JavaScript
 disabled is the part it cannot see — `ARCHITECTURE.md`, *Verifying a page*, says
 how to check that in a browser.
 
@@ -69,4 +73,4 @@ The left rail is the module spine; the numbered resource cards at the bottom are
 the other half of the same idea, and the `R-07` codes are what let a syllabus
 point at a reading without dragging the reader off the page.
 
-Set your repo URL in the header of `docs/index.html` (`USERNAME/REPO`).
+The header's "Source" link in `docs/index.html` points at `github.com/digster/syllabus`; change it if the repository moves.

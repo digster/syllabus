@@ -2,8 +2,11 @@
 
 The pages are tiny but carry every structure the tools inspect: meta counts, the
 hero meta row, the rail, a "Full course" route, modules with all six parts,
-resources with all five parts, and the footer. Tests build one, break it in a
-single place, and check that exactly that breakage is caught.
+resources with all five parts, and the footer. They also meet every advisory
+rule the audit warns about (a reviewed date, why-paragraphs that name a module,
+exact cost tags, dated bylines), so a valid page audits with no FAIL and no WARN.
+Tests build one, break it in a single place, and check that exactly that breakage
+is caught.
 """
 from __future__ import annotations
 
@@ -26,13 +29,15 @@ def module(n: int, cited: list[str], effort: int) -> str:
     items = "\n".join(
         f'            <li><a class="cite" href="#r-00" data-code="R-00">{t}</a> — read it.</li>'
         for t in cited)
+    # The audit warns when a why-paragraph after M01 names no other module.
+    why = f"Why module {n} exists." if n == 1 else f"Why module {n} exists, after M{n - 1:02d}."
     return f'''        <article class="module" id="m{n}">
           <div class="module-head">
             <span class="module-code">M{n:02d}</span>
             <h3 class="module-title">Module {n}</h3>
             <span class="module-effort">≈{effort} h</span>
           </div>
-          <p class="module-why">Why module {n} exists.</p>
+          <p class="module-why">{why}</p>
           <h4>Concepts</h4>
           <ul class="concepts">
             <li>A concept with a verb attached</li>
@@ -52,10 +57,11 @@ def resource(i: int, title: str) -> str:
     return f'''            <li class="resource" id="r-00">
               <span class="r-code">R-00</span>
               <span class="r-title"><a href="https://example.org/{i}">{title}</a></span>
-              <span class="r-byline">— An Author, 2020</span>
+              <span class="r-byline">— An Author, 2025</span>
               <p class="r-note">What it is good for.</p>
               <div class="r-tags">
-                <span class="tag">Introductory</span>
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
               </div>
               <span class="r-used">USED</span>
             </li>
@@ -84,6 +90,7 @@ def draft(citations: dict[int, list[str]], titles: list[str], *, efforts: dict[i
 <meta name="syllabus:modules" content="{{{{N_MODULES}}}}">
 <meta name="syllabus:resources" content="{{{{N_RESOURCES}}}}">
 <meta name="syllabus:updated" content="{DATE}">
+<meta name="syllabus:reviewed" content="{DATE}">
 <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
@@ -94,6 +101,7 @@ def draft(citations: dict[int, list[str]], titles: list[str], *, efforts: dict[i
       <span class="meta">{{{{N_MODULES}}}} modules</span>
       <span class="meta">{{{{N_RESOURCES}}}} resources</span>
       <span class="meta">≈{{{{N_HOURS}}}} hours</span>
+      <span class="meta">Reviewed {DATE}</span>
       <span class="meta">Updated {DATE}</span>
     </div>
   </div>
@@ -136,10 +144,12 @@ def draft(citations: dict[int, list[str]], titles: list[str], *, efforts: dict[i
 '''
 
 
-def catalog(slug: str, modules: int, resources: int, date: str = DATE) -> str:
+def catalog(slug: str, modules: int, resources: int, date: str = DATE,
+            desc: str = "What the page covers and who it is for.") -> str:
     return f'''<!DOCTYPE html>
 <html lang="en"><body>
 <li class="card"><a href="{slug}/"><span class="card-code">TS-01</span>
+<span><span class="card-title">Test Topic</span><span class="card-desc">{desc}</span></span>
 <span class="card-meta">{modules} modules · {resources} resources · {date}</span></a></li>
 </body></html>
 '''

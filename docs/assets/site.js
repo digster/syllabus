@@ -4,13 +4,16 @@
 (function () {
   "use strict";
 
-  /* 1. Module rail: highlight the module currently in view. */
-  var rail = document.querySelector(".rail-list");
+  /* 1. Module rail: highlight the module currently in view. A page organised in
+     parts has one rail list per part, so collect the module links from all of
+     them (and skip the "Also" list, whose targets are not modules). */
   var modules = document.querySelectorAll(".module[id]");
-  if (rail && modules.length && "IntersectionObserver" in window) {
+  if (modules.length && "IntersectionObserver" in window) {
     var items = {};
-    rail.querySelectorAll('a[href^="#"]').forEach(function (a) {
-      items[a.getAttribute("href").slice(1)] = a.closest(".rail-item");
+    var moduleIds = new Set(Array.prototype.map.call(modules, function (m) { return m.id; }));
+    document.querySelectorAll('.rail .rail-item a[href^="#"]').forEach(function (a) {
+      var id = a.getAttribute("href").slice(1);
+      if (moduleIds.has(id)) { items[id] = a.closest(".rail-item"); }
     });
     var seen = new Set();
     var observer = new IntersectionObserver(

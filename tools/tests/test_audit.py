@@ -15,6 +15,13 @@ class AuditTestCase(unittest.TestCase):
         self.assertTrue(any(fragment in f for f in result.fails),
                         f"expected a FAIL containing {fragment!r}, got {result.fails}")
 
+    def assertWarns(self, html, fragment, card=None):
+        """The page still passes (no FAIL) and carries a WARN containing ``fragment``."""
+        result = self.audit(html, card)
+        self.assertEqual(result.fails, [])
+        self.assertTrue(any(fragment in w for w in result.warns),
+                        f"expected a WARN containing {fragment!r}, got {result.warns}")
+
     def broken(self, old, new, count=1):
         html = wired_standard()
         self.assertTrue(old in html, f"test fixture changed: {old!r} not found")
@@ -196,6 +203,140 @@ class MarkupRules(AuditTestCase):
         result = self.audit(self.broken("<p></p>", "<p>Read R-02 first.</p>"))
         self.assertEqual(result.fails, [])
         self.assertTrue(any("R-02" in w for w in result.warns), result.warns)
+
+
+def with_section(html, section_id, inner):
+    """Insert a section the minimal fixture does not carry, ahead of the syllabus."""
+    marker = '      <section class="section" id="syllabus">'
+    assert marker in html
+    return html.replace(marker, f'      <section class="section" id="{section_id}">{inner}</section>\n{marker}', 1)
+
+
+class Advisories(AuditTestCase):
+    """Rules from CLAUDE.md that the published pages do not all meet yet: WARN, not FAIL."""
+
+    def test_citation_text_that_is_not_the_title(self):
+        html = self.broken('data-code="R-03">Book C</a>', 'data-code="R-03">Book C, chapter 2</a>')
+        self.assertWarns(html, "citations whose text is not their resource's title")
+
+    def test_why_paragraph_naming_no_module(self):
+        self.assertWarns(self.broken("Why module 2 exists, after M01.", "Why module 2 exists."),
+                         "1 module-why paragraphs name no other module: m2")
+
+    def test_inline_element_in_a_work_through_row(self):
+        html = self.broken("</a> — read it.</li>", "</a> — read <em>it</em>.</li>")
+        self.assertWarns(html, "1 work-through rows carry an inline element besides the citation: m1 (R-01)")
+
+    def test_cost_tag_wording(self):
+        html = self.broken('<span class="tag tag--free">Free</span>', '<span class="tag tag--free">Free online</span>')
+        self.assertWarns(html, "1 cost tags are not exactly 'Free' or 'Paid': ['Free online']")
+
+    def test_resource_without_a_cost_tag(self):
+        html = self.broken('<span class="tag tag--free">Free</span>', '<span class="tag">~300 pp</span>')
+        self.assertWarns(html, "1 resources carry no cost tag: r-01")
+
+    def test_malformed_tag_class(self):
+        html = self.broken('<span class="tag tag--free">', '<span class="tagtag--free">')
+        self.assertWarns(html, "1 tag spans with an unknown class: ['tagtag--free']")
+
+    def test_garbled_tag_text(self):
+        html = self.broken('<span class="tag">Beginner</span>', '<span class="tag">Beginner â†’ Advanced</span>')
+        self.assertWarns(html, "1 tags with characters outside ASCII")
+
+    def test_permitted_symbols_in_tag_text(self):
+        level = '<span class="tag">Beginner</span>'
+        # the middle dot is not on the brief's list of permitted symbols
+        dotted = self.broken(level, '<span class="tag">Beginner → Advanced · ≈2× ~40 pp</span>')
+        self.assertWarns(dotted, "1 tags with characters outside ASCII")
+        clean = self.broken(level, '<span class="tag">Beginner → Advanced ≈2× ~40 pp</span>')
+        self.assertEqual(self.audit(clean).warns, [])
+
+    def test_core_share(self):
+        html = self.broken('<span class="tag">Beginner</span>',
+                           '<span class="tag tag--core">Core</span><span class="tag">Beginner</span>')
+        self.assertWarns(html, "Core is on 1 of 4 resources (25%)")
+
+    def test_core_on_a_communities_entry(self):
+        html = self.broken("<h3>Books</h3>", "<h3>Communities &amp; staying current</h3>")
+        html = html.replace('<span class="tag">Beginner</span>',
+                            '<span class="tag tag--core">Core</span><span class="tag">Beginner</span>', 1)
+        self.assertWarns(html, "Core on a Communities entry: r-01")
+
+    def test_byline_with_neither_year_nor_ongoing(self):
+        self.assertWarns(self.broken("— An Author, 2025", "— An Author, maintained"),
+                         "1 bylines with neither a year nor 'ongoing': r-01")
+
+    def test_ongoing_byline_is_accepted(self):
+        html = self.broken("— An Author, 2025", "— An Author, ongoing")
+        self.assertEqual(self.audit(html).warns, [])
+
+    def test_plain_http_resource_link(self):
+        self.assertWarns(self.broken('href="https://example.org/1"', 'href="http://example.org/1"'),
+                         "1 resource links use plain http: r-01")
+
+    def test_talk_that_is_a_channel(self):
+        html = self.broken("<h3>Books</h3>", "<h3>Talks &amp; video</h3>")
+        html = html.replace('href="https://example.org/1"', 'href="https://www.youtube.com/@somechannel"', 1)
+        self.assertWarns(html, "Talks & video entries whose address is a channel, handle or feed: r-01")
+
+    def test_single_video_is_not_a_channel(self):
+        html = self.broken("<h3>Books</h3>", "<h3>Talks &amp; video</h3>")
+        html = html.replace('href="https://example.org/1"', 'href="https://www.youtube.com/watch?v=abcdefghijk"', 1)
+        self.assertEqual(self.audit(html).warns, [])
+
+    def test_modules_whose_sources_are_old(self):
+        html = self.broken("— An Author, 2025", "— An Author, 2019", count=4)
+        self.assertWarns(html, "3 modules whose newest dated source is before 2024: m1 (2019), m2 (2019), m3 (2019)")
+
+    def test_reviewed_date_missing(self):
+        html = self.broken('<meta name="syllabus:reviewed" content="2026-12-07">\n', "")
+        html = html.replace('      <span class="meta">Reviewed 2026-12-07</span>\n', "")
+        self.assertWarns(html, "no syllabus:reviewed date")
+
+    def test_reviewed_date_not_shown_in_the_hero(self):
+        self.assertFails(self.broken("Reviewed 2026-12-07", "Reviewed 2026-08-09"),
+                         "hero does not show 'Reviewed 2026-12-07'")
+
+    def test_reviewed_date_later_than_updated(self):
+        html = wired_standard().replace('name="syllabus:reviewed" content="2026-12-07"',
+                                        'name="syllabus:reviewed" content="2026-12-08"')
+        html = html.replace("Reviewed 2026-12-07", "Reviewed 2026-12-08")
+        self.assertFails(html, "syllabus:reviewed 2026-12-08 is later than syllabus:updated 2026-12-07")
+
+    def test_short_about(self):
+        html = with_section(wired_standard(), "about", "<p>Too short.</p><p>Still short.</p>")
+        self.assertWarns(html, "#about is 4 words; the contract asks for at least 120")
+
+    def test_about_at_the_floor_is_accepted(self):
+        html = with_section(wired_standard(), "about", f"<p>{'word ' * 60}</p><p>{'word ' * 60}</p>")
+        self.assertEqual(self.audit(html).warns, [])
+
+    def test_mastery_list_too_short(self):
+        items = "".join(f"<li>You can do thing {i}.</li>" for i in range(2))
+        html = with_section(wired_standard(), "mastery", f'<ul class="checklist">{items}</ul>')
+        self.assertWarns(html, "#mastery has 2 claims; the contract asks for at least 10")
+
+    def test_mastery_claims_in_the_first_person(self):
+        items = "".join(f"<li>You can do thing {i}.</li>" for i in range(9)) + "<li>I can do the last thing.</li>"
+        html = with_section(wired_standard(), "mastery", f'<ul class="checklist">{items}</ul>')
+        self.assertWarns(html, "1 mastery claims are not written 'You can…'")
+
+    def test_mastery_claim_with_a_leading_clause_is_accepted(self):
+        items = "".join(f"<li>You can do thing {i}.</li>" for i in range(9)) + "<li>Given a channel, you can bound it.</li>"
+        html = with_section(wired_standard(), "mastery", f'<ul class="checklist">{items}</ul>')
+        # ten claims for three modules is "more than one per module", which is its own warning
+        self.assertEqual([w for w in self.audit(html).warns if "You can" in w], [])
+
+    def test_more_mastery_claims_than_modules(self):
+        items = "".join(f"<li>You can do thing {i}.</li>" for i in range(10))
+        html = with_section(wired_standard(), "mastery", f'<ul class="checklist">{items}</ul>')
+        self.assertWarns(html, "#mastery has 10 claims for 3 modules")
+
+    def test_long_catalog_card(self):
+        html = wired_standard()
+        self.assertWarns(html, "catalog card description is 71 words; the brief caps it at 70",
+                         card=catalog(SLUG, 3, 4, desc="word " * 71))
+        self.assertEqual(self.audit(html, catalog(SLUG, 3, 4, desc="word " * 70)).warns, [])
 
 
 class CommandLine(AuditTestCase):

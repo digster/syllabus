@@ -200,7 +200,10 @@ just an assertion.
 The citation contract is intra-page, so nothing on a topic page can dangle when a
 *different* topic goes away. The `next` section is the exception — it is the one
 place pages link to each other, and those links are invisible to the per-page
-audit greps. Removing `information-theory` left a live `../information-theory/`
+audit greps. (Correction, 2026-12-15: it is not the only place. Seven
+pages link siblings from `before-you-start`, two from `about`, and the two
+blockchain pages from inside modules and a route. The grep below finds all of
+them, which is why it is the right check.) Removing `information-theory` left a live `../information-theory/`
 link in `blockchain-systems`. Before deleting a slug:
 
 ```bash
@@ -215,6 +218,8 @@ Leave the history alone. `PROMPT.md`, `memory/` and this file record what was
 done and why; editing a removed topic out of them turns a log into fiction.
 
 ## `.assigned li` is a flex row, so one work-through item takes one citation
+
+**This is now a rule in `CLAUDE.md`** (promoted 2026-12-15); what stays here is the reason.
 
 `.assigned li { display: flex }` makes every inline child a flex item, and
 contiguous text runs become anonymous flex items between them. Items on a flex
@@ -233,7 +238,8 @@ five, and it pushed `information-theory` into 14 px of horizontal scroll:
 
 This is not a stylesheet bug and the fix is not a stylesheet change: every
 `.assigned li` on the existing pages already carries exactly one citation, so
-splitting the item restores the house pattern. When you want to tell the reader
+splitting the item restores the house pattern. **Reversed 2026-12-16** — see
+"Work-through rows are no longer flex lines" below. When you want to tell the reader
 to read two things together, say so in the second item's note.
 
 The detector is the same one from the earlier overflow bugs — the last element in
@@ -313,6 +319,8 @@ auditor proves it, and is the thing validated against a known-good page.
 
 ## Citations from outside a module have no back-reference
 
+**This is now a rule in `CLAUDE.md`** (promoted 2026-12-15); what stays here is the reason.
+
 A corollary of the above, found the same day. `r-used` links modules, so a
 resource cited only from `#before-you-start`, `#paths` or `#next` has an empty
 back-reference and fails the contract — the generator reports it as uncited even
@@ -367,6 +375,8 @@ Two rules that follow:
   names as an anti-pattern.
 ## A promoted rule has to be applied backwards, not just forwards
 
+**This is now a rule in `CLAUDE.md`** (promoted 2026-12-15); what stays here is the reason.
+
 Written 2026-08-07. On 2026-08-06 the thin-group rule went into `CLAUDE.md` —
 under-filling a resource group and reporting it as curation is the same failure
 as cutting a confirmed resource. It was written after the two blockchain pages
@@ -395,6 +405,8 @@ The generalisation: a new rule is evidence that the pages written before it are
 wrong in the same way. Treat the rule's own commit as a to-do list.
 
 ## Renumbering must rewrite prose references, not just anchors
+
+**This is now a rule in `CLAUDE.md`** (promoted 2026-12-15); what stays here is the reason.
 
 The generate-the-citation-graph entry above covers `href`, `data-code` and
 `r-used`. It misses a fourth place resource codes appear: **ordinary prose**.
@@ -448,6 +460,8 @@ nothing).
 
 ## Duplicate resource titles break the wiring script
 
+**This is now a rule in `CLAUDE.md`** (promoted 2026-12-15); what stays here is the reason.
+
 `wire.py` resolves a citation by matching its link text against resource titles,
 so two resources sharing a title make every citation to either one ambiguous.
 This is not hypothetical — it happened three times in one session:
@@ -471,6 +485,8 @@ resources with one name is a page defect, and a wiring pass that silently picked
 one of them would bury it.
 
 ## Scan tag spans for non-ASCII before wiring
+
+**This is now a rule in `CLAUDE.md`** (promoted 2026-12-15); what stays here is the reason.
 
 Several `<span class="tag">` page counts came out of a long generation pass as
 garbage tokens — `~perm 8 pp`, `~ylon 12 pp`, `~ањ 27 pp`, `~server 7 pp`,
@@ -585,6 +601,8 @@ Two new ways for the title-search method above to go wrong, both from one sessio
 
 ## Read the abstract before writing the sentence about a recent paper
 
+**This is now a rule in `CLAUDE.md`** (promoted 2026-12-15); what stays here is the reason.
+
 For 2024–2026 papers, memory and search summaries were wrong in ways that would
 have shipped: a robustness study summarised as "world-action models beat VLAs"
 says VLAs match on some tasks at higher training cost; a model-free method
@@ -626,8 +644,168 @@ comment now asks for it.
 
 ## Short hyphenated titles break at the hyphen in `.assigned` rows
 
+**This is now a rule in `CLAUDE.md`** (promoted 2026-12-15); what stays here is the reason.
+
 A corollary of the flex-row entry above. A one-word citation such as `jepa-wms`
 is shrunk to its min-content in the flex row, and the hyphen is a break
 opportunity, so it rendered as "jepa-" over "wms". Give code and dataset
 resources a descriptive title ("jepa-wms (code and checkpoints)") — it reads
 better in the resource list too.
+
+## Web fonts load now, and any inline element in an `.assigned li` is a flex item (2026-12-15)
+
+**This is now a rule in `CLAUDE.md`** (promoted 2026-12-15); what stays here is the reason.
+
+Two facts that together hid a bug. The entries above say Google Fonts is
+unreachable from the sandbox, so local renders use fallback fonts. On 2026-12-15
+the fonts loaded (`document.fonts` reported Fraunces, IBM Plex Mono and Source
+Serif 4, with no failed requests), and with the real metrics three pages scrolled
+horizontally at 380 px that every earlier check had passed.
+
+The cause is the flex-row rule again, in its general form. The earlier entries
+say "one work-through item takes one citation" and "short hyphenated titles
+break". The actual rule is wider: **every inline element inside the row — an
+`<em>`, a `<code>`, a second link — is its own flex item**, and splits the
+description into further anonymous items that cannot wrap. Eleven rows on five
+pages have one; four overflow. Detect them without a browser:
+
+```python
+rest = re.sub(r'<a class="cite"[^>]*>.*?</a>', '', li, count=1, flags=re.S)
+if re.search(r'<(em|code|strong|a|i|b|span)\b', rest): ...   # an extra flex item
+```
+
+and in a browser, wait for `document.fonts.ready` before measuring, and report
+which families loaded — a pass on fallback fonts is not a pass. Nothing was
+fixed in that session; `reviews/2026-12-15-editorial-review.md`, item X-01, has
+the list and the two ways to fix it.
+
+## A link that answers 200 can still be wrong: follow the redirect and read the title (2026-12-15)
+
+**This is now a rule in `CLAUDE.md`** (promoted 2026-12-15); what stays here is the reason.
+
+A status-code check passed these, and all are defects: a book chapter that now
+redirects to the publisher's blog index, a course page that redirects to a
+company homepage, a book page that redirects to its author's staff profile, and
+six sites that had been renamed outright (L2Beat → ETHBEAT, LMArena → Arena,
+a16z crypto → a16z Frontier among them). What caught them:
+
+```bash
+curl -sS -L -A '<browser UA>' -o body.html -w '%{http_code} %{url_effective}' "<url>"
+```
+
+then compare the final host and path with the original and read `<title>`. A
+cross-host redirect, or a path much shorter than the one requested, is a finding
+even at 200. For identity, batch arXiv ids through `export.arxiv.org/api/query`
+(forty per call, three seconds apart) and compare returned titles with the page's;
+Crossref rate-limits concurrent lookups and returns an empty body, so query DOIs
+one at a time before concluding one is wrong.
+
+## Six pages cannot be re-wired: their alias tables were never committed (2026-12-15)
+
+`wire.py` matches a citation to its resource by title. The brief has always said
+to write citations that way, and three pages do. The other six cite some
+resources by a short label — "Bitcoin and Cryptocurrency Technologies" for a
+resource titled with its subtitle, "AFF3CT" for "AFF3CT: A Fast Forward Error
+Correction Toolbox" — and were wired with alias tables that lived in a session
+scratchpad: `blockchain-systems` 29 citations under 20 labels,
+`information-theory` 23 under 21, `defi-and-onchain-economics` 13 under 9,
+`generative-models-beyond-language` 7 under 3, `classical-ai` 4 under 2,
+`classical-machine-learning` 4 under 3. On those pages `wire.py` stops with
+"unresolvable citations" and writes nothing, so adding or removing one resource
+means renumbering by hand — the thing the tool exists to prevent.
+
+Nothing flagged this for four months: the audit checked that every citation
+points at an id that exists, not that its text is a title, and `test_site.py`
+deliberately skips pages that do not use exact titles. The audit now warns with
+the count and the labels; the check is:
+
+```python
+titles = set(re.findall(r'<span class="r-title"><a href="[^"]+">(.*?)</a>', s, re.S))
+labels = re.findall(r'<a class="cite" href="#r-\d+" data-code="R-\d+">(.*?)</a>', s, re.S)
+bad = [c for c in labels if c not in titles]
+```
+
+Fix the labels (or shorten the titles) before the first edit that touches a
+page's resources. An alias table that is not in the repository does not exist.
+
+## A rule the audit cannot see is a rule that drifts (2026-12-15)
+
+When the brief gained thirty rules in one session, each was measured against the
+nine published pages before anything else was done with it. Most of the rules a
+script could check were already broken somewhere: 549 cost tags in the wrong vocabulary,
+86 bylines with neither a year nor "ongoing", 73 why-paragraphs that name no
+module, 80 citations whose text is not a title, seven pages with Core on more
+than 15% of entries. One was a plain markup bug nobody had seen — fourteen tags
+on `information-theory` carry `class="tagtag--free"`, a missing space, so they
+render as bare text and match no rule in the stylesheet. It passed the audit and
+three browser checks, because the audit looked for the parts of a resource and
+not at the classes inside them.
+
+Two things follow. A rule added to `CLAUDE.md` gets a check in `tools/audit.py`
+in the same session if a script can see it at all — as a WARN while the old
+pages still break it, so the audit keeps passing and the warning list is the
+work order. And a measurement made once in a scratchpad is gone by the next
+session; the count that matters is the one the committed tool prints.
+
+## Work-through rows are no longer flex lines (2026-12-16)
+
+The conclusion above — "the fix is not a stylesheet change" — did not survive a
+third recurrence. Once Google Fonts loaded in the sandbox, four rows on three
+pages overflowed at 380 px because of an `<em>` or `<code>` in the description,
+and seven more were within a few pixels. Each recurrence was a different inline
+element, which is what a layout bug looks like rather than an authoring one.
+
+`.assigned li` is now a block with a hanging indent: `padding-left` and a
+matching negative `text-indent`, with the arrow as an `inline-block` of the same
+width. Text-indent keeps the arrow on the first line's baseline without any
+positioning. The row wraps like prose, so a second link or an inline element can
+no longer push the page sideways. The look changed slightly: the description used
+to sit in a column beside the citation and now flows after it, which reads better
+at 380 px, where the old column was a few words wide (an inline `<code>` in it
+broke "Pipeline" over four lines).
+
+The brief keeps the one-citation, plain-text rule anyway, as a reading rule rather
+than a layout workaround, and the audit still enforces it.
+
+Two things went with it. The rail could be grouped into parts once
+`.rail-list + .rail-label` had a margin; and `site.js` had to stop using
+`querySelector(".rail-list")`, which finds only the first list — on a grouped
+rail the scroll-spy would have lit up Part I and nothing after it. When testing
+the scroll-spy, scroll with `{behavior: "instant"}`: the page sets smooth
+scrolling, and a check that reads the active item 300 ms after a smooth scroll
+reads the previous module.
+
+## Working through a review at library scale (2026-12-16)
+
+- **Find the source of a number before writing the sentence.** Three claims
+  carried in from memory this session were wrong or unprovable once the source
+  was open: ProRL's affiliation, which arXiv does not record; an 8B model's token
+  count, which the Llama 3 paper does not state; and a page count. The
+  abstract or the PDF is two commands away. Reading it first is cheaper than
+  correcting the sentence afterwards.
+- **arXiv titles change between versions.** METR's paper is now *Measuring AI
+  Ability to Complete Long Software Tasks*; the page title has to be the current
+  one or `wire.py` and the link report disagree.
+- **YouTube watch pages are blocked from the sandbox; oEmbed is not.** oEmbed
+  confirms title and channel but gives no date. A playlist page still serves its
+  video ids and titles, which is how the CS336 Spring 2026 lectures were
+  confirmed. For a date, use the page that hosts the talk (the Simons Institute,
+  the course site, the author's write-up), not memory.
+- **Court documents are reachable through RECAP.** CourtListener's API wants a
+  token, but its docket pages and the `storage.courtlistener.com` PDFs do not;
+  the Third Circuit publishes opinions at `www2.ca3.uscourts.gov/opinarch/`. Read
+  the conclusion before summarising a ruling — *Kadrey v. Meta* says in terms
+  what it does not decide.
+- **Inserting modules: map, then insert, then grep the library.** Renumber
+  every `id`, `#mN` and `Mnn` on the page through an old→new map in one pass,
+  insert the new articles afterwards, rebuild the rail in module order, and grep
+  every other page for the page's link followed by a module number. Ranges like
+  "M01–M04" silently change meaning when a module is inserted inside them;
+  check each one.
+- **A page can be renumbered twice in one session.** EF-01 and the ownership
+  table referred to the same modules by different numbers within hours.
+  Recompute the numbers in `ARCHITECTURE.md` from the pages, never from notes.
+- **Rate limits look like data.** arXiv's API returns an empty feed and
+  Crossref an empty body when throttled, and the link report then lists dozens
+  of "missing" papers. Treat a burst of misses as a rate limit; pause and
+  re-query only those ids.
