@@ -1864,15 +1864,15 @@ recommended. A default is not the owner's decision: each is one edit to
 
 | # | Item | Status | What the brief now says |
 |---|---|---|---|
-| 1 | X-01 | **open** | The content rule is written (one citation, then plain text). Changing `.assigned li` so the bug cannot recur is still undecided |
+| 1 | X-01 | decided by the owner 2026-12-16 | Content and stylesheet: one citation then plain text, and `.assigned li` changed so the bug cannot recur |
 | 2 | X-02 | taken by default | Two dates: `updated` for any edit, `reviewed` for re-research; live fields twice a year, slower ones yearly. Open detail: which date the catalog card shows |
 | 3 | X-06 | taken by default | The tools are unchanged; a resource is assigned by a module or comes off the page |
 | 4 | X-07 | taken by default | Core is about one entry in ten, never a venue or a feed; the audit warns above 15% |
 | 5 | X-08 | taken by default | `Free` or `Paid`, describing the address linked |
-| 6 | X-11 | **partly open** | Parts must be shown in `#paths`. Grouping the rail is permitted and waits on a spacing rule in `style.css`, which is the open half |
+| 6 | X-11 | decided by the owner 2026-12-16 | Parts must be shown in `#paths`; the rail is grouped by part on `world-models` only |
 | 7 | X-12 | taken by default | Floors instead of ranges, and "You can…" |
 | 8 | X-15 | taken by default | Seventy words, saying who the page is for; no keyword attribute |
-| 9 | new modules or stated non-goals | **open** | Nothing. The brief's new line against taking a module count from a sibling page bears on it: 20–22 modules is not a reason to refuse one |
+| 9 | new modules or stated non-goals | decided by the owner 2026-12-16 | All four built: prediction markets (EF-01), Bitcoin after Taproot (CS-01), nearest neighbours, conformal prediction and anomaly detection (AI-02), dense prediction and speech (AI-03) |
 | 10 | reviews as standing practice | taken by default | `reviews/` is in the repo map and "Review" and "Work through the review" are defined |
 
 One more for the owner, raised by the brief review: the brief is now 5,279 words,
