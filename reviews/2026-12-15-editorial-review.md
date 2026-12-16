@@ -1366,13 +1366,43 @@ before starting a page.
   Part V Applications (M19–M22) — which is where the eight existing references
   already pointed, and the rail is grouped under the same labels (X-11).
 - **WM-02 · P2 · sourcing · M19's central comparison cites only one side.** "World-action models against vision-language-action models" is called "the central live comparison", and the module cites three WAM papers, a WAM tutorial and a robustness study — but no VLA paper. A reader cannot check what a VLA is from this page (grep: no RT-2, OpenVLA or π0 anywhere). *Action:* add one or two canonical VLA sources (leads: Brohan et al. 2023 RT-2; Kim et al. 2024 OpenVLA; Black et al. 2024 π0) and whichever VLA the robustness study (R-106) actually used as its baseline.
+
+  → done 2026-12-16: M19 now cites the VLA side: RT-2 (2023), OpenVLA (2024)
+  and π0 (RSS 2025). The robustness study's strongest VLA baseline is named as
+  π0.5, read from the study itself.
 - **WM-03 · P2 · coverage · M20 names the open-loop failure and the non-reactive middle ground but not the reactive closed-loop simulators.** "The remaining limit is that other road users do not react" — the systems built to remove that limit (leads: Waymax; nuPlan's reactive agents; CARLA-based closed-loop benchmarks such as Bench2Drive) are not named, so the evaluation ladder the module builds stops one rung short.
+
+  → done 2026-12-16: M20 gains the reactive closed-loop rung: nuPlan (2021),
+  Waymax (2023) and Bench2Drive (NeurIPS 2024), each cited.
 - **WM-04 · P2 · maintenance · Schedule a re-check rather than an edit.** These sentences were true on 2026-12-07 and are the ones that will go stale first: M14 Genie 4's "stated limits"; M19 "Runway's Praxis-1… benchmark numbers are the vendor's own" and "Cosmos 3 (2026)"; M20 GAIA-4 and the Waymo World Model; M21 "ARC-AGI-3… frontier AI systems scored below 1% at launch" and SIMA 2 as "an initial step"; M22 "the comparisons do not exist yet". When any is revisited, look specifically for independent replications of the vendor-reported results — the page's own M17 standard. `wayve.ai` (R-157, R-158) still answers 520 and Meta's blog (R-145) 400; the brackets are in place.
+
+  → checked 2026-12-16, page was right: Nothing edited, as the item asks. The
+  listed sentences (Genie 4, Praxis-1, Cosmos 3, GAIA-4, the Waymo World
+  Model, ARC-AGI-3, SIMA 2, M22's missing comparisons) go to the session log's
+  re-check list for the page's next refresh. The wayve.ai and Meta brackets
+  stay in place.
 - **WM-05 · P3 · thin module.** M09 (exploration by disagreement and offline pessimism) is the shortest module (607 words, five citations, no talk) and the page itself calls it skippable. COMBO is taught and not cited; R-49 (Levine et al.'s offline-RL tutorial) could carry it. Not urgent.
+
+  → done in part 2026-12-16: COMBO is now cited from M09 (Yu et al., NeurIPS
+  2021). M09 still has no talk.
 - **WM-06 · P3 · byline years.** Thirteen bylines use venue year where arXiv says a year earlier (see the link section). Harmless; make it a stated convention.
+
+  → done 2026-12-16: Made a stated convention: the brief's Dates rule now says
+  a paper's year is its venue's year when it has one and its first arXiv year
+  otherwise.
 - **WM-07 · P3 · `#mastery` has 14 items for 22 modules** — nothing checks M08, M09, M15, M16 (probes versus coherence), M19, M20 or M21. Given the page's own emphasis, at least the probe/coherence distinction (M16) and open-loop versus closed-loop (M17/M20) deserve a line.
 
+  → done in part 2026-12-16: Two mastery lines added: probe versus coherence
+  (M16), and open-loop versus closed-loop evaluation (M17/M20). The list is
+  now 16 for 22 modules; M08, M09 and M21 still have none.
+
 - **WM-08 · P2 · notes · A quarter of the resource notes describe the paper instead of guiding the reader.** Median note length here is 25 words against 40–52 on every other page, and 47 of 190 notes are under 20 words — for example R-103 "UniPi: plan as text-conditioned video, act with an inverse dynamics model", R-46, R-58, R-110. The brief asks each note to say "what it's good for, what it assumes, and which parts to read". The module Work-through lines often carry the reading instruction ("Sections 3 and 4", "the bottleneck design"), so the information exists on the page; a reader arriving in `#resources` from a search does not see it. Lengthen the short notes, starting with the Papers group.
+
+  → done in part 2026-12-16: Only the four named notes are rewritten (UniPi,
+  Diffuser, V-JEPA, GAIA-2) to say what each is good for, what it assumes and
+  what to read; the new VLA and driving entries carry full notes too. The
+  other roughly 40 short notes are not done and stay open for the page's next
+  refresh.
 
 ### CS-01 · `blockchain-systems` — Blockchain Systems
 
@@ -1619,13 +1649,38 @@ before starting a page.
   Prediction and Entropy of Printed English, added as a resource (Paid at the
   IEEE Xplore address; Crossref confirms the record).
 - **IT-03 · P2 · coverage · M20's quantum error correction stops at the surface code.** Two developments belong in a page dated 2026: asymptotically good quantum LDPC codes (leads: Panteleev & Kalachev 2021–22; Breuckmann & Eberhardt; IBM's bivariate-bicycle codes, *Nature* 2024) — which is M12's LDPC story lifted into M20 and makes the page's own "M11's parity-check machinery, lifted" thread complete — and the first below-threshold surface-code experiment (lead: Google Quantum AI, *Nature* 2024/25), which turns "a threshold around 1%… what every fault-tolerance roadmap is costed against" from theory into a measured result. Add to M20 and to M21's quantum open problems.
+
+  → done 2026-12-16: M20 now has quantum LDPC codes: Panteleev & Kalachev's
+  asymptotically good construction (STOC 2022) and IBM's bivariate-bicycle
+  codes (Nature 2024: 0.8% threshold; 12 logical qubits on 288 physical,
+  against nearly 3,000 for the surface code). The surface-code threshold is
+  now a measured result: Google's below-threshold memory (Nature 2025: Λ =
+  2.14, 0.143% per cycle at distance 7, 2.4× beyond break-even). M21's quantum
+  open problems add whether good qLDPC codes can be built with realistic
+  connectivity.
 - **IT-04 · P3 · coverage · Short-blocklength coding since polar.** M10 and Capstone B are about n ≈ 100–500, and M12 ends at CRC-aided polar codes (2016). The line that followed — Arıkan's polarization-adjusted convolutional codes (2019), which sit on the finite-blocklength bound at n = 128, and guessing-based universal decoders (GRAND, Duffy–Médard) — is the natural "what happened next" for exactly that regime. One concept bullet in M12; verify both.
+
+  → done 2026-12-16: M12 gains one bullet on the short-blocklength line after
+  polar codes. PAC codes are sourced to Arıkan's 2019 Shannon Lecture, whose
+  own simulation puts a PAC code at n = 128, rate ½ very close to the normal
+  approximation for FER above 10⁻³. GRAND is sourced to Duffy, Li & Médard
+  (IEEE Trans. IT 2019).
 - **IT-05 · P2 · contract · Refusals not bracketed; `#about` over length.** R-01, R-10 (Wiley) and R-93, R-97–R-100 (GitHub) refuse automated checks and their notes do not say so; R-13 and R-89 could not be reached at all on 2026-12-15 (see link section). `#about` is 219 words against 120–200.
 
   → 2026-12-16, after the brief changed: the `#about` half is withdrawn
   (X-12). The refusals stand.
 - **IT-06 · P3 · `#next` asymmetry.** AI-04, AI-01 and AI-06 each link here; this page links to none of them, although M07 and M17 are about language models as compressors, M21 lists tokenisation and text watermarking as open information-theoretic questions, and AI-01's M13 names loopy belief propagation as M12's decoder. A line each for AI-04 and AI-01 would close the loop.
+
+  → done 2026-12-16: The next section now links Large Language Models
+  (compression and watermarking) and Classical AI (belief propagation as M12's
+  decoder on loopy graphs).
 - **IT-07 · P3 · thin groups.** Communities has three entries and Practice four; arXiv cs.IT (R-91) and IEEE Trans. IT (R-88) are filed under Reference. The 2026-08-07 session searched Talks and not these two. M09 (three citations, all books, no video) and M10 (no video) are the least-sourced modules — leads: a Polyanskiy or Durisi finite-blocklength tutorial; David Tse's Gaussian-channel lectures from *Fundamentals of Wireless Communication* (book free online, also a candidate for M09).
+
+  → done in part 2026-12-16: arXiv cs.IT and IEEE Transactions on Information
+  Theory move from Reference to Communities. Tse & Viswanath's free
+  Fundamentals of Wireless Communication is added and cited from M09. No
+  finite-blocklength talk was found and confirmed this session, so M09 and M10
+  still have no video, and Practice is unchanged.
 - **IT-08 · P3 · maintenance.** This page writes resource codes into prose 52 times ("read R-19 first"); `wire.py` does not rewrite them. Any insertion needs the token-mapping renumber from LEARNINGS, or — better — a one-time conversion of those mentions into `cite` anchors so the wiring owns them.
 
   → 2026-12-16, after the brief changed: now a rule on every page (X-21). On

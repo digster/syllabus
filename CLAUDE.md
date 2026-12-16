@@ -360,7 +360,9 @@ This is the mechanical rule the whole page hangs on.
 - **Dates.** Every byline carries a year, or — for something continuously
   maintained — "ongoing" and the date you checked it. A course byline names the
   offering whose recordings and assignments you verified, never "current
-  offering". Flag anything where the state of the art has moved since
+  offering". A paper's year is its venue's year when it has one and its first
+  arXiv year otherwise, so a byline and an arXiv listing can differ by one.
+  Flag anything where the state of the art has moved since
   publication. In prose, a statement about the present carries its date or a
   dated source: "the default since 2024", not "now the default".
 - **Titles are unique on a page**, disambiguated in the title itself when two
