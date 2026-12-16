@@ -954,10 +954,58 @@ before starting a page.
 **Overall.** M01–M12 (the mathematical lineage through flow matching, distillation and latent diffusion) are excellent and current, and this is the one AI page whose Talks group is done properly — fourteen specific videos, each cited by the module that needs it. Use it as the model when fixing AI-03 and AI-04. The problem is the back half: M13–M17, M21 and M22 describe the field as it stood in 2022–early 2024. The page is dated 2026-12-07 and its newest primary paper is from 2024; a grep for a dozen 2024–2026 landmarks returns nothing.
 
 - **GEN-01 · P1 · staleness · Autoregressive and unified image generation is taught as defeated; it came back.** M02's checkpoint asks the reader to "explain why autoregressive image models were displaced"; M13 offers three system architectures (latent diffusion, cascaded pixel-space, unCLIP — all 2022); M22 lists "unified multimodal generation" as an open frontier question. Since 2024 the visual-autoregressive line (leads: Tian et al. 2024 *Visual Autoregressive Modeling: Scalable Image Generation via Next-Scale Prediction*; Li et al. 2024 *Autoregressive Image Generation without Vector Quantization*) and image generation native to multimodal language models (leads: Chameleon and Transfusion, 2024; the 2025 GPT-4o and Gemini image-generation releases; open instruction-editing models such as FLUX.1 Kontext and Qwen-Image) changed both the taxonomy and the product — instruction-based editing inside a multimodal model is now the dominant interface, which also dates M18's inversion-first framing. *Action:* add the fourth system architecture to M13, rewrite M02's "where autoregression still wins" and its checkpoint, move unified generation in M22 from "open question" to "shipped; here is what remains open", and add a sentence in M18. *Verify* every name and date by search; read abstracts before characterising results.
+
+  → done 2026-12-16: M02 now teaches the 2024 return of autoregressive image
+  generation (VAR, MAR) and its checkpoint asks where it came back; M13 gains
+  a fourth system architecture — image generation native to a multimodal model
+  (Chameleon, Transfusion, 4o image generation) — with FLUX.1 Kontext for
+  instruction editing, read in M18, whose inversion bullet is dated; M22's
+  unified-generation question is rewritten as a disagreement over one model or
+  two (Transfusion and BAGEL against Janus and Kontext). Qwen-Image was not
+  added: the Kontext paper covers open instruction editing.
 - **GEN-02 · P1 · staleness · M22's headline frontier item is two years behind.** Discrete diffusion for text is "the live one to watch" on this page and on AI-04, and it is sourced to SEDD (2023) and a 2023 blog post "written before discrete diffusion worked". Missing: masked-diffusion language models (leads: Sahoo et al. 2024 *Simple and Effective Masked Diffusion Language Models*; Nie et al. 2025 *Large Language Diffusion Models* (LLaDA)) and the commercial systems released in 2025 (Inception's Mercury; Google's Gemini Diffusion). "Not yet clearly better at scale" needs re-testing against those. Whatever is concluded here must be mirrored in AI-04 M22.
+
+  → done 2026-12-16: M22 is rewritten as five named disagreements, each with
+  dated sources on both sides, what would count against each, and a settling
+  experiment. The first is diffusion against autoregression for text: MDLM,
+  LLaDA, the data-constrained scaling result, Mercury and Gemini Diffusion on
+  one side; the 16× pre-training gap, Gemini Diffusion's own GPQA and Global
+  MMLU numbers, and LLaDA2.0's conversion from an autoregressive model on the
+  other. Conclusion: not settled as of 2026-12 — diffusion wins on decoding
+  speed and repeated data, autoregression on knowledge and reasoning per unit
+  of training compute. The mirror into AI-04 M22 is done under LLM-05.
 - **GEN-03 · P1 · staleness · M14 (video) stops at the Sora technical report.** Nothing open-weights is cited (leads: CogVideoX, HunyuanVideo, Wan, LTX-Video), the most detailed published description of a large video system is absent (lead: Meta's *Movie Gen* paper, 2024), joint audio–video generation is not mentioned (leads: Veo 3 and Sora 2, 2025), and the "video models as zero-shot reasoners" claim (lead: Wiedemer et al. 2025) is exactly the sort of contested result the module's world-model section exists to weigh. AI-06 owns interactivity and causality; this module still has to be current on generation itself.
+
+  → done 2026-12-16: M14 gains 'What shipped after the Sora report': Movie
+  Gen, HunyuanVideo and Wan (open weights), Sora 2 with joint audio, and
+  Wiedemer et al. weighed against Kang et al.'s out-of-distribution physics
+  result, with the world-models page linked as owner. CogVideoX and LTX-Video
+  were not added; HunyuanVideo and Wan cover open-weights video.
 - **GEN-04 · P1 · coverage · M21 omits the central fact about its own example dataset.** LAION-5B is cited twice (R-40 paper, R-104 release page) as the thing to "reread for what is actually in an open training set". The dataset was withdrawn in December 2023 after the Stanford Internet Observatory found CSAM links in it, and re-released as Re-LAION-5B in 2024. A module titled "memorisation, provenance and misuse" cannot leave that out, and the practice exercise ("search for near-duplicates against the training images") needs to say which release. Also: R-40 and R-104 are near-duplicates filed in two groups; "several jurisdictions where this is actively litigated" and "invisible watermarking" name nothing (leads: *Getty v. Stability AI* (UK, 2025), *Andersen v. Stability AI*, the studios' suit against Midjourney (2025), the US Copyright Office's 2025 reports on generative AI, EU AI Act Article 50 transparency duties; SynthID, Stable Signature, Tree-Ring watermarks; the US TAKE IT DOWN Act for the non-consensual-imagery bullet). R-100 pins C2PA spec 2.1 — check the current version. Coordinate the legal paragraph with LLM-07.
+
+  → done 2026-12-16: M21 now states the LAION-5B withdrawal (Stanford Internet
+  Observatory report, December 2023) and the Re-LAION-5B re-release (August
+  2024), which replaces the old release page, so the R-40/R-104 duplicate is
+  gone. The practice names the release to use. Named law: Getty v Stability AI
+  [2025] EWHC 2863 (Ch), read from the judgment itself; the US Copyright
+  Office report, Part 3; AI Act Article 50; the Digital Omnibus (Regulation
+  (EU) 2026/1744), with its 2 December 2026 marking deadline for existing
+  generators and its new prohibition on generating non-consensual intimate
+  imagery; and the TAKE IT DOWN Act (Public Law 119-12). Named watermarks:
+  Stable Signature, Tree-Ring and SynthID, plus Zhao et al.'s regeneration
+  attack and the WAVES benchmark; the trap now says which kind of watermark
+  the attack removes. C2PA moves to spec 2.5 with soft bindings. Andersen v.
+  Stability and Disney/Universal v. Midjourney are named with filing dates
+  only, because their status could not be confirmed from a primary source.
 - **GEN-05 · P1 · coverage · M17 predates AlphaFold 3.** The module frames structure prediction as "the forward problem… solved" by AlphaFold 2 (R-52) and diffusion as the inverse-design tool. AlphaFold 3 (2024) made the structure predictor itself a diffusion model over all-atom complexes — the single most relevant development for this page — and it is not mentioned. Also unnamed: ProteinMPNN (the module describes "the inverse-folding step" without it), the open AF3-class models (Boltz, Chai), ESM3, RFdiffusion's all-atom successors, and for "crystal structures, materials" MatterGen (*Nature* 2025). The module's best line — "generative models are proposal distributions, and the verifier is what makes them useful" — should be tested against the 2025–2026 experimental record, not left on 2023 evidence.
+
+  → done 2026-12-16: M17 now opens with AlphaFold 3 as a diffusion model over
+  all-atom complexes, and names ProteinMPNN, RoseTTAFold All-Atom, ESM3 and
+  MatterGen, each with its primary paper. The verifier line is now tested against
+  the 2025 record: RFdiffusion-designed antibodies (Bennett et al., Nature, November 2025) worked, after
+  yeast-display screening of many designs. Boltz-1 and Chai-1 are not added;
+  AlphaFold 3 carries the point, and the Chai-1 record could not be found by
+  DOI.
 - **GEN-06 · P2 · accuracy · Three statements to tighten.**
   - M01 says a likelihood-trained model "puts mass… between modes, which is why likelihood-based samples look blurry", and M03's trap then correctly attributes blur to the fixed-variance Gaussian likelihood ("not a fixable bug, a consequence of the likelihood choice"). M01 over-generalises: autoregressive and flow models are likelihood-trained and not blurry. Make M01 agree with M03.
   - M05: "The original objective minimises the Jensen–Shannon divergence, which is mode-seeking — the reverse-KL asymmetry from M01". JS is symmetric. The mode-seeking reading belongs to the non-saturating generator loss (Arjovsky & Bottou 2017 decompose it into a reverse-KL term minus a JS term) and to the game dynamics. Reword, and cite that paper — it is the source for the claim and for the disjoint-support argument the WGAN bullet relies on.
@@ -980,14 +1028,48 @@ before starting a page.
   second attributed to Xiao, Kreis and Vahdat, whose paper is added and cited
   from M01.
 - **GEN-07 · P2 · staleness · M12 and M16 each miss a recent turn.** M12 presents the VAE latent as settled with *Simple Diffusion* as the lone dissent; 2024–2025 work on aligning or replacing the latent with pretrained representation spaces (leads: REPA, Yu et al. 2024; representation autoencoders, 2025) and the pixel-space revival (lead: Li & He 2025, *Back to Basics: Let Denoising Generative Models Denoise*) reopen it — a natural M22 disagreement. M16 calls score distillation "the module's centrepiece" and feed-forward 3D "now competitive"; by 2025 native 3D latent generators (leads: LRM 2023; TRELLIS 2024; Hunyuan3D-2) had largely replaced SDS in practice, multi-view diffusion is named without a source (Zero-1-to-3, MVDream), and feed-forward reconstruction (DUSt3R, VGGT) changed the "reconstruction is more mature" side. Keep SDS — the "generative model as a loss" idea transfers — but say plainly it is no longer how assets are made.
+
+  → done 2026-12-16: M12 gains 'The latent, reopened (2024–25)': REPA,
+  representation autoencoders and Li & He's pixel-space Back to Basics,
+  carried into M22 as a disagreement. M16's score-distillation bullet is
+  renamed, and the module now says plainly that native 3D generators (LRM,
+  TRELLIS) replaced it in practice by 2025. Multi-view diffusion is sourced
+  (Zero-1-to-3, MVDream) and feed-forward reconstruction (DUSt3R, VGGT) is
+  added. Hunyuan3D-2 was not added; TRELLIS covers native 3D latents.
 - **GEN-08 · P2 · coverage · M15 (audio) names families without members.** "Diffusion and flow-matching TTS", "the semantic/acoustic token split" and music generation have no sources (leads: SoundStream; AudioLM; Voicebox or F5-TTS; MusicGen; Stable Audio), full-duplex speech-to-speech models (lead: Moshi, 2024) are absent, and "the near-total absence of licensed training data at scale" should be re-checked against the 2025 label–generator licensing settlements. Note with DL-05 that *recognition* (ASR) has no home in the library.
+
+  → done 2026-12-16: M15 now names its families' members: SoundStream and
+  AudioLM for the semantic/acoustic token split, F5-TTS for flow-matching TTS,
+  MusicGen for music, and Moshi for full-duplex speech. The licensing sentence
+  is re-checked against the 2025 settlements (Universal and Warner with Udio,
+  Warner with Suno), sourced to Music Business Worldwide. Stable Audio was not
+  added. Recognition (ASR) is handled under DL-05.
 - **GEN-09 · P2 · coverage · M20's argument stops one step short.** It establishes that FID's Inception feature space is the problem and then cites nothing that replaces the features (leads: Stein et al. 2023 *Exposing Flaws of Generative Model Evaluation Metrics*, FD-DINOv2; Jayasumana et al. 2024 *Rethinking FID*, CMMD). "The arena format" is mentioned with no pointer to a live image arena.
+
+  → done 2026-12-16: M20 now cites the feature replacements: Stein et al. 2023
+  (FD-DINOv2, with its human study) and Jayasumana et al. 2024 (CMMD). The
+  arena format is described with its biases. No live image arena is linked,
+  because none could be confirmed as one stable page rather than a feed.
 - **GEN-10 · P2 · resources.** Books 5 (two are prerequisites from other pages; leads: Murphy *Probabilistic Machine Learning: Advanced Topics* part IV, free; Bishop & Bishop's diffusion chapter; Chan *Tutorial on Diffusion Models for Imaging and Vision*, arXiv 2024; Lai, Song et al. *The Principles of Diffusion Models*, arXiv 2025 — the monograph behind R-08). Courses 4, one of which (R-08) is a tutorial. Core is on 59 of 124. R-117 "CS236 lecture notes" sits under Practice; it is Reference. R-06/R-07/R-09/R-111/R-116 say "current offering".
+
+  → done 2026-12-16: Books go from 5 to 9: The Principles of Diffusion Models
+  (Lai, Song et al., 2025), Murphy's Advanced Topics (Part IV), Bishop &
+  Bishop, and Chan's tutorial, each assigned by a module. CS236 lecture notes
+  move to Reference. Every 'current offering' byline now names the offering
+  checked (MIT 6.S184 IAP 2026, CS236 Fall 2023, CMU 10-799 Spring 2026), and
+  maintained tools read 'ongoing, checked 2026-12-16'. Core goes from 59 to 18
+  of 192, all from the working-knowledge route.
 - **GEN-11 · P3 · seat-filler citations.** M01 → R-122 ("skim the top-level categories"), M12 → R-123 (a forum: "search before you post"), M19 → R-110 (Spaces) exist to give a Communities/Tools entry a back-reference. They are harmless individually; M12 already has nine better items. Prefer citing these from M22 or the group intro.
 
   → 2026-12-16, after the brief changed: the group intro is no longer
   available as a home (X-06). M22 with a specific instruction, or remove the
   entry.
+
+  → done 2026-12-16: Awesome Diffusion Models moves from M01 to M22, with an
+  instruction to find what was published on one disagreement after this page's
+  newest source. Hugging Face forums (M12), Hugging Face Spaces (M19) and the
+  CVPR home page (a venue as reading) are removed. The arXiv listing's row now
+  says what to search for.
 
 ### AI-06 · `world-models` — World Models
 
