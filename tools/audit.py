@@ -23,11 +23,28 @@ FAIL — mechanical parts of the contract:
     module efforts; every other route in #paths that states hours ("Working
     knowledge (≈40 h): M01–M07, M09, …") opening with its module list, and its
     hours equal to the sum of the modules listed; hero and footer dates equal to
-    syllabus:updated;
+    syllabus:updated; and, when the page has a syllabus:reviewed date, the hero
+    showing it and it being no later than the updated date;
   * no <style> block, no inline style but the template's rail one, no absolute
     internal links, no external links above #resources, no leftover placeholders,
     exactly one h1.
-WARN — resource codes written in prose, which renumbering does not rewrite.
+WARN — rules in CLAUDE.md that the published pages did not all meet when the rule
+was written. Each is a to-do, not a style opinion; promote one to FAIL once every
+page is clean of it:
+  * resource codes written in prose, which renumbering does not rewrite;
+  * a citation whose text is not its resource's title (wire.py cannot re-wire the
+    page without an alias table);
+  * a module-why after M01 that names no other module;
+  * a work-through row with an inline element besides its citation;
+  * a cost tag that is not exactly "Free" or "Paid", a resource with no cost tag, a
+    tag span with an unknown class, tag text outside ASCII, →, ≈ and ×;
+  * Core on more than 15% of resources, or on a Communities entry;
+  * a byline with neither a year nor "ongoing";
+  * a module whose newest dated source is more than two years older than the
+    page's review date;
+  * no syllabus:reviewed date; #about under 120 words; #mastery under ten claims,
+    more claims than modules, or claims not written "You can…"; a catalog card
+    description over seventy words.
 
 A route's module list is the run of module references at the start of its text,
 joined by commas, "then", "and" or "plus"; it ends at the first other word, so
@@ -59,6 +76,21 @@ MODULE_PARTS = [  # required parts of a module, in this order
 ]
 RESOURCE_PARTS = ("r-title", "r-byline", "r-note", "r-tags", "r-used")
 PLACEHOLDERS = ("{{", 'id="r-00"', 'data-code="R-00"', ">R-00<", ">USED<")
+
+# Numbers and vocabularies the advisory (WARN) checks take from CLAUDE.md. Change
+# them there first; these only mirror it.
+TAG_CLASSES = {"tag", "tag tag--core", "tag tag--free", "tag tag--paid", "tag tag--unverified"}
+COST_TAGS = {"tag tag--free": "Free", "tag tag--paid": "Paid"}
+TAG_TEXT = re.compile(r"[\x20-\x7e→≈×]+")   # ASCII (which includes ~) plus three symbols
+CORE_SHARE = 0.15          # "about one entry in ten"; warn with some headroom
+SOURCE_AGE_YEARS = 2       # "a module … whose newest source is over two years old"
+ABOUT_MIN_WORDS = 120
+MASTERY_MIN_CLAIMS = 10
+CARD_MAX_WORDS = 70
+LIST_LIMIT = 8             # ids shown in one WARN line before it is truncated
+RESOURCE_BLOCK = re.compile(
+    r'<li class="resource" id="(r-\d+)">(.*?)</li>\s*(?=<li class="resource"|</ol>)', re.S)
+YEAR = re.compile(r"\b(1[5-9]\d\d|20\d\d)\b")
 
 
 @dataclass
@@ -227,6 +259,15 @@ def _check_counts(root: Path, slug: str, s: str, r: AuditResult, hours: int) -> 
     date = updated.group(1) if updated else "?"
     if not updated or s.count(f"Updated {date}") != 2:
         r.fails.append("hero and footer dates do not both match syllabus:updated")
+    # The second date: when the claims and resources were last re-researched. A page
+    # without one only warns (see _advise_sections); one that has it must be consistent.
+    reviewed = re.search(r'<meta name="syllabus:reviewed" content="([\d-]+)">', s)
+    if reviewed:
+        when = reviewed.group(1)
+        if f'<span class="meta">Reviewed {when}</span>' not in s:
+            r.fails.append(f"hero does not show 'Reviewed {when}'")
+        if when > date:   # ISO dates compare correctly as strings
+            r.fails.append(f"syllabus:reviewed {when} is later than syllabus:updated {date}")
 
     hero = re.search(r'<span class="meta">≈(\d+) hours</span>', s)
     if not hero:
@@ -273,6 +314,143 @@ def _check_markup(s: str, r: AuditResult) -> None:
         r.warns.append(f"{len(stray)} resource codes in prose — renumbering will not rewrite them: {stray[:5]}")
 
 
+def _text(fragment: str) -> str:
+    """Visible text of an HTML fragment: tags dropped, entities decoded, spaces collapsed."""
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", fragment))).strip()
+
+
+def _some(items: list[str]) -> str:
+    """The first few of a list for a WARN line, saying how many were left out."""
+    shown = ", ".join(items[:LIST_LIMIT])
+    return shown if len(items) <= LIST_LIMIT else f"{shown}, … (+{len(items) - LIST_LIMIT} more)"
+
+
+def _advise_modules(s: str, r: AuditResult, bylines: dict[str, str], review_year: int | None) -> None:
+    """Why-paragraphs, work-through rows and the age of each module's sources."""
+    no_ref: list[str] = []
+    inline: list[str] = []
+    old: list[str] = []
+    for n, body in re.findall(r'<article class="module" id="m(\d+)">(.*?)</article>', s, re.S):
+        # The why-paragraph is where the dependency test is written down, by number.
+        why = re.search(r'<p class="module-why">(.*?)</p>', body, re.S)
+        if int(n) > 1 and why and not re.search(r"\bM\d\d+\b", _text(why.group(1))):
+            no_ref.append(f"m{n}")
+        # .assigned li is a flex row: any element after the citation is an item that
+        # cannot wrap, and the page scrolls sideways at 380 px.
+        assigned = re.search(r'<ul class="assigned">(.*?)</ul>', body, re.S)
+        for item in re.findall(r"<li>(.*?)</li>", assigned.group(1), re.S) if assigned else []:
+            cite = re.search(r'<a class="cite"[^>]*data-code="(R-\d+)"[^>]*>.*?</a>', item, re.S)
+            rest = item.replace(cite.group(0), "", 1) if cite else item
+            if re.search(r"<[a-zA-Z]", rest):
+                inline.append(f"m{n} ({cite.group(1) if cite else '?'})")
+        years = [int(y) for rid in set(re.findall(r'href="#(r-\d+)"', body))
+                 for y in YEAR.findall(bylines.get(rid, ""))]
+        if review_year and years and max(years) < review_year - SOURCE_AGE_YEARS:
+            old.append(f"m{n} ({max(years)})")
+    if no_ref:
+        r.warns.append(f"{len(no_ref)} module-why paragraphs name no other module: {_some(no_ref)}")
+    if inline:
+        r.warns.append(f"{len(inline)} work-through rows carry an inline element besides the citation: "
+                       f"{_some(inline)}")
+    if old:
+        r.warns.append(f"{len(old)} modules whose newest dated source is before "
+                       f"{review_year - SOURCE_AGE_YEARS}: {_some(old)}")
+
+
+def _advise_resources(s: str, r: AuditResult) -> dict[str, str]:
+    """Citation labels, tags, Core and bylines; returns each resource's byline text."""
+    blocks = dict(RESOURCE_BLOCK.findall(s))
+    titles = {rid: m.group(1) for rid, block in blocks.items()
+              if (m := re.search(r'<span class="r-title"><a href="[^"]*">(.*?)</a>', block, re.S))}
+    # wire.py matches a citation to its resource by exact link text.
+    labels = [text for rid, text in re.findall(r'<a class="cite" href="#(r-\d+)" data-code="R-\d+">(.*?)</a>', s, re.S)
+              if rid in titles and titles[rid] != text]
+    if labels:
+        r.warns.append(f"{len(labels)} citations whose text is not their resource's title — wire.py cannot "
+                       f"re-wire this page without an alias table: {_some(sorted(set(labels)))}")
+
+    wrong_cost: list[str] = []
+    no_cost: list[str] = []
+    bad_class: list[str] = []
+    bad_text: list[str] = []
+    core: list[str] = []
+    undated: list[str] = []
+    bylines: dict[str, str] = {}
+    for rid, block in blocks.items():
+        tags = re.findall(r'<span class="(tag[^"]*)">(.*?)</span>', block, re.S)
+        for cls, text in tags:
+            if cls not in TAG_CLASSES:
+                bad_class.append(cls)
+            if cls in COST_TAGS and text != COST_TAGS[cls]:
+                wrong_cost.append(text)
+            if not TAG_TEXT.fullmatch(html.unescape(text)):
+                bad_text.append(text)
+        if not any(cls in COST_TAGS for cls, _ in tags):
+            no_cost.append(rid)
+        if any(cls == "tag tag--core" for cls, _ in tags):
+            core.append(rid)
+        byline = re.search(r'<span class="r-byline">(.*?)</span>', block, re.S)
+        bylines[rid] = _text(byline.group(1)) if byline else ""
+        if byline and not YEAR.search(bylines[rid]) and "ongoing" not in bylines[rid].lower():
+            undated.append(rid)
+    if wrong_cost:
+        r.warns.append(f"{len(wrong_cost)} cost tags are not exactly 'Free' or 'Paid': {sorted(set(wrong_cost))}")
+    if no_cost:
+        r.warns.append(f"{len(no_cost)} resources carry no cost tag: {_some(no_cost)}")
+    if bad_class:
+        r.warns.append(f"{len(bad_class)} tag spans with an unknown class: {sorted(set(bad_class))}")
+    if bad_text:
+        r.warns.append(f"{len(bad_text)} tags with characters outside ASCII, →, ≈ and ×: {sorted(set(bad_text))[:5]}")
+    if blocks and len(core) > CORE_SHARE * len(blocks):
+        r.warns.append(f"Core is on {len(core)} of {len(blocks)} resources ({round(100 * len(core) / len(blocks))}%) "
+                       "— the brief says about one in ten")
+    communities = re.search(r"<h3[^>]*>\s*Communities.*?</h3>(.*?)</ol>", s, re.S)
+    venue_core = [rid for rid in (re.findall(r'<li class="resource" id="(r-\d+)">', communities.group(1))
+                                  if communities else []) if rid in core]
+    if venue_core:
+        r.warns.append(f"Core on a Communities entry: {_some(venue_core)}")
+    if undated:
+        r.warns.append(f"{len(undated)} bylines with neither a year nor 'ongoing': {_some(undated)}")
+    return bylines
+
+
+def _advise_sections(root: Path, slug: str, s: str, r: AuditResult) -> int | None:
+    """The reviewed date, #about, #mastery and the catalog card; returns the review year."""
+    reviewed = re.search(r'<meta name="syllabus:reviewed" content="(\d{4})-', s)
+    updated = re.search(r'<meta name="syllabus:updated" content="(\d{4})-', s)
+    if not reviewed:
+        r.warns.append("no syllabus:reviewed date — the page does not say when it was last re-researched")
+
+    about = re.search(r'<section class="section" id="about">(.*?)</section>', s, re.S)
+    if about:
+        words = sum(len(_text(p).split()) for p in re.findall(r"<p[^>]*>(.*?)</p>", about.group(1), re.S))
+        if words < ABOUT_MIN_WORDS:
+            r.warns.append(f"#about is {words} words; the contract asks for at least {ABOUT_MIN_WORDS}")
+
+    mastery = re.search(r'<section class="section" id="mastery">(.*?)</section>', s, re.S)
+    if mastery:
+        claims = [_text(item) for item in re.findall(r"<li[^>]*>(.*?)</li>", mastery.group(1), re.S)]
+        if len(claims) < MASTERY_MIN_CLAIMS:
+            r.warns.append(f"#mastery has {len(claims)} claims; the contract asks for at least {MASTERY_MIN_CLAIMS}")
+        if len(claims) > r.stats.get("modules", len(claims)):
+            r.warns.append(f"#mastery has {len(claims)} claims for {r.stats['modules']} modules "
+                           "(at most one per module)")
+        # "Given a channel, you can…" and "You have built…" are the reader's voice; "I can…" is not.
+        other_voice = [c for c in claims if not (c.startswith("You ") or "you can" in c.lower())]
+        if other_voice:
+            r.warns.append(f"{len(other_voice)} mastery claims are not written 'You can…', "
+                           f"e.g. '{other_voice[0][:50]}'")
+
+    catalog = (root / "docs" / "index.html").read_text(encoding="utf-8")
+    card = re.search(rf'<a href="{re.escape(slug)}/">(.*?)</a>', catalog, re.S)
+    desc = re.search(r'<span class="card-desc">(.*?)</span>', card.group(1), re.S) if card else None
+    if desc and (words := len(_text(desc.group(1)).split())) > CARD_MAX_WORDS:
+        r.warns.append(f"catalog card description is {words} words; the brief caps it at {CARD_MAX_WORDS}")
+
+    stamp = reviewed or updated
+    return int(stamp.group(1)) if stamp else None
+
+
 def audit_page(root: Path, slug: str) -> AuditResult:
     """Audit docs/<slug>/index.html (and its catalog card) under ``root``."""
     r = AuditResult(slug)
@@ -283,6 +461,9 @@ def audit_page(root: Path, slug: str) -> AuditResult:
     _check_resources(s, r)
     _check_counts(root, slug, s, r, hours)
     _check_markup(s, r)
+    # Advisory checks last, so the FAIL lines above read the same as they always have.
+    review_year = _advise_sections(root, slug, s, r)
+    _advise_modules(s, r, _advise_resources(s, r), review_year)
     return r
 
 

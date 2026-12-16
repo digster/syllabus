@@ -62,6 +62,56 @@ substring filter on the catalog. Both degrade to nothing: with JS off the rail i
 a list of working anchors and the catalog shows every card. No page may depend on
 it, and every page is verified with `javaScriptEnabled: false`.
 
+## Who owns what
+
+One page teaches a subject; the others name it in a sentence and link the owner.
+`CLAUDE.md` (*More than one page*) makes this a rule, and this table is where the
+decisions are kept — they used to live only in session logs. Add a row before
+writing a page that touches a subject another page teaches. Codes are the
+catalog's: AI-01 `classical-ai`, AI-02 `classical-machine-learning`, AI-03
+`deep-learning`, AI-04 `large-language-models`, AI-05
+`generative-models-beyond-language`, AI-06 `world-models`, CS-01
+`blockchain-systems`, EF-01 `defi-and-onchain-economics`, MA-01
+`information-theory`.
+
+Decided when the pages were planned (2026-08-09 and 2026-12-07):
+
+| Subject | Owner | What the other pages do |
+|---|---|---|
+| Search, CSP, SAT/CDCL, classical planning | AI-01 | AI-04 contrasts language-model planning against it |
+| MDPs, Bellman equations, tabular RL, POMDPs | AI-01 | AI-03 and AI-06 assume it and link back |
+| Bayesian networks, d-separation, HMMs, Kalman and particle filters | AI-01 | AI-02 owns EM for mixtures only; AI-06 reads a latent posterior as a learned filter |
+| Monte Carlo tree search, MuZero as search | AI-01 | AI-06 studies MuZero's learned *model* |
+| Gaussian processes, MCMC, variational inference | AI-02 | AI-01 cites it for inference machinery |
+| PAC learning, VC dimension, Rademacher complexity | AI-02 | AI-03's theory module starts where it ends |
+| The transformer *architecture* | AI-03 | AI-04 assumes it and teaches the design *decisions* |
+| CLIP, ViT, contrastive and masked self-supervised learning | AI-03 | AI-05 assumes CLIP at guidance; AI-06 assumes the SSL objectives |
+| Deep RL — DQN, PPO, SAC (one module) | AI-03 | AI-01's RL module ends by pointing here; AI-06 assumes it |
+| Tokenisation, scaling in practice, serving | AI-04 | AI-03 covers scaling laws as a research result |
+| RLHF, DPO, GRPO, verifiable-reward training | AI-04 | AI-03's deep-RL module names the split |
+| Language-model agents and interpretability of language models | AI-04 | AI-06 takes only the implicit-world-model question |
+| VAEs, flows, GANs, score matching, diffusion, flow matching | AI-05 | AI-03's architecture modules point here |
+| Video diffusion and 3D generation | AI-05 | AI-06 assumes them |
+| Discrete diffusion for text | AI-05 | AI-04 names it as the live alternative to autoregression |
+| Learned dynamics models, model-based RL beyond one bullet, Dreamer | AI-06 | AI-03 gives them a single bullet |
+| Joint-embedding predictive architectures | AI-06 | AI-03 names them in its self-supervised module |
+| Causal and real-time video generation; evaluating the world-model claim | AI-06 | AI-05 states the claim and its evidence in one module |
+
+Observed on the pages on 2026-12-15 and never formally decided — settle each the
+next time either page is edited (`reviews/2026-12-15-editorial-review.md`, X-04):
+
+| Subject | As the pages stand | Open question |
+|---|---|---|
+| Protocol layer versus economic layer | CS-01 teaches consensus, execution, scaling, bridges, privacy and protocol governance; EF-01 teaches markets, lending, stablecoins, oracles, NFTs, DAO governance and regulation | none — both pages say so |
+| MEV | CS-01 M16 teaches the plumbing, EF-01 M12 the market; each says they are two halves | none |
+| Erasure coding and data availability | MA-01 M11 owns the code, CS-01 M14 the sampling argument | none |
+| Tornado Cash sanctions and *Van Loon* | taught in near-identical sentences on CS-01 M19 and EF-01 M21 | which page owns it |
+| Read-only re-entrancy | taught on CS-01 M12 and again on EF-01 M13 | which page owns it |
+| Mechanistic interpretability | AI-03 M18 owns the methods, AI-04 M17 the results on language models; the two have drifted apart in date | keep the split, and keep them level |
+| Whether language models plan or model the world | AI-01 M22 (planning), AI-04 M15 (agents), AI-06 M16 (implicit world models) | one owner for the evidence, or a rule for keeping three in step |
+| Kernel density estimation and the curse of dimensionality | AI-05 says AI-02 teaches them; AI-02 does not | teach them on AI-02 or correct AI-05 |
+| Double descent | AI-02 M19 for linear and random-feature models, AI-03 M06 for deep networks | none, but AI-03 cites no paper for it |
+
 ## The citation graph — the one non-obvious invariant
 
 This is the structural idea the whole page format hangs on, and the thing most
@@ -129,8 +179,22 @@ work-through item, the rail, gapless resource ids, `data-code` agreement,
 back-references equal to the set of citing modules, dangling anchors, counts in
 meta tags, hero, footer and catalog card, hours (hero, "Full course" and every
 partial route against the modules it lists), dates,
-style rules, external links above `#resources`, leftover placeholders — and warns
-about resource codes in prose. Its docstring lists exactly what it checks.
+style rules, external links above `#resources`, leftover placeholders. Its
+docstring lists exactly what it checks.
+
+It warns about rules in `CLAUDE.md` that the published pages did not all meet
+when the rule was written: resource codes in prose, a citation whose text is not
+its resource's title (the page cannot be re-wired), a why-paragraph that names no
+module, an inline element in a work-through row, cost tags that are not exactly
+`Free` or `Paid`, a tag span with an unknown class, Core on more than 15% of
+entries or on a Communities entry, an undated byline, a module whose newest dated
+source is over two years older than the review date, a missing
+`syllabus:reviewed`, a short `#about`, a `#mastery` list that is short, long or in
+the wrong voice, and a catalog card over seventy words. A warning is a to-do, not
+a style opinion: a new page should ship with none it cannot explain, and each
+check is meant to become a FAIL once all nine pages are clean of it. The numbers
+are constants at the top of `audit.py` and mirror the brief — change the brief
+first.
 
 Before changing either script, run the suite:
 
@@ -140,7 +204,10 @@ python3 -m unittest discover -s tools/tests
 ```
 
 `test_site.py` audits every published page and re-wires every page whose citations
-use exact titles, byte for byte, both idempotently and from placeholders. A change
+use exact titles, byte for byte, both idempotently and from placeholders. As of
+2026-12-15 that is three pages of nine: the other six cite some resources by a
+short label whose alias table was never committed, so `wire.py` refuses them
+until the labels are made to match the titles. A change
 that breaks a known-good page fails there, which is what makes a green result mean
 something (`LEARNINGS.md`, "Verify the page against a page that is known good").
 
@@ -167,14 +234,23 @@ What to assert, at 380/768/1280 px and with JavaScript both on and off:
 - rail order matches module order (the audit checks this too, without a browser).
 - on the catalog, the filter finds the new card by the words a reader would type.
 
-Expect two harmless console errors locally: a favicon 404, and
-`ERR_CONNECTION_RESET` for the Google Fonts stylesheet, which is unreachable from
-the sandbox — local screenshots therefore show fallback fonts.
+Wait for `document.fonts.ready` before measuring, and record which font families
+loaded. Until December 2026 the Google Fonts stylesheet was unreachable from the
+sandbox (`ERR_CONNECTION_RESET`) and every check ran on fallback fonts, which are
+narrower; on 2026-12-15 the fonts loaded and three pages that had always passed
+scrolled sideways at 380 px. A pass on fallback fonts is not a pass. A favicon
+404 in the console is harmless.
 
 ## Conventions worth knowing before you edit
 
-- **A published URL is a permalink.** Update a topic in place and bump
-  `meta[name="syllabus:updated"]`, the footer date and the catalog card's date. A
+- **A published URL is a permalink.** Update a topic in place. A page carries two
+  dates: `syllabus:updated` moves on any edit and appears in the hero, the footer
+  and on the catalog card (the audit checks all three against the meta tag);
+  `syllabus:reviewed` moves only when the content was re-researched and appears in
+  the hero as "Reviewed YYYY-MM-DD". The template has both; as of 2026-12-15 no
+  published page carries the second yet. The audit warns while it is missing and,
+  once it is there, fails a page whose hero does not show it or whose reviewed
+  date is later than its updated date. A
   genuinely different treatment of the same subject gets a new slug and the two
   pages link each other from `#next`.
 - **Slugs are the URL**: `docs/<slug>/index.html` serves at `/<slug>/`. Lowercase,
