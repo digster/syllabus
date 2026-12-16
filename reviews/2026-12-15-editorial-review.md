@@ -912,12 +912,32 @@ before starting a page.
 **Overall.** Strong arc; the evaluation-before-post-training placement and the M03 "which of three things does this choice optimise" frame are the page's best decisions and should not be disturbed. The weaknesses are in the resource layer (video and practice groups are thin once mis-filed entries are discounted, and several load-bearing claims have no source) and in date-anchoring.
 
 - **LLM-01 · P1 · resources · Talks & video is one talk.** Of the six entries, four are whole YouTube channels (R-74 Yannic Kilcher, R-75 StatQuest, R-76 Trelis Research, R-77 Efficient NLP), one is a course (R-78 CS224N — belongs in Courses), and one is a specific video (R-73). A channel cited "for its reasoning-model explainers" (M10 → R-77) or "serving walkthroughs" (M11 → R-76) gives the reader nothing to click through to. Eleven of 22 modules (M04, M07, M12–M15, M17–M21) cite no talk or course at all. *Action:* run the video search this group never got; replace each channel-level entry with the specific videos the citing module means, and move CS224N to Courses. *Leads to verify (do not add unverified):* Karpathy "Intro to Large Language Models" (2023) and "State of GPT" (2023); CS336 lecture recordings for the data, evaluation and inference lectures (cite the specific lectures for M04/M07/M11); 3Blue1Brown's attention/MLP chapters; Sasha Rush "Large Language Models in Five Formulas"; Neel Nanda's mechanistic-interpretability walkthroughs for M17; a Simon Willison talk on prompt injection / the lethal trifecta for M18; Nathan Lambert's post-training talks for M09/M10; a conference talk on vLLM/PagedAttention for M11.
+
+  → done 2026-12-16: The four channels are gone. Efficient NLP becomes Sasha
+  Rush's test-time-scaling talk (M10), Trelis becomes the vLLM authors'
+  PagedAttention talk (M11), and StatQuest and Yannic Kilcher are removed (M02
+  already had the Zero to Hero tokenizer lecture). Added: Karpathy's Intro to
+  LLMs (M01) and State of GPT (M08), the 3Blue1Brown attention and
+  fact-storage chapters (M03, M17), Rush's Five Formulas (M05), Nanda's
+  circuits walkthrough (M17), and Willison's prompt-injection talk (M18).
+  CS224N moves to Courses, and CS336 Spring 2026 lectures 10, 12, 13 and 14
+  are cited by number from M11, M07 and M04. Each video was confirmed by
+  oEmbed or the course playlist. No Nathan Lambert talk was added; his book
+  already covers M09–M10.
 - **LLM-02 · P1 · resources · Practice group holds one practice resource.** R-102 LMArena and R-103 HELM are leaderboards (Reference or Tools), R-101 nanoGPT is code (Tools). Only R-100 is a problem set. *Action:* re-file those three and search the group properly. *Leads:* ARENA curriculum (interpretability/RL exercises, M17); Raschka's LLMs-from-scratch exercise repo (M02–M08); Karpathy's nanochat (2025, full pipeline incl. serving — also a capstone scaffold); Lakera Gandalf or an equivalent injection CTF and the AgentDojo benchmark (M18); Hugging Face "smol course" (M08); a Kaggle LLM competition write-up set (M07/M14).
 
   → 2026-12-16, after the brief changed: the brief's group definitions decide
   the filing: leaderboards and code are Tools ("what you run or query,
   leaderboards included"), and Practice is "problem sets and challenges with a
   way to check the answer".
+
+  → done 2026-12-16: Arena (renamed from LMArena on 2026-01-28, now at
+  arena.ai), HELM and nanoGPT move to Tools. Practice gains ARENA's exercise
+  curriculum (M17), nanochat (M06), the Hugging Face smol course (M08) and
+  PortSwigger's Web LLM attacks labs (M18). AgentDojo goes to Tools. Gandalf
+  now redirects to Lakera's Agent Breaker, so the PortSwigger labs replace it.
+  Raschka's exercise repository was not added, because it could not be reached
+  by any route this session.
 - **LLM-03 · P1 · sourcing · Load-bearing claims with no citation.** Each of these is the module's stated non-obvious point and currently rests on nothing in `#resources`:
   - M09 "reward-model overoptimisation, with a measured relationship between KL distance and true-quality decline" → Gao, Schulman & Hilton, *Scaling Laws for Reward Model Overoptimization* (2022).
   - M10 trap callout (chains are not explanations; "demonstrated by perturbing the reasoning") → Turpin et al. 2023 *Language Models Don't Always Say What They Think*; Lanham et al. 2023 *Measuring Faithfulness in Chain-of-Thought Reasoning*. Also self-consistency (Wang et al. 2022) is taught and used in the practice but uncited.
@@ -928,26 +948,102 @@ before starting a page.
   - M15 "multi-agent arrangements… frequently underperform a single well-prompted model" → Cemri et al. 2025 *Why Do Multi-Agent LLM Systems Fail?*, plus the 2025 exchange between Cognition (*Don't Build Multi-Agents*) and Anthropic (*How we built our multi-agent research system*).
   - M07 "differences of several points from formatting alone" and "a substantial part of ranking movement was formatting" → leads: Zheng et al. 2024 *Large Language Models Are Not Robust Multiple Choice Selectors*; Alzahrani et al. 2024 *When Benchmarks are Targets*; Biderman et al. 2024 *Lessons from the Trenches on Reproducible Evaluation of Language Models*; Miller 2024 *Adding Error Bars to Evals*; LMArena's style-control write-up; Singh et al. 2025 *The Leaderboard Illusion*.
   *Verification:* every lead above is recalled, not checked — resolve each by arXiv title search and read the abstract before writing the sentence (LEARNINGS, "Stop recalling ids", "Read the abstract").
+
+  → done 2026-12-16: Every listed claim now cites its source, each found by
+  title through the arXiv API with its abstract read. M09: Gao, Schulman &
+  Hilton. M10: Turpin et al. and Lanham et al. in the concept and the trap,
+  and self-consistency. The RLVR question moves to M22 as Yue et al. against
+  ProRL. M16: Tam et al. against .txt's response, presented as contested. M17:
+  Scaling Monosemanticity, Circuit Tracing and the biology paper (including
+  its attention blind spot), activation addition, and Makelov et al. on
+  illusions. M18: CaMeL with its 77%/84% AgentDojo numbers, Willison's
+  dual-LLM pattern, and Nasr et al.'s adaptive attacks. M15: Cemri et al.,
+  Cognition's post and Anthropic's multi-agent post, with its 15× token cost.
+  M07: Zheng et al., Alzahrani et al., Biderman et al., Miller, LMSYS's
+  style-control post and The Leaderboard Illusion. Representation engineering
+  was not added; activation addition carries the steering claim.
 - **LLM-04 · P1 · coverage · M07 is under-sourced for "the hardest problem here".** Two papers (HELM, MT-Bench), two leaderboards, a harness, a book chapter and R-105 ACL Anthology — the last is a seat-filler citation whose only job is to give R-105 a back-reference. Fix with LLM-03's evaluation leads; cite R-105 from M22 or drop it.
 
   → 2026-12-16, after the brief changed: R-105 can no longer be parked: it
   gets a specific instruction in M22 or comes off the page (X-06).
+
+  → done 2026-12-16: M07 now cites the evaluation papers listed under LLM-03
+  and CS336's evaluation lecture. ACL Anthology (a seat-filler citation) and
+  ICLR (a venue) are removed.
 - **LLM-05 · P1 · coverage · Long-horizon agent reliability lacks its central empirical frame.** M15 gives the 0.95¹⁰ compounding arithmetic and M22 asks "whether per-step reliability improves enough", but neither names METR's task-time-horizon measurement (Kwa et al. 2025, *Measuring AI Ability to Complete Long Tasks*) or its critiques, and "several widely reported advances did not transfer" (M22) names no example (lead: METR's 2025 randomised study of experienced open-source developers). Also absent: context engineering/compaction as a named practice, and computer-use agents with their benchmarks (OSWorld, τ-bench). *Action:* extend M15's failure section and M22; name things.
+
+  → done 2026-12-16: M15 now names the METR time-horizon measure, context
+  engineering (Anthropic's September 2025 guide), OSWorld and τ-bench with
+  pass^k. M22 is rewritten as four disagreements with dated sources on both
+  sides, what would count against each, and a settling experiment: diffusion
+  against autoregression for text (the AI-05 conclusion mirrored word for
+  word), RLVR eliciting or adding, agent reliability (METR horizons against
+  METR's July 2025 developer trial: 19% slower), and chain-of-thought
+  legibility (monitorability position paper against latent reasoning). Data
+  and architecture point to the deep-learning page.
 - **LLM-06 · P2 · coverage · M14 teaches named techniques without sources.** Late chunking, contextual chunk headers, HyDE, reciprocal rank fusion, graph-based retrieval and cross-encoder reranking are all in Concepts; Work-through has four papers from 2020–2024 and Ragas. *Leads:* Anthropic *Contextual Retrieval* (2024), Gao et al. HyDE (2022), Cormack et al. RRF (2009), Edge et al. GraphRAG (2024), Khattab & Zaharia ColBERT (2020), MTEB (Muennighoff et al. 2022) as the embedding benchmark the module never mentions, and one IR text (Manning, Raghavan & Schütze is free online) so that `#next`'s "fifty years of literature" has an entry point.
+
+  → done 2026-12-16: M14 now sources every named technique: contextual
+  retrieval (49%/67% failure reduction, from Anthropic's post), late chunking,
+  HyDE, reciprocal rank fusion (Cormack et al. 2009, with k = 60), GraphRAG,
+  ColBERT and MTEB. Introduction to Information Retrieval is added as the IR
+  entry point; its site refused this session's checks, so the note carries a
+  bracket and Crossref confirms the book.
 - **LLM-07 · P2 · coverage · M04 (pretraining data) is the thinnest module relative to its own claim.** It opens "the single largest lever" and has 265 words of concepts. Unnamed where names exist: the extraction and language-ID tools the pipeline uses, DCLM / DataComp-LM as the controlled benchmark for filtering decisions, Dolma or *What's In My Big Data?* for corpus auditing, and the "code in the mixture improves reasoning" claim has no source. The line "litigation ongoing in several jurisdictions" is a dead bullet by the depth bar — name the rulings that have actually landed (leads: *Bartz v. Anthropic* and *Kadrey v. Meta* fair-use rulings and the Anthropic settlement, 2025; *Thomson Reuters v. Ross*, 2025; *Getty v. Stability AI* (UK), 2025; *NYT v. OpenAI* status) and date the sentence. Coordinate with AI-05 M21, which has the same exposure.
+
+  → done 2026-12-16: M04 names DataComp-LM, Dolma, What's In My Big Data? and
+  Aryabumi et al. for the code-in-the-mixture claim. The dead litigation
+  bullet is replaced by rulings read from the documents themselves: Bartz v.
+  Anthropic (order of 23 June 2025, from the docket), the $1.5 billion
+  settlement (final approval 20 July 2026, from the court-approved notice),
+  Kadrey v. Meta (order of 25 June 2025), and Thomson Reuters v. Ross in the
+  Third Circuit (opinion filed 29 September 2026). The UK case links to AI-05
+  M21, which owns it. NYT v. OpenAI is not named, because its status could not
+  be confirmed from a primary source. Extraction and language-ID tools are
+  covered through DCLM rather than named individually.
 - **LLM-08 · P2 · coverage · M21 (serving economics) has no economics source.** Four citations: an inference-systems paper, the vLLM docs, an agents essay and a newsletter. *Leads:* a provider's prompt-caching and batch-pricing documentation (as Reference), Epoch AI's analyses of inference price trends, Artificial Analysis as the live price/latency tracker (Communities or Tools). State the date on any price ratio.
+
+  → done 2026-12-16: M21 now cites Anthropic's prompt-caching docs (1.25×
+  write, 0.1× read, dated 2026-12), OpenAI's Batch API docs (half price,
+  24-hour window), Epoch AI's March 2025 price-trend analysis (9× to 900× a
+  year) and Artificial Analysis as the live tracker.
 - **LLM-09 · P2 · coverage · Small omissions worth one concept bullet each.** (a) Text watermarking as a decoding-time intervention (Kirchenbauer et al. 2023; SynthID-Text, *Nature* 2024) — fits M16, and AI-05 M21 already covers the image side. (b) Latent / non-verbal reasoning and chain-of-thought *monitorability* as an explicit open question in M10 (leads: Coconut, Hao et al. 2024; the 2025 multi-lab *Chain of Thought Monitorability* position paper). (c) Continual learning / persistent memory as a named M22 disagreement. (d) M12's "harder benchmarks requiring aggregation" names none (leads: NoLiMa, BABILong, ∞Bench, Chroma's *Context Rot* report). (e) M03 names multi-head latent attention and MoE routing but cites no MoE or MLA source (cross-link AI-03 M10 rather than duplicate).
+
+  → done in part 2026-12-16: (a) Text watermarking goes into M16: Kirchenbauer
+  et al. and SynthID-Text (Nature 2024, about 20 million live responses). (b)
+  Coconut and the monitorability paper go into M10 and M22. (c) Not done: no
+  pair of primary sources was found that states both sides of a
+  continual-learning disagreement, so it is not on M22. (d) M12 names
+  BABILong, NoLiMa and Chroma's Context Rot. (e) M03 cites DeepSeek-V2 for
+  multi-head latent attention, adds a visual MoE guide, and leaves MoE routing
+  to the deep-learning page.
 - **LLM-10 · P2 · staleness · Undated "current" claims.** Bylines "current offering" on R-06, R-10, R-78, R-100 hide the year — say which offering's recordings and assignments were verified. R-102's byline "LMSYS" predates LMArena becoming a separate company (2025) and possibly a later rename — check name and URL. Prose anchors that will rot silently: hero "changed in the last eighteen months"; M09 "now the dominant on-policy method", "the current consensus pipeline"; M11 "now supported across the major open serving stacks"; M12 "two thousand tokens to a million in five years". Rewrite each as a dated statement.
+
+  → done 2026-12-16: Bylines now name what was checked: CS336 and its
+  assignments (Spring 2026), CS224N (Winter 2026), CS25 (V6, checked
+  2026-12-16), and Arena with its rename. The hero sentence and fifteen
+  undated 'now', 'current' and 'standard' claims carry dates — M09's GRPO and
+  pipeline claims, M11's disaggregation (now sourced to DistServe), M12's
+  context growth (GPT-3 2020 to Gemini 1.5 2024), M05's overtraining (quoted
+  from the Llama 3 paper) and the rest.
 - **LLM-11 · P2 · tags · Core is on 60 of 107 resources**, including R-107 (the ICLR conference) and R-92 (a tokenizer playground). The brief reserves it for "the handful that carry the syllabus". Cut to the 12–20 a reader should actually block out time for.
 
   → 2026-12-16, after the brief changed: the brief's figure is about one entry
   in ten — about 11 here, not 12–20 — and R-107, a venue, cannot be Core
   (X-07).
+
+  → done 2026-12-16: Core goes from 58 to 18 of 183, all on the
+  working-knowledge route. No venue or feed is Core.
 - **LLM-12 · P3 · structure.** `#about` is 235 words against a 120–200 contract; `#mastery` has 20 items against "~10". Neither is wrong on its face (the mastery list maps one item per module, which is defensible) — decide the contract rather than trimming blindly; see X-12.
 
   → 2026-12-16, after the brief changed: withdrawn. The contract was changed
   to floors and this page meets them (X-12).
 - **LLM-13 · P3 · books.** Five books, one of which (R-05) is the deep-learning text cited for a prerequisite refresher. Leads if the group is searched: Alammar & Grootendorst *Hands-On Large Language Models* (2024); Xiao & Zhu *Foundations of Large Language Models* (arXiv, 2025, free); an IR text per LLM-06.
+
+  → done 2026-12-16: Books gain Hands-On Large Language Models (Alammar &
+  Grootendorst, 2024), Foundations of Large Language Models (Xiao & Zhu, free
+  on arXiv) and Introduction to Information Retrieval, each assigned by a
+  module.
 
 ### AI-05 · `generative-models-beyond-language` — Generative AI Beyond Language
 
