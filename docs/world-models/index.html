@@ -150,7 +150,7 @@
             <span class="module-effort">≈4 h</span>
           </div>
 
-          <p class="module-why">Most arguments in this field are definitional arguments in disguise: a video-generation lab, a model-based RL group and a self-supervised-learning group can all say "world model" and mean three different objects. This module builds the map the rest of the page navigates by — the history, the competing meanings, two axes that sort every system on the page, and the one test that separates a world model from a forecaster.</p>
+          <p class="module-why">Most arguments in this field are definitional arguments in disguise: a video-generation lab, a model-based RL group and a self-supervised-learning group can all say "world model" and mean three different objects. This module builds the map the rest of the page navigates by — the history, the competing meanings, two axes that sort every system on the page, and the one test that separates a world model from a forecaster. M01 needs no earlier module; every later one is placed on its two axes.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -232,7 +232,7 @@
             <span class="module-effort">≈7 h</span>
           </div>
 
-          <p class="module-why">Control engineers were fitting dynamics models and acting on them decades before deep learning, and their two central lessons — re-plan every step, and carry the model's uncertainty through the plan — are the two lessons deep model-based RL rediscovered the hard way. The sampling-based planners built here are the ones running inside PlaNet, PETS, TD-MPC2, DINO-WM and V-JEPA 2-AC, so this module is a dependency of the whole page rather than background.</p>
+          <p class="module-why">Control engineers were fitting dynamics models and acting on them decades before deep learning, and their two central lessons — re-plan every step, and carry the model's uncertainty through the plan — are the two lessons deep model-based RL rediscovered the hard way. The sampling-based planners built here are the ones running inside PlaNet, PETS, TD-MPC2, DINO-WM and V-JEPA 2-AC, so this module is a dependency of the whole page rather than background. It needs M01's distinctions; M03 to M07 and the joint-embedding planners of M12 all reuse its planners.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -315,7 +315,7 @@
             <span class="module-effort">≈5 h</span>
           </div>
 
-          <p class="module-why">The tabular case already contains every pathology of learned models — compounding error, the trade between planning and model accuracy, and the four distinct jobs a model can do. They are far easier to see on a gridworld than inside a neural agent, and every later module either inherits one of them or is a fix for one.</p>
+          <p class="module-why">The tabular case already contains every pathology of learned models — compounding error, the trade between planning and model accuracy, and the four distinct jobs a model can do. They are far easier to see on a gridworld than inside a neural agent, and every later module either inherits one of them or is a fix for one. It needs M02's model-predictive control; M04 to M07 are fixes for the failure modes it exposes.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -692,7 +692,7 @@
             <span class="module-effort">≈6 h</span>
           </div>
 
-          <p class="module-why">Once world models became generative sequence models, the architectures of language and image generation moved in: a world model became a transformer over frame tokens, then a diffusion model over pixels, then a single model over whole trajectories. These are the architectures Part III scales up by four orders of magnitude, and this is where to learn them small, together with the statistics needed to tell whether one beats another.</p>
+          <p class="module-why">Once world models became generative sequence models, the architectures of language and image generation moved in: a world model became a transformer over frame tokens, then a diffusion model over pixels, then a single model over whole trajectories. These are the architectures Part III scales up by four orders of magnitude, and this is where to learn them small, together with the statistics needed to tell whether one beats another. It needs M05's latent dynamics and M06's imagination training; M13 and M21 build on its architectures.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -1139,7 +1139,7 @@
             <span class="module-effort">≈6 h</span>
           </div>
 
-          <p class="module-why">The internet holds an essentially unlimited amount of video of the world responding to actions, and almost none of it records what the actions were. A world model needs them. This module covers the two ways around that — pseudo-label with an inverse dynamics model, or invent a latent action space — and follows the second into the Genie line and the first back into the RL lineage with Dreamer 4, where the generative and agent-training traditions meet.</p>
+          <p class="module-why">The internet holds an essentially unlimited amount of video of the world responding to actions, and almost none of it records what the actions were. A world model needs them. This module covers the two ways around that — pseudo-label with an inverse dynamics model, or invent a latent action space — and follows the second into the Genie line and the first back into the RL lineage with Dreamer 4, where the generative and agent-training traditions meet. It needs M13's causal video generation and M06's Dreamer for the agent side; M19 and M21 use its latent actions.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -1367,7 +1367,7 @@
             <span class="module-effort">≈6 h</span>
           </div>
 
-          <p class="module-why">Every application in Part V makes claims about a world model's quality, and almost every claim rests on a metric that measures something else. This module separates the four properties worth measuring, covers the physical-understanding benchmarks and the violation-of-expectation tradition, and makes the case that for a decision-making model the decisive test is whether it ranks policies the way reality does. It comes before the applications so that their claims are read with an instrument you already trust.</p>
+          <p class="module-why">Every application in Part V makes claims about a world model's quality, and almost every claim rests on a metric that measures something else. This module separates the four properties worth measuring, covers the physical-understanding benchmarks and the violation-of-expectation tradition, and makes the case that for a decision-making model the decisive test is whether it ranks policies the way reality does. It comes before the applications so that their claims are read with an instrument you already trust. It needs M13 and M14 for the systems it evaluates; M19, M20 and M21 are read with its instrument.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -1438,7 +1438,7 @@
             <span class="module-effort">≈5 h</span>
           </div>
 
-          <p class="module-why">The field leans on three theoretical results — the good regulator theorem, the internal model principle and a 2025 theorem about general agents — and routinely cites them for more than they prove. This module reads each precisely, then turns to the theoretical problem with learning world models from passive data that most of Part III quietly assumes away: confounding. It sits after the systems modules so that every result has concrete objects to apply to.</p>
+          <p class="module-why">The field leans on three theoretical results — the good regulator theorem, the internal model principle and a 2025 theorem about general agents — and routinely cites them for more than they prove. This module reads each precisely, then turns to the theoretical problem with learning world models from passive data that most of Part III quietly assumes away: confounding. It sits after the systems modules so that every result has concrete objects to apply to. It needs M16's probes and the systems of M13 to M15; M19 and M20 inherit its confounding warning.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -1589,7 +1589,7 @@
             <span class="module-effort">≈5 h</span>
           </div>
 
-          <p class="module-why">Autonomous driving has the clearest commercial case for world models — the events that matter are too rare and too dangerous to collect — and the clearest cautionary tale about evaluating them. This module covers the generative driving simulators, the structured alternatives, the choice between reconstructing real logs and generating new scenes, and the open-loop evaluation failure that made a large body of planning results meaningless.</p>
+          <p class="module-why">Autonomous driving has the clearest commercial case for world models — the events that matter are too rare and too dangerous to collect — and the clearest cautionary tale about evaluating them. This module covers the generative driving simulators, the structured alternatives, the choice between reconstructing real logs and generating new scenes, and the open-loop evaluation failure that made a large body of planning results meaningless. It needs M13's video generation and M17's evaluation ladder; M21 trains agents in simulators of this kind.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -1666,7 +1666,7 @@
             <span class="module-effort">≈5 h</span>
           </div>
 
-          <p class="module-why">If a world model is general enough and cheap enough to run, it stops being a component and becomes an unlimited source of environments — and the problem of getting experience for an agent becomes a problem of generating worlds. This module covers the systems that have tried, the open-endedness research that asks which worlds are worth generating, and the old sim-to-real problem in its new form: agents that learn the model's mistakes.</p>
+          <p class="module-why">If a world model is general enough and cheap enough to run, it stops being a component and becomes an unlimited source of environments — and the problem of getting experience for an agent becomes a problem of generating worlds. This module covers the systems that have tried, the open-endedness research that asks which worlds are worth generating, and the old sim-to-real problem in its new form: agents that learn the model's mistakes. It needs M06's imagination training, M14's latent actions and M17's evaluation; M22 argues out what it leaves open.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -1739,7 +1739,7 @@
             <span class="module-effort">≈4 h</span>
           </div>
 
-          <p class="module-why">The four lineages now compete for the same applications and borrow from each other freely, and most of what is unresolved is unresolved because nobody has yet run the comparison that would settle it. This module names the live debates, the strongest position on each side, and the experiments that would decide them — so that you can read the next year's announcements as evidence for or against something specific.</p>
+          <p class="module-why">The four lineages now compete for the same applications and borrow from each other freely, and most of what is unresolved is unresolved because nobody has yet run the comparison that would settle it. This module names the live debates, the strongest position on each side, and the experiments that would decide them — so that you can read the next year's announcements as evidence for or against something specific. It needs M11 and M13 for the two sides of the pixels-or-latents question and M17 for the evidence standard.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -1910,7 +1910,7 @@
             <li class="resource" id="r-04">
               <span class="r-code">R-04</span>
               <span class="r-title"><a href="https://underactuated.mit.edu/">Underactuated Robotics</a></span>
-              <span class="r-byline">— Russ Tedrake, continuously updated online text</span>
+              <span class="r-byline">— Russ Tedrake, continuously updated online text, ongoing (Spring 2024 course edition; checked 2026-12-16)</span>
               <p class="r-note">MIT's course notes as a living textbook, with runnable notebooks. The LQR, trajectory-optimisation and system-identification chapters are the best free account of model-based control written for people who will implement it, and the contact chapters explain why simulators struggle.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
@@ -2003,7 +2003,7 @@
             <li class="resource" id="r-11">
               <span class="r-code">R-11</span>
               <span class="r-title"><a href="https://rail.eecs.berkeley.edu/deeprlcourse/">CS 285: Deep Reinforcement Learning</a></span>
-              <span class="r-byline">— Sergey Levine, UC Berkeley</span>
+              <span class="r-byline">— Sergey Levine, UC Berkeley, Fall 2023 lecture recordings and the Spring 2026 offering (checked 2026-12-16)</span>
               <p class="r-note">The standard graduate deep RL course, with full lecture videos. Its two model-based RL lectures are the best video treatment of M03 and M04, and its offline-RL and exploration lectures cover M09. Use the course page for the current offering's slides.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
@@ -2016,7 +2016,7 @@
             <li class="resource" id="r-12">
               <span class="r-code">R-12</span>
               <span class="r-title"><a href="https://huggingface.co/learn/deep-rl-course/unitbonus3/model-based">Model Based Reinforcement Learning (Hugging Face Deep RL Course)</a></span>
-              <span class="r-byline">— Nathan Lambert, Hugging Face</span>
+              <span class="r-byline">— Nathan Lambert, Hugging Face, ongoing, checked 2026-12-16</span>
               <p class="r-note">A short bonus unit in a free course, written by a researcher whose own work (objective mismatch) appears in M04. Read it as orientation before the survey if model-based RL is new.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -3960,7 +3960,7 @@
             <li class="resource" id="r-171">
               <span class="r-code">R-171</span>
               <span class="r-title"><a href="https://mujoco.readthedocs.io/en/stable/overview.html">MuJoCo documentation</a></span>
-              <span class="r-byline">— Google DeepMind</span>
+              <span class="r-byline">— Google DeepMind, ongoing, checked 2026-12-16</span>
               <p class="r-note">The Overview and Computation chapters explain the simulator's contact model and its approximations — what a hand-written world model assumes.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -3972,7 +3972,7 @@
             <li class="resource" id="r-172">
               <span class="r-code">R-172</span>
               <span class="r-title"><a href="https://github.com/LMD0311/Awesome-World-Model">Awesome-World-Model (autonomous driving)</a></span>
-              <span class="r-byline">— Community-maintained list</span>
+              <span class="r-byline">— community-maintained list, repository, ongoing (checked 2026-12-07; GitHub refuses this session's automated checks)</span>
               <p class="r-note">A curated, regularly updated index of world-model papers for autonomous driving. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -3991,7 +3991,7 @@
             <li class="resource" id="r-173">
               <span class="r-code">R-173</span>
               <span class="r-title"><a href="https://gymnasium.farama.org/">Gymnasium</a></span>
-              <span class="r-byline">— Farama Foundation</span>
+              <span class="r-byline">— Farama Foundation, ongoing, checked 2026-12-16</span>
               <p class="r-note">The standard environment interface for RL, maintained successor to OpenAI Gym. Everything in M03's practice is written against it.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -4027,7 +4027,7 @@
             <li class="resource" id="r-176">
               <span class="r-code">R-176</span>
               <span class="r-title"><a href="https://github.com/danijar/dreamerv3">dreamerv3</a></span>
-              <span class="r-byline">— Danijar Hafner</span>
+              <span class="r-byline">— Danijar Hafner, repository, ongoing (checked 2026-12-07; GitHub refuses this session's automated checks)</span>
               <p class="r-note">The reference JAX implementation of DreamerV3. Read the configuration file before running it. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -4039,7 +4039,7 @@
             <li class="resource" id="r-177">
               <span class="r-code">R-177</span>
               <span class="r-title"><a href="https://github.com/nicklashansen/tdmpc2">tdmpc2</a></span>
-              <span class="r-byline">— Nicklas Hansen</span>
+              <span class="r-byline">— Nicklas Hansen, repository, ongoing (checked 2026-12-07; GitHub refuses this session's automated checks)</span>
               <p class="r-note">The reference PyTorch implementation of TD-MPC2, with released single-task and multitask checkpoints. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -4051,7 +4051,7 @@
             <li class="resource" id="r-178">
               <span class="r-code">R-178</span>
               <span class="r-title"><a href="https://github.com/eloialonso/diamond">diamond (code and playable world models)</a></span>
-              <span class="r-byline">— Eloi Alonso et al.</span>
+              <span class="r-byline">— Eloi Alonso et al., repository, ongoing (checked 2026-12-07; GitHub refuses this session's automated checks)</span>
               <p class="r-note">DIAMOND's code, with pretrained Atari world models and a playable Counter-Strike model. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -4063,7 +4063,7 @@
             <li class="resource" id="r-179">
               <span class="r-code">R-179</span>
               <span class="r-title"><a href="https://github.com/facebookresearch/jepa-wms">jepa-wms (code and checkpoints)</a></span>
-              <span class="r-byline">— Meta FAIR</span>
+              <span class="r-byline">— Meta FAIR, repository, ongoing (checked 2026-12-07; GitHub refuses this session's automated checks)</span>
               <p class="r-note">Code, data and checkpoints for the JEPA world-model study, including DINO-WM and V-JEPA 2-AC baselines. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -4087,7 +4087,7 @@
             <li class="resource" id="r-181">
               <span class="r-code">R-181</span>
               <span class="r-title"><a href="https://github.com/google-deepmind/physics-IQ-benchmark">Physics-IQ Benchmark</a></span>
-              <span class="r-byline">— Google DeepMind</span>
+              <span class="r-byline">— Google DeepMind, repository, ongoing (checked 2026-12-07; GitHub refuses this session's automated checks)</span>
               <p class="r-note">Dataset, evaluation code and leaderboard for the Physics-IQ benchmark. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -4123,7 +4123,7 @@
             <li class="resource" id="r-184">
               <span class="r-code">R-184</span>
               <span class="r-title"><a href="https://github.com/NVIDIA/cosmos">NVIDIA Cosmos</a></span>
-              <span class="r-byline">— NVIDIA</span>
+              <span class="r-byline">— NVIDIA, repository, ongoing (checked 2026-12-07; GitHub refuses this session's automated checks)</span>
               <p class="r-note">Code and links to checkpoints for the Cosmos world foundation models. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -4147,7 +4147,7 @@
             <li class="resource" id="r-186">
               <span class="r-code">R-186</span>
               <span class="r-title"><a href="https://huggingface.co/docs/lerobot/index">LeRobot</a></span>
-              <span class="r-byline">— Hugging Face</span>
+              <span class="r-byline">— Hugging Face, ongoing, checked 2026-12-16</span>
               <p class="r-note">Open-source models, datasets and training code for real-world robotics; the practical toolchain for M19.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -4190,7 +4190,7 @@
             <li class="resource" id="r-189">
               <span class="r-code">R-189</span>
               <span class="r-title"><a href="https://1x.tech/discover/1x-world-model-sampling-challenge">1X World Model Challenge</a></span>
-              <span class="r-byline">— 1X Technologies</span>
+              <span class="r-byline">— 1X Technologies, ongoing, checked 2026-12-16</span>
               <p class="r-note">Humanoid robot video with actions, and tracks for compression, sampling and — the stated goal — ranking policies inside a world model. The dataset and baselines are on GitHub.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -4281,7 +4281,7 @@
             <li class="resource" id="r-196">
               <span class="r-code">R-196</span>
               <span class="r-title"><a href="https://www.talkrl.com/">TalkRL: The Reinforcement Learning Podcast</a></span>
-              <span class="r-byline">— Robin Chauhan</span>
+              <span class="r-byline">— Robin Chauhan, ongoing, checked 2026-12-16</span>
               <p class="r-note">Long-form interviews with RL researchers since 2019, including several world-model authors; the back catalogue is a record of what the papers left out.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -4293,7 +4293,7 @@
             <li class="resource" id="r-197">
               <span class="r-code">R-197</span>
               <span class="r-title"><a href="https://github.com/JiahuaDong/Awesome-World-Models">Awesome World Models</a></span>
-              <span class="r-byline">— Community-maintained list</span>
+              <span class="r-byline">— community-maintained list, repository, ongoing (checked 2026-12-07; GitHub refuses this session's automated checks)</span>
               <p class="r-note">A maintained index of world-model papers across lineages. (github.com refuses automated link checks from this environment; the repository's README was read through raw.githubusercontent.com on 2026-12-07.)</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>

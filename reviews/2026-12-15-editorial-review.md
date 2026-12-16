@@ -253,6 +253,13 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   the pages: a leaderboard is a Tool, lecture recordings cited by number are
   Talks, a taught sequence is a Course, feeds and venues are Communities. The
   same defect outside the Talks groups is X-19.
+
+  → done in part 2026-12-16: Talks & video groups are fixed on AI-04, AI-03
+  and AI-02: channels replaced by single videos confirmed by oEmbed, courses
+  refiled, and lectures cited by number inside course entries. AI-01 is done
+  in part (CAI-08). AI-05's group was already compliant. The audit now warns
+  on a Talks entry whose address is a channel, handle or feed (X-16), and no
+  page triggers it.
 - **X-04 · P1 · cross-page · The ownership table lives in session logs, and one promise between pages is already broken.**
   The decisions about which page owns MDPs, deep RL, the transformer, diffusion,
   JEPA and so on are recorded only in `memory/2026-08-09.md` and
@@ -288,6 +295,17 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   interpretability, language models and planning, kernel density estimation
   and the curse of dimensionality, double descent; the audit check on sibling
   module numbers (X-16); and the AI-05 pointer (CML-03).
+
+  → done 2026-12-16: The ownership table in ARCHITECTURE.md gains 20 rows
+  decided while working through this review: the three new AI-02 modules,
+  AI-03's dense-prediction and speech modules, MoE, model collapse, diffusion
+  for text (kept in step on AI-04 and AI-05), training-data copyright (text on
+  AI-04, images on AI-05), prediction markets, Bitcoin after Taproot,
+  post-quantum migration, quantum LDPC, ARC, and video physics. The broken KDE
+  promise is resolved by teaching it on AI-02. Two rows stay open as decisions
+  for the owner: Van Loon (CS-01 M19 against EF-01 M22) and read-only
+  re-entrancy (CS-01 M12 against EF-01 M14). Module numbers in the open rows
+  are updated for EF-01's renumbering.
 - **X-05 · P2 · sourcing · Named findings without a source.** The depth bar asks
   pages to name results, and they do — but on AI-02, AI-03, AI-04 and AI-01's
   M20/M22 a trap callout or checkpoint frequently rests on a named study that is
@@ -299,6 +317,11 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   → 2026-12-16, after the brief changed: now a rule of the depth bar: "Source
   what you assert … If the result is contested, assign both sides." The action
   is unchanged.
+
+  → done in part 2026-12-16: Named findings are now sourced on AI-05, AI-04
+  (LLM-03), AI-02 (CML-05), AI-03 (DL-02) and AI-01's deployed-systems claims
+  (CAI-04). AI-06 and MA-01 were not re-read sentence by sentence; their gaps
+  are the ones named under WM-05 and IT-07.
 - **X-06 · P2 · contract · The back-reference rule manufactures filler citations.**
   `r-used` can only point at modules, so every Communities and Tools entry has to
   be cited from some module's Work-through list. The result is conference home
@@ -320,6 +343,13 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   never a reading." The eleven citations above are therefore contract
   violations: for each, write a specific instruction in the frontier module or
   remove the entry. GEN-11 and LLM-04 are the same finding on their pages.
+
+  → done in part 2026-12-16: Venue home pages assigned as reading are removed
+  from the frontier modules of AI-05 (CVPR), AI-04 (ICLR, ACL Anthology),
+  AI-02 (ICML, NeurIPS, SIGKDD), AI-03 (NeurIPS, ICML) and AI-01 (ICAPS,
+  IJCAI, JAIR). Feeds kept in Communities now carry a specific instruction in
+  the frontier module. Still assigned: AI-01's AAAI (M20), AAMAS (M18), KR
+  (M09) and SAT Association (M06) entries.
 - **X-07 · P2 · tags · "Core" has stopped meaning anything on six pages.** The
   brief: "`tag--core` for the handful that carry the syllabus". Share of entries
   tagged Core: AI-04 60/107 (56%), AI-03 55/99 (56%), AI-05 59/124 (48%), AI-02
@@ -339,6 +369,11 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   pages: AI-01 R-119, AI-03 R-98, AI-04 R-107 and — not listed above — CS-01
   R-112. The test is the brief's: take the page's shortest route and keep Core
   only on what that route cannot do without.
+
+  → done 2026-12-16: Core is now about one in ten on every page, with no Core
+  venue or feed: AI-05 18/192, AI-04 18/183, AI-02 14/141, AI-03 13/147, AI-01
+  14/136, plus CS-01 and EF-01 from the earlier pass. The audit reports no
+  Core warning anywhere.
 - **X-08 · P2 · tags · Two vocabularies for cost, and 43 cost tags that disagree with OpenAlex.**
   Pages use "Free online"/"Paid" (CS-01, EF-01, MA-01, AI-06 mostly) or
   "Free"/"Paywalled" (AI-03, AI-04, AI-05), and AI-01 and AI-02 mix all four
@@ -487,6 +522,16 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   each is settled, record it in the ownership table (X-04): a subject with a
   new owner gets a row, and a stated non-goal gets a row saying no page owns
   it.
+
+  → done in part 2026-12-16: Settled by building: speech recognition and dense
+  prediction are AI-03 M16 and M15; conformal prediction, nearest neighbours,
+  KDE and anomaly detection are AI-02 M08, M03 and M14; multi-agent path
+  finding is in AI-01 M20; prediction markets are EF-01 M11; memecoin launch
+  mechanics are in EF-01 M03; Bitcoin after Taproot is CS-01 M22. All are
+  recorded in the ownership table. Still open: probabilistic programming
+  (AI-01 points to AIMA's chapter), general-purpose zkVMs beyond CS-01's
+  proving material, and the three-way split of reinforcement learning, which
+  is a candidate-topic decision for the owner.
 - **X-14 · P3 · dating · Undated and relative-time statements.** Bylines reading
   "current offering" or "taught annually": AI-05 five, AI-04 four, AI-03 four,
   AI-01 two, and one each on AI-02, CS-01, EF-01 — say which offering's
@@ -511,6 +556,12 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   R-92, R-103, R-104, R-107); AI-04 5 (R-06, R-10, R-78, R-100, R-107); CS-01
   2 (R-11, R-89); EF-01 2 (R-10, R-51). The prose half is unchanged and no
   script checks it.
+
+  → done in part 2026-12-16: No byline on any page is now undated: the audit's
+  undated-byline warning is clear on all nine pages. Present-tense claims are
+  dated on every page refreshed this session (AI-05, AI-04, AI-02, AI-03,
+  CS-01, EF-01) and in the passages edited on AI-01, AI-06 and MA-01; those
+  three pages were not swept sentence by sentence.
 - **X-15 · P2 · site · The catalog.** (a) `docs/index.html` line 21: the header's
   "Source" link is still the placeholder `https://github.com/USERNAME/REPO`; the
   README has asked for it to be set since the first commit. (b) The card template
@@ -536,6 +587,10 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   → done in part 2026-12-16: (a): the header's Source link now points at
   github.com/digster/syllabus, and the README says so. (b) is done page by
   page; see each page's note.
+
+  → done 2026-12-16: (b) done: every catalog card is now at most 70 words and
+  names its audience — AI-01 57, AI-02 59, AI-03 54, AI-04 51, AI-05 59, AI-06
+  52 — and the audit's card warning is clear.
 - **X-16 · P2 · tooling · Checks worth adding to `tools/audit.py`, through its tests.**
   (1) An `.assigned li` has exactly one element child (X-01). (2) A sibling link
   followed by `Mnn` names an existing module on the target page (X-04). (3) Warn
@@ -569,6 +624,14 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   which needs X-18 first; note length, for which the brief gives no number;
   and `tools/linkcheck.py`, which is still worth building. Each warning is
   meant to become a FAIL once all nine pages are clean of it.
+
+  → done in part 2026-12-16: Two more warnings added through tests (80 tests):
+  (6) a Talks & video entry whose address is a channel, handle or feed (no
+  page triggers it), and (7) plain-http resource links. Ten such links remain
+  on five pages, and each host was tried over https and failed, so the warning
+  stands for them as a record. Still not built: (2) sibling module-number
+  checking, and tools/linkcheck.py; this session's link checks again used a
+  scratch script.
 
 ### After the brief changed (added 2026-12-16)
 
@@ -634,6 +697,9 @@ recency pass, not a finding in itself.
   *Action:* one clause a paragraph, not a rewrite. Where a module needs nothing
   earlier, the dependency test says it is misplaced or optional, and the
   paragraph should say which.
+
+  → done 2026-12-16: Every why-paragraph on all nine pages now names the
+  modules it needs; the audit's why-paragraph warning is clear everywhere.
 - **X-19 · P2 · resources · Whole blogs, feeds and report series outside the Talks groups.**
   X-03 under the new one-thing rule, in the other groups. Filed under Articles:
   AI-01 R-96 (Rodney Brooks's blog, cited by M20) and R-97 (a Substack, M22);
@@ -671,6 +737,11 @@ recency pass, not a finding in itself.
   it, after its content changes and not before, as two numbers per module. The
   hero total, the Full course line and every route follow, and the audit checks
   that arithmetic. Expect the six AI pages to rise.
+
+  → done in part 2026-12-16: Efforts are re-estimated, as reading as scoped
+  plus practice, on every module that gained readings this session (AI-05,
+  AI-04, AI-02, AI-03, AI-01 M22, CS-01, EF-01), and the route sums are
+  rechecked by the audit. AI-06 and MA-01 modules were not re-estimated.
 - **X-21 · P2 · maintenance · Resource codes written in prose, on eight pages.**
   The brief: "Never write a bare resource code in prose … A `cite` anchor with
   the resource's title as its text works anywhere on the page, notes included."
@@ -730,6 +801,12 @@ session, and the two existing logs were left as written.
   December 2026 by the Anthropic–OpenAI cryptography disclosure (the joint
   statement and Tim Ruffing's Delving Bitcoin case added as sources). Other
   pages follow in their own visits.
+
+  → done in part 2026-12-16: Frontier modules rewritten as named, dated
+  disagreements with sides, counter-evidence and a settling experiment: CS-01
+  M23, EF-01 M23, AI-05 M22, AI-04 M22, AI-02 M22, AI-03 M23 and AI-01 M22,
+  the last with two disagreements. AI-06 M22 already argued positions and
+  experiments. MA-01 M21 is still an annotated list of open problems.
 
 ## Link and identity check
 

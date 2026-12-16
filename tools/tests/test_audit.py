@@ -270,6 +270,20 @@ class Advisories(AuditTestCase):
         html = self.broken("— An Author, 2025", "— An Author, ongoing")
         self.assertEqual(self.audit(html).warns, [])
 
+    def test_plain_http_resource_link(self):
+        self.assertWarns(self.broken('href="https://example.org/1"', 'href="http://example.org/1"'),
+                         "1 resource links use plain http: r-01")
+
+    def test_talk_that_is_a_channel(self):
+        html = self.broken("<h3>Books</h3>", "<h3>Talks &amp; video</h3>")
+        html = html.replace('href="https://example.org/1"', 'href="https://www.youtube.com/@somechannel"', 1)
+        self.assertWarns(html, "Talks & video entries whose address is a channel, handle or feed: r-01")
+
+    def test_single_video_is_not_a_channel(self):
+        html = self.broken("<h3>Books</h3>", "<h3>Talks &amp; video</h3>")
+        html = html.replace('href="https://example.org/1"', 'href="https://www.youtube.com/watch?v=abcdefghijk"', 1)
+        self.assertEqual(self.audit(html).warns, [])
+
     def test_modules_whose_sources_are_old(self):
         html = self.broken("— An Author, 2025", "— An Author, 2019", count=4)
         self.assertWarns(html, "3 modules whose newest dated source is before 2024: m1 (2019), m2 (2019), m3 (2019)")

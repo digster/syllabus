@@ -195,7 +195,7 @@
             <span class="module-effort">≈6 h</span>
           </div>
 
-          <p class="module-why">Everything downstream is bookkeeping on H, so the definition has to stop feeling arbitrary. Two independent arguments pin it down: an axiomatic one, where continuity, monotonicity and a grouping property force the −Σ p log p form up to a constant, and an operational one, where H turns out to be the expected length of the best possible code. The second is the one that matters, and it is the reason this module comes before compression rather than after it.</p>
+          <p class="module-why">Everything downstream is bookkeeping on H, so the definition has to stop feeling arbitrary. Two independent arguments pin it down: an axiomatic one, where continuity, monotonicity and a grouping property force the −Σ p log p form up to a constant, and an operational one, where H turns out to be the expected length of the best possible code. The second is the one that matters, and it is the reason this module comes before compression rather than after it. It needs M01's problem statement; every later module is built on its quantities.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -259,7 +259,7 @@
             <span class="module-effort">≈7 h</span>
           </div>
 
-          <p class="module-why">Entropy gets the publicity; divergence does the labour. Every converse in this syllabus is ultimately a data-processing inequality, and every data-processing inequality is a statement about KL divergence shrinking. Learning the field with entropy as the primitive and divergence as a derived curiosity is the single most common way to end up unable to prove anything — so this module inverts the emphasis.</p>
+          <p class="module-why">Entropy gets the publicity; divergence does the labour. Every converse in this syllabus is ultimately a data-processing inequality, and every data-processing inequality is a statement about KL divergence shrinking. Learning the field with entropy as the primitive and divergence as a derived curiosity is the single most common way to end up unable to prove anything — so this module inverts the emphasis. It needs M02's entropy; M05, M08, M13 and M16 are all statements about divergence or mutual information.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -387,7 +387,7 @@
             <span class="module-effort">≈6 h</span>
           </div>
 
-          <p class="module-why">This is the engine room. Both coding theorems are proved by the same trick — long sequences from a source split into a vanishing-probability junk pile and a "typical set" of about 2<sup>nH</sup> roughly-equiprobable sequences, and you only ever have to index the typical ones. Once you see that, source coding, channel coding and rate–distortion stop being three theorems and become three applications of one counting argument.</p>
+          <p class="module-why">This is the engine room. Both coding theorems are proved by the same trick — long sequences from a source split into a vanishing-probability junk pile and a "typical set" of about 2<sup>nH</sup> roughly-equiprobable sequences, and you only ever have to index the typical ones. Once you see that, source coding, channel coding and rate–distortion stop being three theorems and become three applications of one counting argument. It needs M02 and M03; M06, M08 and M13 are the three applications of its counting argument.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -744,7 +744,7 @@
             <span class="module-effort">≈7 h</span>
           </div>
 
-          <p class="module-why">Capacity is a statement about n → ∞, and no system you will ever build has n → ∞. This module supplies the two corrections. Error exponents tell you how fast error decays for a fixed rate below capacity; the finite-blocklength normal approximation tells you what rate is actually achievable at n = 100 or n = 1000. Skipping this is the most common way for someone who has read a first course to be quantitatively wrong about a real system by tens of percent.</p>
+          <p class="module-why">Capacity is a statement about n → ∞, and no system you will ever build has n → ∞. This module supplies the two corrections. Error exponents tell you how fast error decays for a fixed rate below capacity; the finite-blocklength normal approximation tells you what rate is actually achievable at n = 100 or n = 1000. Skipping this is the most common way for someone who has read a first course to be quantitatively wrong about a real system by tens of percent. It needs M08's capacity theorem; M12's short codes and Capstone B are measured against its bounds.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -1024,7 +1024,7 @@
             <span class="module-effort">≈8 h</span>
           </div>
 
-          <p class="module-why">Everything so far had one sender and one receiver. Real networks do not, and the multi-user versions are not routine extensions — several of the simplest ones have been open since the 1970s. This module teaches the results that <em>are</em> settled, which include two of the most surprising theorems in the field, and it teaches the shape of the failures, which is more instructive than another success.</p>
+          <p class="module-why">Everything so far had one sender and one receiver. Real networks do not, and the multi-user versions are not routine extensions — several of the simplest ones have been open since the 1970s. This module teaches the results that <em>are</em> settled, which include two of the most surprising theorems in the field, and it teaches the shape of the failures, which is more instructive than another success. It needs M08 and M13 for the single-user results it generalises.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -1103,7 +1103,7 @@
             <span class="module-effort">≈7 h</span>
           </div>
 
-          <p class="module-why">Shannon's second great paper defined what it means for a cipher to be secure in a way that does not depend on the adversary's computer, and proved the price: the key must be as long as the message. Everything cryptography does since is an escape from that price into computational assumptions. This module is the information-theoretic side of the boundary — and it is also where the field's most-repeated modelling error lives, which is using mutual information as a leakage measure when it answers a different question than the one being asked.</p>
+          <p class="module-why">Shannon's second great paper defined what it means for a cipher to be secure in a way that does not depend on the adversary's computer, and proved the price: the key must be as long as the message. Everything cryptography does since is an escape from that price into computational assumptions. This module is the information-theoretic side of the boundary — and it is also where the field's most-repeated modelling error lives, which is using mutual information as a leakage measure when it answers a different question than the one being asked. It needs M03's mutual information and M08's channel; M16 and M17 reuse its leakage measures.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -1242,7 +1242,7 @@
             <span class="module-effort">≈9 h</span>
           </div>
 
-          <p class="module-why">Machine learning uses information-theoretic language constantly, sometimes rigorously and sometimes decoratively, and telling the two apart is a skill worth having. Cross-entropy loss is literally a codelength; the ELBO is literally a rate–distortion Lagrangian; generalisation bounds in terms of mutual information are real theorems. The information bottleneck story is the cautionary counter-example, and this module takes it seriously in both directions.</p>
+          <p class="module-why">Machine learning uses information-theoretic language constantly, sometimes rigorously and sometimes decoratively, and telling the two apart is a skill worth having. Cross-entropy loss is literally a codelength; the ELBO is literally a rate–distortion Lagrangian; generalisation bounds in terms of mutual information are real theorems. The information bottleneck story is the cautionary counter-example, and this module takes it seriously in both directions. It needs M03, M07 and M16; M18 shows how hard its quantities are to estimate.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -1559,7 +1559,7 @@
             <span class="module-effort">≈5 h</span>
           </div>
 
-          <p class="module-why">A syllabus that ends at settled results leaves you thinking the field is finished. It is not, and knowing which questions are open is what lets you read a current paper and understand why it exists. This module is deliberately a map rather than a treatment: each item is something you could start reading about tomorrow, and several have been open longer than most people reading this have been alive.</p>
+          <p class="module-why">A syllabus that ends at settled results leaves you thinking the field is finished. It is not, and knowing which questions are open is what lets you read a current paper and understand why it exists. This module is deliberately a map rather than a treatment: each item is something you could start reading about tomorrow, and several have been open longer than most people reading this have been alive. It needs M10, M12, M14 and M20, whose open problems it collects, and links each one back to the module it extends.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -1922,7 +1922,7 @@
             <li class="resource" id="r-19">
               <span class="r-code">R-19</span>
               <span class="r-title"><a href="https://web.stanford.edu/class/ee376a/">Stanford EE376A: Information Theory</a></span>
-              <span class="r-byline">— Tsachy Weissman, Stanford University; now taught as EE276</span>
+              <span class="r-byline">— Tsachy Weissman, Stanford University, 2018–19 course site; now taught as EE276</span>
               <p class="r-note">A gentler route through the same classical core, assuming only a first probability course. The scribed lecture notes (<a class="cite" href="#r-97" data-code="R-97">EE376A: Information Theory — scribed lecture notes</a>) are the deliverable; the course site also carries the homework (<a class="cite" href="#r-108" data-code="R-108">Stanford EE376A homework</a>) and the outreach projects, which are unusually good exercises in explaining the material.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -1983,7 +1983,7 @@
             <li class="resource" id="r-24">
               <span class="r-code">R-24</span>
               <span class="r-title"><a href="https://simons.berkeley.edu/programs/Information-Theory">Simons Institute: Information Theory programme</a></span>
-              <span class="r-byline">— Simons Institute for the Theory of Computing, UC Berkeley</span>
+              <span class="r-byline">— Simons Institute for the Theory of Computing, UC Berkeley, Spring 2015 programme</span>
               <p class="r-note">Workshop talk videos and slides from a semester-long programme, free and archived. Use it the way researchers do: pick a workshop whose title matches an open problem from M21 and watch the survey talk, which will be more current than any textbook.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -2888,7 +2888,7 @@
             <li class="resource" id="r-97">
               <span class="r-code">R-97</span>
               <span class="r-title"><a href="https://web.stanford.edu/class/ee376a/files/scribes/lecture_notes.pdf">EE376A: Information Theory — scribed lecture notes</a></span>
-              <span class="r-byline">— Tsachy Weissman and students, Stanford University</span>
+              <span class="r-byline">— Tsachy Weissman and students, Stanford University, 2018–19 course</span>
               <p class="r-note">Student-scribed notes for the whole course in one PDF. Less polished than a textbook and better for exactly that reason: the worked examples are at the level of detail a lecture uses, which is where the AEP and typicality arguments in M05 become concrete.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -3034,7 +3034,7 @@
             <li class="resource" id="r-108">
               <span class="r-code">R-108</span>
               <span class="r-title"><a href="https://web.stanford.edu/class/ee376a/homework.html">Stanford EE376A homework</a></span>
-              <span class="r-byline">— Tsachy Weissman, Stanford University</span>
+              <span class="r-byline">— Tsachy Weissman, Stanford University, 2018–19 course</span>
               <p class="r-note">Gentler than <a class="cite" href="#r-107" data-code="R-107">MIT 6.441 problem sets</a> and better as a first set — more computation, fewer proofs, and several problems that ask you to simulate rather than derive. The typicality problems are the right accompaniment to M05.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -3046,7 +3046,7 @@
             <li class="resource" id="r-109">
               <span class="r-code">R-109</span>
               <span class="r-title"><a href="https://www.inference.org.uk/itprnn/">Information Theory, Pattern Recognition and Neural Networks: course page</a></span>
-              <span class="r-byline">— David J. C. MacKay, University of Cambridge</span>
+              <span class="r-byline">— David J. C. MacKay, University of Cambridge, lectures recorded 2012</span>
               <p class="r-note">The course built around <a class="cite" href="#r-02" data-code="R-02">Information Theory, Inference, and Learning Algorithms</a>, with past exam papers, worked examples and the exercise recommendations that tell you which of the book's several hundred problems are the load-bearing ones. The maximum-entropy and inference exercises are the best available practice for M04.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -3089,7 +3089,7 @@
             <li class="resource" id="r-112">
               <span class="r-code">R-112</span>
               <span class="r-title"><a href="https://ita.ucsd.edu/">Information Theory and Applications Workshop</a></span>
-              <span class="r-byline">— UC San Diego, annually in February</span>
+              <span class="r-byline">— UC San Diego, annually in February, ongoing, checked 2026-12-16</span>
               <p class="r-note">The other meeting that matters, and deliberately broader than ISIT — it is where the statistics and machine-learning crossover of M16–M18 gets aired. Talks are frequently posted, and the programme each year is a good indicator of which direction the field is currently drifting.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
@@ -3125,7 +3125,7 @@
             <li class="resource" id="r-115">
               <span class="r-code">R-115</span>
               <span class="r-title"><a href="https://arxiv.org/list/cs.IT/recent">arXiv cs.IT / math.IT: Information Theory</a></span>
-              <span class="r-byline">— arXiv, daily</span>
+              <span class="r-byline">— arXiv, daily, ongoing, checked 2026-12-16</span>
               <p class="r-note">Where the field publishes first. Skim the new-submissions listing weekly for a month and you will learn the current distribution of topics faster than from any survey — and you will notice how much of it is now statistics and learning rather than channels.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>

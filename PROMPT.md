@@ -364,3 +364,21 @@ recorded under each item of `reviews/2026-12-15-claude-md-review.md`.
 `reviews/2026-12-15-editorial-review.md` gained 27 notes, eight new items (X-17
 to X-23, IT-09), a decisions table, a revised order of work and Appendix C. No
 topic page was edited. Finished on 2026-12-16.
+
+## 2026-12-16 — work through the topic review
+
+> Work on the whole feedback for the topic fixes.
+
+(Then "continue" after a restart. Asked before starting, and answered: fix row
+overflow in content and stylesheet; group the rail into parts on world-models
+only; add all four proposed modules.)
+
+→ Every item of `reviews/2026-12-15-editorial-review.md` carries an outcome
+(114 items; 27 done in part, with what remains stated). Seven new modules
+(EF-01 prediction markets; CS-01 Bitcoin after Taproot; AI-02 nearest
+neighbours, conformal prediction and anomaly detection; AI-03 dense prediction
+and speech recognition), seven frontier modules rewritten as
+dated disagreements, six pages re-reviewed to 2026-12-16, the ownership table
+extended, two audit warnings added through tests (80 tests). Twelve commits on
+`claude/elegant-cerf-ditfhp`.
+

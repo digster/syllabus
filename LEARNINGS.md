@@ -774,3 +774,38 @@ rail the scroll-spy would have lit up Part I and nothing after it. When testing
 the scroll-spy, scroll with `{behavior: "instant"}`: the page sets smooth
 scrolling, and a check that reads the active item 300 ms after a smooth scroll
 reads the previous module.
+
+## Working through a review at library scale (2026-12-16)
+
+- **Find the source of a number before writing the sentence.** Three claims
+  carried in from memory this session were wrong or unprovable once the source
+  was open: ProRL's affiliation, which arXiv does not record; an 8B model's token
+  count, which the Llama 3 paper does not state; and a page count. The
+  abstract or the PDF is two commands away. Reading it first is cheaper than
+  correcting the sentence afterwards.
+- **arXiv titles change between versions.** METR's paper is now *Measuring AI
+  Ability to Complete Long Software Tasks*; the page title has to be the current
+  one or `wire.py` and the link report disagree.
+- **YouTube watch pages are blocked from the sandbox; oEmbed is not.** oEmbed
+  confirms title and channel but gives no date. A playlist page still serves its
+  video ids and titles, which is how the CS336 Spring 2026 lectures were
+  confirmed. For a date, use the page that hosts the talk (the Simons Institute,
+  the course site, the author's write-up), not memory.
+- **Court documents are reachable through RECAP.** CourtListener's API wants a
+  token, but its docket pages and the `storage.courtlistener.com` PDFs do not;
+  the Third Circuit publishes opinions at `www2.ca3.uscourts.gov/opinarch/`. Read
+  the conclusion before summarising a ruling — *Kadrey v. Meta* says in terms
+  what it does not decide.
+- **Inserting modules: map, then insert, then grep the library.** Renumber
+  every `id`, `#mN` and `Mnn` on the page through an old→new map in one pass,
+  insert the new articles afterwards, rebuild the rail in module order, and grep
+  every other page for the page's link followed by a module number. Ranges like
+  "M01–M04" silently change meaning when a module is inserted inside them;
+  check each one.
+- **A page can be renumbered twice in one session.** EF-01 and the ownership
+  table referred to the same modules by different numbers within hours.
+  Recompute the numbers in `ARCHITECTURE.md` from the pages, never from notes.
+- **Rate limits look like data.** arXiv's API returns an empty feed and
+  Crossref an empty body when throttled, and the link report then lists dozens
+  of "missing" papers. Treat a burst of misses as a rate limit; pause and
+  re-query only those ids.

@@ -91,6 +91,8 @@ LIST_LIMIT = 8             # ids shown in one WARN line before it is truncated
 RESOURCE_BLOCK = re.compile(
     r'<li class="resource" id="(r-\d+)">(.*?)</li>\s*(?=<li class="resource"|</ol>)', re.S)
 YEAR = re.compile(r"\b(1[5-9]\d\d|20\d\d)\b")
+# Addresses that name a whole channel or feed rather than one video, playlist or episode.
+CHANNEL_URL = re.compile(r"youtube\.com/(@|c/|channel/|user/)|/feed/?$|/rss/?$|\.rss$|/podcast/?$", re.I)
 
 
 @dataclass
@@ -411,6 +413,18 @@ def _advise_resources(s: str, r: AuditResult) -> dict[str, str]:
         r.warns.append(f"Core on a Communities entry: {_some(venue_core)}")
     if undated:
         r.warns.append(f"{len(undated)} bylines with neither a year nor 'ongoing': {_some(undated)}")
+    # Resource links should be https; a plain-http link is usually a stale copy of one that moved.
+    plain_http = [rid for rid, block in blocks.items()
+                  if re.search(r'<span class="r-title"><a href="http://', block)]
+    if plain_http:
+        r.warns.append(f"{len(plain_http)} resource links use plain http: {_some(plain_http)}")
+    # A talk is one video or one playlist, never a channel, a handle or a feed (the brief's resource rules).
+    talks = re.search(r"<h3[^>]*>\s*Talks.*?</h3>(.*?)</ol>", s, re.S)
+    channels = [rid for rid, url in (re.findall(r'<li class="resource" id="(r-\d+)">.*?<span class="r-title"><a href="([^"]+)"',
+                                                talks.group(1), re.S) if talks else [])
+                if CHANNEL_URL.search(url)]
+    if channels:
+        r.warns.append(f"Talks & video entries whose address is a channel, handle or feed: {_some(channels)}")
     return bylines
 
 

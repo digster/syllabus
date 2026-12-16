@@ -101,20 +101,42 @@ Decided when the pages were planned (2026-08-09 and 2026-12-07):
 | Joint-embedding predictive architectures | AI-06 | AI-03 names them in its self-supervised module |
 | Causal and real-time video generation; evaluating the world-model claim | AI-06 | AI-05 states the claim and its evidence in one module |
 
-Observed on the pages on 2026-12-15 and never formally decided — settle each the
-next time either page is edited (`reviews/2026-12-15-editorial-review.md`, X-04):
+Added on 2026-12-16, while working through `reviews/2026-12-15-editorial-review.md`:
+
+| Subject | Owner | What the other pages do |
+|---|---|---|
+| Nearest neighbours, kernel density estimation, the curse of dimensionality | AI-02 M03 | AI-05 assumes them; AI-04's retrieval module uses approximate search |
+| Conformal prediction | AI-02 M08 | — |
+| Anomaly and outlier detection | AI-02 M14 | — |
+| Tabular foundation models and the boosting-versus-neural question | AI-02 M22 | AI-03 does not repeat it |
+| Double descent | AI-02 M22 (linear, random-feature, the regularisation reply) | AI-03 M06 teaches the deep version and cites AI-02's sources |
+| Pretrained forecasters (Chronos, TimesFM, Moirai) | AI-02 M18 | — |
+| Dense prediction after 2020 (DETR, Mask2Former, SAM) | AI-03 M15 | AI-06 uses DINOv2 features as components |
+| Speech recognition (CTC, transducers, wav2vec 2.0, Whisper) | AI-03 M16 | AI-05 M15 owns audio *generation*, codecs and TTS |
+| Self-distillation backbones (DINO, DINOv2, DINOv3) | AI-03 M13 | AI-06 builds on them and owns JEPA |
+| Mixture-of-experts routing | AI-03 M10 | AI-04 M03 cites multi-head latent attention and links AI-03 for MoE |
+| Model collapse and synthetic data | AI-03 M23 (as a disagreement) | AI-04 M22 links it; AI-05 names it |
+| Diffusion versus autoregression for text | AI-05 M22 (mechanism and the disagreement) | AI-04 M22 carries the same disagreement with the same conclusion, kept in step |
+| Training-data copyright: text and the US rulings | AI-04 M04 | AI-05 M21 links it |
+| Image provenance, watermarking, the UK image case, AI Act Article 50 | AI-05 M21 | AI-04 M04 links it; AI-04 M16 owns *text* watermarking |
+| Prediction markets | EF-01 M11 | CS-01 does not teach them |
+| Bitcoin after Taproot: inscriptions, relay policy, BitVM, covenants | CS-01 M22 | EF-01 M17 links it for inscriptions as NFTs |
+| Post-quantum migration of blockchains | CS-01 M23 (as a disagreement) | MA-01 M20 owns quantum information itself |
+| Quantum LDPC codes and below-threshold surface codes | MA-01 M20 | — |
+| ARC as an instrument | AI-01 M21 (what it measures), AI-06 M21 (ARC-AGI-3 and agents) | AI-01 points to AI-06 for ARC-AGI-3 |
+| Whether video generators learn physics | AI-06 | AI-05 M22 and AI-03 M23 state it as a disagreement and link AI-06 |
+
+Observed on the pages on 2026-12-15 and still open — decision 9 in the review is the owner's:
 
 | Subject | As the pages stand | Open question |
 |---|---|---|
 | Protocol layer versus economic layer | CS-01 teaches consensus, execution, scaling, bridges, privacy and protocol governance; EF-01 teaches markets, lending, stablecoins, oracles, NFTs, DAO governance and regulation | none — both pages say so |
-| MEV | CS-01 M16 teaches the plumbing, EF-01 M12 the market; each says they are two halves | none |
+| MEV | CS-01 M16 teaches the plumbing, EF-01 M13 the market; each says they are two halves | none |
 | Erasure coding and data availability | MA-01 M11 owns the code, CS-01 M14 the sampling argument | none |
-| Tornado Cash sanctions and *Van Loon* | taught in near-identical sentences on CS-01 M19 and EF-01 M21 | which page owns it |
-| Read-only re-entrancy | taught on CS-01 M12 and again on EF-01 M13 | which page owns it |
-| Mechanistic interpretability | AI-03 M18 owns the methods, AI-04 M17 the results on language models; the two have drifted apart in date | keep the split, and keep them level |
-| Whether language models plan or model the world | AI-01 M22 (planning), AI-04 M15 (agents), AI-06 M16 (implicit world models) | one owner for the evidence, or a rule for keeping three in step |
-| Kernel density estimation and the curse of dimensionality | AI-05 says AI-02 teaches them; AI-02 does not | teach them on AI-02 or correct AI-05 |
-| Double descent | AI-02 M19 for linear and random-feature models, AI-03 M06 for deep networks | none, but AI-03 cites no paper for it |
+| Tornado Cash sanctions and *Van Loon* | taught in near-identical sentences on CS-01 M19 and EF-01 M22 | which page owns it |
+| Read-only re-entrancy | taught on CS-01 M12 and again on EF-01 M14 | which page owns it |
+| Mechanistic interpretability | AI-03 M20 owns the methods, AI-04 M17 the results on language models; levelled on 2026-12-16 and cross-linked | keep the split, and keep them level |
+| Whether language models plan or model the world | AI-01 M22 (planning), AI-04 M15 and M22 (agents), AI-06 M16 (implicit world models) | one owner for the evidence, or a rule for keeping three in step |
 
 ## The citation graph — the one non-obvious invariant
 
@@ -194,7 +216,10 @@ module, an inline element in a work-through row, cost tags that are not exactly
 entries or on a Communities entry, an undated byline, a module whose newest dated
 source is over two years older than the review date, a missing
 `syllabus:reviewed`, a short `#about`, a `#mastery` list that is short, long or in
-the wrong voice, and a catalog card over seventy words. A warning is a to-do, not
+the wrong voice, a catalog card over seventy words, a plain-http resource link,
+and a Talks & video entry whose address is a channel, handle or feed. Ten
+http links remain on five pages (December 2026) because their hosts serve no
+https; that warning will stay until they do. A warning is a to-do, not
 a style opinion: a new page should ship with none it cannot explain, and each
 check is meant to become a FAIL once all nine pages are clean of it. The numbers
 are constants at the top of `audit.py` and mirror the brief — change the brief
