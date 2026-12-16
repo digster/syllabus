@@ -6,7 +6,7 @@
 <title>Generative AI Beyond Language — Syllabus Library</title>
 <meta name="description" content="A sequenced study plan for generative modelling outside text: the density-estimation problem, autoregressive models and VQ-VAE, variational autoencoders, normalizing flows, GANs, energy-based models and score matching, DDPM and the score-SDE view, samplers and classifier-free guidance, flow matching and rectified flow, consistency models and few-step distillation, U-Net and DiT and latent diffusion, text-to-image, video, audio codecs, NeRF and Gaussian splatting, protein and molecule design, editing and control, preference tuning, evaluation, and watermarking and memorisation.">
 <meta name="syllabus:modules" content="22">
-<meta name="syllabus:resources" content="124">
+<meta name="syllabus:resources" content="128">
 <meta name="syllabus:updated" content="2026-12-16">
 <meta name="syllabus:reviewed" content="2026-08-09">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@
     <p class="lede">Learning a distribution well enough to draw new samples from it is a harder problem than predicting the next token, and the field spent a decade producing four incompatible answers before diffusion won. This syllabus follows that lineage properly — autoregressive models, VAEs, flows, GANs, score matching, diffusion and flow matching — and then applies it: images, video, audio, 3D scenes, molecules and proteins. It ends on the parts that remain unsolved, of which evaluation is the most consequential.</p>
     <div class="meta-row">
       <span class="meta">22 modules</span>
-      <span class="meta">124 resources</span>
+      <span class="meta">128 resources</span>
       <span class="meta">≈131 hours</span>
       <span class="meta">Intermediate → Advanced</span>
       <span class="meta">Reviewed 2026-08-09</span>
@@ -138,7 +138,7 @@
             <span class="module-effort">≈5 h</span>
           </div>
 
-          <p class="module-why">Every model family in this syllabus is a different resolution of the same tension between three things you cannot have at once: exact likelihood, fast sampling, and an unconstrained architecture. Installing that trilemma now means every later family arrives as a considered position rather than as a new technique, and it makes the diffusion modules' design choices legible.</p>
+          <p class="module-why">Every model family in this syllabus is a different resolution of the same tensions: between exact likelihood, fast sampling and an unconstrained architecture in how a model is built, and between sample quality, mode coverage and fast sampling in what it produces. Installing both trade-offs now means every later family arrives as a considered position rather than as a new technique, and it makes the diffusion modules' design choices legible.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -146,8 +146,8 @@
               <ul>
                 <li>Density estimation versus sampling: some methods give you p(x), some give you samples, and very few give both cheaply</li>
                 <li>The manifold hypothesis — real data occupies a low-dimensional manifold in a high-dimensional ambient space, so the true density is degenerate and any model assigning density to the ambient space is modelling mostly empty regions</li>
-                <li>Maximum likelihood and its consequence: KL(data ‖ model) is mode-covering, so a likelihood-trained model puts mass everywhere the data is, including between modes, which is why likelihood-based samples look blurry</li>
-                <li>The reverse KL is mode-seeking, which is what GANs approximately optimise and why their samples are sharp and their coverage is poor. This one asymmetry explains a decade of the field's behaviour</li>
+                <li>Maximum likelihood and its consequence: KL(data ‖ model) is mode-covering — it charges heavily for any region of the data the model misses and lightly for mass the model puts where there is no data. A flexible model pays nothing for that asymmetry; an inflexible one, such as a decoder with a fixed-variance Gaussian likelihood, buys coverage by putting mass between the modes, which is the VAE blur M03 traces to its source. Autoregressive and flow models are trained on the same likelihood and are not blurry</li>
+                <li>The reverse KL, KL(model ‖ data), is mode-seeking, and it is what the GAN generator loss used in practice follows (Arjovsky and Bottou, in M05) — which is why GAN samples are sharp and their coverage is poor. This one asymmetry explains a decade of the field's behaviour</li>
           </ul>
             </li>
             <li>The taxonomy, which is the module's export
@@ -155,7 +155,7 @@
                 <li>Explicit and tractable: autoregressive models, normalizing flows — exact likelihood, at the cost of sequential sampling or architectural constraint</li>
                 <li>Explicit and approximate: VAEs (variational bound), energy-based models (unnormalised, needing MCMC), diffusion (a bound that is tight enough)</li>
                 <li>Implicit: GANs — no density at all, only a sampler, and therefore no likelihood to evaluate or compare</li>
-                <li>The generative trilemma: high sample quality, mode coverage, and fast sampling. Until diffusion, every family gave up one; diffusion gave up speed and the last five years have been spent buying it back, which is what M10 and M11 are</li>
+                <li>The second trade-off, as Xiao, Kreis and Vahdat named it: the generative learning trilemma of high sample quality, mode coverage and fast sampling — a statement about outputs, where the first is about mechanics. Until diffusion, every family gave up one; diffusion gave up speed and the last five years have been spent buying it back, which is what M10 and M11 are</li>
           </ul>
             </li>
             <li>Conditioning, which is what makes any of it useful — class-conditional, text-conditional, image-conditional, and the general framing of a generative model as a sampler from p(x | c)</li>
@@ -169,7 +169,8 @@
             <li><a class="cite" href="#r-03" data-code="R-03">Deep Generative Modeling</a> — Chapter 1, for the taxonomy with the tradeoffs tabulated.</li>
             <li><a class="cite" href="#r-07" data-code="R-07">CS236: Deep Generative Models</a> — lecture 1 and 2, which set up exactly this framing as a course.</li>
             <li><a class="cite" href="#r-09" data-code="R-09">CMU 10-799: Diffusion and Flow Matching</a> — the schedule page alone is worth reading now: it shows which of this page's twenty-two modules a current graduate course treats as one week's material.</li>
-            <li><a class="cite" href="#r-122" data-code="R-122">Awesome Diffusion Models</a> — skim the top-level categories, not the entries. The shape of the bibliography is the taxonomy this module is arguing for, arrived at independently.</li>
+            <li><a class="cite" href="#r-126" data-code="R-126">Awesome Diffusion Models</a> — skim the top-level categories, not the entries. The shape of the bibliography is the taxonomy this module is arguing for, arrived at independently.</li>
+            <li><a class="cite" href="#r-18" data-code="R-18">Tackling the Generative Learning Trilemma with Denoising Diffusion GANs</a> — the introduction and Figure 1, for the second trilemma.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -226,7 +227,7 @@
             <li><a class="cite" href="#r-11" data-code="R-11">WaveNet: A Generative Model for Raw Audio</a> — dilated causal convolutions, and the sampling-cost problem stated plainly by its authors.</li>
             <li><a class="cite" href="#r-03" data-code="R-03">Deep Generative Modeling</a> — the autoregressive chapter, which is the cleanest textbook treatment with code.</li>
             <li><a class="cite" href="#r-07" data-code="R-07">CS236: Deep Generative Models</a> — the autoregressive lectures, for the likelihood framing done properly.</li>
-            <li><a class="cite" href="#r-117" data-code="R-117">CS236 lecture notes</a> — the autoregressive-models chapter, for the chain-rule factorisation stated once and cleanly before the architectures pile up.</li>
+            <li><a class="cite" href="#r-121" data-code="R-121">CS236 lecture notes</a> — the autoregressive-models chapter, for the chain-rule factorisation stated once and cleanly before the architectures pile up.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -287,7 +288,7 @@
             <li><a class="cite" href="#r-03" data-code="R-03">Deep Generative Modeling</a> — the VAE chapter, with runnable code and the pathologies demonstrated.</li>
             <li><a class="cite" href="#r-05" data-code="R-05">Pattern Recognition and Machine Learning</a> — Chapters 9 and 10, for the variational-inference foundations underneath the ELBO.</li>
             <li><a class="cite" href="#r-04" data-code="R-04">Understanding Deep Learning</a> — Chapter 17, which derives the ELBO with the clearest figures in any textbook — read it if the bound's two-term decomposition does not yet feel forced rather than chosen.</li>
-            <li><a class="cite" href="#r-116" data-code="R-116">CS236 assignments</a> — homework 2, the VAE problem set. Do the written half: the reparameterisation gradient is one of those derivations that has to pass through your own hand once.</li>
+            <li><a class="cite" href="#r-120" data-code="R-120">CS236 assignments</a> — homework 2, the VAE problem set. Do the written half: the reparameterisation gradient is one of those derivations that has to pass through your own hand once.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -347,7 +348,7 @@
             <li><a class="cite" href="#r-15" data-code="R-15">Normalizing Flows for Probabilistic Modeling and Inference</a> — the survey, which organises the whole family by how each buys its determinant.</li>
             <li><a class="cite" href="#r-16" data-code="R-16">Neural Ordinary Differential Equations</a> — continuous-time flows, and the adjoint method for backpropagating through a solver.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">An Introduction to Flow Matching and Diffusion Models</a> — its treatment of continuous flows, which sets up M10 directly.</li>
-            <li><a class="cite" href="#r-90" data-code="R-90">Flow-based Deep Generative Models</a> — the Jacobians written out for NICE, RealNVP and Glow side by side, which turns the whole family into one question — which invertible map has a cheap determinant.</li>
+            <li><a class="cite" href="#r-94" data-code="R-94">Flow-based Deep Generative Models</a> — the Jacobians written out for NICE, RealNVP and Glow side by side, which turns the whole family into one question — which invertible map has a cheap determinant.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -380,7 +381,7 @@
             <li>The adversarial game
               <ul>
                 <li>Generator and discriminator in a minimax game; the theoretical result that at the optimum the generator matches the data distribution and the discriminator is everywhere 1/2</li>
-                <li>The original objective minimises the Jensen–Shannon divergence, which is mode-seeking — the reverse-KL asymmetry from M01, and the direct source of both the sharpness and the mode dropping</li>
+                <li>With an optimal discriminator the original objective minimises the Jensen–Shannon divergence, which is symmetric — neither mode-seeking nor mode-covering. The asymmetry comes from the generator loss everyone actually uses: Arjovsky and Bottou show the non-saturating −log D loss follows the gradient of KL(model ‖ data) − 2 JSD, the reverse KL from M01, which charges almost nothing for a dropped mode and a great deal for an implausible sample. That is the direct source of both the sharpness and the mode dropping</li>
                 <li>The non-saturating loss as the practical fix for vanishing generator gradients early in training</li>
                 <li>No likelihood, therefore no principled model comparison and no way to detect that a mode is missing except by looking</li>
           </ul>
@@ -406,11 +407,12 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-17" data-code="R-17">Generative Adversarial Networks</a> — the original. The minimax formulation and the optimality proof are three pages and worth doing properly.</li>
-            <li><a class="cite" href="#r-18" data-code="R-18">Wasserstein GAN</a> — read sections 2 and 3 for why the divergence choice determines whether gradients exist at all.</li>
-            <li><a class="cite" href="#r-19" data-code="R-19">Analyzing and Improving the Image Quality of StyleGAN</a> — StyleGAN2, for the architecture at its peak and for a good example of diagnosing artefacts to their architectural cause.</li>
-            <li><a class="cite" href="#r-20" data-code="R-20">GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium</a> — the TTUR convergence result, and the paper that introduced FID.</li>
-            <li><a class="cite" href="#r-91" data-code="R-91">From GAN to WGAN</a> — the derivation from the minimax objective to the Jensen–Shannon divergence, and then to why that divergence says nothing when supports do not overlap.</li>
-            <li><a class="cite" href="#r-80" data-code="R-80">Generative Adversarial Networks (NIPS 2016 tutorial)</a> — read as an argument that lost. Goodfellow names mode collapse and non-convergence as the open problems and forecasts the programme that would fix them; it never was, and diffusion routed around it.</li>
+            <li><a class="cite" href="#r-19" data-code="R-19">Towards Principled Methods for Training Generative Adversarial Networks</a> — Section 2, for why the practical generator loss is mode-seeking although Jensen–Shannon is symmetric.</li>
+            <li><a class="cite" href="#r-20" data-code="R-20">Wasserstein GAN</a> — read sections 2 and 3 for why the divergence choice determines whether gradients exist at all.</li>
+            <li><a class="cite" href="#r-21" data-code="R-21">Analyzing and Improving the Image Quality of StyleGAN</a> — StyleGAN2, for the architecture at its peak and for a good example of diagnosing artefacts to their architectural cause.</li>
+            <li><a class="cite" href="#r-22" data-code="R-22">GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium</a> — the TTUR convergence result, and the paper that introduced FID.</li>
+            <li><a class="cite" href="#r-95" data-code="R-95">From GAN to WGAN</a> — the derivation from the minimax objective to the Jensen–Shannon divergence, and then to why that divergence says nothing when supports do not overlap.</li>
+            <li><a class="cite" href="#r-84" data-code="R-84">Generative Adversarial Networks (NIPS 2016 tutorial)</a> — read as an argument that lost. Goodfellow names mode collapse and non-convergence as the open problems and forecasts the programme that would fix them; it never was, and diffusion routed around it.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -467,11 +469,11 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-21" data-code="R-21">Generative Modeling by Estimating Gradients of the Data Distribution</a> — Song and Ermon's NCSN paper. The diagnosis of why single-scale score matching fails is the most valuable part.</li>
-            <li><a class="cite" href="#r-83" data-code="R-83">Generative Modeling by Estimating Gradients of the Data Distribution (blog)</a> — Yang Song's own long-form explanation, with the figures that make the multi-scale argument obvious.</li>
+            <li><a class="cite" href="#r-23" data-code="R-23">Generative Modeling by Estimating Gradients of the Data Distribution</a> — Song and Ermon's NCSN paper. The diagnosis of why single-scale score matching fails is the most valuable part.</li>
+            <li><a class="cite" href="#r-87" data-code="R-87">Generative Modeling by Estimating Gradients of the Data Distribution (blog)</a> — Yang Song's own long-form explanation, with the figures that make the multi-scale argument obvious.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">An Introduction to Flow Matching and Diffusion Models</a> — its score-matching chapter, which is the cleanest textbook derivation.</li>
             <li><a class="cite" href="#r-02" data-code="R-02">Deep Learning</a> — Chapter 18, for the partition-function problem and the older approximations in context.</li>
-            <li><a class="cite" href="#r-79" data-code="R-79">But how do AI images and videos actually work?</a> — the two-dimensional toy where the score field and the sample trajectories are visible at once — watch it before the score-matching algebra, not after.</li>
+            <li><a class="cite" href="#r-83" data-code="R-83">But how do AI images and videos actually work?</a> — the two-dimensional toy where the score field and the sample trajectories are visible at once — watch it before the score-matching algebra, not after.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -522,7 +524,7 @@
               <ul>
                 <li>Sample x₀, sample t uniformly, sample ε, form x_t in closed form, predict ε, take a gradient step. The entire training loop is six lines</li>
                 <li>Timestep embeddings — sinusoidal, projected, and injected into every block — since one network must handle every noise level</li>
-                <li>Loss weighting across timesteps, min-SNR weighting, and why uniform weighting over-weights the easy high-noise steps</li>
+                <li>Loss weighting across timesteps: the plain ε-prediction loss, uniform over timesteps, weights the clean-image error by the signal-to-noise ratio, so it concentrates on the easy low-noise steps where a pixel can be read off its neighbours. Min-SNR-γ clamps that weight; P2 weighting all but removes the low-noise clean-up stage to favour the noise levels where content is learned</li>
           </ul>
             </li>
             <li>Why it works when GANs struggled — a stable regression objective with no adversarial game, a decomposition of a hard problem into easy ones, and mode coverage inherited from the likelihood-based bound. The cost is T forward passes to sample, which M09 through M11 exist to reduce</li>
@@ -530,16 +532,18 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-22" data-code="R-22">Denoising Diffusion Probabilistic Models</a> — the paper that made diffusion work. Read the derivation in section 3 and then section 3.2, where the simplified objective is introduced with an honest note that it is not the bound.</li>
-            <li><a class="cite" href="#r-23" data-code="R-23">Understanding Diffusion Models: A Unified Perspective</a> — Calvin Luo's tutorial, which derives the variational and score views side by side and is the single best explanation for a reader who has done M03 and M06.</li>
-            <li><a class="cite" href="#r-82" data-code="R-82">What are Diffusion Models?</a> — Lilian Weng's post, the standard reference implementation of the mathematics in prose, with every equation numbered and derived.</li>
+            <li><a class="cite" href="#r-24" data-code="R-24">Denoising Diffusion Probabilistic Models</a> — the paper that made diffusion work. Read the derivation in section 3 and then section 3.2, where the simplified objective is introduced with an honest note that it is not the bound.</li>
+            <li><a class="cite" href="#r-25" data-code="R-25">Understanding Diffusion Models: A Unified Perspective</a> — Calvin Luo's tutorial, which derives the variational and score views side by side and is the single best explanation for a reader who has done M03 and M06.</li>
+            <li><a class="cite" href="#r-86" data-code="R-86">What are Diffusion Models?</a> — Lilian Weng's post, the standard reference implementation of the mathematics in prose, with every equation numbered and derived.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">An Introduction to Flow Matching and Diffusion Models</a> — Chapters 2–3, which is the MIT course's treatment and the most rigorous free source.</li>
-            <li><a class="cite" href="#r-24" data-code="R-24">Improved Denoising Diffusion Probabilistic Models</a> — the cosine schedule, learned variances, and the ablations that established several current defaults.</li>
-            <li><a class="cite" href="#r-68" data-code="R-68">What are Diffusion Models? (video explainer)</a> — twenty animated minutes on the forward and reverse processes. Use it to make the DDPM notation legible; it will not give you the derivation.</li>
-            <li><a class="cite" href="#r-69" data-code="R-69">Diffusion Models | Paper Explanation | Math Explained</a> — the variational bound term by term, including the reparameterisation that collapses the KL into the epsilon-prediction MSE — the step most explainers skip.</li>
-            <li><a class="cite" href="#r-92" data-code="R-92">The Annotated Diffusion Model</a> — DDPM in one notebook with each equation beside the code that computes it. The reference to check your own implementation against when the samples come out grey.</li>
-            <li><a class="cite" href="#r-113" data-code="R-113">labml.ai annotated DDPM</a> — line-by-line PyTorch with every tensor shape stated. When training runs but sampling is wrong, diff your noise-schedule indexing and posterior variance against this.</li>
-            <li><a class="cite" href="#r-114" data-code="R-114">minDiffusion</a> — under two hundred self-contained lines, trainable on CIFAR-10 in a couple of hours. Read it in one sitting to settle what is essential and what is framework scaffolding.</li>
+            <li><a class="cite" href="#r-26" data-code="R-26">Improved Denoising Diffusion Probabilistic Models</a> — the cosine schedule, learned variances, and the ablations that established several current defaults.</li>
+            <li><a class="cite" href="#r-27" data-code="R-27">Perception Prioritized Training of Diffusion Models</a> — Section 3: which noise levels teach what, and why the clean-up stage gets almost no weight.</li>
+            <li><a class="cite" href="#r-28" data-code="R-28">Efficient Diffusion Training via Min-SNR Weighting Strategy</a> — Section 3 and Figure 6: the weighting family, and which noise levels each one trains well.</li>
+            <li><a class="cite" href="#r-72" data-code="R-72">What are Diffusion Models? (video explainer)</a> — twenty animated minutes on the forward and reverse processes. Use it to make the DDPM notation legible; it will not give you the derivation.</li>
+            <li><a class="cite" href="#r-73" data-code="R-73">Diffusion Models | Paper Explanation | Math Explained</a> — the variational bound term by term, including the reparameterisation that collapses the KL into the epsilon-prediction MSE — the step most explainers skip.</li>
+            <li><a class="cite" href="#r-96" data-code="R-96">The Annotated Diffusion Model</a> — DDPM in one notebook with each equation beside the code that computes it. The reference to check your own implementation against when the samples come out grey.</li>
+            <li><a class="cite" href="#r-117" data-code="R-117">labml.ai annotated DDPM</a> — line-by-line PyTorch with every tensor shape stated. When training runs but sampling is wrong, diff your noise-schedule indexing and posterior variance against this.</li>
+            <li><a class="cite" href="#r-118" data-code="R-118">minDiffusion</a> — under two hundred self-contained lines, trainable on CIFAR-10 in a couple of hours. Read it in one sitting to settle what is essential and what is framework scaffolding.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -595,12 +599,12 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-25" data-code="R-25">Score-Based Generative Modeling through Stochastic Differential Equations</a> — the unification. Read sections 3 and 4 for the reverse SDE and the probability-flow ODE; this is the most important paper on the page after DDPM.</li>
-            <li><a class="cite" href="#r-26" data-code="R-26">Elucidating the Design Space of Diffusion-Based Generative Models</a> — Karras et al., which separates the orthogonal design choices and is the paper practitioners actually use.</li>
-            <li><a class="cite" href="#r-83" data-code="R-83">Generative Modeling by Estimating Gradients of the Data Distribution (blog)</a> — Song's post covers the SDE view with better figures than the paper.</li>
+            <li><a class="cite" href="#r-29" data-code="R-29">Score-Based Generative Modeling through Stochastic Differential Equations</a> — the unification. Read sections 3 and 4 for the reverse SDE and the probability-flow ODE; this is the most important paper on the page after DDPM.</li>
+            <li><a class="cite" href="#r-30" data-code="R-30">Elucidating the Design Space of Diffusion-Based Generative Models</a> — Karras et al., which separates the orthogonal design choices and is the paper practitioners actually use.</li>
+            <li><a class="cite" href="#r-87" data-code="R-87">Generative Modeling by Estimating Gradients of the Data Distribution (blog)</a> — Song's post covers the SDE view with better figures than the paper.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">An Introduction to Flow Matching and Diffusion Models</a> — its SDE chapter, which develops the stochastic-calculus background from scratch.</li>
-            <li><a class="cite" href="#r-70" data-code="R-70">Diffusion and Score-Based Generative Models</a> — Yang Song presenting the unification himself, in the order this page uses: score matching, annealed Langevin, forward SDE, probability-flow ODE, likelihoods.</li>
-            <li><a class="cite" href="#r-85" data-code="R-85">Perspectives on diffusion</a> — eight simultaneous readings of the same model. Read it at the end of this module — fluency here means holding several at once, because every paper silently picks one.</li>
+            <li><a class="cite" href="#r-74" data-code="R-74">Diffusion and Score-Based Generative Models</a> — Yang Song presenting the unification himself, in the order this page uses: score matching, annealed Langevin, forward SDE, probability-flow ODE, likelihoods.</li>
+            <li><a class="cite" href="#r-89" data-code="R-89">Perspectives on diffusion</a> — eight simultaneous readings of the same model. Read it at the end of this module — fluency here means holding several at once, because every paper silently picks one.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -653,16 +657,16 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-27" data-code="R-27">Denoising Diffusion Implicit Models</a> — DDIM. The non-Markovian construction and the η parameter, plus the observation that the deterministic case gives a meaningful latent space.</li>
-            <li><a class="cite" href="#r-28" data-code="R-28">Classifier-Free Diffusion Guidance</a> — three pages, one equation, and the technique that everything downstream depends on.</li>
-            <li><a class="cite" href="#r-29" data-code="R-29">Diffusion Models Beat GANs on Image Synthesis</a> — classifier guidance and the architectural ablations, and the paper that ended the GAN era.</li>
-            <li><a class="cite" href="#r-26" data-code="R-26">Elucidating the Design Space of Diffusion-Based Generative Models</a> — reread here for the sampler and schedule analysis specifically.</li>
-            <li><a class="cite" href="#r-94" data-code="R-94">Diffusers documentation</a> — its scheduler implementations, which are the practical index of every sampler in this module with consistent interfaces.</li>
-            <li><a class="cite" href="#r-84" data-code="R-84">Guidance: a cheat code for diffusion models</a> — why classifier-free guidance works, why it is not a Bayesian update on anything, and why a technique with no principled justification became mandatory in production.</li>
-            <li><a class="cite" href="#r-73" data-code="R-73">Denoising Diffusion-based Generative Modeling: Foundations and Applications</a> — the sampler section, which lays out the whole design space with the tradeoffs named rather than one sampler at a time.</li>
-            <li><a class="cite" href="#r-96" data-code="R-96">EDM reference implementation</a> — read generate.py against the paper's Algorithm 2. The second-order correction is four lines, and seeing that is the fastest cure for treating samplers as mystical.</li>
-            <li><a class="cite" href="#r-97" data-code="R-97">k-diffusion (Katherine Crowson's sampler library)</a> — the sampler library the open-source ecosystem actually runs. The differences between DPM-Solver++ variants are three lines each; read them adjacently.</li>
-            <li><a class="cite" href="#r-112" data-code="R-112">Hugging Face Diffusion Models Course</a> — unit 2's exercise — steering an unconditional model with a hand-written loss at sampling time — is the cheapest way to feel what guidance does before the formalism.</li>
+            <li><a class="cite" href="#r-31" data-code="R-31">Denoising Diffusion Implicit Models</a> — DDIM. The non-Markovian construction and the η parameter, plus the observation that the deterministic case gives a meaningful latent space.</li>
+            <li><a class="cite" href="#r-32" data-code="R-32">Classifier-Free Diffusion Guidance</a> — three pages, one equation, and the technique that everything downstream depends on.</li>
+            <li><a class="cite" href="#r-33" data-code="R-33">Diffusion Models Beat GANs on Image Synthesis</a> — classifier guidance and the architectural ablations, and the paper that ended the GAN era.</li>
+            <li><a class="cite" href="#r-30" data-code="R-30">Elucidating the Design Space of Diffusion-Based Generative Models</a> — reread here for the sampler and schedule analysis specifically.</li>
+            <li><a class="cite" href="#r-98" data-code="R-98">Diffusers documentation</a> — its scheduler implementations, which are the practical index of every sampler in this module with consistent interfaces.</li>
+            <li><a class="cite" href="#r-88" data-code="R-88">Guidance: a cheat code for diffusion models</a> — why classifier-free guidance works, why it is not a Bayesian update on anything, and why a technique with no principled justification became mandatory in production.</li>
+            <li><a class="cite" href="#r-77" data-code="R-77">Denoising Diffusion-based Generative Modeling: Foundations and Applications</a> — the sampler section, which lays out the whole design space with the tradeoffs named rather than one sampler at a time.</li>
+            <li><a class="cite" href="#r-100" data-code="R-100">EDM reference implementation</a> — read generate.py against the paper's Algorithm 2. The second-order correction is four lines, and seeing that is the fastest cure for treating samplers as mystical.</li>
+            <li><a class="cite" href="#r-101" data-code="R-101">k-diffusion (Katherine Crowson's sampler library)</a> — the sampler library the open-source ecosystem actually runs. The differences between DPM-Solver++ variants are three lines each; read them adjacently.</li>
+            <li><a class="cite" href="#r-116" data-code="R-116">Hugging Face Diffusion Models Course</a> — unit 2's exercise — steering an unconditional model with a hand-written loss at sampling time — is the cheapest way to feel what guidance does before the formalism.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -718,16 +722,16 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-30" data-code="R-30">Flow Matching for Generative Modeling</a> — the paper. The conditional-flow-matching theorem in section 3 is the whole contribution; make sure you understand why the gradients coincide.</li>
-            <li><a class="cite" href="#r-31" data-code="R-31">Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow</a> — rectified flow and the reflow procedure, arrived at independently.</li>
+            <li><a class="cite" href="#r-34" data-code="R-34">Flow Matching for Generative Modeling</a> — the paper. The conditional-flow-matching theorem in section 3 is the whole contribution; make sure you understand why the gradients coincide.</li>
+            <li><a class="cite" href="#r-35" data-code="R-35">Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow</a> — rectified flow and the reflow procedure, arrived at independently.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">An Introduction to Flow Matching and Diffusion Models</a> — Chapters 2 and 4, which teach flow matching first and diffusion as a special case. The clearest available treatment.</li>
             <li><a class="cite" href="#r-06" data-code="R-06">MIT 6.S184: Flow Matching and Diffusion Models</a> — the course, with labs that implement flow matching from scratch.</li>
-            <li><a class="cite" href="#r-32" data-code="R-32">Scaling Rectified Flow Transformers for High-Resolution Image Synthesis</a> — the Stable Diffusion 3 paper, for flow matching applied at scale with the timestep-sampling details that matter in practice.</li>
-            <li><a class="cite" href="#r-71" data-code="R-71">Flow Matching: Simplifying and Generalizing Diffusion Models</a> — Lipman's own framing, delivered to an audience that already knows diffusion. Watch after M08; the argument needs the probability-flow ODE in place.</li>
-            <li><a class="cite" href="#r-72" data-code="R-72">Flow Matching for Generative Modeling (NeurIPS 2024 tutorial)</a> — the long version, out to Riemannian manifolds and discrete state spaces. The generalisation section is where flow matching stops being a model and becomes a recipe.</li>
-            <li><a class="cite" href="#r-95" data-code="R-95">flow_matching library documentation</a> — the authors' API mirrors the mathematics — probability path, scheduler, solver. Check your hand-rolled implementation against it on a toy before scaling anything.</li>
-            <li><a class="cite" href="#r-103" data-code="R-103">TorchCFM</a> — run the two-dimensional notebooks with independent and optimal-transport couplings. The difference is visible in the trajectories long before any sample-quality number moves.</li>
-            <li><a class="cite" href="#r-111" data-code="R-111">MIT 6.S184 labs</a> — the three graded labs, which build SDE simulation, conditional flow matching and score matching in the same dependency order as M06 to M10.</li>
+            <li><a class="cite" href="#r-36" data-code="R-36">Scaling Rectified Flow Transformers for High-Resolution Image Synthesis</a> — the Stable Diffusion 3 paper, for flow matching applied at scale with the timestep-sampling details that matter in practice.</li>
+            <li><a class="cite" href="#r-75" data-code="R-75">Flow Matching: Simplifying and Generalizing Diffusion Models</a> — Lipman's own framing, delivered to an audience that already knows diffusion. Watch after M08; the argument needs the probability-flow ODE in place.</li>
+            <li><a class="cite" href="#r-76" data-code="R-76">Flow Matching for Generative Modeling (NeurIPS 2024 tutorial)</a> — the long version, out to Riemannian manifolds and discrete state spaces. The generalisation section is where flow matching stops being a model and becomes a recipe.</li>
+            <li><a class="cite" href="#r-99" data-code="R-99">flow_matching library documentation</a> — the authors' API mirrors the mathematics — probability path, scheduler, solver. Check your hand-rolled implementation against it on a toy before scaling anything.</li>
+            <li><a class="cite" href="#r-107" data-code="R-107">TorchCFM</a> — run the two-dimensional notebooks with independent and optimal-transport couplings. The difference is visible in the trajectories long before any sample-quality number moves.</li>
+            <li><a class="cite" href="#r-115" data-code="R-115">MIT 6.S184 labs</a> — the three graded labs, which build SDE simulation, conditional flow matching and score matching in the same dependency order as M06 to M10.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -784,11 +788,11 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-33" data-code="R-33">Progressive Distillation for Fast Sampling of Diffusion Models</a> — the halving procedure and the v-parameterisation, which is where that parameterisation comes from.</li>
-            <li><a class="cite" href="#r-34" data-code="R-34">Consistency Models</a> — the self-consistency property, both training routes, and the multi-step sampling option.</li>
+            <li><a class="cite" href="#r-37" data-code="R-37">Progressive Distillation for Fast Sampling of Diffusion Models</a> — the halving procedure and the v-parameterisation, which is where that parameterisation comes from.</li>
+            <li><a class="cite" href="#r-38" data-code="R-38">Consistency Models</a> — the self-consistency property, both training routes, and the multi-step sampling option.</li>
             <li><a class="cite" href="#r-08" data-code="R-08">CVPR 2026 Tutorial on Principles of Diffusion Models</a> — for the flow-map framing that unifies consistency models, CTM and MeanFlow into one family, which is the current organising view.</li>
-            <li><a class="cite" href="#r-94" data-code="R-94">Diffusers documentation</a> — the LCM and turbo pipelines, for running few-step models and comparing them against their teachers directly.</li>
-            <li><a class="cite" href="#r-86" data-code="R-86">The paradox of diffusion distillation</a> — if a one-step student matches a fifty-step teacher, what were the other forty-nine steps for? The answer reframes distillation as evidence about optimisation, not a trick.</li>
+            <li><a class="cite" href="#r-98" data-code="R-98">Diffusers documentation</a> — the LCM and turbo pipelines, for running few-step models and comparing them against their teachers directly.</li>
+            <li><a class="cite" href="#r-90" data-code="R-90">The paradox of diffusion distillation</a> — if a one-step student matches a fifty-step teacher, what were the other forty-nine steps for? The answer reframes distillation as evidence about optimisation, not a trick.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -847,16 +851,16 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-35" data-code="R-35">High-Resolution Image Synthesis with Latent Diffusion Models</a> — the Stable Diffusion paper. Read section 3 for the autoencoder design and the cross-attention conditioning.</li>
-            <li><a class="cite" href="#r-36" data-code="R-36">Scalable Diffusion Models with Transformers</a> — DiT, and specifically the scaling analysis that justified abandoning the U-Net.</li>
-            <li><a class="cite" href="#r-32" data-code="R-32">Scaling Rectified Flow Transformers for High-Resolution Image Synthesis</a> — for MMDiT and the current architecture at scale.</li>
-            <li><a class="cite" href="#r-37" data-code="R-37">Simple Diffusion: End-to-End Diffusion for High Resolution Images</a> — the counter-argument that pixel-space diffusion can work with the right adjustments, which is worth reading against the latent consensus.</li>
-            <li><a class="cite" href="#r-94" data-code="R-94">Diffusers documentation</a> — read the U-Net and DiT model source alongside the papers; the conditioning plumbing is clearer in code.</li>
-            <li><a class="cite" href="#r-88" data-code="R-88">Generative modelling in latent space</a> — what the autoencoder is actually buying — perceptual compression, not information compression — and how the latent regularisation choice propagates into the generator's failures.</li>
-            <li><a class="cite" href="#r-87" data-code="R-87">Diffusion is spectral autoregression</a> — why the reverse process resolves low spatial frequencies first, and therefore why a noise schedule tuned at one resolution is wrong at another.</li>
-            <li><a class="cite" href="#r-78" data-code="R-78">Coding Stable Diffusion from scratch in PyTorch</a> — five hours writing the whole latent-diffusion stack — VAE, text encoder, cross-attention U-Net, samplers, guidance. Do it with an editor open.</li>
-            <li><a class="cite" href="#r-115" data-code="R-115">denoising-diffusion-pytorch (reference implementation)</a> — read as a menu of what people actually turn on: self-conditioning, v-parameterisation, min-SNR weighting, each traceable to its paper via the commit history.</li>
-            <li><a class="cite" href="#r-123" data-code="R-123">Hugging Face forums</a> — search before you post. The memory arithmetic and scheduler-behaviour questions recur, and the answers are usually more accurate than the tutorials that caused them.</li>
+            <li><a class="cite" href="#r-39" data-code="R-39">High-Resolution Image Synthesis with Latent Diffusion Models</a> — the Stable Diffusion paper. Read section 3 for the autoencoder design and the cross-attention conditioning.</li>
+            <li><a class="cite" href="#r-40" data-code="R-40">Scalable Diffusion Models with Transformers</a> — DiT, and specifically the scaling analysis that justified abandoning the U-Net.</li>
+            <li><a class="cite" href="#r-36" data-code="R-36">Scaling Rectified Flow Transformers for High-Resolution Image Synthesis</a> — for MMDiT and the current architecture at scale.</li>
+            <li><a class="cite" href="#r-41" data-code="R-41">Simple Diffusion: End-to-End Diffusion for High Resolution Images</a> — the counter-argument that pixel-space diffusion can work with the right adjustments, which is worth reading against the latent consensus.</li>
+            <li><a class="cite" href="#r-98" data-code="R-98">Diffusers documentation</a> — read the U-Net and DiT model source alongside the papers; the conditioning plumbing is clearer in code.</li>
+            <li><a class="cite" href="#r-92" data-code="R-92">Generative modelling in latent space</a> — what the autoencoder is actually buying — perceptual compression, not information compression — and how the latent regularisation choice propagates into the generator's failures.</li>
+            <li><a class="cite" href="#r-91" data-code="R-91">Diffusion is spectral autoregression</a> — why the reverse process resolves low spatial frequencies first, and therefore why a noise schedule tuned at one resolution is wrong at another.</li>
+            <li><a class="cite" href="#r-82" data-code="R-82">Coding Stable Diffusion from scratch in PyTorch</a> — five hours writing the whole latent-diffusion stack — VAE, text encoder, cross-attention U-Net, samplers, guidance. Do it with an editor open.</li>
+            <li><a class="cite" href="#r-119" data-code="R-119">denoising-diffusion-pytorch (reference implementation)</a> — read as a menu of what people actually turn on: self-conditioning, v-parameterisation, min-SNR weighting, each traceable to its paper via the commit history.</li>
+            <li><a class="cite" href="#r-127" data-code="R-127">Hugging Face forums</a> — search before you post. The memory arithmetic and scheduler-behaviour questions recur, and the answers are usually more accurate than the tutorials that caused them.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -920,13 +924,13 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-35" data-code="R-35">High-Resolution Image Synthesis with Latent Diffusion Models</a> — reread here as a complete system rather than as an architecture.</li>
-            <li><a class="cite" href="#r-38" data-code="R-38">Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding</a> — Imagen, for the frozen-language-model finding and the cascaded architecture.</li>
-            <li><a class="cite" href="#r-39" data-code="R-39">Hierarchical Text-Conditional Image Generation with CLIP Latents</a> — unCLIP, for the third factorisation and its diversity analysis.</li>
-            <li><a class="cite" href="#r-32" data-code="R-32">Scaling Rectified Flow Transformers for High-Resolution Image Synthesis</a> — the most complete modern system description, including the recaptioning and the multi-encoder setup.</li>
-            <li><a class="cite" href="#r-40" data-code="R-40">LAION-5B: An Open Large-Scale Dataset for Training Next Generation Image-Text Models</a> — the dataset that made open text-to-image possible, and the documentation of what is actually in it.</li>
-            <li><a class="cite" href="#r-93" data-code="R-93">The Illustrated Stable Diffusion</a> — one prompt traced through tokeniser, text encoder, latent noise, U-Net loop and decoder, with a diagram at each hand-off. Read it before the module, as the map.</li>
-            <li><a class="cite" href="#r-77" data-code="R-77">How AI Image Generators Work (Stable Diffusion / Dall-E) — Computerphile</a> — eighteen whiteboard minutes that get the latent-space and conditioning story right. The thing to send a colleague who needs the shape without the twelve modules.</li>
+            <li><a class="cite" href="#r-39" data-code="R-39">High-Resolution Image Synthesis with Latent Diffusion Models</a> — reread here as a complete system rather than as an architecture.</li>
+            <li><a class="cite" href="#r-42" data-code="R-42">Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding</a> — Imagen, for the frozen-language-model finding and the cascaded architecture.</li>
+            <li><a class="cite" href="#r-43" data-code="R-43">Hierarchical Text-Conditional Image Generation with CLIP Latents</a> — unCLIP, for the third factorisation and its diversity analysis.</li>
+            <li><a class="cite" href="#r-36" data-code="R-36">Scaling Rectified Flow Transformers for High-Resolution Image Synthesis</a> — the most complete modern system description, including the recaptioning and the multi-encoder setup.</li>
+            <li><a class="cite" href="#r-44" data-code="R-44">LAION-5B: An Open Large-Scale Dataset for Training Next Generation Image-Text Models</a> — the dataset that made open text-to-image possible, and the documentation of what is actually in it.</li>
+            <li><a class="cite" href="#r-97" data-code="R-97">The Illustrated Stable Diffusion</a> — one prompt traced through tokeniser, text encoder, latent noise, U-Net loop and decoder, with a diagram at each hand-off. Read it before the module, as the map.</li>
+            <li><a class="cite" href="#r-81" data-code="R-81">How AI Image Generators Work (Stable Diffusion / Dall-E) — Computerphile</a> — eighteen whiteboard minutes that get the latent-space and conditioning story right. The thing to send a colleague who needs the shape without the twelve modules.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -985,12 +989,12 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-41" data-code="R-41">Video Diffusion Models</a> — the first proper video diffusion paper, with the factorised spatiotemporal architecture and the gradient method for conditional sampling.</li>
-            <li><a class="cite" href="#r-42" data-code="R-42">Structure and Content-Guided Video Synthesis with Diffusion Models</a> — Gen-1, for the structure/content factorisation that underlies most video-to-video control.</li>
-            <li><a class="cite" href="#r-43" data-code="R-43">Video Generation Models as World Simulators</a> — the Sora technical report, for the spacetime-patch formulation and the world-model claim in its authors' own words. Read it critically; it is a technical report, not a paper.</li>
-            <li><a class="cite" href="#r-36" data-code="R-36">Scalable Diffusion Models with Transformers</a> — reread here, since the spacetime-patch approach is DiT generalised by one dimension.</li>
-            <li><a class="cite" href="#r-74" data-code="R-74">CVPR 2024 Tutorial on Diffusion-based Video Generative Models</a> — temporal layers, how they are inflated from image models, and a benchmarks-and-attacks section with no image-side equivalent. Slides are split by section, so it works as reference.</li>
-            <li><a class="cite" href="#r-106" data-code="R-106">VBench</a> — run it before you trust any video demo. Look at dynamic degree first — it catches the model that scores well on consistency by generating something that barely moves.</li>
+            <li><a class="cite" href="#r-45" data-code="R-45">Video Diffusion Models</a> — the first proper video diffusion paper, with the factorised spatiotemporal architecture and the gradient method for conditional sampling.</li>
+            <li><a class="cite" href="#r-46" data-code="R-46">Structure and Content-Guided Video Synthesis with Diffusion Models</a> — Gen-1, for the structure/content factorisation that underlies most video-to-video control.</li>
+            <li><a class="cite" href="#r-47" data-code="R-47">Video Generation Models as World Simulators</a> — the Sora technical report, for the spacetime-patch formulation and the world-model claim in its authors' own words. Read it critically; it is a technical report, not a paper.</li>
+            <li><a class="cite" href="#r-40" data-code="R-40">Scalable Diffusion Models with Transformers</a> — reread here, since the spacetime-patch approach is DiT generalised by one dimension.</li>
+            <li><a class="cite" href="#r-78" data-code="R-78">CVPR 2024 Tutorial on Diffusion-based Video Generative Models</a> — temporal layers, how they are inflated from image models, and a benchmarks-and-attacks section with no image-side equivalent. Slides are split by section, so it works as reference.</li>
+            <li><a class="cite" href="#r-110" data-code="R-110">VBench</a> — run it before you trust any video demo. Look at dynamic degree first — it catches the model that scores well on consistency by generating something that barely moves.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1049,11 +1053,11 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-11" data-code="R-11">WaveNet: A Generative Model for Raw Audio</a> — reread here for the raw-waveform baseline that everything else improves on.</li>
-            <li><a class="cite" href="#r-44" data-code="R-44">High Fidelity Neural Audio Compression</a> — EnCodec. Residual vector quantisation and the multi-scale discriminator losses, which are the two ideas that transfer.</li>
-            <li><a class="cite" href="#r-45" data-code="R-45">Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers</a> — VALL-E, for the codec-token language-model recipe and its failure modes.</li>
+            <li><a class="cite" href="#r-48" data-code="R-48">High Fidelity Neural Audio Compression</a> — EnCodec. Residual vector quantisation and the multi-scale discriminator losses, which are the two ideas that transfer.</li>
+            <li><a class="cite" href="#r-49" data-code="R-49">Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers</a> — VALL-E, for the codec-token language-model recipe and its failure modes.</li>
             <li><a class="cite" href="#r-10" data-code="R-10">Neural Discrete Representation Learning</a> — reread the VQ material here; audio codecs are VQ-VAE with a residual stack and better losses.</li>
-            <li><a class="cite" href="#r-75" data-code="R-75">From White Noise to Symphony: Diffusion Models for Music and Sound</a> — why audio needed its own literature: sample rates three orders of magnitude above an image's pixel grid in time, hence codecs, latents and real-time constraints.</li>
-            <li><a class="cite" href="#r-107" data-code="R-107">AudioCraft</a> — encode and reconstruct audio at several bitrates before generating anything. Hearing what the codec discards is this module's real lesson.</li>
+            <li><a class="cite" href="#r-79" data-code="R-79">From White Noise to Symphony: Diffusion Models for Music and Sound</a> — why audio needed its own literature: sample rates three orders of magnitude above an image's pixel grid in time, hence codecs, latents and real-time constraints.</li>
+            <li><a class="cite" href="#r-111" data-code="R-111">AudioCraft</a> — encode and reconstruct audio at several bitrates before generating anything. Hearing what the codec discards is this module's real lesson.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1111,13 +1115,13 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-46" data-code="R-46">NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis</a> — the paper that started the field. The positional-encoding ablation is the part that explains why it works.</li>
-            <li><a class="cite" href="#r-47" data-code="R-47">3D Gaussian Splatting for Real-Time Radiance Field Rendering</a> — the explicit representation that displaced neural fields for most reconstruction work, and the differentiable rasteriser behind it.</li>
-            <li><a class="cite" href="#r-48" data-code="R-48">DreamFusion: Text-to-3D Using 2D Diffusion</a> — score distillation sampling. Read the derivation of the SDS gradient; it is the transferable idea.</li>
-            <li><a class="cite" href="#r-94" data-code="R-94">Diffusers documentation</a> — its 3D pipelines, for running the methods rather than only reading them.</li>
-            <li><a class="cite" href="#r-76" data-code="R-76">Neural Fields in Computer Vision (CVPR 2022 tutorial)</a> — the taxonomy — coordinate encoding, architecture, forward map, supervision — with NeRF as one point in it. Then ask why an explicit primitive later beat the implicit one.</li>
-            <li><a class="cite" href="#r-108" data-code="R-108">3D Gaussian Splatting reference implementation</a> — train it on your own photographs and watch adaptive densification. The heuristic deciding where Gaussians split is where the quality actually comes from.</li>
-            <li><a class="cite" href="#r-99" data-code="R-99">Nerfstudio documentation</a> — the camera conventions and data-format pages, which is where 3D reconstruction breaks first for anyone arriving from 2D generation.</li>
+            <li><a class="cite" href="#r-50" data-code="R-50">NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis</a> — the paper that started the field. The positional-encoding ablation is the part that explains why it works.</li>
+            <li><a class="cite" href="#r-51" data-code="R-51">3D Gaussian Splatting for Real-Time Radiance Field Rendering</a> — the explicit representation that displaced neural fields for most reconstruction work, and the differentiable rasteriser behind it.</li>
+            <li><a class="cite" href="#r-52" data-code="R-52">DreamFusion: Text-to-3D Using 2D Diffusion</a> — score distillation sampling. Read the derivation of the SDS gradient; it is the transferable idea.</li>
+            <li><a class="cite" href="#r-98" data-code="R-98">Diffusers documentation</a> — its 3D pipelines, for running the methods rather than only reading them.</li>
+            <li><a class="cite" href="#r-80" data-code="R-80">Neural Fields in Computer Vision (CVPR 2022 tutorial)</a> — the taxonomy — coordinate encoding, architecture, forward map, supervision — with NeRF as one point in it. Then ask why an explicit primitive later beat the implicit one.</li>
+            <li><a class="cite" href="#r-112" data-code="R-112">3D Gaussian Splatting reference implementation</a> — train it on your own photographs and watch adaptive densification. The heuristic deciding where Gaussians split is where the quality actually comes from.</li>
+            <li><a class="cite" href="#r-103" data-code="R-103">Nerfstudio documentation</a> — the camera conventions and data-format pages, which is where 3D reconstruction breaks first for anyone arriving from 2D generation.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1175,12 +1179,12 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-49" data-code="R-49">Equivariant Diffusion for Molecule Generation in 3D</a> — E(3)-equivariant diffusion, and the clearest demonstration of why the symmetry constraint pays.</li>
-            <li><a class="cite" href="#r-50" data-code="R-50">De Novo Design of Protein Structure and Function with RFdiffusion</a> — the protein-design result, with experimental validation. Read the conditioning section for how functional constraints enter.</li>
-            <li><a class="cite" href="#r-51" data-code="R-51">Illuminating Protein Space with a Programmable Generative Model</a> — Chroma, for the whole-protein-space formulation and the conditioning interface.</li>
-            <li><a class="cite" href="#r-52" data-code="R-52">Highly Accurate Protein Structure Prediction with AlphaFold</a> — the context. Read it for why the inverse problem became tractable once the forward one was solved.</li>
-            <li><a class="cite" href="#r-109" data-code="R-109">RFdiffusion</a> — generate a backbone, then check it with a structure predictor. That self-consistency loop is how the field decides a design is real, and doing it once explains the evaluation culture.</li>
-            <li><a class="cite" href="#r-81" data-code="R-81">De Novo Protein Design (Nobel lecture)</a> — thirty years of design before diffusion arrived, which is what makes RFdiffusion intelligible — a physics-based pipeline that swapped its sampler.</li>
+            <li><a class="cite" href="#r-53" data-code="R-53">Equivariant Diffusion for Molecule Generation in 3D</a> — E(3)-equivariant diffusion, and the clearest demonstration of why the symmetry constraint pays.</li>
+            <li><a class="cite" href="#r-54" data-code="R-54">De Novo Design of Protein Structure and Function with RFdiffusion</a> — the protein-design result, with experimental validation. Read the conditioning section for how functional constraints enter.</li>
+            <li><a class="cite" href="#r-55" data-code="R-55">Illuminating Protein Space with a Programmable Generative Model</a> — Chroma, for the whole-protein-space formulation and the conditioning interface.</li>
+            <li><a class="cite" href="#r-56" data-code="R-56">Highly Accurate Protein Structure Prediction with AlphaFold</a> — the context. Read it for why the inverse problem became tractable once the forward one was solved.</li>
+            <li><a class="cite" href="#r-113" data-code="R-113">RFdiffusion</a> — generate a backbone, then check it with a structure predictor. That self-consistency loop is how the field decides a design is real, and doing it once explains the evaluation culture.</li>
+            <li><a class="cite" href="#r-85" data-code="R-85">De Novo Protein Design (Nobel lecture)</a> — thirty years of design before diffusion arrived, which is what makes RFdiffusion intelligible — a physics-based pipeline that swapped its sampler.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1238,13 +1242,13 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-53" data-code="R-53">Adding Conditional Control to Text-to-Image Diffusion Models</a> — ControlNet, and the zero-convolution design that makes it trainable without destabilising the base model.</li>
-            <li><a class="cite" href="#r-54" data-code="R-54">DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation</a> — including the prior-preservation loss and the language-drift failure it prevents.</li>
-            <li><a class="cite" href="#r-55" data-code="R-55">Null-Text Inversion for Editing Real Images Using Guided Diffusion Models</a> — for why inversion under guidance is hard and how it is repaired.</li>
-            <li><a class="cite" href="#r-56" data-code="R-56">Prompt-to-Prompt Image Editing with Cross-Attention Control</a> — editing by manipulating attention maps, which is the most direct evidence of what cross-attention is doing.</li>
-            <li><a class="cite" href="#r-94" data-code="R-94">Diffusers documentation</a> — the ControlNet, inpainting and IP-Adapter pipelines, for running all of this.</li>
-            <li><a class="cite" href="#r-101" data-code="R-101">ComfyUI</a> — the node graph makes the pipeline's separable parts explicit. Swap a scheduler, insert a ControlNet, change the guidance scale, and watch what each one actually controls.</li>
-            <li><a class="cite" href="#r-124" data-code="R-124">r/StableDiffusion</a> — where control and personalisation recipes get tested at scale weeks before anyone writes them up. No evaluation discipline whatsoever — take the techniques, verify the claims.</li>
+            <li><a class="cite" href="#r-57" data-code="R-57">Adding Conditional Control to Text-to-Image Diffusion Models</a> — ControlNet, and the zero-convolution design that makes it trainable without destabilising the base model.</li>
+            <li><a class="cite" href="#r-58" data-code="R-58">DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation</a> — including the prior-preservation loss and the language-drift failure it prevents.</li>
+            <li><a class="cite" href="#r-59" data-code="R-59">Null-Text Inversion for Editing Real Images Using Guided Diffusion Models</a> — for why inversion under guidance is hard and how it is repaired.</li>
+            <li><a class="cite" href="#r-60" data-code="R-60">Prompt-to-Prompt Image Editing with Cross-Attention Control</a> — editing by manipulating attention maps, which is the most direct evidence of what cross-attention is doing.</li>
+            <li><a class="cite" href="#r-98" data-code="R-98">Diffusers documentation</a> — the ControlNet, inpainting and IP-Adapter pipelines, for running all of this.</li>
+            <li><a class="cite" href="#r-105" data-code="R-105">ComfyUI</a> — the node graph makes the pipeline's separable parts explicit. Swap a scheduler, insert a ControlNet, change the guidance scale, and watch what each one actually controls.</li>
+            <li><a class="cite" href="#r-128" data-code="R-128">r/StableDiffusion</a> — where control and personalisation recipes get tested at scale weeks before anyone writes them up. No evaluation discipline whatsoever — take the techniques, verify the claims.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1296,11 +1300,11 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-57" data-code="R-57">Training Diffusion Models with Reinforcement Learning</a> — DDPO, framing denoising as a multi-step decision problem, with the reward-hacking examples shown rather than described.</li>
-            <li><a class="cite" href="#r-58" data-code="R-58">Diffusion Model Alignment Using Direct Preference Optimization</a> — Diffusion-DPO, the adaptation of the LLM method and the simplest thing that works.</li>
-            <li><a class="cite" href="#r-59" data-code="R-59">Human Preference Score v2</a> — a preference model trained on large-scale human comparisons, and the analysis of what it does and does not capture.</li>
-            <li><a class="cite" href="#r-60" data-code="R-60">Erasing Concepts from Diffusion Models</a> — concept erasure, and the later work showing how superficial it often is.</li>
-            <li><a class="cite" href="#r-110" data-code="R-110">Hugging Face Spaces</a> — compare a preference-tuned model against its base on your own prompts rather than the demo's. The aesthetic gap is real and the prompt-following gap often is not.</li>
+            <li><a class="cite" href="#r-61" data-code="R-61">Training Diffusion Models with Reinforcement Learning</a> — DDPO, framing denoising as a multi-step decision problem, with the reward-hacking examples shown rather than described.</li>
+            <li><a class="cite" href="#r-62" data-code="R-62">Diffusion Model Alignment Using Direct Preference Optimization</a> — Diffusion-DPO, the adaptation of the LLM method and the simplest thing that works.</li>
+            <li><a class="cite" href="#r-63" data-code="R-63">Human Preference Score v2</a> — a preference model trained on large-scale human comparisons, and the analysis of what it does and does not capture.</li>
+            <li><a class="cite" href="#r-64" data-code="R-64">Erasing Concepts from Diffusion Models</a> — concept erasure, and the later work showing how superficial it often is.</li>
+            <li><a class="cite" href="#r-114" data-code="R-114">Hugging Face Spaces</a> — compare a preference-tuned model against its base on your own prompts rather than the demo's. The aesthetic gap is real and the prompt-following gap often is not.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1356,15 +1360,15 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-20" data-code="R-20">GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium</a> — where FID was introduced, so you can see what it was proposed to do.</li>
-            <li><a class="cite" href="#r-61" data-code="R-61">The Role of ImageNet Classes in Fréchet Inception Distance</a> — the analysis showing FID is dominated by ImageNet class structure and can be manipulated without changing perceptual quality.</li>
-            <li><a class="cite" href="#r-62" data-code="R-62">Improved Precision and Recall Metric for Assessing Generative Models</a> — the fidelity/coverage decomposition, which is what you should report alongside or instead of FID.</li>
-            <li><a class="cite" href="#r-63" data-code="R-63">GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment</a> — programmatic compositional evaluation using detection models.</li>
-            <li><a class="cite" href="#r-64" data-code="R-64">On Aliased Resizing and Surprising Subtleties in GAN Evaluation</a> — the paper showing that resizing implementation alone changes FID by more than many reported improvements.</li>
-            <li><a class="cite" href="#r-102" data-code="R-102">clean-fid (a consistent FID implementation)</a> — resizing implementation and JPEG quantisation move FID by more than most papers' claimed improvements. This is the evidence, and it should be your default computation.</li>
-            <li><a class="cite" href="#r-98" data-code="R-98">TorchMetrics: Fréchet Inception Distance</a> — read as documentation of a metric's assumptions: feature extractor, normalisation, sample-count bias. Note where it disagrees with clean-fid, and why that matters.</li>
-            <li><a class="cite" href="#r-105" data-code="R-105">GenEval</a> — object-focused scoring — counting, spatial relations, attribute binding — with a detector instead of a distribution distance. The concrete answer to what FID cannot see.</li>
-            <li><a class="cite" href="#r-119" data-code="R-119">OpenReview (ICLR)</a> — read the review thread of a diffusion paper you know well. The objections about baselines, guidance scales and FID protocols are the ones this module says you should raise.</li>
+            <li><a class="cite" href="#r-22" data-code="R-22">GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium</a> — where FID was introduced, so you can see what it was proposed to do.</li>
+            <li><a class="cite" href="#r-65" data-code="R-65">The Role of ImageNet Classes in Fréchet Inception Distance</a> — the analysis showing FID is dominated by ImageNet class structure and can be manipulated without changing perceptual quality.</li>
+            <li><a class="cite" href="#r-66" data-code="R-66">Improved Precision and Recall Metric for Assessing Generative Models</a> — the fidelity/coverage decomposition, which is what you should report alongside or instead of FID.</li>
+            <li><a class="cite" href="#r-67" data-code="R-67">GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment</a> — programmatic compositional evaluation using detection models.</li>
+            <li><a class="cite" href="#r-68" data-code="R-68">On Aliased Resizing and Surprising Subtleties in GAN Evaluation</a> — the paper showing that resizing implementation alone changes FID by more than many reported improvements.</li>
+            <li><a class="cite" href="#r-106" data-code="R-106">clean-fid (a consistent FID implementation)</a> — resizing implementation and JPEG quantisation move FID by more than most papers' claimed improvements. This is the evidence, and it should be your default computation.</li>
+            <li><a class="cite" href="#r-102" data-code="R-102">TorchMetrics: Fréchet Inception Distance</a> — read as documentation of a metric's assumptions: feature extractor, normalisation, sample-count bias. Note where it disagrees with clean-fid, and why that matters.</li>
+            <li><a class="cite" href="#r-109" data-code="R-109">GenEval</a> — object-focused scoring — counting, spatial relations, attribute binding — with a detector instead of a distribution distance. The concrete answer to what FID cannot see.</li>
+            <li><a class="cite" href="#r-123" data-code="R-123">OpenReview (ICLR)</a> — read the review thread of a diffusion paper you know well. The objections about baselines, guidance scales and FID protocols are the ones this module says you should raise.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1422,11 +1426,11 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-65" data-code="R-65">Extracting Training Data from Diffusion Models</a> — the memorisation attack, with the duplication relationship measured.</li>
-            <li><a class="cite" href="#r-66" data-code="R-66">Understanding and Mitigating Copying in Diffusion Models</a> — the caption-duplication analysis and the practical mitigations, which is the constructive companion.</li>
-            <li><a class="cite" href="#r-100" data-code="R-100">C2PA Content Credentials specification</a> — the provenance specification; read the threat model, which is clearer than most commentary about what it does not do.</li>
-            <li><a class="cite" href="#r-40" data-code="R-40">LAION-5B: An Open Large-Scale Dataset for Training Next Generation Image-Text Models</a> — reread here for what is actually in an open training set and how it was assembled.</li>
-            <li><a class="cite" href="#r-104" data-code="R-104">LAION-5B (dataset release announcement)</a> — the release page's filtering methodology, read against the memorisation results. The duplication that drives verbatim reproduction is a property of decisions documented here.</li>
+            <li><a class="cite" href="#r-69" data-code="R-69">Extracting Training Data from Diffusion Models</a> — the memorisation attack, with the duplication relationship measured.</li>
+            <li><a class="cite" href="#r-70" data-code="R-70">Understanding and Mitigating Copying in Diffusion Models</a> — the caption-duplication analysis and the practical mitigations, which is the constructive companion.</li>
+            <li><a class="cite" href="#r-104" data-code="R-104">C2PA Content Credentials specification</a> — the provenance specification; read the threat model, which is clearer than most commentary about what it does not do.</li>
+            <li><a class="cite" href="#r-44" data-code="R-44">LAION-5B: An Open Large-Scale Dataset for Training Next Generation Image-Text Models</a> — reread here for what is actually in an open training set and how it was assembled.</li>
+            <li><a class="cite" href="#r-108" data-code="R-108">LAION-5B (dataset release announcement)</a> — the release page's filtering methodology, read against the memorisation results. The duplication that drives verbatim reproduction is a property of decisions documented here.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1473,13 +1477,13 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-67" data-code="R-67">Discrete Diffusion Modeling by Estimating the Ratios of the Data Distribution</a> — score entropy for discrete spaces, the most principled discrete-diffusion formulation.</li>
+            <li><a class="cite" href="#r-71" data-code="R-71">Discrete Diffusion Modeling by Estimating the Ratios of the Data Distribution</a> — score entropy for discrete spaces, the most principled discrete-diffusion formulation.</li>
             <li><a class="cite" href="#r-08" data-code="R-08">CVPR 2026 Tutorial on Principles of Diffusion Models</a> — the current unified view of the field, and the best single snapshot of where the frontier sits.</li>
-            <li><a class="cite" href="#r-118" data-code="R-118">arXiv cs.CV recent listings</a> — follow specific groups rather than the listing; this literature moves by lab.</li>
+            <li><a class="cite" href="#r-122" data-code="R-122">arXiv cs.CV recent listings</a> — follow specific groups rather than the listing; this literature moves by lab.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">An Introduction to Flow Matching and Diffusion Models</a> — its closing chapters, which are honest about which parts of the framework are settled and which are conjecture.</li>
-            <li><a class="cite" href="#r-89" data-code="R-89">Diffusion language models</a> — written before discrete diffusion worked, and useful for that: it enumerates why text resists the continuous formulation, which is the checklist any new result must clear.</li>
-            <li><a class="cite" href="#r-121" data-code="R-121">Hugging Face Papers</a> — for discovery with an artefact attached — weights or a demo the same day, so you can check a claim rather than a figure. Popularity-ranked, so never read it as importance.</li>
-            <li><a class="cite" href="#r-120" data-code="R-120">CVPR</a> — watch the tutorial and workshop programme rather than the proceedings. That is where a subfield gets surveyed by the people who moved it, once a year.</li>
+            <li><a class="cite" href="#r-93" data-code="R-93">Diffusion language models</a> — written before discrete diffusion worked, and useful for that: it enumerates why text resists the continuous formulation, which is the checklist any new result must clear.</li>
+            <li><a class="cite" href="#r-125" data-code="R-125">Hugging Face Papers</a> — for discovery with an artefact attached — weights or a demo the same day, so you can check a claim rather than a figure. Popularity-ranked, so never read it as importance.</li>
+            <li><a class="cite" href="#r-124" data-code="R-124">CVPR</a> — watch the tutorial and workshop programme rather than the proceedings. That is where a subfield gets surveyed by the people who moved it, once a year.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1795,6 +1799,30 @@
             </li>
             <li class="resource" id="r-18">
               <span class="r-code">R-18</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2112.07804">Tackling the Generative Learning Trilemma with Denoising Diffusion GANs</a></span>
+              <span class="r-byline">— Zhisheng Xiao, Karsten Kreis &amp; Arash Vahdat, ICLR 2022</span>
+              <p class="r-note">The paper that named the generative learning trilemma — sample quality, mode coverage, fast sampling — and the source of M01's second trade-off. Read the introduction and Figure 1 for the framing; the method (a GAN that models the large denoising steps diffusion cannot take in one Gaussian step) is a useful preview of the distillation work in M10 and M11.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Intermediate</span>
+                <span class="tag">~20 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m1">M01</a></span>
+            </li>
+            <li class="resource" id="r-19">
+              <span class="r-code">R-19</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/1701.04862">Towards Principled Methods for Training Generative Adversarial Networks</a></span>
+              <span class="r-byline">— Martin Arjovsky &amp; Léon Bottou, ICLR 2017</span>
+              <p class="r-note">The theory paper Wasserstein GAN was built on. Section 2 proves the two results M05 depends on: with disjoint supports a perfect discriminator exists and the original generator loss saturates, and the non-saturating −log D loss follows the gradient of KL(model ‖ data) − 2 JSD — the reverse KL, which is where GANs' sharpness and mode dropping come from. Read Section 2 with M01's asymmetry argument open.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+                <span class="tag">~17 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m5">M05</a></span>
+            </li>
+            <li class="resource" id="r-20">
+              <span class="r-code">R-20</span>
               <span class="r-title"><a href="https://arxiv.org/abs/1701.07875">Wasserstein GAN</a></span>
               <span class="r-byline">— Martin Arjovsky, Soumith Chintala &amp; Léon Bottou, 2017</span>
               <p class="r-note">Sections 2 and 3 are the content: a worked example showing that JS divergence gives no useful gradient when the distributions have disjoint support, and the earth-mover distance that does. The clearest demonstration in this field that a loss choice determines whether training is possible.</p>
@@ -1806,8 +1834,8 @@
               </div>
               <span class="r-used">Used in <a href="#m5">M05</a></span>
             </li>
-            <li class="resource" id="r-19">
-              <span class="r-code">R-19</span>
+            <li class="resource" id="r-21">
+              <span class="r-code">R-21</span>
               <span class="r-title"><a href="https://arxiv.org/abs/1912.04958">Analyzing and Improving the Image Quality of StyleGAN</a></span>
               <span class="r-byline">— Tero Karras et al., NVIDIA, 2019</span>
               <p class="r-note">StyleGAN2, the GAN architecture at its peak. Read it as a masterclass in diagnosing artefacts to their architectural cause — the droplet artefacts are traced to adaptive instance normalisation and fixed by redesigning it, which is rare rigour in an area usually driven by trial.</p>
@@ -1818,8 +1846,8 @@
               </div>
               <span class="r-used">Used in <a href="#m5">M05</a></span>
             </li>
-            <li class="resource" id="r-20">
-              <span class="r-code">R-20</span>
+            <li class="resource" id="r-22">
+              <span class="r-code">R-22</span>
               <span class="r-title"><a href="https://arxiv.org/abs/1706.08500">GANs Trained by a Two Time-Scale Update Rule Converge to a Local Nash Equilibrium</a></span>
               <span class="r-byline">— Martin Heusel, Hubert Ramsauer, Thomas Unterthiner, Bernhard Nessler &amp; Sepp Hochreiter, 2017</span>
               <p class="r-note">Two contributions: the two-time-scale convergence result, and FID — introduced here as an improvement on Inception Score. Read the FID definition carefully, because M20's critique is entirely about assumptions this paper makes explicitly and later use forgot.</p>
@@ -1830,8 +1858,8 @@
               </div>
               <span class="r-used">Used in <a href="#m5">M05</a> <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-21">
-              <span class="r-code">R-21</span>
+            <li class="resource" id="r-23">
+              <span class="r-code">R-23</span>
               <span class="r-title"><a href="https://arxiv.org/abs/1907.05600">Generative Modeling by Estimating Gradients of the Data Distribution</a></span>
               <span class="r-byline">— Yang Song &amp; Stefano Ermon, 2019</span>
               <p class="r-note">Noise-conditional score networks and annealed Langevin dynamics. The diagnosis in section 3 — why single-scale score matching fails in low-density regions and why multiple noise scales fix it — is the single most illuminating passage on this page, because it explains why diffusion has the shape it does.</p>
@@ -1843,8 +1871,8 @@
               </div>
               <span class="r-used">Used in <a href="#m6">M06</a></span>
             </li>
-            <li class="resource" id="r-22">
-              <span class="r-code">R-22</span>
+            <li class="resource" id="r-24">
+              <span class="r-code">R-24</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2006.11239">Denoising Diffusion Probabilistic Models</a></span>
               <span class="r-byline">— Jonathan Ho, Ajay Jain &amp; Pieter Abbeel, 2020</span>
               <p class="r-note">The paper that made diffusion work. Read the variational derivation in section 3, then section 3.2, where the simplified noise-prediction objective is introduced with an explicit note that it is not the bound — a detail that matters and is widely elided.</p>
@@ -1856,8 +1884,8 @@
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a></span>
             </li>
-            <li class="resource" id="r-23">
-              <span class="r-code">R-23</span>
+            <li class="resource" id="r-25">
+              <span class="r-code">R-25</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2208.11970">Understanding Diffusion Models: A Unified Perspective</a></span>
               <span class="r-byline">— Calvin Luo, 2022</span>
               <p class="r-note">A tutorial paper, not a result: derives the variational (hierarchical-VAE) and score-based views of diffusion in one notation and shows they are the same model, then works through the three equivalent parameterisations. Every algebraic step is written out, which makes it the thing to read when the DDPM paper's compressions stop being followable.</p>
@@ -1869,8 +1897,8 @@
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a></span>
             </li>
-            <li class="resource" id="r-24">
-              <span class="r-code">R-24</span>
+            <li class="resource" id="r-26">
+              <span class="r-code">R-26</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2102.09672">Improved Denoising Diffusion Probabilistic Models</a></span>
               <span class="r-byline">— Alex Nichol &amp; Prafulla Dhariwal, 2021</span>
               <p class="r-note">The cosine schedule, learned reverse variances and the hybrid objective, each with an ablation. Several current defaults come from this paper rather than from DDPM, and it is short.</p>
@@ -1881,8 +1909,32 @@
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a></span>
             </li>
-            <li class="resource" id="r-25">
-              <span class="r-code">R-25</span>
+            <li class="resource" id="r-27">
+              <span class="r-code">R-27</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2204.00227">Perception Prioritized Training of Diffusion Models</a></span>
+              <span class="r-byline">— Jooyoung Choi, Jungbeom Lee, Chaehun Shin, Sungwon Kim, Hyunwoo Kim &amp; Sungroh Yoon, CVPR 2022</span>
+              <p class="r-note">Splits the noise schedule into coarse, content and clean-up stages by signal-to-noise ratio, and argues the clean-up stage — small noise, recoverable from neighbouring pixels — teaches imperceptible detail and deserves almost no weight. Section 3 is the argument; the weighting itself is one line.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Intermediate</span>
+                <span class="tag">~10 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m7">M07</a></span>
+            </li>
+            <li class="resource" id="r-28">
+              <span class="r-code">R-28</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2303.09556">Efficient Diffusion Training via Min-SNR Weighting Strategy</a></span>
+              <span class="r-byline">— Tiankai Hang, Shuyang Gu, Chen Li, Jianmin Bao, Dong Chen, Han Hu, Xin Geng &amp; Baining Guo, ICCV 2023</span>
+              <p class="r-note">Treats the timesteps as conflicting tasks and clamps each one's weight at min(SNR, γ), so the model stops concentrating on small noise levels. Read Section 3 for the weighting family it compares (constant, SNR, max-SNR, min-SNR) and Figure 6 for which noise levels each one trains well; it reports 3.4× faster convergence than the earlier weightings.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Intermediate</span>
+                <span class="tag">~10 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m7">M07</a></span>
+            </li>
+            <li class="resource" id="r-29">
+              <span class="r-code">R-29</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2011.13456">Score-Based Generative Modeling through Stochastic Differential Equations</a></span>
               <span class="r-byline">— Yang Song et al., 2020</span>
               <p class="r-note">The unification, and after DDPM the most important paper here. Sections 3 and 4 give the reverse-time SDE and the probability-flow ODE, which between them make DDPM and score-based models two discretisations of one object — and make fast sampling, exact likelihood and inversion possible.</p>
@@ -1894,8 +1946,8 @@
               </div>
               <span class="r-used">Used in <a href="#m8">M08</a></span>
             </li>
-            <li class="resource" id="r-26">
-              <span class="r-code">R-26</span>
+            <li class="resource" id="r-30">
+              <span class="r-code">R-30</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2206.00364">Elucidating the Design Space of Diffusion-Based Generative Models</a></span>
               <span class="r-byline">— Tero Karras, Miika Aittala, Timo Aila &amp; Samuli Laine, 2022</span>
               <p class="r-note">Separates the noise schedule, the network preconditioning, the loss weighting and the sampler into independent choices, then tunes each. It turned a pile of papers into a small set of orthogonal knobs and produced better results doing it — the paper practitioners reach for most often.</p>
@@ -1907,8 +1959,8 @@
               </div>
               <span class="r-used">Used in <a href="#m8">M08</a> <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-27">
-              <span class="r-code">R-27</span>
+            <li class="resource" id="r-31">
+              <span class="r-code">R-31</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2010.02502">Denoising Diffusion Implicit Models</a></span>
               <span class="r-byline">— Jiaming Song, Chenlin Meng &amp; Stefano Ermon, 2020</span>
               <p class="r-note">DDIM: a non-Markovian process with identical marginals, giving 20–50 step sampling from a model trained with a thousand and — in the deterministic limit — a meaningful latent space that M18's editing depends on. The η parameter interpolating to the stochastic case is worth understanding.</p>
@@ -1920,8 +1972,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-28">
-              <span class="r-code">R-28</span>
+            <li class="resource" id="r-32">
+              <span class="r-code">R-32</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2207.12598">Classifier-Free Diffusion Guidance</a></span>
               <span class="r-byline">— Jonathan Ho &amp; Tim Salimans, 2022</span>
               <p class="r-note">Three pages and one equation, and text-to-image does not work without it. Read the derivation of what distribution the extrapolation actually samples from — it is a sharpened conditional, not the conditional, and every high-guidance artefact follows from that.</p>
@@ -1933,8 +1985,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-29">
-              <span class="r-code">R-29</span>
+            <li class="resource" id="r-33">
+              <span class="r-code">R-33</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2105.05233">Diffusion Models Beat GANs on Image Synthesis</a></span>
               <span class="r-byline">— Prafulla Dhariwal &amp; Alex Nichol, 2021</span>
               <p class="r-note">Classifier guidance, the architectural ablations that produced the standard diffusion U-Net, and the result that ended the GAN era. Read the ablation table; most of the architecture choices in M12 were settled here.</p>
@@ -1946,8 +1998,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-30">
-              <span class="r-code">R-30</span>
+            <li class="resource" id="r-34">
+              <span class="r-code">R-34</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2210.02747">Flow Matching for Generative Modeling</a></span>
               <span class="r-byline">— Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel &amp; Matt Le, 2022</span>
               <p class="r-note">The conditional flow matching theorem in section 3 is the whole contribution: regressing onto the tractable conditional velocity has the same gradient as regressing onto the intractable marginal one. Understand why the gradients coincide and the rest of the method is three lines.</p>
@@ -1959,8 +2011,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-31">
-              <span class="r-code">R-31</span>
+            <li class="resource" id="r-35">
+              <span class="r-code">R-35</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2209.03003">Flow Straight and Fast: Learning to Generate and Transfer Data with Rectified Flow</a></span>
               <span class="r-byline">— Xingchao Liu, Chengyue Gong &amp; Qiang Liu, 2022</span>
               <p class="r-note">The same construction arrived at independently, plus reflow — retraining on the model's own noise-sample pairs to straighten the learned paths. Reflow is what makes very-few-step generation plausible and is the bridge from M10 to M11.</p>
@@ -1972,8 +2024,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-32">
-              <span class="r-code">R-32</span>
+            <li class="resource" id="r-36">
+              <span class="r-code">R-36</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2403.03206">Scaling Rectified Flow Transformers for High-Resolution Image Synthesis</a></span>
               <span class="r-byline">— Patrick Esser et al., Stability AI, 2024</span>
               <p class="r-note">Flow matching at scale, MMDiT's joint text–image attention streams, and the timestep-sampling and recaptioning details that matter in practice. The most complete modern system description available with the ablations included.</p>
@@ -1985,8 +2037,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a> <a href="#m12">M12</a> <a href="#m13">M13</a></span>
             </li>
-            <li class="resource" id="r-33">
-              <span class="r-code">R-33</span>
+            <li class="resource" id="r-37">
+              <span class="r-code">R-37</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2202.00512">Progressive Distillation for Fast Sampling of Diffusion Models</a></span>
               <span class="r-byline">— Tim Salimans &amp; Jonathan Ho, 2022</span>
               <p class="r-note">Halve the step count repeatedly by training a student to take one step matching the teacher's two. Also where v-prediction is introduced, and the explanation of why the ε parameterisation becomes badly conditioned at low step counts.</p>
@@ -1998,8 +2050,8 @@
               </div>
               <span class="r-used">Used in <a href="#m11">M11</a></span>
             </li>
-            <li class="resource" id="r-34">
-              <span class="r-code">R-34</span>
+            <li class="resource" id="r-38">
+              <span class="r-code">R-38</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2303.01469">Consistency Models</a></span>
               <span class="r-byline">— Yang Song, Prafulla Dhariwal, Mark Chen &amp; Ilya Sutskever, 2023</span>
               <p class="r-note">Learn a function mapping any point on a probability-flow ODE trajectory to its origin, and one evaluation generates a sample. Both training routes — distillation from a teacher and training from scratch — plus the multi-step option that trades evaluations for quality.</p>
@@ -2011,8 +2063,8 @@
               </div>
               <span class="r-used">Used in <a href="#m11">M11</a></span>
             </li>
-            <li class="resource" id="r-35">
-              <span class="r-code">R-35</span>
+            <li class="resource" id="r-39">
+              <span class="r-code">R-39</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2112.10752">High-Resolution Image Synthesis with Latent Diffusion Models</a></span>
               <span class="r-byline">— Robin Rombach, Andreas Blattmann, Dominik Lorenz, Patrick Esser &amp; Björn Ommer, 2021</span>
               <p class="r-note">Stable Diffusion. Section 3 has the autoencoder design and the cross-attention conditioning, and the compute argument is the reason open text-to-image exists at all. Read it knowing the autoencoder is a quality ceiling, which the paper is fairly direct about.</p>
@@ -2024,8 +2076,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a> <a href="#m13">M13</a></span>
             </li>
-            <li class="resource" id="r-36">
-              <span class="r-code">R-36</span>
+            <li class="resource" id="r-40">
+              <span class="r-code">R-40</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2212.09748">Scalable Diffusion Models with Transformers</a></span>
               <span class="r-byline">— William Peebles &amp; Saining Xie, 2022</span>
               <p class="r-note">DiT. The contribution is the scaling analysis rather than the architecture: transformers scale predictably with compute where the U-Net did not, which is why every recent large model uses one. The adaLN-zero conditioning is the detail worth copying.</p>
@@ -2037,8 +2089,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a> <a href="#m14">M14</a></span>
             </li>
-            <li class="resource" id="r-37">
-              <span class="r-code">R-37</span>
+            <li class="resource" id="r-41">
+              <span class="r-code">R-41</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2301.11093">Simple Diffusion: End-to-End Diffusion for High Resolution Images</a></span>
               <span class="r-byline">— Emiel Hoogeboom, Jonathan Heek &amp; Tim Salimans, 2023</span>
               <p class="r-note">The counter-argument to the latent consensus: pixel-space diffusion at high resolution works given the right noise-schedule and architecture adjustments. Worth reading against M12 precisely because it challenges the default, and its noise-schedule analysis is useful regardless.</p>
@@ -2049,8 +2101,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-38">
-              <span class="r-code">R-38</span>
+            <li class="resource" id="r-42">
+              <span class="r-code">R-42</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2205.11487">Photorealistic Text-to-Image Diffusion Models with Deep Language Understanding</a></span>
               <span class="r-byline">— Chitwan Saharia et al., Google, 2022</span>
               <p class="r-note">Imagen, and the finding that a large frozen language model as the text encoder improves image–text alignment more than scaling the diffusion model — which was surprising and reordered everyone's priorities. Also the cascaded architecture and dynamic thresholding.</p>
@@ -2062,8 +2114,8 @@
               </div>
               <span class="r-used">Used in <a href="#m13">M13</a></span>
             </li>
-            <li class="resource" id="r-39">
-              <span class="r-code">R-39</span>
+            <li class="resource" id="r-43">
+              <span class="r-code">R-43</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2204.06125">Hierarchical Text-Conditional Image Generation with CLIP Latents</a></span>
               <span class="r-byline">— Aditya Ramesh, Prafulla Dhariwal, Alex Nichol, Casey Chu &amp; Mark Chen, OpenAI, 2022</span>
               <p class="r-note">unCLIP: generate a CLIP image embedding from text, then decode it — a third factorisation of the text-to-image problem. Its diversity analysis, comparing what the prior and the decoder each contribute, is the useful part.</p>
@@ -2074,8 +2126,8 @@
               </div>
               <span class="r-used">Used in <a href="#m13">M13</a></span>
             </li>
-            <li class="resource" id="r-40">
-              <span class="r-code">R-40</span>
+            <li class="resource" id="r-44">
+              <span class="r-code">R-44</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2210.08402">LAION-5B: An Open Large-Scale Dataset for Training Next Generation Image-Text Models</a></span>
               <span class="r-byline">— Christoph Schuhmann et al., 2022</span>
               <p class="r-note">The dataset that made open text-to-image possible, documented well enough to reason about — filtering, CLIP-score selection and the safety tagging. Read it as the concrete answer to what these models were trained on, which the M21 discussion needs.</p>
@@ -2086,8 +2138,8 @@
               </div>
               <span class="r-used">Used in <a href="#m13">M13</a> <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-41">
-              <span class="r-code">R-41</span>
+            <li class="resource" id="r-45">
+              <span class="r-code">R-45</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2204.03458">Video Diffusion Models</a></span>
               <span class="r-byline">— Jonathan Ho, Tim Salimans, Alexey Gritsenko, William Chan, Mohammad Norouzi &amp; David J. Fleet, 2022</span>
               <p class="r-note">The first proper video diffusion paper: a factorised spatiotemporal U-Net and a gradient method for conditional sampling that extends clips. The architectural factorisation and its compute argument are what later work builds on.</p>
@@ -2098,8 +2150,8 @@
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a></span>
             </li>
-            <li class="resource" id="r-42">
-              <span class="r-code">R-42</span>
+            <li class="resource" id="r-46">
+              <span class="r-code">R-46</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2302.03011">Structure and Content-Guided Video Synthesis with Diffusion Models</a></span>
               <span class="r-byline">— Patrick Esser et al., 2023</span>
               <p class="r-note">Gen-1, and the structure/content factorisation — condition on depth for structure and on CLIP embeddings for content — that underlies most video-to-video control. A clean example of choosing the right conditioning decomposition for the task.</p>
@@ -2110,8 +2162,8 @@
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a></span>
             </li>
-            <li class="resource" id="r-43">
-              <span class="r-code">R-43</span>
+            <li class="resource" id="r-47">
+              <span class="r-code">R-47</span>
               <span class="r-title"><a href="https://openai.com/index/video-generation-models-as-world-simulators/">Video Generation Models as World Simulators</a></span>
               <span class="r-byline">— Tim Brooks et al., OpenAI, 2024</span>
               <p class="r-note">The Sora technical report, for the spacetime-patch formulation and the world-model claim in its authors' own words. Read it critically — it is a report without ablations or a reproducible method, and the emergent-capability claims are assertions with samples attached rather than measurements. (The page 403s automated checks and opens normally in a browser.)</p>
@@ -2121,8 +2173,8 @@
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a></span>
             </li>
-            <li class="resource" id="r-44">
-              <span class="r-code">R-44</span>
+            <li class="resource" id="r-48">
+              <span class="r-code">R-48</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2210.13438">High Fidelity Neural Audio Compression</a></span>
               <span class="r-byline">— Alexandre Défossez, Jade Copet, Gabriel Synnaeve &amp; Yossi Adi, Meta, 2022</span>
               <p class="r-note">EnCodec. Residual vector quantisation for fine-grained rate control, plus the multi-scale spectrogram and adversarial losses that are necessary because reconstruction loss alone gives muffled audio. The codec that made audio language models practical.</p>
@@ -2134,8 +2186,8 @@
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a></span>
             </li>
-            <li class="resource" id="r-45">
-              <span class="r-code">R-45</span>
+            <li class="resource" id="r-49">
+              <span class="r-code">R-49</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2301.02111">Neural Codec Language Models are Zero-Shot Text to Speech Synthesizers</a></span>
               <span class="r-byline">— Chengyi Wang et al., Microsoft, 2023</span>
               <p class="r-note">VALL-E: treat TTS as language modelling over codec tokens, with voice cloning from a three-second sample. Read the limitations section, which is honest about the autoregressive failure modes — repeated and skipped words, unstable prosody — that this framing inherits.</p>
@@ -2146,8 +2198,8 @@
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a></span>
             </li>
-            <li class="resource" id="r-46">
-              <span class="r-code">R-46</span>
+            <li class="resource" id="r-50">
+              <span class="r-code">R-50</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2003.08934">NeRF: Representing Scenes as Neural Radiance Fields for View Synthesis</a></span>
               <span class="r-byline">— Ben Mildenhall et al., 2020</span>
               <p class="r-note">The paper that created the field. A network mapping position and view direction to colour and density, optimised through a differentiable volume renderer. The positional-encoding ablation is the part that explains why it works at all.</p>
@@ -2159,8 +2211,8 @@
               </div>
               <span class="r-used">Used in <a href="#m16">M16</a></span>
             </li>
-            <li class="resource" id="r-47">
-              <span class="r-code">R-47</span>
+            <li class="resource" id="r-51">
+              <span class="r-code">R-51</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2308.04079">3D Gaussian Splatting for Real-Time Radiance Field Rendering</a></span>
               <span class="r-byline">— Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler &amp; George Drettakis, 2023</span>
               <p class="r-note">An explicit set of anisotropic Gaussians rasterised directly, giving real-time rendering and far faster fitting than a neural field. It displaced NeRF for most reconstruction work within a year, and the differentiable rasteriser is the reason.</p>
@@ -2172,8 +2224,8 @@
               </div>
               <span class="r-used">Used in <a href="#m16">M16</a></span>
             </li>
-            <li class="resource" id="r-48">
-              <span class="r-code">R-48</span>
+            <li class="resource" id="r-52">
+              <span class="r-code">R-52</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2209.14988">DreamFusion: Text-to-3D Using 2D Diffusion</a></span>
               <span class="r-byline">— Ben Poole, Ajay Jain, Jonathan T. Barron &amp; Ben Mildenhall, 2022</span>
               <p class="r-note">Score distillation sampling: use a frozen 2D diffusion model as a loss function on 3D parameters, optimising so that renderings look like plausible samples. The SDS gradient derivation is the transferable idea, and it works with no 3D training data at all.</p>
@@ -2185,8 +2237,8 @@
               </div>
               <span class="r-used">Used in <a href="#m16">M16</a></span>
             </li>
-            <li class="resource" id="r-49">
-              <span class="r-code">R-49</span>
+            <li class="resource" id="r-53">
+              <span class="r-code">R-53</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2203.17003">Equivariant Diffusion for Molecule Generation in 3D</a></span>
               <span class="r-byline">— Emiel Hoogeboom, Victor Garcia Satorras, Clément Vignac &amp; Max Welling, 2022</span>
               <p class="r-note">E(3)-equivariant diffusion over atom coordinates and types. The clearest demonstration that imposing a symmetry architecturally rather than hoping the model learns it produces a large gain — which is the opposite of most of this page's empiricism, and correct here.</p>
@@ -2198,8 +2250,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-50">
-              <span class="r-code">R-50</span>
+            <li class="resource" id="r-54">
+              <span class="r-code">R-54</span>
               <span class="r-title"><a href="https://doi.org/10.1038/s41586-023-06415-8">De Novo Design of Protein Structure and Function with RFdiffusion</a></span>
               <span class="r-byline">— Joseph L. Watson et al., <em>Nature</em>, 2023</span>
               <p class="r-note">Diffusion over protein backbones, fine-tuned from a structure-prediction network, generating novel folds and binders under functional-site constraints — with experimental validation, which almost nothing else on this page has. Read the conditioning section for how constraints enter. (Nature 403s automated checks; Crossref confirms the record.)</p>
@@ -2211,8 +2263,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-51">
-              <span class="r-code">R-51</span>
+            <li class="resource" id="r-55">
+              <span class="r-code">R-55</span>
               <span class="r-title"><a href="https://doi.org/10.1038/s41586-023-06728-8">Illuminating Protein Space with a Programmable Generative Model</a></span>
               <span class="r-byline">— John B. Ingraham et al., <em>Nature</em>, 2023</span>
               <p class="r-note">Chroma, a generative model over whole protein space with a conditioning interface for symmetry, shape, and natural-language function descriptions. The programmability framing is the interesting contribution — generation as a constrained-sampling API rather than a single task. (Nature 403s; Crossref confirms the record.)</p>
@@ -2223,8 +2275,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-52">
-              <span class="r-code">R-52</span>
+            <li class="resource" id="r-56">
+              <span class="r-code">R-56</span>
               <span class="r-title"><a href="https://doi.org/10.1038/s41586-021-03819-2">Highly Accurate Protein Structure Prediction with AlphaFold</a></span>
               <span class="r-byline">— John Jumper et al., <em>Nature</em>, 2021</span>
               <p class="r-note">The context for M17: solving the forward problem — sequence to structure — well enough that the inverse problem became worth attacking. Read the architecture at a high level and the accuracy assessment carefully; the latter is what made the field believe it. (Nature 403s; Crossref confirms the record.)</p>
@@ -2235,8 +2287,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-53">
-              <span class="r-code">R-53</span>
+            <li class="resource" id="r-57">
+              <span class="r-code">R-57</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2302.05543">Adding Conditional Control to Text-to-Image Diffusion Models</a></span>
               <span class="r-byline">— Lvmin Zhang, Anyi Rao &amp; Maneesh Agrawala, 2023</span>
               <p class="r-note">ControlNet. A trainable copy of the encoder with zero-initialised connections, so training begins from the unmodified model and cannot destabilise it — a small design choice doing a great deal of work. The most widely used control mechanism in practice.</p>
@@ -2248,8 +2300,8 @@
               </div>
               <span class="r-used">Used in <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-54">
-              <span class="r-code">R-54</span>
+            <li class="resource" id="r-58">
+              <span class="r-code">R-58</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2208.12242">DreamBooth: Fine Tuning Text-to-Image Diffusion Models for Subject-Driven Generation</a></span>
               <span class="r-byline">— Nataniel Ruiz et al., Google, 2022</span>
               <p class="r-note">Subject personalisation from a handful of images, with a rare identifier token and a prior-preservation loss. That loss is the part to understand — without it the model forgets the general class, which the paper demonstrates rather than asserts.</p>
@@ -2260,8 +2312,8 @@
               </div>
               <span class="r-used">Used in <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-55">
-              <span class="r-code">R-55</span>
+            <li class="resource" id="r-59">
+              <span class="r-code">R-59</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2211.09794">Null-Text Inversion for Editing Real Images Using Guided Diffusion Models</a></span>
               <span class="r-byline">— Ron Mokady, Amir Hertz, Kfir Aberman, Yael Pritch &amp; Daniel Cohen-Or, 2022</span>
               <p class="r-note">Why DDIM inversion fails under classifier-free guidance and how optimising the unconditional embedding repairs it. Necessary reading before attempting any real-image editing, because it explains the error you will otherwise attribute to your edit.</p>
@@ -2272,8 +2324,8 @@
               </div>
               <span class="r-used">Used in <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-56">
-              <span class="r-code">R-56</span>
+            <li class="resource" id="r-60">
+              <span class="r-code">R-60</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2208.01626">Prompt-to-Prompt Image Editing with Cross-Attention Control</a></span>
               <span class="r-byline">— Amir Hertz et al., 2022</span>
               <p class="r-note">Editing by manipulating cross-attention maps directly — swap a word and reuse the attention, and the composition survives while the content changes. The most direct available evidence of what cross-attention is doing spatially, which makes it worth reading even outside editing.</p>
@@ -2284,8 +2336,8 @@
               </div>
               <span class="r-used">Used in <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-57">
-              <span class="r-code">R-57</span>
+            <li class="resource" id="r-61">
+              <span class="r-code">R-61</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2305.13301">Training Diffusion Models with Reinforcement Learning</a></span>
               <span class="r-byline">— Kevin Black, Michael Janner, Yilun Du, Ilya Kostrikov &amp; Sergey Levine, 2023</span>
               <p class="r-note">DDPO: denoising as a multi-step decision process, optimised by policy gradient against arbitrary non-differentiable rewards. Its reward-hacking examples are shown rather than described, which makes it the most instructive paper in M19.</p>
@@ -2297,8 +2349,8 @@
               </div>
               <span class="r-used">Used in <a href="#m19">M19</a></span>
             </li>
-            <li class="resource" id="r-58">
-              <span class="r-code">R-58</span>
+            <li class="resource" id="r-62">
+              <span class="r-code">R-62</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2311.12908">Diffusion Model Alignment Using Direct Preference Optimization</a></span>
               <span class="r-byline">— Bram Wallace et al., 2023</span>
               <p class="r-note">DPO adapted to diffusion, avoiding an explicit reward model entirely. The simplest thing that works for preference tuning here, and the derivation showing how the LLM method transfers to a multi-step sampler is the interesting part.</p>
@@ -2309,8 +2361,8 @@
               </div>
               <span class="r-used">Used in <a href="#m19">M19</a></span>
             </li>
-            <li class="resource" id="r-59">
-              <span class="r-code">R-59</span>
+            <li class="resource" id="r-63">
+              <span class="r-code">R-63</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2306.09341">Human Preference Score v2</a></span>
               <span class="r-byline">— Xiaoshi Wu et al., 2023</span>
               <p class="r-note">A preference model trained on a large-scale human comparison dataset, with an analysis of what previous aesthetic predictors captured and missed. Useful both as a reward model and as a demonstration of how much a reward model's training distribution determines what it rewards.</p>
@@ -2321,8 +2373,8 @@
               </div>
               <span class="r-used">Used in <a href="#m19">M19</a></span>
             </li>
-            <li class="resource" id="r-60">
-              <span class="r-code">R-60</span>
+            <li class="resource" id="r-64">
+              <span class="r-code">R-64</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2303.07345">Erasing Concepts from Diffusion Models</a></span>
               <span class="r-byline">— Rohit Gandikota, Joanna Materzyńska, Jaden Fiotto-Kaufman &amp; David Bau, 2023</span>
               <p class="r-note">Fine-tuning to remove a concept from a model's weights rather than filtering at inference. Read it together with the subsequent work showing such erasure is frequently superficial — recoverable by fine-tuning or by a paraphrased prompt — which is the honest state of the technique.</p>
@@ -2333,8 +2385,8 @@
               </div>
               <span class="r-used">Used in <a href="#m19">M19</a></span>
             </li>
-            <li class="resource" id="r-61">
-              <span class="r-code">R-61</span>
+            <li class="resource" id="r-65">
+              <span class="r-code">R-65</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2203.06026">The Role of ImageNet Classes in Fréchet Inception Distance</a></span>
               <span class="r-byline">— Tuomas Kynkäänniemi, Tero Karras, Miika Aittala, Timo Aila &amp; Jaakko Lehtinen, 2022</span>
               <p class="r-note">FID is dominated by ImageNet class structure and can be improved without changing perceptual quality — demonstrated by manipulating the class histogram directly. The most damaging critique of the field's standard metric, from people who use it.</p>
@@ -2346,8 +2398,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-62">
-              <span class="r-code">R-62</span>
+            <li class="resource" id="r-66">
+              <span class="r-code">R-66</span>
               <span class="r-title"><a href="https://arxiv.org/abs/1904.06991">Improved Precision and Recall Metric for Assessing Generative Models</a></span>
               <span class="r-byline">— Tuomas Kynkäänniemi, Tero Karras, Samuli Laine, Jaakko Lehtinen &amp; Timo Aila, 2019</span>
               <p class="r-note">Separates fidelity from coverage, which is exactly what FID conflates into one number. This is the decomposition that detects the diversity loss M11's distillation causes and that any serious evaluation should report.</p>
@@ -2359,8 +2411,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-63">
-              <span class="r-code">R-63</span>
+            <li class="resource" id="r-67">
+              <span class="r-code">R-67</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2310.11513">GenEval: An Object-Focused Framework for Evaluating Text-to-Image Alignment</a></span>
               <span class="r-byline">— Dhruba Ghosh, Hannaneh Hajishirzi &amp; Ludwig Schmidt, 2023</span>
               <p class="r-note">Programmatic compositional evaluation: use object detection to check counting, position, colour and co-occurrence rather than trusting a CLIP score that shares the model's compositional weaknesses. The right template for building your own task-specific evaluation.</p>
@@ -2372,8 +2424,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-64">
-              <span class="r-code">R-64</span>
+            <li class="resource" id="r-68">
+              <span class="r-code">R-68</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2104.11222">On Aliased Resizing and Surprising Subtleties in GAN Evaluation</a></span>
               <span class="r-byline">— Gaurav Parmar, Richard Zhang &amp; Jun-Yan Zhu, 2021</span>
               <p class="r-note">Resizing implementation, image compression and library choice each change FID by amounts comparable to the improvements papers report. Read it once and you will never compare an FID across papers again, which is the correct outcome.</p>
@@ -2385,8 +2437,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-65">
-              <span class="r-code">R-65</span>
+            <li class="resource" id="r-69">
+              <span class="r-code">R-69</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2301.13188">Extracting Training Data from Diffusion Models</a></span>
               <span class="r-byline">— Nicholas Carlini et al., 2023</span>
               <p class="r-note">Near-verbatim reproduction of training images, with the extraction method and the relationship to duplication measured. It establishes that memorisation is real and quantifiable rather than hypothetical, which is what the surrounding legal argument frequently lacks.</p>
@@ -2398,11 +2450,11 @@
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-66">
-              <span class="r-code">R-66</span>
+            <li class="resource" id="r-70">
+              <span class="r-code">R-70</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2305.20086">Understanding and Mitigating Copying in Diffusion Models</a></span>
               <span class="r-byline">— Gowthami Somepalli, Vasu Singla, Micah Goldblum, Jonas Geiping &amp; Tom Goldstein, 2023</span>
-              <p class="r-note">The constructive companion to <a class="cite" href="#r-65" data-code="R-65">Extracting Training Data from Diffusion Models</a>: caption duplication drives memorisation more than image duplication does, and caption diversification is an effective and cheap mitigation. Practical, measured, and the paper to act on.</p>
+              <p class="r-note">The constructive companion to <a class="cite" href="#r-69" data-code="R-69">Extracting Training Data from Diffusion Models</a>: caption duplication drives memorisation more than image duplication does, and caption diversification is an effective and cheap mitigation. Practical, measured, and the paper to act on.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
@@ -2410,8 +2462,8 @@
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-67">
-              <span class="r-code">R-67</span>
+            <li class="resource" id="r-71">
+              <span class="r-code">R-71</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2310.16834">Discrete Diffusion Modeling by Estimating the Ratios of the Data Distribution</a></span>
               <span class="r-byline">— Aaron Lou, Chenlin Meng &amp; Stefano Ermon, 2023</span>
               <p class="r-note">Score entropy: the principled generalisation of score matching to discrete spaces, and the strongest formulation of discrete diffusion for text. The paper to read if M22's convergence between this page and the language page is the question you care about.</p>
@@ -2430,8 +2482,8 @@
           <h3>Talks &amp; video</h3>
           <p>Two kinds of video are useful here and they are not interchangeable. Conference tutorials are where the people who built the methods lay out the whole design space in three hours; the short explainers are where a single confusion — what the score function is, why guidance sharpens samples — gets unstuck in twenty minutes. The applied-domain tutorials at the end exist because video, audio and 3D each accumulate their own folklore that the image literature never states.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-68">
-              <span class="r-code">R-68</span>
+            <li class="resource" id="r-72">
+              <span class="r-code">R-72</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=fbLgFrlTnGU">What are Diffusion Models? (video explainer)</a></span>
               <span class="r-byline">— Ari Seff, 2022</span>
               <p class="r-note">The clearest twenty-minute account of the forward and reverse processes anywhere, animated so that the noise schedule and the reverse-step mean are visibly the same object at every timestep. Watch it before M07 if the DDPM paper's notation is the thing blocking you; it will not teach you the derivation, but it makes the derivation legible.</p>
@@ -2442,8 +2494,8 @@
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a></span>
             </li>
-            <li class="resource" id="r-69">
-              <span class="r-code">R-69</span>
+            <li class="resource" id="r-73">
+              <span class="r-code">R-73</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=HoKDTa5jHvg">Diffusion Models | Paper Explanation | Math Explained</a></span>
               <span class="r-byline">— Outlier, 2022</span>
               <p class="r-note">Walks the DDPM variational bound term by term, including the reparameterisation that turns the KL into the epsilon-prediction MSE. This is the video for the step most explainers skip — why the simple loss is a valid bound at all. Pair it with the DDPM paper open in another window.</p>
@@ -2454,8 +2506,8 @@
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a></span>
             </li>
-            <li class="resource" id="r-70">
-              <span class="r-code">R-70</span>
+            <li class="resource" id="r-74">
+              <span class="r-code">R-74</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=wMmqCMwuM2Q">Diffusion and Score-Based Generative Models</a></span>
               <span class="r-byline">— Yang Song, MIT CBMM, 2023</span>
               <p class="r-note">The author of the score-SDE paper presenting the unification himself: score matching, annealed Langevin, the forward SDE, the probability-flow ODE and the likelihood computation, in one hour and in that order. The single best argument for why M06 comes before M07 on this page — he builds diffusion out of score matching rather than out of a hierarchical VAE.</p>
@@ -2467,8 +2519,8 @@
               </div>
               <span class="r-used">Used in <a href="#m8">M08</a></span>
             </li>
-            <li class="resource" id="r-71">
-              <span class="r-code">R-71</span>
+            <li class="resource" id="r-75">
+              <span class="r-code">R-75</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=5ZSwYogAxYg">Flow Matching: Simplifying and Generalizing Diffusion Models</a></span>
               <span class="r-byline">— Yaron Lipman, 2024</span>
               <p class="r-note">Lipman's own framing of flow matching as the simpler object that diffusion turns out to be a special case of, delivered to an audience that already knows diffusion. Watch after M08, not before — the argument only lands if you have already met the probability-flow ODE and can see it being reconstructed from the marginal-path side.</p>
@@ -2480,8 +2532,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-72">
-              <span class="r-code">R-72</span>
+            <li class="resource" id="r-76">
+              <span class="r-code">R-76</span>
               <span class="r-title"><a href="https://neurips.cc/virtual/2024/tutorial/99531">Flow Matching for Generative Modeling (NeurIPS 2024 tutorial)</a></span>
               <span class="r-byline">— Ricky T. Q. Chen, Yaron Lipman &amp; Heli Ben-Hamu, 2024</span>
               <p class="r-note">The long-form version of the above: two hours from continuous Euclidean flow matching out to Riemannian manifolds, discrete state spaces and general Markov processes. The generalisation section is the part worth the time — it is where you see why flow matching is a recipe rather than a model, and it sets up M22's discrete-diffusion material directly.</p>
@@ -2493,8 +2545,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-73">
-              <span class="r-code">R-73</span>
+            <li class="resource" id="r-77">
+              <span class="r-code">R-77</span>
               <span class="r-title"><a href="https://cvpr2022-tutorial-diffusion-models.github.io/">Denoising Diffusion-based Generative Modeling: Foundations and Applications</a></span>
               <span class="r-byline">— Karsten Kreis, Ruiqi Gao &amp; Arash Vahdat, CVPR 2022</span>
               <p class="r-note">The tutorial that taught the vision community diffusion, and still the best single map of the design space: the three equivalent formulations, the sampler zoo with the tradeoffs named, guidance, latent diffusion, and the applications. Slides and recording are both on the page. Dated in its frontier section — use it for foundations and take the state of the art from elsewhere.</p>
@@ -2506,8 +2558,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-74">
-              <span class="r-code">R-74</span>
+            <li class="resource" id="r-78">
+              <span class="r-code">R-78</span>
               <span class="r-title"><a href="https://showlab.github.io/cvpr2024-tutorial-video-diffusion-models/">CVPR 2024 Tutorial on Diffusion-based Video Generative Models</a></span>
               <span class="r-byline">— Mike Zheng Shou, Jay Zhangjie Wu &amp; Deepti Ghadiyaram, 2024</span>
               <p class="r-note">Video-specific from the ground up: temporal layers and how they are inflated from image models, the fine-tuning and motion-customisation literature, and a whole section on benchmarks, watermarking and attacks that has no image-side equivalent. Slides for each section are linked separately, which makes it usable as a reference rather than only as a sitting.</p>
@@ -2518,8 +2570,8 @@
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a></span>
             </li>
-            <li class="resource" id="r-75">
-              <span class="r-code">R-75</span>
+            <li class="resource" id="r-79">
+              <span class="r-code">R-79</span>
               <span class="r-title"><a href="https://sites.google.com/view/diffusion-tutorial-ismir24/home">From White Noise to Symphony: Diffusion Models for Music and Sound</a></span>
               <span class="r-byline">— Chieh-Hsin Lai, Koichi Saito, Bac Nguyen Cong, Yuki Mitsufuji &amp; Stefano Ermon, ISMIR 2024</span>
               <p class="r-note">The audio counterpart, and the reason M15 exists as its own module: sound has a sample rate three orders of magnitude above an image's pixel count in the time axis, so the tutorial spends its length on latent and codec representations, real-time constraints, and restoration and editing with pretrained models. Slides and a demo notebook are linked from the site.</p>
@@ -2530,8 +2582,8 @@
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a></span>
             </li>
-            <li class="resource" id="r-76">
-              <span class="r-code">R-76</span>
+            <li class="resource" id="r-80">
+              <span class="r-code">R-80</span>
               <span class="r-title"><a href="https://neuralfields.cs.brown.edu/cvpr22">Neural Fields in Computer Vision (CVPR 2022 tutorial)</a></span>
               <span class="r-byline">— Yiheng Xie, Towaki Takikawa, Vincent Sitzmann, Srinath Sridhar et al., 2022</span>
               <p class="r-note">The taxonomy talk for M16: what a neural field actually is as a design space — coordinate encoding, architecture, forward map, supervision — with NeRF as one point in it rather than as the subject. Predates Gaussian splatting entirely, which is instructive: read it and then ask why an explicit primitive beat the implicit one on speed.</p>
@@ -2542,8 +2594,8 @@
               </div>
               <span class="r-used">Used in <a href="#m16">M16</a></span>
             </li>
-            <li class="resource" id="r-77">
-              <span class="r-code">R-77</span>
+            <li class="resource" id="r-81">
+              <span class="r-code">R-81</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=1CIpzeNxIhU">How AI Image Generators Work (Stable Diffusion / Dall-E) — Computerphile</a></span>
               <span class="r-byline">— Mike Pound, 2022</span>
               <p class="r-note">Eighteen minutes, whiteboard, no equations you cannot follow, and it gets the latent-space and text-conditioning story right rather than hand-waving it. The companion video walks the same pipeline in code. Use it to orient someone else — a colleague, a reviewer — who needs the shape of the thing but not M07 through M12.</p>
@@ -2554,8 +2606,8 @@
               </div>
               <span class="r-used">Used in <a href="#m13">M13</a></span>
             </li>
-            <li class="resource" id="r-78">
-              <span class="r-code">R-78</span>
+            <li class="resource" id="r-82">
+              <span class="r-code">R-82</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=ZBKpAp_6TGI">Coding Stable Diffusion from scratch in PyTorch</a></span>
               <span class="r-byline">— Umar Jamil, 2023</span>
               <p class="r-note">Five hours of typing a full latent-diffusion pipeline — VAE, CLIP text encoder, U-Net with cross-attention, DDPM and DDIM samplers, classifier-free guidance, image-to-image — with the maths explained as each piece is written. The most direct answer to M12's checkpoint. Do it with an editor open; watching it is worth a fraction as much.</p>
@@ -2567,8 +2619,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-79">
-              <span class="r-code">R-79</span>
+            <li class="resource" id="r-83">
+              <span class="r-code">R-83</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=iv-5mZ_9CPY">But how do AI images and videos actually work?</a></span>
               <span class="r-byline">— Welch Labs, guest video on 3Blue1Brown, 2025</span>
               <p class="r-note">The visual account of why a model trained to denoise ends up sampling from a distribution, built up from a two-dimensional toy where you can see the score field and the trajectories at once. The best thing to watch between M06 and M07, and the one to send someone who says diffusion is "just denoising in a loop".</p>
@@ -2579,8 +2631,8 @@
               </div>
               <span class="r-used">Used in <a href="#m6">M06</a></span>
             </li>
-            <li class="resource" id="r-80">
-              <span class="r-code">R-80</span>
+            <li class="resource" id="r-84">
+              <span class="r-code">R-84</span>
               <span class="r-title"><a href="https://neurips.cc/virtual/2016/tutorial/6202">Generative Adversarial Networks (NIPS 2016 tutorial)</a></span>
               <span class="r-byline">— Ian Goodfellow, 2016</span>
               <p class="r-note">Watch this as history and as an argument that lost, which is the only honest way to read it now: Goodfellow lays out why implicit models should beat likelihood-based ones, names mode collapse and non-convergence as the open problems, and predicts the research programme that would fix them. It did not get fixed; diffusion routed around it. The accompanying report is on arXiv. (The recording lives on third-party uploads; the NeurIPS page is the canonical record of the tutorial.)</p>
@@ -2591,8 +2643,8 @@
               </div>
               <span class="r-used">Used in <a href="#m5">M05</a></span>
             </li>
-            <li class="resource" id="r-81">
-              <span class="r-code">R-81</span>
+            <li class="resource" id="r-85">
+              <span class="r-code">R-85</span>
               <span class="r-title"><a href="https://www.nobelprize.org/prizes/chemistry/2024/baker/lecture/">De Novo Protein Design (Nobel lecture)</a></span>
               <span class="r-byline">— David Baker, 2024</span>
               <p class="r-note">Thirty years of protein design compressed into a lecture, ending at diffusion — which is the framing M17 needs, because RFdiffusion is unintelligible as "diffusion applied to proteins" and entirely intelligible as the point where a physics-based design pipeline swapped its sampler. Watch it for what the field wanted before generative models arrived.</p>
@@ -2610,8 +2662,8 @@
           <h3>Articles, essays &amp; blogs</h3>
           <p>An unusual amount of this field's real explanation lives on two or three blogs. Sander Dieleman's in particular functions as a textbook that happens to be published in instalments: each post takes one confusion the papers leave implicit and resolves it, and several of them are the only written account of their subject. They are listed individually rather than as one entry because they map onto different modules.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-82">
-              <span class="r-code">R-82</span>
+            <li class="resource" id="r-86">
+              <span class="r-code">R-86</span>
               <span class="r-title"><a href="https://lilianweng.github.io/posts/2021-07-11-diffusion-models/">What are Diffusion Models?</a></span>
               <span class="r-byline">— Lilian Weng, 2021, updated since</span>
               <p class="r-note">The reference post: every formulation in one notation, with the DDPM bound derived line by line, DDIM, classifier and classifier-free guidance, latent diffusion, and the consistency-model and distillation material added in later revisions. Use it as the notation bridge when two papers disagree about whether the model predicts noise, data or velocity — it states all three and the conversions.</p>
@@ -2623,8 +2675,8 @@
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a></span>
             </li>
-            <li class="resource" id="r-83">
-              <span class="r-code">R-83</span>
+            <li class="resource" id="r-87">
+              <span class="r-code">R-87</span>
               <span class="r-title"><a href="https://yang-song.net/blog/2021/score/">Generative Modeling by Estimating Gradients of the Data Distribution (blog)</a></span>
               <span class="r-byline">— Yang Song, 2021</span>
               <p class="r-note">The post that makes the score picture click, with the figure everyone reproduces: the score field is only well-estimated where data lives, which is exactly why naive Langevin fails and why noise annealing fixes it. Read it before the score-SDE paper in M08; it is the same argument with the measure theory removed.</p>
@@ -2636,8 +2688,8 @@
               </div>
               <span class="r-used">Used in <a href="#m6">M06</a> <a href="#m8">M08</a></span>
             </li>
-            <li class="resource" id="r-84">
-              <span class="r-code">R-84</span>
+            <li class="resource" id="r-88">
+              <span class="r-code">R-88</span>
               <span class="r-title"><a href="https://sander.ai/2022/05/26/guidance.html">Guidance: a cheat code for diffusion models</a></span>
               <span class="r-byline">— Sander Dieleman, 2022</span>
               <p class="r-note">Why classifier-free guidance works, why it is not a Bayesian update on anything, and why a technique with no principled justification became mandatory in every deployed text-to-image system. Read alongside M09; the follow-up post on the geometry of guidance is the sequel for anyone who wants the picture in latent space.</p>
@@ -2649,8 +2701,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-85">
-              <span class="r-code">R-85</span>
+            <li class="resource" id="r-89">
+              <span class="r-code">R-89</span>
               <span class="r-title"><a href="https://sander.ai/2023/07/20/perspectives.html">Perspectives on diffusion</a></span>
               <span class="r-byline">— Sander Dieleman, 2023</span>
               <p class="r-note">Eight ways to look at the same model — variational autoencoder, score matching, SDE, ODE flow, autoregression in frequency, recurrent denoiser, and more — with the point that fluency means holding several at once, because each paper you read has silently picked one. The single most useful thing to read at the end of M08.</p>
@@ -2662,8 +2714,8 @@
               </div>
               <span class="r-used">Used in <a href="#m8">M08</a></span>
             </li>
-            <li class="resource" id="r-86">
-              <span class="r-code">R-86</span>
+            <li class="resource" id="r-90">
+              <span class="r-code">R-90</span>
               <span class="r-title"><a href="https://sander.ai/2024/02/28/paradox.html">The paradox of diffusion distillation</a></span>
               <span class="r-byline">— Sander Dieleman, 2024</span>
               <p class="r-note">Asks the question M11 is built around: if a one-step student can match a fifty-step teacher, what were the other forty-nine steps for? The answer — that iterative sampling is doing work the architecture could in principle do but cannot be trained to do directly — reframes distillation as evidence about optimisation rather than as an engineering trick.</p>
@@ -2675,8 +2727,8 @@
               </div>
               <span class="r-used">Used in <a href="#m11">M11</a></span>
             </li>
-            <li class="resource" id="r-87">
-              <span class="r-code">R-87</span>
+            <li class="resource" id="r-91">
+              <span class="r-code">R-91</span>
               <span class="r-title"><a href="https://sander.ai/2024/09/02/spectral-autoregression.html">Diffusion is spectral autoregression</a></span>
               <span class="r-byline">— Sander Dieleman, 2024</span>
               <p class="r-note">Shows that on natural images the reverse process resolves low spatial frequencies first and high ones last, so diffusion is approximately autoregression over the frequency spectrum — which explains why noise schedules are resolution-dependent and why the same schedule fails when you change image size. The best single explanation of an effect practitioners hit constantly and rarely name.</p>
@@ -2687,8 +2739,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-88">
-              <span class="r-code">R-88</span>
+            <li class="resource" id="r-92">
+              <span class="r-code">R-92</span>
               <span class="r-title"><a href="https://sander.ai/2025/04/15/latents.html">Generative modelling in latent space</a></span>
               <span class="r-byline">— Sander Dieleman, 2025</span>
               <p class="r-note">Why almost every large generative model now runs in a learned latent space, what the autoencoder is actually buying (perceptual compression, not information compression), and how the choice of latent regularisation propagates into the generator's failure modes. Read with M12, where the two-stage design is introduced.</p>
@@ -2699,8 +2751,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-89">
-              <span class="r-code">R-89</span>
+            <li class="resource" id="r-93">
+              <span class="r-code">R-93</span>
               <span class="r-title"><a href="https://sander.ai/2023/01/09/diffusion-language.html">Diffusion language models</a></span>
               <span class="r-byline">— Sander Dieleman, 2023</span>
               <p class="r-note">Written before discrete diffusion worked, and valuable now for exactly that reason: it enumerates the structural reasons text resists the continuous formulation — no meaningful interpolation between tokens, no perceptual redundancy to destroy gradually — which is the list any modern discrete-diffusion result has to be read against. Pair with M22.</p>
@@ -2711,8 +2763,8 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-90">
-              <span class="r-code">R-90</span>
+            <li class="resource" id="r-94">
+              <span class="r-code">R-94</span>
               <span class="r-title"><a href="https://lilianweng.github.io/posts/2018-10-13-flow-models/">Flow-based Deep Generative Models</a></span>
               <span class="r-byline">— Lilian Weng, 2018</span>
               <p class="r-note">The change-of-variables formula, the determinant problem, and the coupling-layer trick, worked through with the Jacobians written out for NICE, RealNVP and Glow. Read with M04 — flows are the one family on this page where the whole design story is "which invertible map has a cheap determinant", and this is where that becomes obvious.</p>
@@ -2723,8 +2775,8 @@
               </div>
               <span class="r-used">Used in <a href="#m4">M04</a></span>
             </li>
-            <li class="resource" id="r-91">
-              <span class="r-code">R-91</span>
+            <li class="resource" id="r-95">
+              <span class="r-code">R-95</span>
               <span class="r-title"><a href="https://lilianweng.github.io/posts/2017-08-20-gan/">From GAN to WGAN</a></span>
               <span class="r-byline">— Lilian Weng, 2017</span>
               <p class="r-note">Derives the original minimax objective, shows where it becomes a Jensen–Shannon divergence, and then shows why that divergence is vacuous when the supports do not overlap — which is the whole motivation for the Wasserstein version. The cleanest written path through the argument M05 turns on.</p>
@@ -2735,8 +2787,8 @@
               </div>
               <span class="r-used">Used in <a href="#m5">M05</a></span>
             </li>
-            <li class="resource" id="r-92">
-              <span class="r-code">R-92</span>
+            <li class="resource" id="r-96">
+              <span class="r-code">R-96</span>
               <span class="r-title"><a href="https://huggingface.co/blog/annotated-diffusion">The Annotated Diffusion Model</a></span>
               <span class="r-byline">— Niels Rogge &amp; Kashif Rasul, Hugging Face, 2022</span>
               <p class="r-note">DDPM reimplemented in one notebook with the paper's equations interleaved with the code that computes them, including the U-Net with its time embeddings and attention blocks. The fastest route from "I followed the derivation" to "I have trained one", and the reference to check your own implementation against when the samples come out grey.</p>
@@ -2748,8 +2800,8 @@
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a></span>
             </li>
-            <li class="resource" id="r-93">
-              <span class="r-code">R-93</span>
+            <li class="resource" id="r-97">
+              <span class="r-code">R-97</span>
               <span class="r-title"><a href="https://jalammar.github.io/illustrated-stable-diffusion/">The Illustrated Stable Diffusion</a></span>
               <span class="r-byline">— Jay Alammar, 2022</span>
               <p class="r-note">Traces one prompt through the whole system — tokeniser, text encoder, latent noise, U-Net loop, decoder — with a diagram at each hand-off, which is the level at which most people's mental model of text-to-image is actually wrong. Read before M13; it is the map the module then fills in.</p>
@@ -2767,8 +2819,8 @@
           <h3>Reference &amp; documentation</h3>
           <p>What you consult rather than read. The libraries here are also the field's de facto specifications — when a paper and a codebase disagree about a sampler's exact update, the codebase is what everyone actually ran.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-94">
-              <span class="r-code">R-94</span>
+            <li class="resource" id="r-98">
+              <span class="r-code">R-98</span>
               <span class="r-title"><a href="https://huggingface.co/docs/diffusers/index">Diffusers documentation</a></span>
               <span class="r-byline">— Hugging Face, current</span>
               <p class="r-note">The reference implementation of the whole pipeline vocabulary: schedulers as swappable objects, pipelines as composition, and per-scheduler docs that state the paper each update rule comes from. Read the scheduler API pages next to M09 — seeing DDPM, DDIM, DPM-Solver and Euler-ancestral share one interface is the clearest evidence that the sampler is separable from the model.</p>
@@ -2779,8 +2831,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a> <a href="#m11">M11</a> <a href="#m12">M12</a> <a href="#m16">M16</a> <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-95">
-              <span class="r-code">R-95</span>
+            <li class="resource" id="r-99">
+              <span class="r-code">R-99</span>
               <span class="r-title"><a href="https://facebookresearch.github.io/flow_matching/">flow_matching library documentation</a></span>
               <span class="r-byline">— Meta AI (FAIR), current</span>
               <p class="r-note">The authors' own library for the flow-matching recipe, with continuous and discrete paths as first-class objects and the API deliberately mirroring the maths — probability path, scheduler, solver. Use it in M10 to check that your hand-rolled implementation agrees with theirs on a two-dimensional toy before you scale anything up.</p>
@@ -2790,8 +2842,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-96">
-              <span class="r-code">R-96</span>
+            <li class="resource" id="r-100">
+              <span class="r-code">R-100</span>
               <span class="r-title"><a href="https://github.com/NVlabs/edm">EDM reference implementation</a></span>
               <span class="r-byline">— Tero Karras, Miika Aittala, Timo Aila &amp; Samuli Laine, NVIDIA, 2022</span>
               <p class="r-note">The code for the paper that put every diffusion design choice into one parameterisation — preconditioning, noise distribution, sampler, second-order correction — and then ablated them. When a later paper says it "uses the EDM formulation", this is the object it means; read <code>training/networks.py</code> and <code>generate.py</code> together. (GitHub returns 403 to curl; the repository opens normally in a browser.)</p>
@@ -2802,8 +2854,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-97">
-              <span class="r-code">R-97</span>
+            <li class="resource" id="r-101">
+              <span class="r-code">R-101</span>
               <span class="r-title"><a href="https://github.com/crowsonkb/k-diffusion">k-diffusion (Katherine Crowson's sampler library)</a></span>
               <span class="r-byline">— Katherine Crowson, 2022–</span>
               <p class="r-note">The sampler library the open-source image ecosystem actually uses: Karras-schedule samplers, DPM-Solver and DPM-Solver++ variants, ancestral and non-ancestral versions side by side. The reason to read it rather than the papers is that the differences between samplers are three lines each, and seeing them adjacent kills the belief that sampler choice is mystical. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -2813,8 +2865,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-98">
-              <span class="r-code">R-98</span>
+            <li class="resource" id="r-102">
+              <span class="r-code">R-102</span>
               <span class="r-title"><a href="https://lightning.ai/docs/torchmetrics/stable/image/frechet_inception_distance.html">TorchMetrics: Fréchet Inception Distance</a></span>
               <span class="r-byline">— Lightning AI, current</span>
               <p class="r-note">Worth reading as documentation of a metric's assumptions rather than as an API: it states the feature extractor, the normalisation, the sample-count sensitivity and the bias, all of which are the things that make two papers' FID numbers incomparable. Read it in M20 next to the clean-fid README and note where they disagree.</p>
@@ -2824,8 +2876,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-99">
-              <span class="r-code">R-99</span>
+            <li class="resource" id="r-103">
+              <span class="r-code">R-103</span>
               <span class="r-title"><a href="https://docs.nerf.studio/">Nerfstudio documentation</a></span>
               <span class="r-byline">— Nerfstudio contributors, current</span>
               <p class="r-note">A modular framework covering NeRF variants and splatting under one training loop and one viewer, with documentation that explains the camera conventions and data formats — the part of 3D reconstruction that breaks first for people arriving from 2D. The right companion to M16 if you intend to actually reconstruct something.</p>
@@ -2835,8 +2887,8 @@
               </div>
               <span class="r-used">Used in <a href="#m16">M16</a></span>
             </li>
-            <li class="resource" id="r-100">
-              <span class="r-code">R-100</span>
+            <li class="resource" id="r-104">
+              <span class="r-code">R-104</span>
               <span class="r-title"><a href="https://c2pa.org/specifications/specifications/2.1/index.html">C2PA Content Credentials specification</a></span>
               <span class="r-byline">— Coalition for Content Provenance and Authenticity, current</span>
               <p class="r-note">The actual specification behind provenance metadata: manifests, assertions, the signing model and the trust list. Read the threat-model section in M21 — it is unusually candid that the scheme proves what a signer claims about an asset's history and proves nothing about an asset with no manifest, which is most of them.</p>
@@ -2853,8 +2905,8 @@
           <h3>Tools, datasets &amp; playgrounds</h3>
           <p>Enough to run every experiment on this page. The evaluation tools are listed here rather than under practice on purpose: measuring a generative model correctly is a build task, not a reading task.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-101">
-              <span class="r-code">R-101</span>
+            <li class="resource" id="r-105">
+              <span class="r-code">R-105</span>
               <span class="r-title"><a href="https://github.com/Comfy-Org/ComfyUI">ComfyUI</a></span>
               <span class="r-byline">— Comfy Org, current</span>
               <p class="r-note">A node graph over the sampling pipeline, which makes it the fastest way to develop intuition about M09 and M18: swap the scheduler, change the guidance scale, insert a ControlNet, and see the effect without editing code. Treat it as an instrument, not a product — the graph makes explicit exactly the components the papers separate. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -2864,8 +2916,8 @@
               </div>
               <span class="r-used">Used in <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-102">
-              <span class="r-code">R-102</span>
+            <li class="resource" id="r-106">
+              <span class="r-code">R-106</span>
               <span class="r-title"><a href="https://github.com/GaParmar/clean-fid">clean-fid (a consistent FID implementation)</a></span>
               <span class="r-byline">— Gaurav Parmar, Richard Zhang &amp; Jun-Yan Zhu, 2022</span>
               <p class="r-note">The library that documented how much of the FID literature is incomparable: resizing implementation and JPEG quantisation alone move the score by several points, more than most papers' claimed improvements. Use it as the default in M20, and read the README as the evidence for why a reported FID without a stated pipeline means very little. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -2876,8 +2928,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-103">
-              <span class="r-code">R-103</span>
+            <li class="resource" id="r-107">
+              <span class="r-code">R-107</span>
               <span class="r-title"><a href="https://github.com/atong01/conditional-flow-matching">TorchCFM</a></span>
               <span class="r-byline">— Alexander Tong et al., current</span>
               <p class="r-note">Conditional flow matching with the variants as swappable losses — independent coupling, exact optimal transport, Schrödinger bridge, variance-preserving. The two-dimensional notebooks are the right first experiment for M10: the difference between a straight OT coupling and an independent one is visible in the trajectories long before it shows up in a sample quality number. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -2887,8 +2939,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-104">
-              <span class="r-code">R-104</span>
+            <li class="resource" id="r-108">
+              <span class="r-code">R-108</span>
               <span class="r-title"><a href="https://laion.ai/blog/laion-5b/">LAION-5B (dataset release announcement)</a></span>
               <span class="r-byline">— LAION, 2022</span>
               <p class="r-note">The dataset release page for the corpus most open text-to-image models were trained on, including the CLIP-filtering methodology and the safety tagging. Read it in M13 alongside the memorisation results in M21 — the filtering choices described here are upstream of both the capability and the duplication problem, and the page is candid about being a research artefact rather than a curated product.</p>
@@ -2898,8 +2950,8 @@
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-105">
-              <span class="r-code">R-105</span>
+            <li class="resource" id="r-109">
+              <span class="r-code">R-109</span>
               <span class="r-title"><a href="https://github.com/djghosh13/geneval">GenEval</a></span>
               <span class="r-byline">— Dhruba Ghosh, Hannaneh Hajishirzi &amp; Ludwig Schmidt, 2023</span>
               <p class="r-note">Object-focused text-to-image evaluation: counting, spatial relations, colour attribution and co-occurrence, scored with an object detector instead of a distribution distance. The concrete answer to M20's complaint that FID cannot tell you whether the model put two objects in the right relation. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -2909,8 +2961,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-106">
-              <span class="r-code">R-106</span>
+            <li class="resource" id="r-110">
+              <span class="r-code">R-110</span>
               <span class="r-title"><a href="https://github.com/Vchitect/VBench">VBench</a></span>
               <span class="r-byline">— Ziqi Huang et al., 2023–</span>
               <p class="r-note">Video generation decomposed into sixteen measured dimensions — subject consistency, temporal flickering, motion smoothness, dynamic degree and so on — with human preference annotations to validate each. The dynamic-degree axis is the one to look at first: it catches the failure where a model scores well on consistency by generating something that barely moves. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -2920,8 +2972,8 @@
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a></span>
             </li>
-            <li class="resource" id="r-107">
-              <span class="r-code">R-107</span>
+            <li class="resource" id="r-111">
+              <span class="r-code">R-111</span>
               <span class="r-title"><a href="https://github.com/facebookresearch/audiocraft">AudioCraft</a></span>
               <span class="r-byline">— Meta AI (FAIR), current</span>
               <p class="r-note">EnCodec, MusicGen, AudioGen, MAGNeT and AudioSeal in one repository, which is the whole M15 stack: a neural codec, autoregressive and non-autoregressive generators over its tokens, a diffusion decoder, and a watermarker. Encode and reconstruct audio at several bitrates before you generate anything — hearing what the codec discards is the module's real lesson. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -2931,8 +2983,8 @@
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a></span>
             </li>
-            <li class="resource" id="r-108">
-              <span class="r-code">R-108</span>
+            <li class="resource" id="r-112">
+              <span class="r-code">R-112</span>
               <span class="r-title"><a href="https://github.com/graphdeco-inria/gaussian-splatting">3D Gaussian Splatting reference implementation</a></span>
               <span class="r-byline">— Bernhard Kerbl, Georgios Kopanas, Thomas Leimkühler &amp; George Drettakis, INRIA, 2023</span>
               <p class="r-note">The authors' code, including the differentiable rasteriser that is the actual contribution, plus the SfM preprocessing and the real-time viewer. Train it on your own photographs in M16 and watch the adaptive densification and pruning — the heuristic that decides where Gaussians get split is where the method's quality actually comes from. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -2942,8 +2994,8 @@
               </div>
               <span class="r-used">Used in <a href="#m16">M16</a></span>
             </li>
-            <li class="resource" id="r-109">
-              <span class="r-code">R-109</span>
+            <li class="resource" id="r-113">
+              <span class="r-code">R-113</span>
               <span class="r-title"><a href="https://github.com/RosettaCommons/RFdiffusion">RFdiffusion</a></span>
               <span class="r-byline">— Rosetta Commons / Baker lab, 2023–</span>
               <p class="r-note">Runnable protein design: motif scaffolding, binder design, symmetric assemblies and partial diffusion, with the conditioning interface exposed as configuration. Generate a backbone in M17 and then check it with a structure predictor — the self-consistency loop between designer and predictor is how the field decides a design is real, and doing it once explains the whole evaluation culture. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -2954,8 +3006,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-110">
-              <span class="r-code">R-110</span>
+            <li class="resource" id="r-114">
+              <span class="r-code">R-114</span>
               <span class="r-title"><a href="https://huggingface.co/spaces">Hugging Face Spaces</a></span>
               <span class="r-byline">— Hugging Face, current</span>
               <p class="r-note">Thousands of hosted demos, which makes it the cheapest way to answer "does this method actually do what the paper's figure shows" before spending a GPU day on it. Useful throughout M13 to M18; treat cherry-picked demo prompts with the same suspicion as cherry-picked paper figures, and always try your own hard case.</p>
@@ -2972,8 +3024,8 @@
           <h3>Practice: problem sets &amp; project ideas</h3>
           <p>Diffusion is a subject where reading comprehension and implementation ability diverge badly — the derivations are followable long before the training run works. Everything here closes that gap, and the minimal implementations are worth more than the frameworks for that purpose.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-111">
-              <span class="r-code">R-111</span>
+            <li class="resource" id="r-115">
+              <span class="r-code">R-115</span>
               <span class="r-title"><a href="https://github.com/eje24/iap-diffusion-labs">MIT 6.S184 labs</a></span>
               <span class="r-byline">— Ezra Erives et al., MIT, current offering</span>
               <p class="r-note">Three graded labs that build the course's material from scratch: simulating SDEs and ODEs, training a conditional flow-matching and a score-matching model on the same toy data, then guidance and a small image model. The best structured practice on this page because the labs are ordered by the same dependency as M06 to M10. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -2985,8 +3037,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-112">
-              <span class="r-code">R-112</span>
+            <li class="resource" id="r-116">
+              <span class="r-code">R-116</span>
               <span class="r-title"><a href="https://github.com/huggingface/diffusion-models-class">Hugging Face Diffusion Models Course</a></span>
               <span class="r-byline">— Jonathan Whitaker &amp; Lewis Tunstall, Hugging Face, 2022–</span>
               <p class="r-note">Four units of theory plus notebooks: a diffusion model from scratch, then fine-tuning and guidance on a pretrained one, then Stable Diffusion's components, then extensions. Unit 2's exercise — steering an unconditional model with a hand-written loss at sampling time — is the cheapest way to feel what guidance is before M09 formalises it. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -2997,8 +3049,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-113">
-              <span class="r-code">R-113</span>
+            <li class="resource" id="r-117">
+              <span class="r-code">R-117</span>
               <span class="r-title"><a href="https://nn.labml.ai/diffusion/ddpm/index.html">labml.ai annotated DDPM</a></span>
               <span class="r-byline">— Varuna Jayasiri &amp; Nipun Wijerathne, current</span>
               <p class="r-note">Line-by-line annotated PyTorch for DDPM and its U-Net, with the equations rendered beside the code that implements them and each tensor's shape stated. The reference to diff your own implementation against when training runs but samples are wrong — the bug is nearly always in the noise schedule indexing or the posterior variance, and both are explicit here.</p>
@@ -3009,8 +3061,8 @@
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a></span>
             </li>
-            <li class="resource" id="r-114">
-              <span class="r-code">R-114</span>
+            <li class="resource" id="r-118">
+              <span class="r-code">R-118</span>
               <span class="r-title"><a href="https://github.com/cloneofsimo/minDiffusion">minDiffusion</a></span>
               <span class="r-byline">— Simo Ryu, 2022</span>
               <p class="r-note">DDPM in under two hundred self-contained lines, trainable on CIFAR-10 on one GPU in a couple of hours. Read it in one sitting before writing your own — it is short enough that nothing is hidden, and it settles what is essential versus what is framework scaffolding. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -3021,8 +3073,8 @@
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a></span>
             </li>
-            <li class="resource" id="r-115">
-              <span class="r-code">R-115</span>
+            <li class="resource" id="r-119">
+              <span class="r-code">R-119</span>
               <span class="r-title"><a href="https://github.com/lucidrains/denoising-diffusion-pytorch">denoising-diffusion-pytorch (reference implementation)</a></span>
               <span class="r-byline">— Phil Wang, 2020–</span>
               <p class="r-note">The other end of the scale from minDiffusion: a maintained implementation that has absorbed a decade of tricks — self-conditioning, v-parameterisation, min-SNR loss weighting, 1D and video variants — with each traceable to its paper. Use it as a menu of what people actually turn on, and read the commit history for how each addition was justified. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -3032,8 +3084,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-116">
-              <span class="r-code">R-116</span>
+            <li class="resource" id="r-120">
+              <span class="r-code">R-120</span>
               <span class="r-title"><a href="https://deepgenerativemodels.github.io/assignments.html">CS236 assignments</a></span>
               <span class="r-byline">— Stefano Ermon, Stanford, current offering</span>
               <p class="r-note">Three problem sets that are half derivation and half implementation, covering autoregressive models, VAEs and the ELBO, GANs, and score-based models. The written halves are the part worth doing even if you skip the code — they force the algebra that M03 and M06 depend on, and there is no substitute for having done it once.</p>
@@ -3044,8 +3096,8 @@
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a></span>
             </li>
-            <li class="resource" id="r-117">
-              <span class="r-code">R-117</span>
+            <li class="resource" id="r-121">
+              <span class="r-code">R-121</span>
               <span class="r-title"><a href="https://deepgenerativemodels.github.io/notes/index.html">CS236 lecture notes</a></span>
               <span class="r-byline">— Stefano Ermon &amp; students, Stanford, current</span>
               <p class="r-note">Self-contained written notes for the whole course — autoregressive, latent-variable, normalizing-flow, GAN, energy-based and score-based models — in one consistent notation, which is exactly what the paper literature lacks. The chapter on evaluating generative models is the best short statement of why likelihood and sample quality can move in opposite directions.</p>
@@ -3063,8 +3115,8 @@
           <h3>Communities &amp; staying current</h3>
           <p>This field's half-life is short enough that a page like this one is out of date in places by the time you read it. These are the places to check what has changed, ordered roughly from most signal to most noise.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-118">
-              <span class="r-code">R-118</span>
+            <li class="resource" id="r-122">
+              <span class="r-code">R-122</span>
               <span class="r-title"><a href="https://arxiv.org/list/cs.CV/recent">arXiv cs.CV recent listings</a></span>
               <span class="r-byline">— arXiv, daily</span>
               <p class="r-note">Where essentially all of this work appears first, months before any venue. Scanning titles daily for a fortnight is the fastest way to calibrate what a normal contribution looks like versus a significant one; cs.LG and eess.AS are the companion listings for the flow-matching theory and the audio work respectively.</p>
@@ -3074,8 +3126,8 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-119">
-              <span class="r-code">R-119</span>
+            <li class="resource" id="r-123">
+              <span class="r-code">R-123</span>
               <span class="r-title"><a href="https://openreview.net/group?id=ICLR.cc">OpenReview (ICLR)</a></span>
               <span class="r-byline">— OpenReview, ongoing</span>
               <p class="r-note">Public reviews and rebuttals for most of the papers on this page. Read the review thread of a diffusion paper you already know well — the objections reviewers raise about baselines, guidance scales and FID protocols are precisely the ones M20 argues you should be raising yourself, and seeing authors concede them is instructive.</p>
@@ -3085,8 +3137,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-120">
-              <span class="r-code">R-120</span>
+            <li class="resource" id="r-124">
+              <span class="r-code">R-124</span>
               <span class="r-title"><a href="https://cvpr.thecvf.com/">CVPR</a></span>
               <span class="r-byline">— Computer Vision Foundation, annual</span>
               <p class="r-note">The venue where the image, video and 3D generative work lands, and — more usefully — where the tutorials get taught. Open-access proceedings mean every paper is free; the tutorial and workshop programme is where to look each year for a current survey of a subfield rather than an individual result.</p>
@@ -3096,8 +3148,8 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-121">
-              <span class="r-code">R-121</span>
+            <li class="resource" id="r-125">
+              <span class="r-code">R-125</span>
               <span class="r-title"><a href="https://huggingface.co/papers">Hugging Face Papers</a></span>
               <span class="r-byline">— Hugging Face, daily</span>
               <p class="r-note">A curated daily selection with author comments and, usually, links to weights and demos — which is the useful property, because it lets you check a claim against an artefact the same day. Popularity-ranked, so it over-weights results with striking figures; use it for discovery and never as evidence of importance.</p>
@@ -3107,8 +3159,8 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-122">
-              <span class="r-code">R-122</span>
+            <li class="resource" id="r-126">
+              <span class="r-code">R-126</span>
               <span class="r-title"><a href="https://github.com/diff-usion/Awesome-Diffusion-Models">Awesome Diffusion Models</a></span>
               <span class="r-byline">— community-maintained, ongoing</span>
               <p class="r-note">A large categorised bibliography — theory, samplers, applications by modality — that is the fastest way to find out whether the idea you just had has been done. Uncurated by design: inclusion means someone added it, not that it is good, so use it as an index and judge quality yourself. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -3118,8 +3170,8 @@
               </div>
               <span class="r-used">Used in <a href="#m1">M01</a></span>
             </li>
-            <li class="resource" id="r-123">
-              <span class="r-code">R-123</span>
+            <li class="resource" id="r-127">
+              <span class="r-code">R-127</span>
               <span class="r-title"><a href="https://discuss.huggingface.co/">Hugging Face forums</a></span>
               <span class="r-byline">— Hugging Face, ongoing</span>
               <p class="r-note">Where implementation problems get answered — schedulers behaving unexpectedly, LoRA training that will not converge, memory arithmetic on a small GPU. Search before posting; the same handful of failures recur, and the answers are usually more accurate than the tutorials that caused them.</p>
@@ -3129,8 +3181,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-124">
-              <span class="r-code">R-124</span>
+            <li class="resource" id="r-128">
+              <span class="r-code">R-128</span>
               <span class="r-title"><a href="https://www.reddit.com/r/StableDiffusion/">r/StableDiffusion</a></span>
               <span class="r-byline">— Reddit, ongoing</span>
               <p class="r-note">The practitioner community, and the fastest existing signal on what actually works: samplers, schedules, LoRA recipes and control techniques get tested at scale here weeks before anyone writes them up. Noisy and enthusiasm-driven, with essentially no evaluation discipline — read it for what people are doing, and verify anything quantitative yourself.</p>
@@ -3149,7 +3201,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-12-16 · 22 modules · 124 resources</span>
+    <span>Updated 2026-12-16 · 22 modules · 128 resources</span>
   </footer>
 
 </div>

@@ -532,6 +532,10 @@ on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
   151) and none of the nine names its reader. Before cutting an AI card, list
   the filter terms it would lose and keep the ones a reader would type. (a) is
   unchanged and still owed.
+
+  → done in part 2026-12-16: (a): the header's Source link now points at
+  github.com/digster/syllabus, and the README says so. (b) is done page by
+  page; see each page's note.
 - **X-16 · P2 · tooling · Checks worth adding to `tools/audit.py`, through its tests.**
   (1) An `.assigned li` has exactly one element child (X-01). (2) A sibling link
   followed by `Mnn` names an existing module on the target page (X-04). (3) Warn
@@ -713,6 +717,13 @@ every page, and no tag text uses a character outside the permitted set. One rule
 looks forward only: the fixed headings for `memory/` files start with the next
 session, and the two existing logs were left as written.
 
+  → done in part 2026-12-16: CS-01: M23 rewritten as seven named
+  disagreements, each with the positions, their sources and dates, what would
+  count against each, and what would settle it — including a new one opened in
+  December 2026 by the Anthropic–OpenAI cryptography disclosure (the joint
+  statement and Tim Ruffing's Delving Bitcoin case added as sources). Other
+  pages follow in their own visits.
+
 ## Link and identity check
 
 Run on 2026-12-15 over all 1,039 resource entries (994 distinct URLs).
@@ -813,6 +824,20 @@ before starting a page.
 **Overall.** The validation-first ordering is right and M06, M14 and M16 are the best practitioner-facing modules in the library — each practice exercise makes the reader commit the error before fixing it. Problems: one calibration statement that contradicts the paper the module cites for it, a frontier module (M19) that says of itself it will need rewriting and now does, and three mainstream topics the page never teaches.
 
 - **CML-01 · P1 · accuracy · M04 states the direction of boosted-tree miscalibration the wrong way round for its own source.** Concept bullet: "boosted trees (pushed toward 0 and 1), bagged trees (pulled toward the middle)"; trap: "for a boosted ensemble it is systematically pushed toward the extremes". The cited study, R-34 (Niculescu-Mizil & Caruana 2005), reports the opposite for boosted trees and SVMs — they push predictions *away* from 0 and 1 (the sigmoid-shaped reliability curve, which is why Platt scaling suits them) — and finds bagged trees well calibrated, with naive Bayes the family pushed toward the extremes. Modern log-loss gradient boosting behaves differently again (roughly calibrated, drifting over-confident with many rounds). M04 calls calibration "the module's centre of gravity", so: re-read R-34's Section 4 and figures, restate each family's direction with the loss function named, and make the practice's expected reliability diagrams agree.
+
+  → done 2026-12-16: re-read against the paper itself (Alexandru
+  Niculescu-Mizil's Cornell copy). Its abstract says the opposite of the old
+  bullet: boosted trees and stumps push probability away from 0 and 1 (the
+  sigmoid-shaped distortion), naive Bayes pushes it toward 0 and 1, and neural
+  nets and bagged trees are well calibrated. M04's concept bullet now gives
+  each family's direction with the loss named; the trap says the direction
+  depends on loss and depth; the practice asks the reader to predict each
+  curve's bend and to fit the boosted model twice (shallow with early
+  stopping, deep for many rounds). The claim that deep log-loss boosting
+  drifts toward 0 and 1 is sourced to the same authors' UAI 2005 paper,
+  Obtaining Calibrated Probabilities from Boosting, now a resource (arXiv
+  1207.1403) and cited from M04. In passing: the free-copy pointer added to
+  that study's note on 2026-12-16 named the wrong paper and was corrected.
 - **CML-02 · P1 · staleness · M19 and the page's headline claim about trees need re-testing.** `#about` says boosted trees "have survived every serious attempt to displace them"; M09 repeats it from a 2022 benchmark (R-46); M19 cites the 2022 TabPFN paper (R-59) and says "later versions extend the envelope substantially" without a source. Since then: the second-generation TabPFN (lead: Hollmann et al., *Nature* 2025), other in-context tabular models (lead: TabICL), a living benchmark built to settle exactly this (lead: TabArena, 2025), and McElfresh et al. 2023 on *when* neural nets beat boosted trees. The module's own caution ("benchmark suites overlap heavily with the synthetic priors") must be applied to the new evidence, not used instead of it. Likewise "a well-tuned gradient-boosted model is usually within noise of [AutoML systems]" should be checked against the AutoML Benchmark (Gijsbers et al. 2024). *Action:* rewrite M19's tabular-foundation-model block with dated results and row-count regimes, then reconcile `#about`, the hero lede, M09's closing block and M19's decision-rule checkpoint so they say the same thing.
 - **CML-03 · P1 · coverage · Three standard topics are missing, and one of them is promised by a sibling page.**
   - **Conformal prediction** — distribution-free prediction sets with a finite-sample coverage guarantee; zero mentions on the page. It belongs beside calibration (M04) or uncertainty (M12) and is now routine in applied work (leads: Angelopoulos & Bates 2021, *A Gentle Introduction to Conformal Prediction*; Vovk, Gammerman & Shafer; the MAPIE library).
@@ -918,6 +943,22 @@ before starting a page.
   - M05: "The original objective minimises the Jensen–Shannon divergence, which is mode-seeking — the reverse-KL asymmetry from M01". JS is symmetric. The mode-seeking reading belongs to the non-saturating generator loss (Arjovsky & Bottou 2017 decompose it into a reverse-KL term minus a JS term) and to the game dynamics. Reword, and cite that paper — it is the source for the claim and for the disjoint-support argument the WGAN bullet relies on.
   - M07: "uniform weighting over-weights the easy high-noise steps". Check the direction against Hang et al. 2023 (min-SNR) and Choi et al. 2022 (P2 weighting): both argue the unweighted ε-loss over-emphasises *low*-noise, high-SNR steps. If so the bullet is reversed.
   - M01 also carries two different "trilemmas": the why-line (exact likelihood / fast sampling / unconstrained architecture) and the concept bullet (quality / coverage / speed — Xiao et al. 2021). Name them as two things or pick one.
+
+  → done 2026-12-16: all four, each checked against its source. M01 no longer
+  says likelihood training makes samples blurry: it explains the mode-covering
+  asymmetry, says the blur comes from an inflexible likelihood (M03's
+  fixed-variance Gaussian), and notes that autoregressive and flow models are
+  likelihood-trained and sharp. M05 now says Jensen–Shannon is symmetric and
+  puts the mode-seeking behaviour where Arjovsky and Bottou's Theorem 2.5 puts
+  it — the non-saturating −log D loss follows the gradient of KL(model ‖ data)
+  − 2 JSD; that paper is added and cited from M05. M07's weighting bullet was
+  reversed: the plain ε-loss weights the clean-image error by SNR and
+  concentrates on the low-noise steps, which min-SNR-γ clamps (its paper: "to
+  avoid the model focusing too much on small noise levels") and P2 all but
+  removes ("minimal weights to the unnecessary clean-up stage"); both papers
+  are added and cited from M07. The two trilemmas are now named as two, the
+  second attributed to Xiao, Kreis and Vahdat, whose paper is added and cited
+  from M01.
 - **GEN-07 · P2 · staleness · M12 and M16 each miss a recent turn.** M12 presents the VAE latent as settled with *Simple Diffusion* as the lone dissent; 2024–2025 work on aligning or replacing the latent with pretrained representation spaces (leads: REPA, Yu et al. 2024; representation autoencoders, 2025) and the pixel-space revival (lead: Li & He 2025, *Back to Basics: Let Denoising Generative Models Denoise*) reopen it — a natural M22 disagreement. M16 calls score distillation "the module's centrepiece" and feed-forward 3D "now competitive"; by 2025 native 3D latent generators (leads: LRM 2023; TRELLIS 2024; Hunyuan3D-2) had largely replaced SDS in practice, multi-view diffusion is named without a source (Zero-1-to-3, MVDream), and feed-forward reconstruction (DUSt3R, VGGT) changed the "reconstruction is more mature" side. Keep SDS — the "generative model as a loss" idea transfers — but say plainly it is no longer how assets are made.
 - **GEN-08 · P2 · coverage · M15 (audio) names families without members.** "Diffusion and flow-matching TTS", "the semantic/acoustic token split" and music generation have no sources (leads: SoundStream; AudioLM; Voicebox or F5-TTS; MusicGen; Stable Audio), full-duplex speech-to-speech models (lead: Moshi, 2024) are absent, and "the near-total absence of licensed training data at scale" should be re-checked against the 2025 label–generator licensing settlements. Note with DL-05 that *recognition* (ASR) has no home in the library.
 - **GEN-09 · P2 · coverage · M20's argument stops one step short.** It establishes that FID's Inception feature space is the problem and then cites nothing that replaces the features (leads: Stein et al. 2023 *Exposing Flaws of Generative Model Evaluation Metrics*, FD-DINOv2; Jayasumana et al. 2024 *Rethinking FID*, CMMD). "The arena format" is mentioned with no pointer to a live image arena.
@@ -958,21 +999,118 @@ before starting a page.
 **Overall.** The conceptual spine is excellent and durable: Sybil resistance separated from fork choice (M01), policy versus consensus (M03), the Backbone properties (M04), accountable safety (M06), "availability is a third property" (M14). The page also models the right habit — it repeatedly tells the reader "check the current table rather than trusting this sentence". The trouble is that the page carries a 2026-12-07 date from an hours-only fix, while its substance was last researched on 2026-08-06 and parts of it describe 2022–2024. It is the page with the most checking owed.
 
 - **BS-01 · P1 · staleness · Every forward-looking Ethereum statement needs re-verifying against December 2026.** M16: "ePBS… headliner of the Glamsterdam upgrade, targeted for late 2026 — check the current status". M21 lists Glamsterdam as upcoming "with FOCIL pushed to the following upgrade" (unnamed). M22's trap uses the same items. Establish from the specs and the EF blog: did Glamsterdam activate, when, and with what; what the following upgrade is called and contains; whether slot-time or gas-limit changes shipped. Then sweep M07 ("12-second slots"), M08, M14 (blob counts after the blob-parameter-only forks), M16, M20, M21 and M22 in one pass. M22's "Beam Chain redesign discussion" and R-63 should be checked against the later "lean" consensus roadmap naming.
+
+  → done 2026-12-16: re-verified against primary sources on 2026-12-16.
+  Glamsterdam (ePBS EIP-7732, block-level access lists EIP-7928, gas
+  repricing) ran on Sepolia from 2026-10-06 and on Hoodi from 2026-12-15, with
+  mainnet pencilled in for 2027-01-26 (EF testnet announcement; ACDE #250).
+  FOCIL was chosen in April 2026 as Hegotá's consensus headliner (EF
+  Checkpoint #9) and in December 2026 put in doubt when client teams moved to
+  strip Hegotá to a minimal post-quantum fork. Mainnet still runs 12-second
+  slots, a 60M gas limit and a 14/21 blob target/maximum — read directly from
+  a node's eth_config, not recalled. M14, M16, M21 and M23 now say so with
+  dates; the Beam Chain references became the lean Ethereum programme
+  (ethereum.org security roadmap, ZK Podcast episode). The Beam Chain
+  keynote's link, which pointed at a speaker page, now points at the archived
+  talk.
 - **BS-02 · P1 · staleness · M15 and M22 predate general-purpose zkVMs and real-time proving.** M15's zkEVM section is the 2022 Type 1–4 taxonomy; "zkVM" and "RISC-V" do not appear on the page, and M22 treats real-time proving of L1 blocks as a hypothetical ("if… becomes cheap enough"). By 2025 the dominant architecture was a RISC-V zkVM over a small-field STARK with recursion and a final SNARK wrap, several teams had demonstrated near-real-time proving of mainnet blocks, and the Ethereum Foundation had published targets and a plan for proofs at L1. *Action:* add the zkVM architecture, small-field provers and proof-security levels to M15 (leads: SP1, RISC Zero, Jolt/Lasso, Plonky3, Binius; the EF's real-time-proving definition and its L1-zkEVM roadmap posts) and rewrite M22's "proving as an industry" from the measured state. Verify every claim; this area moves monthly.
+
+  → done 2026-12-16: M15 gains the zkVM architecture (RISC-V, small-field
+  STARK, recursion, SNARK wrap) and the EF's July 2025 real-time-proving
+  definition, sourced to its post, with Ethproofs as the live check; M23's
+  proving disagreement is rewritten from the measured state (ethereum.org's
+  zkEVM roadmap page: active research, in no client as of 2026-12). Named
+  teams beyond the definition (SP1, RISC Zero) are mentioned only through the
+  sources; no proving-time figures were added because Ethproofs is the place
+  to read them.
 - **BS-03 · P1 · accuracy and staleness · M17's descriptions of Sui and Solana are out of date, and M06 contradicts M17.** M06 says "Libra/Diem, Aptos and Sui all descend from HotStuff"; M17 says Sui uses "Narwhal for mempool, Bullshark for ordering" (a DAG protocol, not a HotStuff descendant) — the page disagrees with itself — and Sui replaced Narwhal/Bullshark with Mysticeti in 2024. For Solana, M17 teaches Proof of History under Tower BFT; a replacement consensus (Alpenglow) was approved by validator governance in 2025, and a second independent validator client (Firedancer) changes the client-diversity picture M20 discusses only for Ethereum. Also missing from "the same problem, four different answers": the fifth answer, parallelising the EVM itself (lead: Monad's optimistic execution), and Ethereum's own block-level access lists — M21 names them as a Glamsterdam item, and they are precisely "Ethereum reintroducing explicit read/write sets", the thesis sentence of M03 and M17. Make that connection explicit.
+
+  → done 2026-12-16: M06 no longer says Sui descends from HotStuff; M17 now
+  says Sui launched on Narwhal/Bullshark and moved to Mysticeti in mid-2024
+  (the Mysticeti paper, added), that Alpenglow's Votor replaced Tower BFT on
+  mainnet in October 2026 with Rotor unscheduled (Anza's announcement, added;
+  solana.com's status page answered 429 and was not cited), that Firedancer
+  reached mainnet in December 2025, and adds a fifth answer — parallelising
+  the EVM itself — with Monad (mainnet November 2025, its docs added) and
+  Ethereum's block-level access lists, tied back to M03's read/write sets. The
+  module title now says five answers. Firedancer stake shares were not added:
+  trackers disagreed.
 - **BS-04 · P1 · staleness · The exploit and incident record stops in 2022.** M12 and M18 name The DAO, Parity, bZx, Harvest, Ronin, Wormhole, Nomad, Poly. M12 asserts "most 'hacks' of large protocols in the last few years were key compromises, not contract bugs" and names none. Leads, each of which sharpens an existing bullet: Bybit, February 2025 (the largest theft on record, via a compromised signing interface — the canonical case for the privileged-role bullet); Euler 2023 and Balancer v2 2025 (accounting and rounding — M12's "round in the protocol's favour"); the 2023 Vyper compiler re-entrancy-lock bug (M10 says Vyper "has had its own compiler-level exploits" without naming it); Radiant 2024 and Multichain 2023 (key custody); Cetus on Sui 2025 (an arithmetic bug in Move code, which qualifies M17's "a whole class of M12 bugs becomes a compile error" — and whose validator-coordinated freeze is an M21 question). M20's client-diversity evidence is "the 2016 Geth/Parity split, and the Prysm-dominance scares"; the real incidents since are better evidence (leads: the May 2023 finality stalls; the January 2024 Nethermind bug; the Holesky testnet failure during Pectra testing, February 2025; the Prysm incident after Fusaka, December 2025). M04 says selfish mining is "rarely observed" — check the August–September 2025 Monero reorgs attributed to a single pool, which may be the first sustained public instance.
+
+  → done 2026-12-16: M12 now names Bybit (February 2025, a tampered signing
+  interface, NCC Group's analysis added) and Balancer v2 (November 2025, a
+  rounding error, Trail of Bits' analysis added); M10 names the July 2023
+  Vyper compiler bug (the Vyper team's post-mortem added); M17 names Cetus
+  (May 2025, a hand-written shift-overflow check Move does not guard, Cyfrin's
+  analysis added) and the validator freeze that followed; M20 replaces the
+  two-incident list with Holesky's Pectra non-finality (2025) and the
+  Fusaka-day Prysm incident (2025-12-04, the client's own postmortem added);
+  M04 adds the 2025 Qubic campaign on Monero (Lee and Kim, AFT 2026, added)
+  and its checkpoint no longer says selfish mining is rarely observed. Not
+  added: Euler 2023, Radiant, Multichain, the May 2023 finality stalls and the
+  January 2024 Nethermind bug — each would need its own source and the module
+  already carries the pattern.
 - **BS-05 · P1 · staleness · M09 presents EOF as "the direction".** "Precompiles and the EOF direction… Read what problem it solves". EOF was scheduled for Fusaka and removed by core developers in April 2025; the later discussion moved to much larger proposals about the execution layer. As written the bullet teaches a cancelled feature as the roadmap. Reframe it as a worked example of an alternative that lost — it is a better M21 case study than most (a fully specified, implemented change voted out on scope and complexity) — and verify its current status.
+
+  → done 2026-12-16: M09 now presents EOF as the alternative that lost —
+  specified, implemented, scheduled for Fusaka, removed on 2025-04-28 — with a
+  row to EIP-7607 through the EIPs index, and M21 uses it as the worked case
+  of governance by scope.
 - **BS-06 · P2 · coverage · Bitcoin after Taproot is absent.** The page's Bitcoin material ends at Taproot and full-RBF. Since then: inscriptions and the fee-market and policy fights they caused; the 2025 dispute over relay policy for data-carrying outputs, with a visible share of nodes moving to an alternative implementation — the largest Bitcoin governance conflict since the block size war and a direct application of M03's policy-versus-consensus distinction and M21's "who can veto" question; BitVM-style optimistic verification and the covenant-opcode debate (the Bitcoin counterpart to M13). `Knots`, `OP_RETURN`, `Ordinals`, `BitVM` and `OP_CAT` all return zero hits. M22's post-quantum paragraph should name the concrete Bitcoin proposals as well.
+
+  → done 2026-12-16: a new module, M22 "Bitcoin after Taproot: inscriptions,
+  relay policy, BitVM and the covenant debate" (≈9 h), placed before the
+  frontier because it needs M03, M13 and M21; the frontier is now M23. Sources
+  added: the Ordinal Theory Handbook, BRC-20: Hope or Hype (Wang and Yu,
+  2023), Bitcoin Core 30.0's release notes (the -datacarriersize change, read
+  directly), the BitVM paper (Linus, 2023) and the BitVM2 bridge paper (USENIX
+  Security 2026); it also reads BIP-110 (closed), BIP-119 (draft), BIP-347
+  (complete) and BIP-360 (draft) through the BIPs repository, statuses read
+  from the files. Knots' node share was left as "a visible minority" because
+  trackers disagreed by a factor of three. A mastery claim was added for it.
 - **BS-07 · P2 · coverage · M19's legal paragraph names one case and its technology paragraph predates three launches.** "The developer-liability question is separate and still live in several jurisdictions" — name the prosecutions and their outcomes (leads: the Tornado Cash developer trials in the Netherlands and the US; the Samourai Wallet pleas and sentences, 2025). Technology: association-set pools went live on mainnet in 2025 (lead: Privacy Pools); a privacy-first L2 with client-side proving launched (lead: Aztec); Monero is replacing ring signatures with full-chain membership proofs, which changes the "anonymity set" description; and "undermined by low shielded-pool usage" should be re-checked against Zcash's 2025 shielded-supply figures.
+
+  → done 2026-12-16: M19's legal paragraph now names the Pertsev conviction
+  and appeal, Storm's August 2025 verdict and April 2027 retrial, and the
+  Samourai sentences (DOJ release added), each dated; Privacy Pools (March
+  2025) and Aztec's Ignition chain (November 2025) are added with sources. Not
+  added: Monero's FCMP++ (no primary source for its status — only third-party
+  reports of a stress-test network) and Zcash's 2025 shielded-supply figures
+  (not found from a primary source).
 - **BS-08 · P2 · coverage · M16 and M18 miss shipped infrastructure.** M16: TEE-based collaborative block building (lead: BuilderNet), preconfirmations as a new hop in the supply chain, and the 2023 relay exploit and the prosecution that followed — the concrete case for "relays… unpaid, unaccountable infrastructure". M18: "succinct proofs of consensus are the current route" should name a shipped instance (lead: the 2025 IBC release connecting to Ethereum with a ZK light client); restaking slashing went live in 2025, so "an unresolved argument, not a solved design" can now be tested against data. M13: Arbitrum's permissionless fraud-proof protocol (BoLD) and which rollups reached Stage 1 or 2 — and the tracker itself is now **ETHBEAT**, not L2Beat (see link section; the name appears in M13's prose).
+
+  → done 2026-12-16: M16 adds BuilderNet (its launch post) and the
+  relay-exploit prosecution through to the November 2026 acquittal; M18 adds
+  IBC Eureka (April 2025, SP1 light client, permissioned relayers at launch)
+  and EigenLayer's April 2025 slashing launch, each with its source; M13 adds
+  Arbitrum's BoLD (February 2025, its documentation) and uses the ETHBEAT
+  name. Preconfirmations were not added: no primary source read.
 - **BS-09 · P2 · contract · Bracketed refusal notes are missing on twelve entries** (R-02–R-04, R-15, R-16, R-43, R-51, R-81–R-83, R-92, R-100) and R-06 (*The Blocksize War*) currently has no working home. R-101 `docs.circom.io` could not be reached. See the link section.
+
+  → done 2026-12-16: the twelve refusals are bracketed (X-09). The Blocksize
+  War's free serialisation and the book's site are both gone, so the entry now
+  links its Open Library record and is tagged Paid. docs.circom.io still could
+  not be reached (proxy 502 on two days) and its note says so, with the
+  compiler repository named.
 - **BS-10 · P2 · resources · Talks & video.** Eight entries: R-59 (Devcon Archive), R-60 (a YouTube channel), R-61 (a podcast feed) and R-64 (an archive) are collections; R-62 is the video half of course R-12. That leaves three specific talks (R-58, R-63, R-65). Twelve of 22 modules cite no talk or course (M05, M07–M09, M11–M13, M16–M20). M21 tells the reader to watch "one All Core Devs call in full" from R-60 — pick one. *Leads:* specific Devcon/Devconnect talks via `archive.devcon.org` on Gasper, PBS, statelessness and account abstraction; a16z crypto research seminars; Bitcoin Optech's recorded workshops; SBC (Science of Blockchain Conference) talks for M04–M07; a Paradigm or Flashbots MEV talk for M16. The 2026-08-06 learning about this group was applied (4 → 8) but stopped short of per-module coverage.
+
+  → done in part 2026-12-16: the five non-talks are replaced by specific
+  items: the ACDE #250 recording (for M21's "watch one call"), two ZK Podcast
+  episodes (Ethproofs and zkVMs; lean Ethereum Part 1), Pieter Wuille's 2018
+  Taproot talk (oEmbed-confirmed), and the Beam Chain keynote at its archive
+  address; a FOCIL talk from Devcon SEA is added for M16. Modules citing no
+  talk or course fall from twelve to nine; M05, M07–M09, M11–M12, M17–M18 and
+  M20 still have none — searched for M16 and M21 only.
 - **BS-11 · P3 · `#about` is 226 words; `#mastery` uses "I can…" where every other page uses "You can…".** Pick one voice library-wide.
 
   → 2026-12-16, after the brief changed: the `#about` half is withdrawn
   (X-12). The voice is decided — "You can…" — which is 16 claims to rewrite
   here.
 - **BS-12 · P3 · frontier.** The 2025–26 wave of payment- and issuer-run chains is a live test of M06's "when you should not use a blockchain at all" and deserves a sentence in M22; coordinate with EF-01 M21.
+
+  → done 2026-12-16: M23 gains a named disagreement on payment chains —
+  Tempo's March 2026 mainnet as the case (DL News report added) — framed
+  against M06's "when not to use a blockchain".
 
 ### EF-01 · `defi-and-onchain-economics` — DeFi, NFTs and On-Chain Economics
 
@@ -1011,6 +1149,21 @@ before starting a page.
   - M10's trap says "at n = 128 the normal approximation may already sit 20–30% below capacity", and M08's trap says "off by 30%". For the module's own worked example — BSC(0.11), ε = 10⁻³, n = 128 — the normal approximation gives R ≈ 0.24–0.27 against C = 0.5, a loss of about 46–52% (V ≈ 0.89, Q⁻¹(10⁻³) ≈ 3.09). Either change the example or the prose so the exercise and the callout agree; 20–30% is right for longer blocks or higher ε.
   - M14's trap: "single-letter characterisations… provably do not exist for some multi-user problems", repeated in M21 and in M21's practice ("provably cannot be single-letterised"). For the classical broadcast, interference and relay channels the established fact is that none is *known*; a proof of non-existence is a much stronger claim and no source on the page supports it. Cite the theorem meant (leads: non-computability results for finite-state channel capacity, Elkouss & Pérez-García 2018; Boche et al. on zero-error capacity; the quantum non-additivity results in M20, which do prove regularisation is unavoidable *there*) or soften to "none is known, and there are structural reasons to doubt one exists".
   - Smaller: M02 gives Shannon's estimate for English as "1.0–1.5 bits/letter with enough context"; Shannon's 1951 prediction-game bounds are usually quoted as 0.6–1.3. That paper (*Prediction and Entropy of Printed English*) is what the bullet describes and it is not in `#resources`.
+
+  → done 2026-12-16: all four. (1) M10: checked against Theorems 52 and 53 of
+  the paper's own copy — the BSC expansion has +½ log₂ n, the BEC has none
+  (remainder O(1)) while its dispersion is δ(1−δ); the bullet now says exactly
+  that. (2) Computed for BSC(0.11), ε = 10⁻³, n = 128: C = 0.500, V = 0.891,
+  normal approximation 0.242 (52% below capacity), 0.270 with the ½ log₂ n
+  term (46% below); about 18% below at n = 1024. M10's trap now gives those
+  numbers and M08's says "off by half — M10 works the numbers". (3) M14's
+  trap, M21's concept bullet and M21's practice no longer say single-letter
+  formulas provably do not exist for classical multi-user channels: none is
+  known, the regularised expressions are not computable, and only for quantum
+  channels (M20, Hastings) is the single-letter formula proved not to be the
+  capacity. (4) M02 now gives Shannon's 0.6–1.3 bits/letter bounds and cites
+  Prediction and Entropy of Printed English, added as a resource (Paid at the
+  IEEE Xplore address; Crossref confirms the record).
 - **IT-03 · P2 · coverage · M20's quantum error correction stops at the surface code.** Two developments belong in a page dated 2026: asymptotically good quantum LDPC codes (leads: Panteleev & Kalachev 2021–22; Breuckmann & Eberhardt; IBM's bivariate-bicycle codes, *Nature* 2024) — which is M12's LDPC story lifted into M20 and makes the page's own "M11's parity-check machinery, lifted" thread complete — and the first below-threshold surface-code experiment (lead: Google Quantum AI, *Nature* 2024/25), which turns "a threshold around 1%… what every fault-tolerance roadmap is costed against" from theory into a measured result. Add to M20 and to M21's quantum open problems.
 - **IT-04 · P3 · coverage · Short-blocklength coding since polar.** M10 and Capstone B are about n ≈ 100–500, and M12 ends at CRC-aided polar codes (2016). The line that followed — Arıkan's polarization-adjusted convolutional codes (2019), which sit on the finite-blocklength bound at n = 128, and guessing-based universal decoders (GRAND, Duffy–Médard) — is the natural "what happened next" for exactly that regime. One concept bullet in M12; verify both.
 - **IT-05 · P2 · contract · Refusals not bracketed; `#about` over length.** R-01, R-10 (Wiley) and R-93, R-97–R-100 (GitHub) refuse automated checks and their notes do not say so; R-13 and R-89 could not be reached at all on 2026-12-15 (see link section). `#about` is 219 words against 120–200.
