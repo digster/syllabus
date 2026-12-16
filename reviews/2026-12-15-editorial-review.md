@@ -951,6 +951,15 @@ before starting a page.
 **Overall.** The mechanism modules (M03, M05, M09, M11) are the best teaching in the library: each names the alternative that lost and gives arithmetic the reader can check. The page weakens toward the end — M21 is generic — and its resource layer has the same channel-level video problem as AI-04. Several modules assert a named finding in the trap callout and cite nothing for it.
 
 - **DL-01 · P1 · resources · Talks & video and Courses are mis-filed and channel-level.** Talks (6): R-66 StatQuest, R-68 Yannic Kilcher and R-70 AI Coffee Break are whole channels; R-65 Zero to Hero and R-69 CS25 are courses; only R-67 is a specific series. Courses (5) includes R-08 **NeurIPS**, a conference. Eleven of 21 modules (M05, M06, M08, M11–M13, M15, M17–M20) cite no video or course. *Action:* move R-08 to Communities, R-65/R-69 to Courses; replace each channel entry with the specific videos meant (M07 "the convolution videos", M10 "the state-space and mixture-of-experts explainers", M14 "his CLIP and ViT walkthroughs" — AI-06 already does this correctly for Kilcher: R-125, R-127, R-129 are single videos confirmed by oEmbed). Then search for talks for the uncovered modules. *Leads:* MIT 6.S191 lectures; Karpathy's CS231n 2016 lectures; a Tri Dao talk on FlashAttention/Mamba (M10); a Belkin or Arora talk on generalisation (M06/M17); Neel Nanda's walkthroughs of *A Mathematical Framework* (M18); Levine's CS 285 lecture on policy gradients cited by number (M16); Stanford CS224W lectures for M15.
+
+  → done in part 2026-12-16: Zero to Hero and CS25 move to Courses, and
+  NeurIPS (a venue) is removed. The channels are replaced by the specific
+  videos meant: Kilcher's CLIP and ViT walkthroughs (M14) and his Mamba
+  explainer (M10), each confirmed by oEmbed. StatQuest is removed; M07 already
+  cites CS231n. Nanda's circuits walkthrough is added to M20. New course rows
+  cite CS231n's detection lectures (M15) and Fleuret's course (M06). M17
+  already cites CS 285, whose Fall 2023 lecture list was checked. Tri Dao and
+  Belkin talks were not added.
 - **DL-02 · P1 · sourcing · Named findings with no citation.** The page's own depth bar ("name things") is met in prose and then not sourced:
   - M05 trap: "later work injected deliberate covariate shift after the normalisation layer without hurting performance" → Santurkar et al. 2018, *How Does Batch Normalization Help Optimization?* Not in `#resources`.
   - M06 teaches double descent and capstone Project 2(b) requires reproducing it; no double-descent paper is on the page (leads: Belkin et al. 2019 *Reconciling modern machine-learning practice and the classical bias–variance trade-off*; Nakkiran et al. 2019 *Deep Double Descent*). Check whether AI-02 M19 already carries one and cross-reference rather than assuming.
@@ -960,17 +969,77 @@ before starting a page.
   - M16: "PPO's advantage… is largely attributable to code-level optimisations" → Engstrom et al. 2020 *Implementation Matters in Deep Policy Gradients*; the seed-variance trap → Agarwal et al. 2021 *Deep RL at the Edge of the Statistical Precipice* (already AI-06 R-47 — reuse that entry's wording); add CleanRL as the reference implementation the module tells the reader to use.
   - M19: ImageNet-v2 (Recht et al. 2019), the "careful ERM is competitive" finding (Gulrajani & Lopez-Paz 2020, *In Search of Lost Domain Generalization*), deep ensembles (Lakshminarayanan et al. 2017) are all named, none cited. The module has five papers and no book, course or video.
   - M21: "the architecture landscape is shaped by what matrix multiplication units are fast at" is Hooker's *The Hardware Lottery* (2020), uncited.
+
+  → done 2026-12-16: Every listed claim now cites its source: Santurkar et al.
+  (M05 trap), Nakkiran et al. and Belkin et al. (M06), Li et al., Dinh et al.
+  and Cohen et al. for the landscape block (M04), Jain & Wallace with
+  Wiegreffe & Pinter as two sides (M08), Jelassi et al. (M10), Engstrom et al.
+  and Agarwal et al. (M17), Recht et al. with its 11–14 point drop, Gulrajani
+  & Lopez-Paz and Lakshminarayanan et al. (M21), and Hooker (M23). CleanRL was
+  not added; M17's practice already names reference implementations.
 - **DL-03 · P1 · coverage · M21 (the frontier) is the weakest module on the page.** 623 words; three of its seven work-through items are conference landing pages (R-08, R-97, R-98) and a fourth (R-89) is a retired site. Its disagreements are stated generically ("is the transformer the end state?") where the page elsewhere names results. The model-collapse item cites only the *Nature* paper and none of the replies (lead: Gerstgrasser et al. 2024 *Is Model Collapse Inevitable?*, which shows accumulation rather than replacement changes the result) — a one-sided account of a contested finding. *Action:* rebuild around four or five named, dated disagreements with a primary source on each side; candidates: attention vs. state-space/hybrid recall; optimisers after AdamW (M04 already says Muon is "worth tracking, not yet a default" — check whether that is still true); model collapse and its replies; feature-learning theory; continual learning. Keep the conference entries in Communities but stop using them as module citations.
+
+  → done 2026-12-16: M23 is rewritten as four dated disagreements, each with
+  sides, what would count against each, and a settling experiment. Attention
+  against fixed-state and hybrid models: Jelassi et al. against Waleffe et
+  al.'s 8B hybrid, with Mamba-2 and Hooker. Optimisers after AdamW: Muon's 2×
+  claim against Wen et al.'s 1.1× at 1.2B. Model collapse: Shumailov et al.
+  against Gerstgrasser et al.'s accumulation result. Feature learning: NTK
+  against Chizat et al. The retired Papers with Code entry and the ICML and
+  NeurIPS landing pages are gone; ICLR stays in Communities with a specific
+  OpenReview instruction. Continual learning was not added, for the same
+  reason as LLM-09(c).
 - **DL-04 · P2 · coverage · Self-distillation is under-weighted in M13.** DINO and JEPA share one closing bullet, yet the DINOv2/v3 line is the default frozen vision backbone across current robotics, world-model and VLM work (AI-06 builds two modules on it and cites DINOv2 itself). M13 should give the self-distillation family its own concept block and cite Caron et al. 2021 and Oquab et al. 2023; the uniformity/alignment diagnostic it names (Wang & Isola 2020) is also uncited. Hand JEPA off to AI-06 M11 in one sentence, as the boundary table intended.
+
+  → done 2026-12-16: M13 gains a self-distillation block: DINO, DINOv2 (the
+  frozen-backbone default) and DINOv3's Gram anchoring, each cited, with JEPA
+  handed to the world-models page in one sentence. Wang & Isola is cited for
+  the uniformity/alignment diagnostic.
 - **DL-05 · P2 · coverage · Two gaps nothing in the library owns.** (a) **Speech and audio recognition** — CTC, wav2vec 2.0/HuBERT, Whisper appear on no page (grep: zero hits across `docs/`); AI-05 M15 covers audio *generation* only. (b) **Dense prediction after 2020** — DETR and Segment Anything appear on no page; M07's "beyond classification" stops at Faster R-CNN/YOLO and M14 covers only classification and CLIP. Also M14: "LLaVA-style… now the dominant recipe" is named and uncited, SigLIP is absent, and "Audio and video encoders following the same template" is a dead bullet. *Action:* extend M14 (dense prediction, VLM connectors with a citation) and either add a short audio/speech block to M14 or record the gap in `#before-you-start`'s non-goals and in `#next`.
+
+  → done 2026-12-16: Both gaps are now modules, which renumbers the page to 23
+  modules; no other page cites a module number that moved. New M15 covers
+  dense prediction after 2020: COCO AP, DETR, RT-DETR, Mask2Former, OWL-ViT,
+  Grounding DINO, and SAM, SAM 2 and SAM 3 (November 2025). New M16 covers
+  speech recognition: log-mel input, CTC, RNN-T and attention decoders,
+  Conformer, wav2vec 2.0, HuBERT and Whisper, with word error rate, the
+  Careless Whisper hallucination study and the 2025 Open ASR Leaderboard. M14
+  now cites LLaVA (dated) and SigLIP, and the dead audio/video bullet points
+  to M16. AI-05 M15 stays the owner of audio generation.
 - **DL-06 · P2 · structure · A route contradicts the page's own dependency claim.** "Working knowledge (≈52 h): M01–M07, M09, M20" skips M08, but M08's own why-line says "attention is unintelligible without the problem it solved" and M09 tells the reader the paper "assumes the seq2seq context from M08". Either add M08 (→ ≈57 h, and the audit will check the sum) or say in the route what the reader loses. The systems route has the same skip.
 
   → done 2026-12-16: M08 added to the working-knowledge route (≈57 h) and to
   the systems route (≈63 h).
 - **DL-07 · P2 · tags and metadata.** Core is on 55 of 99 entries. R-63 (*AI Models Collapse…*, *Nature* 2024) is tagged Paywalled — check OpenAlex; this article is believed open access. R-09 (Fleuret) and R-83 (Tuning Playbook) have no year; R-06, R-07, R-69, R-92 say "current offering".
+
+  → done 2026-12-16: Core goes from 55 to 13 of 147; no venue is Core. The
+  Nature model-collapse paper was already Free (fixed in the cost-tag pass;
+  OpenAlex hybrid). Bylines now carry the offering or the checked date: CS231n
+  (Spring 2026), CS 285 (Fall 2023 recordings and the Spring 2026 offering),
+  CS25 (V6), Fleuret (ongoing, checked), the Tuning Playbook (2023), fast.ai
+  (2022 edition) and the CS231n assignments.
 - **DL-08 · P2 · staleness.** R-89 (see link table) no longer exists as described. R-95 now redirects to a different document. M18 says sparse autoencoders are "currently the main tool"; AI-04 M17 already mentions attribution graphs and circuit tracing — bring M18 level with it (transcoders/attribution graphs, and the 2025 debate about SAE usefulness) and cross-link instead of letting the two pages drift. M10 "MoE is now standard in frontier models" and M04's optimiser bullet need "as of" dates.
+
+  → done 2026-12-16: Papers with Code is removed; it now redirects to Hugging
+  Face. Nanda's exercises page now redirects to a different post, so it
+  becomes the ARENA curriculum, where those exercises live. M20's
+  sparse-autoencoder bullet is dated, notes the 2025 attribution-graph work
+  and Kantamneni et al.'s negative downstream result, and cross-links the LLM
+  page. M10's MoE claim and M04's optimiser bullet are dated, with Muon's
+  status taken from the two 2025 papers. Six other undated 'now' claims carry
+  dates.
 - **DL-09 · P3 · M15 placement.** The page says M15 (GNNs) can be skipped and nothing depends on it; by the brief's dependency test that makes it "misplaced or optional — say so and move it". It is said; consider moving it after M16 so the optional module does not sit between two that the routes use, or tie it forward (AI-05 M17 on molecules needs equivariant message passing — a one-line forward reference would give it a dependant).
+
+  → done 2026-12-16: GNNs move after deep RL, to M18, so the optional module
+  no longer sits between modules the routes use. Its why-paragraph says it is
+  optional and points forward to the generative-models page's molecule module,
+  which builds on its equivariant message passing.
 - **DL-10 · P3 · theory module.** M17 has three papers and two books, no video, and names PAC-Bayes non-vacuous bounds, mean-field/feature-learning scaling and sharpness-aware minimisation without sources (leads: Dziugaite & Roy 2017; Chizat, Oyallon & Bach 2019 *On Lazy Training*; Foret et al. 2020).
+
+  → done in part 2026-12-16: M19 now cites Dziugaite & Roy for non-vacuous
+  PAC-Bayes, Chizat, Oyallon & Bach for lazy training, and Foret et al. for
+  SAM. M12 also gains Besiroglu et al.'s 2024 Chinchilla replication. M19
+  still has no video.
 
 ### AI-04 · `large-language-models` — Generative AI: Large Language Models
 
