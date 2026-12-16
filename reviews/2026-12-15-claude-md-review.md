@@ -5,6 +5,14 @@ Feedback on the brief itself, written the same way as
 not edited. The page review found 106 things wrong with nine pages; this file
 asks which of those the brief caused, permitted, or could have prevented.
 
+**Status, later on 2026-12-15: worked through.** All thirty items were applied to
+`CLAUDE.md`, with companion changes to the template, `ARCHITECTURE.md`,
+`LEARNINGS.md` and `tools/audit.py`. The outcome is under each item on a line
+beginning `→`. Six of them were decisions; each was taken as the default this
+file recommended, and each is marked so it can be reversed: CM-02, CM-03, CM-05,
+CM-13, CM-16, CM-18. No topic page was edited. What the new rules make of the
+nine pages is in the page review, under *After the brief changed*.
+
 ## How to use this file
 
 - Items are `CM-01`…`CM-30`. Priorities: **P1** — the brief contradicts its own
@@ -70,6 +78,16 @@ Its weaknesses are of five kinds:
   renumbering `r-used` by hand; say that `wire.py` regenerates `r-used` and that
   only `#mN` references in prose, routes, the capstone and other pages need
   hand-fixing.
+
+  → done 2026-12-15: *Updating an existing topic* now says to re-wire with
+  `wire.py`, that ids are gapless and that the audit fails on a gap; the
+  paragraph on growing a page says `wire.py` regenerates the back-references
+  and lists what is still fixed by hand. Two differences from the draft: the
+  warning about codes in prose became a rule of its own in the citation
+  contract ("Never write a bare resource code in prose"), and one sentence was
+  added after testing — a page whose citations use short labels will not
+  re-wire until the labels match the titles. That is true of six pages (page
+  review, X-17).
 - **CM-02 · P1 · "Cite it from `paths`, `next`, or the group's intro line" is impossible.**
   Lines 212–214 offer that as the home for a resource that fits no module.
   `tools/wire.py` lines 118–120 refuse to write a page with "resources cited by
@@ -90,6 +108,13 @@ Its weaknesses are of five kinds:
   > does not belong on the page. A venue's home page is never a reading.
 
   (a) is the better fit for the brief's intent; (b) is cheaper.
+
+  → done 2026-12-15: option (b), the cheaper one: the tools are unchanged and
+  the sentence is replaced almost as drafted, ending "A venue's home page is
+  never a reading." This was taken as a default so the brief stops
+  contradicting `wire.py`; it is reversible — option (a) needs `wire.py`,
+  `audit.py` and their tests changed. Consequence for the pages: the eleven
+  citations in X-06 are now contract violations.
 - **CM-03 · P1 · The update instruction names three dates; there are four, and none means "reviewed".**
   Lines 307–309: "Bump `meta[name="syllabus:updated"]`, the footer date, and the
   card's date". The hero's meta-row carries a fourth copy, and the audit fails
@@ -105,6 +130,15 @@ Its weaknesses are of five kinds:
 
   That needs a template line, an audit check and one backfill pass over the nine
   pages using the dates in X-02.
+
+  → done 2026-12-15: two dates adopted, additively. `syllabus:updated` keeps
+  every place it had (hero, footer, card) so the audit's existing check holds;
+  `syllabus:reviewed` is new and appears in the hero as "Reviewed YYYY-MM-DD".
+  The draft moved "Updated" out of the hero, which the audit would have
+  failed. Template has the meta line and the hero span. `audit.py` warns while
+  the date is missing and fails a page whose reviewed date is not shown or is
+  later than its updated date (3 tests). Not done: the backfill on the nine
+  pages — page review, X-02.
 - **CM-04 · P2 · "A one-line `module-why`" (line 193) describes no module on the site.**
   Measured across all 194 modules: the why-paragraph has a median of 66–82
   words by page and two to three sentences; the shortest on any page is 51 words. The
@@ -117,6 +151,12 @@ Its weaknesses are of five kinds:
   > this one needs and what later module it unlocks, by number…
 
   With the numbers present in every why-paragraph, CM-15 becomes checkable.
+
+  → done 2026-12-15: the contract reads "a `module-why` of two or three
+  sentences", and a bullet under it says the paragraph names the earlier
+  modules this one needs and what it unlocks, by number (`M01` needs none).
+  Template placeholder changed to match. `audit.py` warns on a why-paragraph
+  that names no module; 73 of 185 do not (page review, X-18).
 - **CM-05 · P2 · Two ceilings survived the August clean-up.** Line 183 specifies
   `about` as "120–200 words"; seven of nine pages run 213–272 and the two that
   comply are at 177 and 194. Line 189 specifies mastery as "~10 testable
@@ -127,6 +167,14 @@ Its weaknesses are of five kinds:
   read before deciding whether to stay"; mastery — "at least ten testable
   claims, at most one per module". The template repeats both numbers in comments
   (lines 68 and 169) and must change with them.
+
+  → done 2026-12-15: both ceilings are now floors. `about`: "two paragraphs,
+  at least 120 words, short enough to read before deciding whether to stay".
+  `mastery`: "at least ten testable claims, at most one per module, each
+  written 'You can…'" — the voice question from the page review's decision 7
+  was settled here too, in favour of the seven pages. Template comments
+  changed. All nine pages meet the numbers; CS-01 and EF-01 fail the voice (35
+  claims).
 - **CM-06 · P2 · The brief never says where one page may link to another.**
   The contract table mentions sibling links only for `next` (line 190), and
   `LEARNINGS.md` asserts that `next` "is the one place pages link to each
@@ -136,6 +184,12 @@ Its weaknesses are of five kinds:
   is unwritten. State it, with the constraint from `ARCHITECTURE.md` (root only,
   never a fragment) and the consequence: a reference such as "Deep Learning M09"
   is prose that a renumbering on the other page silently breaks (CM-11).
+
+  → done 2026-12-15: stated in the new section *More than one page* ("Link it
+  at its root, never at a fragment, from anywhere above `#resources`"), and
+  the `before-you-start` row now asks for "a resource that fills it or the
+  sibling page that teaches it". The sentence in `LEARNINGS.md` that said
+  `next` is the one place pages link was corrected.
 
 ## B. Rules the brief does not have
 
@@ -163,6 +217,12 @@ Each of these traces to findings in the page review.
   > leaderboards. *Practice* — problem sets, exercises with a way to check your
   > answer, challenge series. *Communities & staying current* — feeds, venues,
   > forums, channels and newsletters, cited only as CM-02 allows.
+
+  → done 2026-12-15: added after the group list, close to the draft: the
+  one-thing rule, then a line for each of the nine groups. Leaderboards are
+  placed in Tools; lecture recordings cited by number in Talks. The draft's
+  closing clause about Communities was dropped because the citation contract
+  now carries it (CM-02).
 - **CM-08 · P1 · The workflow has no step in which the finished prose is checked against its sources.**
   The steps run research → arc → resources → write → catalog → audit → report.
   The audit is explicit that it does not check "whether a note's claims are
@@ -180,6 +240,10 @@ Each of these traces to findings in the page review.
   > paper matches that paper's abstract. Every small example ("the two-line
   > counterexample") has been worked. Then grep the page for each named system
   > that appears in more than one module and check the modules agree.
+
+  → done 2026-12-15: workflow step 6, "Read it back as a sceptic", between
+  writing and the catalog card, and the first hand-check on the pre-flight
+  list.
 - **CM-09 · P1 · "What has changed recently" is one clause in step 1, and it does not survive contact with a long build.**
   AI-05 was written on 2026-08-09 with an excellent and current theory half and
   an application half whose newest primary sources are from 2023–24 (GEN-01 to
@@ -200,6 +264,12 @@ Each of these traces to findings in the page review.
   > needs a sentence saying why.
 
   The same count is cheap to add to the audit as a warning.
+
+  → done 2026-12-15: step 1 budgets "at least 30 searches for a page, and more
+  for a live field"; the recency pass is its own step 3, after the arc is
+  fixed; step 9 asks for the year of each module's newest primary source, with
+  a sentence for any live module whose newest is over two years old.
+  `audit.py` now prints that list as a warning (page review, Appendix C).
 - **CM-10 · P1 · The brief has one trigger and one lifecycle stage.**
   Lines 13–23 define what a topic name means. Nothing defines what "refresh
   this page", "review the library" or "work through the review" mean, how often
@@ -219,6 +289,12 @@ Each of these traces to findings in the page review.
   > each. A sentence that will not stay true says so on the page, with its date:
   > "as of 2026-12, …; check the current table". Pages on live fields are due a
   > refresh twice a year; say so in the report when one is overdue.
+
+  → done 2026-12-15: new section *Keeping a page current* defines "Refresh
+  `<slug>`", "Review" and "Work through the review", the dated-sentence
+  convention and the cadence (live fields twice a year, slower ones yearly).
+  The trigger section points at it. "The items it marks as decisions are mine"
+  was added so a later session does not settle them.
 - **CM-11 · P1 · The brief has no rules for the space between pages.**
   The no-overlap test (lines 152–153) is per page. When five pages were built
   in one session the author invented an ownership table to stop the same
@@ -241,6 +317,12 @@ Each of these traces to findings in the page review.
   > mentions of the topic and turn them into links; when you promise that a
   > sibling covers something, grep the sibling to confirm it does. Name a topic
   > the library lacks the same way on every page that points at it.
+
+  → done 2026-12-15: new section *More than one page*: one owner per subject,
+  linking a sibling, promises, adding a page, naming topics the library lacks.
+  The ownership table it refers to now exists — `ARCHITECTURE.md`, *Who owns
+  what*: eighteen decided rows consolidated from the two memory logs, and nine
+  rows observed in the page review that nobody has decided.
 - **CM-12 · P2 · The depth bar asks pages to name things and never asks them to source what they name.**
   "Name things" (line 99) is honoured everywhere. The citation contract governs
   how to cite, not when. Result (X-05): trap callouts that turn on a named study
@@ -249,6 +331,9 @@ Each of these traces to findings in the page review.
   > **Source what you assert.** If a concept, trap or checkpoint says a result
   > has been shown, the paper that showed it is a resource and the module
   > assigns it. If the result is contested, assign both sides.
+
+  → done 2026-12-15: "Source what you assert" is the second bullet under the
+  depth bar, as drafted.
 - **CM-13 · P2 · "The handful that carry the syllabus" (line 242) is not a test, and the cost and level tags have no vocabulary.**
   Core is on 56%, 56% and 48% of entries on three pages and on 10–12% on two
   (X-07). Cost tags come in four spellings and two pages mix all four; 43 cost
@@ -261,6 +346,17 @@ Each of these traces to findings in the page review.
   > says where the free copy is. Level is one of Beginner, Intermediate or
   > Advanced, or a range between two of them. Check cost for anything with a
   > DOI against OpenAlex rather than from memory.
+
+  → done 2026-12-15: as drafted for cost (`Free` / `Paid`, describing the
+  address linked; OpenAlex for anything with a DOI) and level (Beginner,
+  Intermediate, Advanced, or a range). Core differs from the draft: "about one
+  entry in ten, never a venue or a feed" instead of "rarely more than fifteen
+  entries" — a fixed count would have been one more ceiling on pages that run
+  from 80 to 190 entries, and "or a tool" was dropped because a practice can
+  depend on one. Both were decisions (page review, 4 and 5) taken as defaults.
+  `audit.py` warns on cost wording, on Core above 15% and on Core in
+  Communities; it does not check level words. 549 cost tags and seven pages'
+  Core share now fail the rule (X-07, X-08).
 - **CM-14 · P2 · "Effort estimate" is never defined, and the estimates do not agree with each other.**
   Hours per module by page: CS-01 9.9, EF-01 8.2, MA-01 7.4, then 5.5–6.2 on
   all six AI pages — for modules of the same length (650–1,100 words) with
@@ -277,6 +373,9 @@ Each of these traces to findings in the page review.
   > practice alone is a weekend, the module is not six hours.
 
   Then re-estimate the nine pages in one pass so the routes are comparable.
+
+  → done 2026-12-15: "Effort" is defined in the page contract as drafted. Not
+  done: re-estimating the nine pages — page review, X-20.
 - **CM-15 · P2 · The dependency test is applied to module order and not to routes.**
   Lines 79–87 require each module to name what had to come before it. The
   contract for `paths` (line 185) constrains only the hours. Three pages offer
@@ -284,6 +383,11 @@ Each of these traces to findings in the page review.
   DL-06, CAI-10). *Proposed addition to the `paths` row:* "a route includes
   every module that its modules name as needed, or says what the reader should
   take from the one it skips". With CM-04 in place this can be audited.
+
+  → done 2026-12-15: "A route includes every module its modules say they need,
+  or says what to take from the one it skips", under the page contract. Not
+  yet auditable: it needs the why-paragraphs to carry module numbers first
+  (CM-04, X-18).
 - **CM-16 · P2 · The brief prescribes grouping the rail and provides no way to do it.**
   Lines 157–160: "If the rail has become an undifferentiated wall, the problem
   is grouping and titling". Every page has 20–22 modules in one flat list, and
@@ -292,6 +396,15 @@ Each of these traces to findings in the page review.
   show them (WM-01). **Decision** (page review, decision 6). If adopted, the
   contract gains: "above about twelve modules, group the rail under part labels
   and use the same part names in prose".
+
+  → done 2026-12-15: in part. A page organised in parts must show them:
+  `#paths` names each part and its modules, prose uses the same names, and
+  nothing refers to a part the page does not define. Grouping the rail is
+  permitted, not required, "once `style.css` has a spacing rule for the extra
+  labels" — the audit already accepts several `rail-label` + `rail-list`
+  pairs, but the stylesheet has no rule for them and adding one is a design
+  change left to the owner. The draft's "above about twelve modules" threshold
+  was not adopted for the same reason.
 - **CM-17 · P2 · Page-format rules are living in `LEARNINGS.md`.**
   The brief says to read that file before starting a page, which treats nearly
   700 lines of mixed material as required reading. Most of it is environment
@@ -310,6 +423,17 @@ Each of these traces to findings in the page review.
   And two belong in the workflow: resolve arXiv papers by title search, never
   from a remembered id; read the abstract before characterising anything from
   the last two years.
+
+  → done 2026-12-15: all seven lines are in the brief. Work-through row and
+  tag text: *HTML rules*. Unique titles: *Resource rules*. Bare codes in
+  prose: the citation contract. Title search and reading the abstract:
+  workflow step 4. Two were narrowed after measuring them against the pages:
+  the tag rule also permits `×` (three legitimate tags use it), and the
+  descriptive-title rule applies to "a code or data resource named with one
+  hyphenated word" — the broad version would have condemned about sixty
+  product names and real paper titles. Ten `LEARNINGS.md` entries are marked
+  as promoted; they keep the reasons. `audit.py` warns on inline elements in a
+  row, on tag classes and on tag text.
 - **CM-18 · P2 · Step 5 says where the catalog card goes and nothing about what it says.**
   The card template in `docs/index.html` asks for "one line on what the syllabus
   covers and who it is for". `ARCHITECTURE.md` says the description doubles as
@@ -318,6 +442,14 @@ Each of these traces to findings in the page review.
   decision 8). *Proposed wording:* "the card says, in at most sixty words, what
   the page covers and who it is for; terms a reader would search for and that do
   not fit go in the card's keyword attribute."
+
+  → done 2026-12-15: with two changes. The cap is seventy words, not sixty:
+  CS-01's card is 68 words and EF-01's 66, so the page review's "60 words, as
+  CS-01, EF-01 and MA-01 manage" was wrong. And there is no keyword attribute,
+  because `site.js` would have to search it; the card is instead to be written
+  "in the words a reader would type into the filter". A decision (page review,
+  8) taken as a default. `audit.py` warns above seventy; six cards are over
+  and none of the nine says who the page is for.
 - **CM-19 · P2 · The report is the brief's main enforcement mechanism, and it is written in chat.**
   Step 7 lists what to report; the thin-group rule and three checklist items
   depend on the report saying so. Chat does not persist. The durable record is
@@ -331,6 +463,10 @@ Each of these traces to findings in the page review.
   > on purpose*, *Kept but unreachable*, *Could not confirm*, *Groups searched
   > and found sparse*, *Newest source per module*, *Ownership decisions*. The
   > chat report is a summary of that file, not a substitute for it.
+
+  → done 2026-12-15: step 10 lists the seven headings, "each present even when
+  empty", and says the chat report summarises the file. Forward-only: the two
+  existing memory files were left as written.
 - **CM-20 · P2 · "Note the year in the byline" (line 275) is honoured by exception.**
   Eighteen bylines read "current offering" or "taught annually"; twenty-seven
   more have neither a year nor a status; module prose uses "now" and "currently" 14
@@ -340,6 +476,11 @@ Each of these traces to findings in the page review.
   > the offering whose recordings and assignments you verified, never "current
   > offering". In prose, a statement about the present carries its date or a
   > dated source: "the default since 2024", not "now the default".
+
+  → done 2026-12-15: the *Dates* bullet under Resource rules, as drafted.
+  `audit.py` warns on a byline with neither a year nor "ongoing": 86 on the
+  nine pages, more than X-14 counted, because "maintained", "current" and
+  "annual" are not dates either.
 - **CM-21 · P2 · "Include the unsettled parts" produced the weakest modules on most pages.**
   The frontier modules are the shortest on four pages, the most likely to cite
   venues instead of sources, and where the staleness concentrates (DL-03,
@@ -349,6 +490,8 @@ Each of these traces to findings in the page review.
   > strongest position on each side with its primary source and date, what
   > result would count against each, and the experiment that would settle it.
   > No bullet that would read the same in two years.
+
+  → done 2026-12-15: added under the depth bar as drafted.
 - **CM-22 · P2 · Nothing says what to do when this file changes.**
   `LEARNINGS.md` has the rule ("A promoted rule has to be applied backwards,
   not just forwards"). It is a rule about `CLAUDE.md` and belongs in it; X-09
@@ -362,6 +505,13 @@ Each of these traces to findings in the page review.
   > by a script, add the check to `tools/audit.py` through its tests. If the
   > rule changes a number or a name that the template repeats, change the
   > template too.
+
+  → done 2026-12-15: new section *When this file changes*, as drafted — and
+  then applied to this change. Every new rule was measured against the nine
+  pages (page review, *After the brief changed*); the rules a script can see
+  were added to `tools/audit.py` as warnings, with 23 tests (page review,
+  X-16, lists them and the ones not added); the template was changed
+  wherever it repeats a number or a name.
 
 ## C. What the pages show about the brief's defaults
 
@@ -378,11 +528,17 @@ Each of these traces to findings in the page review.
   > and in the report say which subjects you merged into one module and which
   > you split, and why. Nine pages in a row landed on 20–22 modules; treat that
   > as an anchor to resist, not a house style.
+
+  → done 2026-12-15: added to *Size*, as drafted.
 - **CM-24 · P3 · Notes are the rule most consistently kept, with one exception worth a check.**
   Median note length is 40–52 words on eight pages. On AI-06 it is 25, and 47
   of 190 notes are under 20 words and describe the paper rather than say which
   parts to read (WM-08). The rule at lines 238–241 is fine; a length warning in
   the audit would have caught it.
+
+  → done 2026-12-15: no change to the brief; the rule was fine. No audit check
+  either — the brief gives no number for a note's length, and a tool should
+  not invent one. WM-08 stands as a page finding.
 
 ## D. Economy and housekeeping
 
@@ -407,10 +563,16 @@ Each of these traces to findings in the page review.
   > - [ ] The catalog card is in the right group and says who the page is for.
 
   The "quick greps" block (lines 349–358) predates the audit and can go.
+
+  → done 2026-12-15: the checklist is the audit line plus ten hand-checks, in
+  the order of the workflow; the quick-greps block is gone.
 - **CM-26 · P3 · Two instructions refer to something that no longer exists.**
   Lines 67 and 344–345 tell the session to remove the `.empty-state` paragraph
   from the catalog. It has been gone since the first topic was added; only the
   stylesheet rule remains.
+
+  → done 2026-12-15: both references removed. The unused `.empty-state` rule
+  in `style.css` was left alone.
 - **CM-27 · P3 · The repo map omits `memory/` and `reviews/`, and the start-of-session reading list is split across two files.**
   The map (lines 27–43) says to read `ARCHITECTURE.md` and `LEARNINGS.md`. The
   instruction to read the latest memory files exists only in the owner's
@@ -418,13 +580,20 @@ Each of these traces to findings in the page review.
   will not have. Add both folders and one sentence: "before a first edit, read
   the two most recent `memory/` files and any review in `reviews/` with open
   items".
+
+  → done 2026-12-15: the repo map lists `memory/` and `reviews/` and ends with
+  the reading list for a first edit.
 - **CM-28 · P3 · The historical note at lines 169–174 duplicates `LEARNINGS.md`.**
   Its purpose — stopping a ceiling from being reintroduced — needs one sentence
   and a pointer. The six lines it frees are about what CM-23 needs.
+
+  → done 2026-12-15: cut to one sentence with a pointer to `LEARNINGS.md`.
 - **CM-29 · P3 · Three anti-patterns to add, each observed more than once.**
   "A channel, a feed or a home page listed as a resource"; "a conference's home
   page assigned as reading"; "'now', 'currently' or 'recently' with no date
   attached".
+
+  → done 2026-12-15: all three added; the list has fourteen entries.
 
 ## E. What must not be lost in a rewrite
 
@@ -443,6 +612,10 @@ Each of these traces to findings in the page review.
   - "Never invent" (lines 271–274);
   - the anti-patterns list, and in particular its last two entries.
 
+  → done 2026-12-15: honoured. The rewrite was assembled by script from the
+  old file's line ranges, and each range named here was asserted
+  byte-identical to the original — except the one sentence CM-02 replaces.
+
 ## Size of the change
 
 The brief is 3,537 words. The proposed wording above runs to about 1,450
@@ -455,6 +628,15 @@ move to `ARCHITECTURE.md` behind a one-line pointer, and the group definitions
 in CM-07 could live in the template's comments, where the author meets them at
 the moment of filing.
 
+→ measured 2026-12-15, after applying: the estimate was low. The brief went from
+377 lines and 3,537 words to 534 lines and 5,279 words — up 49%, not 30%. The
+1,450-word figure counted only the blocks drafted above; items with no drafted
+wording (CM-06, CM-16, CM-17, CM-18, CM-27) added text too, and the two new
+sections and the group definitions came out longer than their drafts. The two
+economies offered in this paragraph were not taken and are still available:
+moving *HTML rules* and *Naming* to `ARCHITECTURE.md` would recover about 300
+words, and moving the group definitions into the template about 130.
+
 ## Order of applying
 
 1. **CM-01, CM-26, CM-27** — corrections with no decision in them.
@@ -463,6 +645,9 @@ the moment of filing.
 3. **The missing rules** — CM-07 to CM-12, CM-14, CM-15, CM-17, CM-19 to CM-23.
 4. **The checklist** — CM-25, last, because its contents depend on the rest.
 5. **Apply backwards** (CM-22): the page review is already most of that list.
+
+→ done 2026-12-15, in this order. Step 5 is the page review's new section,
+*After the brief changed*, and the warnings `tools/audit.py` now prints.
 
 ## How brief gaps map to page findings
 

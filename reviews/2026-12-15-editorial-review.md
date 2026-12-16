@@ -5,6 +5,21 @@ session. Nothing in `docs/` was changed. Every finding has an id, a priority, th
 evidence, and the action; anything that could not be verified here is marked as a
 lead to check, not a fact to copy.
 
+**Revised 2026-12-16.** `CLAUDE.md` was rewritten on 2026-12-15
+(`2026-12-15-claude-md-review.md` records what changed and why), and this file
+was then re-read against the revised brief. Still nothing in `docs/` has been
+changed, and no finding below has been fixed. What the revision did here:
+
+- sixteen cross-cutting items and eleven page items carry a note beginning
+  `→ 2026-12-16, after the brief changed:` saying how their basis or action moved;
+- eight items are new — X-17 to X-23 under *After the brief changed*, and IT-09 on
+  the information-theory page;
+- seven of the ten decisions were taken by default in the brief and three are
+  still open (*Decisions needed*);
+- the order of work is revised, and Appendix C is new.
+
+Everything else is as written on 2026-12-15; the revision only added text.
+
 ## How to use this file
 
 **Ids.** `X-nn` items cut across pages. Page items use the prefixes `CAI`
@@ -58,6 +73,17 @@ to by page and resource code.
    left. Do not delete items.
 4. Items marked **Decision** need the repository owner; do not settle them
    unilaterally. They are collected in *Decisions needed* near the end.
+5. *Added 2026-12-16.* `CLAUDE.md` now defines "work through the review"
+   (*Keeping a page current*): act on the items in the order given, record the
+   outcome under each, and leave the decisions to the owner. A line beginning
+   `→ 2026-12-16, after the brief changed` is not an outcome — it says the rule
+   behind the item moved. Two items were acted on in part while the brief and
+   its tools were revised, X-04 and X-16, and their notes say so.
+6. *Added 2026-12-16.* `python3 tools/audit.py` now prints a WARN for each rule
+   of the revised brief a page does not meet: 85 lines across the nine pages
+   today, 0 fail. That list is the mechanical half of this review in a form that
+   can be re-run. A page visit is finished when its warnings are gone or the
+   session report says why one stands.
 
 ## Summary
 
@@ -85,6 +111,17 @@ every page. The problems are of four kinds.
    in session logs, one cross-page promise is already broken, and several
    mainstream subjects are owned by no page (X-04, X-13).
 
+→ 2026-12-16, after the brief changed: a fifth kind. **5. Rules the pages
+predate.** The revised brief turned several of this review's observations into
+contract rules and added rules of its own, and every page breaks some of them:
+six pages cannot be re-wired because their citation labels are not titles
+(X-17), 549 cost tags are in a retired wording (X-08), seven pages have Core on
+more than 15% of entries (X-07), 86 bylines carry no date (X-14), 73
+why-paragraphs do not say which module they need (X-18), and eight of nine
+frontier modules are not in the form the brief now asks for (X-23). One of these
+checks also found a markup bug nobody had seen (IT-09). Almost all of it is
+mechanical, and `tools/audit.py` now lists it page by page.
+
 ### Scorecard
 
 | Code | Slug | Content last researched | Items (P1) | In one line |
@@ -98,6 +135,9 @@ every page. The problems are of four kinds.
 | CS-01 | `blockchain-systems` | 2026-08-06 | 12 (5) | Durable concepts; most checking owed of any page |
 | EF-01 | `defi-and-onchain-economics` | 2026-08-06 | 9 (4) | Honest and well argued; cases stop in 2023, regulation in mid-2025, thinnest resources |
 | MA-01 | `information-theory` | 2026-08-07 | 8 (1) | Most finished; two routes skip a required module, three claims to re-check |
+
+→ 2026-12-16: the scorecard counts the original 106 items. With the eight added
+on this date there are 114: 23 cross-cutting, and MA-01 has 9 (2 at P1).
 
 ## Cross-cutting findings
 
@@ -125,6 +165,14 @@ every page. The problems are of four kinds.
   with the `→` marker positioned absolutely — keeps the look and lets the row wrap
   like prose, which also removes the one-citation-per-row restriction. Either way,
   add an audit check that an `.assigned li` has exactly one element child (X-16).
+
+  → 2026-12-16, after the brief changed: the rule is now in the brief (*HTML
+  rules*: "A work-through row is one citation followed by plain text") and
+  `tools/audit.py` warns on each row by module and resource code — the same
+  eleven as above. The minimum action is therefore owed under the contract.
+  The root-cause decision is still open: the brief wrote the content rule, and
+  a stylesheet change would make that rule unnecessary. `ARCHITECTURE.md` now
+  says to measure after `document.fonts.ready`.
 - **X-02 · P1 · freshness · "Updated 2026-12-07" does not mean what a reader takes it to mean.**
   The meta tag, hero, footer and catalog card of all nine pages carry 2026-12-07.
   For eight of them that date records the correction of route hours; their
@@ -139,6 +187,21 @@ every page. The problems are of four kinds.
   MA-01 rarely. CS-01 already marks its own perishable sentences ("check the
   current table rather than trusting this sentence") — grep for "check the
   current", "check its status" and "as of 2026" to get the re-check list for free.
+
+  → 2026-12-16, after the brief changed: decided by default in the brief: two
+  dates. `syllabus:updated` is unchanged; `syllabus:reviewed` is new, is shown
+  in the hero as "Reviewed YYYY-MM-DD", and is in the template. No published
+  page carries it, and the audit warns on all nine. *Action now:* add the meta
+  line and the hero span to each page with the date its content was last
+  researched — CS-01 and EF-01 2026-08-06, MA-01 2026-08-07, AI-01 to AI-05
+  2026-08-09, AI-06 2026-12-07 — never the day of the edit. The cadence is in
+  the brief (*Keeping a page current*): live fields twice a year, slower ones
+  yearly. By the calendar nothing is overdue; the first refreshes fall due in
+  February 2027 (CS-01, EF-01, AI-04, AI-05). The P1 staleness items on CS-01,
+  EF-01 and AI-05 show that August's research already described an earlier
+  year, so "not overdue" does not mean "current". Still open: whether the
+  catalog card should show the reviewed date instead of the updated one (the
+  audit expects updated).
 - **X-03 · P1 · resources · Six Talks & video groups are mostly not talks.**
   The brief says a thin group is a research result that the report must explain;
   the report for the five pages built on 2026-08-09 (`memory/2026-08-09.md`) says
@@ -163,6 +226,15 @@ every page. The problems are of four kinds.
   Practical SAT Solving*", "the 'Perpetual Swaps 101' episode"), promote that to
   the resource. Channels and feeds belong in Communities & staying current. Then
   search the group properly for each page; leads are in the page sections.
+
+  → 2026-12-16, after the brief changed: now a contract violation, not a
+  preference. The brief defines an entry as "one thing a reader can open and
+  finish, or return to for a stated purpose", says what each group holds, and
+  lists "a channel, a feed or a home page listed as a resource" as an
+  anti-pattern. The group definitions settle the filing questions raised on
+  the pages: a leaderboard is a Tool, lecture recordings cited by number are
+  Talks, a taught sequence is a Course, feeds and venues are Communities. The
+  same defect outside the Talks groups is X-19.
 - **X-04 · P1 · cross-page · The ownership table lives in session logs, and one promise between pages is already broken.**
   The decisions about which page owns MDPs, deep RL, the transformer, diffusion,
   JEPA and so on are recorded only in `memory/2026-08-09.md` and
@@ -186,6 +258,18 @@ every page. The problems are of four kinds.
   what" section, add the crypto pair to it, and add an audit check that a sibling
   link followed by `Mnn` names a module that exists (X-16). Fix the AI-05 pointer
   under CML-03.
+
+  → 2026-12-16, after the brief changed: done in part on 2026-12-15. The
+  ownership table is in `ARCHITECTURE.md` (*Who owns what*): eighteen decided
+  rows consolidated from the two memory logs, so it no longer drops out of
+  view, and the brief's new section *More than one page* makes it the place
+  such decisions are recorded. Still owed: an owner for each of the nine rows
+  listed there as observed and never decided — protocol layer against economic
+  layer on the two crypto pages, MEV, erasure coding and data availability,
+  Tornado Cash and *Van Loon*, read-only re-entrancy, mechanistic
+  interpretability, language models and planning, kernel density estimation
+  and the curse of dimensionality, double descent; the audit check on sibling
+  module numbers (X-16); and the AI-05 pointer (CML-03).
 - **X-05 · P2 · sourcing · Named findings without a source.** The depth bar asks
   pages to name results, and they do — but on AI-02, AI-03, AI-04 and AI-01's
   M20/M22 a trap callout or checkpoint frequently rests on a named study that is
@@ -193,6 +277,10 @@ every page. The problems are of four kinds.
   *Rule to apply on every visit:* if a callout says "it has been shown", "the
   evidence is", "studies find" or names an author, the study is a resource and
   the module cites it; if there are two sides, cite both.
+
+  → 2026-12-16, after the brief changed: now a rule of the depth bar: "Source
+  what you assert … If the result is contested, assign both sides." The action
+  is unchanged.
 - **X-06 · P2 · contract · The back-reference rule manufactures filler citations.**
   `r-used` can only point at modules, so every Communities and Tools entry has to
   be cited from some module's Work-through list. The result is conference home
@@ -205,6 +293,15 @@ every page. The problems are of four kinds.
   cited from those places), or keep the rule and cite such entries only from the
   frontier module with a specific instruction ("read one OpenReview thread for a
   paper you know" is a good one; "browse a recent proceedings" is not).
+
+  → 2026-12-16, after the brief changed: decided by default: the tools stay as
+  they are, and the brief no longer offers `paths`, `next` or a group intro as
+  a home for a resource. It says a Communities or Tools entry that no module
+  teaches from "goes in the frontier module's work-through with an instruction
+  specific enough to act on … or it comes off the page. A venue's home page is
+  never a reading." The eleven citations above are therefore contract
+  violations: for each, write a specific instruction in the frontier module or
+  remove the entry. GEN-11 and LLM-04 are the same finding on their pages.
 - **X-07 · P2 · tags · "Core" has stopped meaning anything on six pages.** The
   brief: "`tag--core` for the handful that carry the syllabus". Share of entries
   tagged Core: AI-04 60/107 (56%), AI-03 55/99 (56%), AI-05 59/124 (48%), AI-02
@@ -213,6 +310,17 @@ every page. The problems are of four kinds.
   R-119) and a tokenizer playground (AI-04 R-92) are Core. *Action:* cut each
   page to the entries a reader on the working-knowledge route cannot do without —
   MA-01 and AI-06 show the level — and add an audit warning above an agreed share.
+
+  → 2026-12-16, after the brief changed: decided by default: Core marks "what
+  a reader on the shortest route cannot do without — about one entry in ten,
+  never a venue or a feed". The audit warns above 15% and on Core in
+  Communities. Seven pages are over (target in brackets): AI-03 55 of 99
+  (about 10), AI-04 60 of 107 (11), AI-05 59 of 124 (12), AI-02 37 of 91 (9),
+  EF-01 29 of 80 (8), AI-01 42 of 125 (12), CS-01 25 of 115 (12). MA-01 (13 of
+  108) and AI-06 (19 of 190) comply. Core sits on a Communities entry on four
+  pages: AI-01 R-119, AI-03 R-98, AI-04 R-107 and — not listed above — CS-01
+  R-112. The test is the brief's: take the page's shortest route and keep Core
+  only on what that route cannot do without.
 - **X-08 · P2 · tags · Two vocabularies for cost, and 43 cost tags that disagree with OpenAlex.**
   Pages use "Free online"/"Paid" (CS-01, EF-01, MA-01, AI-06 mostly) or
   "Free"/"Paywalled" (AI-03, AI-04, AI-05), and AI-01 and AI-02 mix all four
@@ -231,11 +339,29 @@ every page. The problems are of four kinds.
     R-29, R-38, R-62.
   - *Tagged free, OpenAlex reports closed — check by hand, OpenAlex may be wrong:*
     AI-01 R-28; AI-02 R-29, R-34, R-43; MA-01 R-48.
+
+  → 2026-12-16, after the brief changed: decided by default: cost is exactly
+  `Free` or `Paid` and describes the address linked; level is Beginner,
+  Intermediate, Advanced or a range. 549 cost tags are in another wording:
+  AI-06 190 ("Free online" 183, "Paywalled" 7), CS-01 114, EF-01 73 and MA-01
+  70 (all "Free online"), AI-01 46, AI-02 34, AI-03 12, AI-05 7, AI-04 3. All
+  but three are a rename that can be scripted ("Free online" → `Free`,
+  "Paywalled" → `Paid`); "Free tier" (AI-03), "Free to audit" and "Free
+  materials" (AI-02) need a judgement about the address linked. AI-06 writes
+  the level as "Introductory" on 31 entries; the word is now Beginner. The
+  brief also settles the three OpenAlex lists above: hybrid and bronze entries
+  are free at the address linked and become `Free`; green ones stay `Paid` and
+  the note says where the free copy is. Fourteen of MA-01's cost tags are
+  malformed as well — IT-09.
 - **X-09 · P2 · contract · The "refused an automated check" bracket was never applied backwards.**
   The rule entered the brief after CS-01, EF-01 and MA-01 were written. The AI
   pages bracket every GitHub and publisher refusal; the three older pages have
   twenty-two unbracketed ones. The list is in the link section. `LEARNINGS.md`
   already says "a promoted rule has to be applied backwards"; this is that.
+
+  → 2026-12-16, after the brief changed: the brief now carries the rule this
+  item quotes from `LEARNINGS.md`, as its section *When this file changes*.
+  The list is unchanged.
 - **X-10 · P2 · structure · Routes that skip a module the page says is required.**
   The audit checks a route's hours against its module list; nothing checks the
   list against the dependencies the modules declare. Three cases: MA-01's
@@ -244,6 +370,12 @@ every page. The problems are of four kinds.
   working-knowledge route includes M16 without M14 (CAI-10). *Action:* for every
   route on every page, read each included module's why-line and the "Mnn" tokens
   in it, and either add the module or say what the reader should take from it.
+
+  → 2026-12-16, after the brief changed: now a rule of the page contract: "A
+  route includes every module its modules say they need, or says what to take
+  from the one it skips." The three cases stand. A script cannot check it
+  until the why-paragraphs name their modules by number, so do X-18 on a page
+  before re-reading its routes.
 - **X-11 · P2 · structure · Twenty-two modules in one flat rail.** Every page has
   20–22 modules and a single ungrouped rail list. The brief's own test: "if the
   rail has become an undifferentiated wall, the problem is grouping and titling".
@@ -255,12 +387,30 @@ every page. The problems are of four kinds.
   needs a class in `style.css` (the template's one permitted inline style is on
   the "Also" label), a template change, and a check that `audit.py`'s rail test
   accepts more than one list.
+
+  → 2026-12-16, after the brief changed: partly decided. The brief now
+  requires that a page organised in parts shows them — "`#paths` names each
+  part and its modules, prose uses the same names, and nothing refers to a
+  part the page does not define" — and permits a grouped rail "once
+  `style.css` has a spacing rule for the extra labels". WM-01 can therefore be
+  fixed today in `#paths` and prose with no stylesheet change, and the audit's
+  rail test already accepts several lists. Still the owner's: the spacing rule
+  in `style.css`, and whether pages without declared parts should adopt them.
 - **X-12 · P3 · contract · Three places where the pages and the contract disagree, uniformly.**
   `#about` is specified at 120–200 words; seven pages run 213–272 (only AI-06,
   177, and EF-01, 194, comply). `#mastery` is specified as "~10 testable claims";
   pages have 12–20, usually one per module, which is defensible. CS-01 and EF-01
   write the mastery list as "I can…"; the other seven as "You can…". ***Decision**:*
   change the numbers in the brief or the pages, and pick one voice.
+
+  → 2026-12-16, after the brief changed: decided by default, in favour of the
+  pages. `#about` is "two paragraphs, at least 120 words": every page has two
+  paragraphs and 177–272 words. `#mastery` is "at least ten testable claims,
+  at most one per module, each written 'You can…'": every page has 12–20
+  claims and no more claims than modules. What remains is the voice — 16
+  claims on CS-01 and 19 on EF-01 begin "I can". Nothing has checked that each
+  claim maps to a different module. LLM-12 is withdrawn, and so are the
+  `#about` halves of BS-11 and IT-05.
 - **X-13 · P2 · coverage · Subjects no page owns.** Each is raised under a page;
   collected here because the fix may be a new module, a new page or an explicit
   non-goal: speech and audio recognition (DL-05; zero mentions library-wide);
@@ -272,6 +422,11 @@ every page. The problems are of four kinds.
   noting: reinforcement learning is split three ways (tabular on AI-01, one
   deep-RL module on AI-03, model-based on AI-06) with no page a reader can be
   sent to for "RL" — see *Candidate new topics*.
+
+  → 2026-12-16, after the brief changed: unchanged, and still decision 9. When
+  each is settled, record it in the ownership table (X-04): a subject with a
+  new owner gets a row, and a stated non-goal gets a row saying no page owns
+  it.
 - **X-14 · P3 · dating · Undated and relative-time statements.** Bylines reading
   "current offering" or "taught annually": AI-05 five, AI-04 four, AI-03 four,
   AI-01 two, and one each on AI-02, CS-01, EF-01 — say which offering's
@@ -282,6 +437,20 @@ every page. The problems are of four kinds.
   times a page ("now the dominant on-policy method", "now standard in frontier
   models", "the central design argument in lending right now"). *Rule:* a claim
   about the present carries its date or a dated source.
+
+  → 2026-12-16, after the brief changed: now a rule (*Dates*) and an
+  anti-pattern, and the rule is stricter than this item was: "Every byline
+  carries a year, or — for something continuously maintained — 'ongoing' and
+  the date you checked it." "Maintained", "current", "annual" and "daily" are
+  neither. The audit counts 86 such bylines: AI-05 19 (R-06, R-07, R-09, R-94,
+  R-95, R-98 to R-101, R-103, R-107, R-110, R-111, R-113, R-116 to R-118,
+  R-120, R-121); AI-06 16 (R-04, R-165 and R-190 as well as the thirteen
+  above); AI-01 14 (R-20, R-21, R-25, R-26, R-83, R-87 to R-89, R-100, R-113,
+  R-119 to R-122); AI-02 11 (R-23 to R-28, R-61, R-62, R-88 to R-90); AI-03 10
+  (R-06 to R-10, R-69, R-83, R-92, R-97, R-98); MA-01 7 (R-18, R-23, R-91,
+  R-92, R-103, R-104, R-107); AI-04 5 (R-06, R-10, R-78, R-100, R-107); CS-01
+  2 (R-11, R-89); EF-01 2 (R-10, R-51). The prose half is unchanged and no
+  script checks it.
 - **X-15 · P2 · site · The catalog.** (a) `docs/index.html` line 21: the header's
   "Source" link is still the placeholder `https://github.com/USERNAME/REPO`; the
   README has asked for it to be set since the first commit. (b) The card template
@@ -292,6 +461,17 @@ every page. The problems are of four kinds.
   description (say 60 words, as CS-01, EF-01 and MA-01 manage) and, if the
   keywords are wanted for the filter, carry them in a `data-keywords` attribute
   that `site.js` also searches.
+
+  → 2026-12-16, after the brief changed: (b) is decided by default, with a
+  correction. The brief caps the card at seventy words and asks that it say
+  what the page covers and who it is for "in the words a reader would type
+  into the filter"; there is no keyword attribute, because `site.js` would
+  have to be changed to search it. The statement above that CS-01, EF-01 and
+  MA-01 manage sixty words was wrong — they run 68, 66 and 46. Six cards are
+  over the cap (AI-01 118, AI-02 107, AI-03 117, AI-04 118, AI-05 132, AI-06
+  151) and none of the nine names its reader. Before cutting an AI card, list
+  the filter terms it would lose and keep the ones a reader would type. (a) is
+  unchanged and still owed.
 - **X-16 · P2 · tooling · Checks worth adding to `tools/audit.py`, through its tests.**
   (1) An `.assigned li` has exactly one element child (X-01). (2) A sibling link
   followed by `Mnn` names an existing module on the target page (X-04). (3) Warn
@@ -306,6 +486,154 @@ every page. The problems are of four kinds.
   a browser user agent and a per-host lock, comparing returned titles with page
   titles and reporting cross-host redirects — would have caught every item in the
   link section and is worth committing with tests rather than rebuilding.
+
+  → 2026-12-16, after the brief changed: done in part on 2026-12-15/16, in
+  `tools/audit.py`, as warnings with 23 new tests (77 in all); all nine pages
+  still report 0 fail. Added from this list: (1) inline elements in a
+  work-through row; (3) Core above 15%, and Core on a Communities entry; (4)
+  cost-tag wording, a resource with no cost tag, an unknown tag class, tag
+  text outside the permitted characters; (5) `#about`, now as a floor of 120
+  words. Added from the revised brief: a citation whose text is not its
+  resource's title; a why-paragraph that names no module; a byline with
+  neither a year nor "ongoing"; a module whose newest dated source is over two
+  years older than the review date; a missing `syllabus:reviewed` (and a FAIL
+  when one is present but not shown in the hero, or later than the updated
+  date); `#mastery` size and voice; a catalog card over seventy words. Not
+  added: (2) sibling module numbers; (6) channel and feed addresses; (7)
+  `http://` links and the catalog placeholder; level-tag words, because a
+  level tag has no class to find it by; routes against declared prerequisites,
+  which needs X-18 first; note length, for which the brief gives no number;
+  and `tools/linkcheck.py`, which is still worth building. Each warning is
+  meant to become a FAIL once all nine pages are clean of it.
+
+### After the brief changed (added 2026-12-16)
+
+`CLAUDE.md` gained a section called *When this file changes*: "A new rule is
+evidence that the existing pages break it." Each rule the brief gained on
+2026-12-15 was therefore measured against the nine pages. Where a rule matched
+an item above, the result is in that item's note. The rest is here. Every count
+in this section is what `python3 tools/audit.py` prints on 2026-12-16 unless it
+says otherwise, so it can be re-run instead of trusted.
+
+| Page | WARN lines | Citations that are not titles (labels) | Why-paragraphs naming no module | Cost tags to rename | Core now / about a tenth | Bylines with no date | Codes in prose | Rows with an inline element | Modules, newest source before 2024 | Card words |
+|---|---|---|---|---|---|---|---|---|---|---|
+| AI-01 | 11 | 4 (2) | 1 | 46 | 42 / 12 | 14 | 13 | 4 | 18 of 22 | 118 |
+| AI-02 | 10 | 4 (3) | 8 | 34 | 37 / 9 | 11 | 18 | 3 | 20 of 20 | 107 |
+| AI-03 | 10 | — | 15 | 12 | 55 / 10 | 10 | 5 | 2 | 15 of 21 | 117 |
+| AI-04 | 9 | — | 13 | 3 | 60 / 11 | 5 | 3 | — | 7 of 22 | 118 |
+| AI-05 | 9 | 7 (3) | 13 | 7 | 59 / 12 | 19 | 4 | — | 7 of 22 | 132 |
+| AI-06 | 6 | — | 9 | 190 | 19 / 19 | 16 | — | — | 4 of 22 | 151 |
+| CS-01 | 10 | 29 (20) | 5 | 114 | 25 / 12 | 2 | 8 | — | 15 of 22 | 68 |
+| EF-01 | 10 | 13 (9) | 1 | 73 | 29 / 8 | 2 | 9 | 1 | 16 of 22 | 66 |
+| MA-01 | 10 | 23 (21) | 8 | 70 | 13 / 11 | 7 | 52 | 1 | 11 of 21 | 46 |
+| **All** | **85** | **80 (58)** | **73** | **549** | | **86** | **112** | **11** | **113 of 194** | |
+
+"Codes in prose" counts distinct codes, as the audit does. MA-01's 70 cost tags
+are 56 the audit reports as wording and 14 it reports as an unknown class
+(IT-09). The column on sources is explained in Appendix C and is a prompt for a
+recency pass, not a finding in itself.
+
+- **X-17 · P1 · tooling · Six pages cannot be re-wired.** `wire.py` matches a
+  citation to its resource by link text. Six pages cite some resources by a
+  short label and were wired with alias tables that lived in a session
+  scratchpad and were never committed: CS-01 29 citations under 20 labels, MA-01
+  23 under 21, EF-01 13 under 9, AI-05 7 under 3, AI-01 4 under 2, AI-02 4 under
+  3. On those pages the tool stops with "unresolvable citations" and writes
+  nothing, so adding, removing or re-filing one resource means renumbering by
+  hand. Most of the P1 work on CS-01, EF-01 and AI-05 adds resources, and X-03,
+  X-06 and X-19 remove or re-file them, so this comes first on those six pages.
+  *Action:* make each label equal its resource's title — or shorten the title,
+  where the label is the better one ("Bitcoin and Cryptocurrency Technologies"
+  reads better in a row than the title with its subtitle). Then wire the page
+  onto itself (`python3 tools/wire.py docs/<slug>/index.html
+  docs/<slug>/index.html`) and confirm with `git diff` that only the labels
+  changed. `tools/tests/test_site.py` picks the page up from then on. The audit
+  prints the labels; `LEARNINGS.md` has the history.
+- **X-18 · P2 · structure · Seventy-three why-paragraphs do not say which module they need.**
+  The contract now reads: "The `module-why` says which earlier modules this one
+  needs and what it unlocks, by number (`M01` needs none)." Of the 185 modules
+  after a first module, 73 name no module at all in the why-paragraph: AI-03
+  fifteen (M02, M03, M05–M08, M11–M16, M19–M21); AI-04 thirteen (M02, M03, M05,
+  M06, M08, M12–M15, M17, M19, M21, M22); AI-05 thirteen (M05, M06, M09,
+  M11–M14, M16, M17, M19–M22); AI-06 nine (M02, M03, M08, M14, M17, M18,
+  M20–M22); AI-02 eight (M04, M06, M08, M10, M11, M14, M16, M20); MA-01 eight
+  (M02, M03, M05, M10, M14, M15, M17, M21); CS-01 five (M04, M09, M12, M21, M22);
+  AI-01 one (M20); EF-01 one (M22). The dependency is usually there in words
+  ("the previous module's…") or in the concepts. It has to be a number for a
+  route to be checked against it (X-10) and for a renumbering to find it.
+  *Action:* one clause a paragraph, not a rewrite. Where a module needs nothing
+  earlier, the dependency test says it is misplaced or optional, and the
+  paragraph should say which.
+- **X-19 · P2 · resources · Whole blogs, feeds and report series outside the Talks groups.**
+  X-03 under the new one-thing rule, in the other groups. Filed under Articles:
+  AI-01 R-96 (Rodney Brooks's blog, cited by M20) and R-97 (a Substack, M22);
+  AI-02 R-67 (Gelman's blog, M06) and R-69 (all of Distill, M05); AI-04 R-79
+  (Simon Willison's blog, M18), R-80 (Interconnects, M21 and M22) and R-86 (a
+  newsletter, M13); CS-01 R-67 and EF-01 R-52 (Flashbots Writings — the same
+  index on both pages, M16 and M12); EF-01 R-47 (Paradigm Research, M07), R-48
+  (Web3 is Going Just Great, a running record, M22) and R-51 (an annual report
+  series, M03 and M15). Mis-filed under Articles on EF-01: R-50 DefiLlama is a
+  Tool and R-53 ENS documentation is Reference. Filed under Reference and in
+  fact feeds: EF-01 R-65 (Uniswap Blog), MA-01 R-88 (a journal's recent-issues
+  page) and R-91 (an arXiv listing) — IT-07 noted the last two. *Action:* the
+  citing module usually says which post or argument it means (CML-06 gives two);
+  make that post the resource. Keep the feed, in Communities, only if a module
+  gives a specific instruction for it (X-06). No script detects this: the list
+  was made by reading titles and addresses, and more of the kind may remain, so
+  read each Articles and Reference group when visiting its page.
+- **X-20 · P2 · contract · Effort was never defined, and the pages estimate it differently.**
+  The brief now defines it: the time "to do the reading as scoped in the
+  work-through lines and to finish the practice — not to skim", the two
+  estimated separately and added. Hours per module today: CS-01 9.9, EF-01 8.2,
+  MA-01 7.4, AI-01 6.2, AI-04 6.0, AI-05 6.0, AI-06 5.8, AI-03 5.7, AI-02 5.5 —
+  for modules of similar length with practices of similar weight. The AI pages
+  written on 2026-08-09 estimate 35–40% lower than the crypto pages written
+  three days earlier, and single figures do not survive the definition: AI-03
+  M16 is "≈7 h" for five readings including a graduate course, plus DQN and PPO
+  from scratch with ten seeds each. *Action:* re-estimate a page when visiting
+  it, after its content changes and not before, as two numbers per module. The
+  hero total, the Full course line and every route follow, and the audit checks
+  that arithmetic. Expect the six AI pages to rise.
+- **X-21 · P2 · maintenance · Resource codes written in prose, on eight pages.**
+  The brief: "Never write a bare resource code in prose … A `cite` anchor with
+  the resource's title as its text works anywhere on the page, notes included."
+  That was tested on a copy of AI-04 on 2026-12-15: a `cite` anchor inside a
+  resource note wires and audits clean. The audit counts 112 distinct codes:
+  MA-01 52, AI-02 18, AI-01 13, EF-01 9, CS-01 8, AI-03 5, AI-05 4, AI-04 3,
+  AI-06 none. IT-08 raised this for MA-01 alone. *Action:* convert each to a
+  `cite` anchor in the same visit as X-17, before any change that renumbers the
+  page.
+- **X-22 · P3 · titles · Nine code and data resources are titled with one hyphenated word.**
+  The brief says such a title "breaks at the hyphen in a work-through row; give
+  it a descriptive title". AI-01 R-112 aima-python and R-118 ARC-AGI; AI-04 R-95
+  lm-evaluation-harness; AI-05 R-97 k-diffusion, R-102 clean-fid, R-104 LAION-5B
+  and R-115 denoising-diffusion-pytorch; AI-06 R-167 MBRL-Lib and R-184
+  ARC-AGI-3. None overflows today for this reason (AI-01 R-112 is one of the
+  X-01 rows for the other one). Rename when the page is next wired; the
+  citations change with the titles. Found by a one-off script and a read of its
+  hits, not by the audit.
+- **X-23 · P2 · depth · Eight frontier modules are lists of topics, not of disagreements.**
+  The brief now says: "The frontier module is a list of named disagreements.
+  For each: the strongest position on each side with its primary source and
+  date, what result would count against each, and the experiment that would
+  settle it. No bullet that would read the same in two years." AI-06 M22 was
+  written that way ("What would count against each: for the generative side…").
+  The other eight — AI-01 M22, AI-02 M19, AI-03 M21, AI-04 M22, AI-05 M22, CS-01
+  M22, EF-01 M22, MA-01 M21 — state open questions as topics. By grep, none of
+  the eight names a year from 2023 to 2026 anywhere in its concept list, and
+  none uses any phrasing of "what would count against" or "what would settle
+  it". AI-03 M21 is typical: "Architecture: is the transformer the end state?
+  … the recall-versus-efficiency trade as the crux". This makes DL-03, CAI-02,
+  GEN-02 and the M22 half of LLM-05 four instances of one finding, and adds
+  AI-02, CS-01, EF-01 and MA-01 to it; MA-01's open problems move slowest and
+  need the least. *Action:* when a frontier module is rebuilt for its own item,
+  rebuild it in this form. For the four pages with no such item, do it at the
+  page's refresh.
+
+Two rules were measured and found already met: resource titles are unique on
+every page, and no tag text uses a character outside the permitted set. One rule
+looks forward only: the fixed headings for `memory/` files start with the next
+session, and the two existing logs were left as written.
 
 ## Link and identity check
 
@@ -370,6 +698,13 @@ World-models bylines carry the publication-venue year (PlaNet 2019, Dreamer 2020
 
 In catalog order. Each section opens with an overall reading, then its items.
 
+→ 2026-12-16, after the brief changed: every page also owes the row for it in the
+table under *After the brief changed* — re-wiring (X-17), why-paragraphs (X-18),
+cost tags (X-08), Core (X-07), bylines (X-14), codes in prose (X-21), the
+frontier module's form (X-23), an effort re-estimate (X-20), the reviewed date
+(X-02) and the catalog card (X-15). Read that row, or run the audit on the slug,
+before starting a page.
+
 ### AI-01 · `classical-ai` — Classical Artificial Intelligence
 
 **Overall.** The most carefully argued page: nearly every module states a theorem, the step of the proof that matters, and a practice with a falsifiable finish line. The sequencing calls (SAT after CSP; the frame problem before probability) hold up. One outright factual error, two practice exercises whose acceptance conditions will not occur as written, and a final module that stops a year and a half before the page's date.
@@ -404,6 +739,9 @@ In catalog order. Each section opens with an overall reading, then its items.
   - M16 double/debiased ML (Chernozhukov et al. 2018) and the meta-learners (Künzel et al. 2019) are taught and uncited; the module has no video (lead: Brady Neal's causal-inference course).
   - M06 "LOOCV has low bias and high variance" is stated as fact; it is contested for stable learners, and R-36 (Arlot & Celisse) is the place the nuance lives. Say so.
 - **CML-06 · P2 · resources · Talks & video holds two deliveries of one talk.** R-60 and R-64 are the same Caruana talk, given in 2018 and 2022; R-61 and R-62 are "X's talks and papers" pages; R-63 is the StatQuest channel; R-65 (Harrell's *Statistical Thinking*) is a blog. Eleven of 20 modules cite no video or course (M06, M08–M11, M14–M16, M18–M20). Articles (4) cites the whole of *Distill* (R-69) for one article and the whole of Gelman's blog (R-67) for one argument. *Action:* replace with the specific items — Goh 2017 *Why Momentum Really Works*; Gelman & Loken 2013 *The Garden of Forking Paths*; the specific Hastie glmnet talk — and search for talks for M06, M09, M12, M16. *Leads:* Hastie/Tibshirani's ISL video lectures by chapter; a Tianqi Chen or Szilard Pafka talk on boosting; Richard McElreath's *Statistical Rethinking* lectures for M12 (also a missing book); Rob Hyndman forecasting talks for M15; Weinberger's CS4780 lectures by number for M08/M10.
+
+  → 2026-12-16, after the brief changed: the Distill and Gelman entries are
+  now contract violations as well as weak citations (X-19).
 - **CML-07 · P2 · metadata.** Courses R-24–R-28 have no year. R-15 and R-60 need the link fixes in the link section. Five `http://` links. Core is on 37 of 91.
 - **CML-08 · P3 · `#mastery` says "four kinds of leakage"; M06 teaches five** (preprocessing, target, group, temporal, duplicate); M06's checkpoint and the catalog card also say "four". Make them agree.
 - **CML-09 · P3 · Practice and Communities are thin (4 and 5).** R-86 (the scikit-learn gallery) is documentation; R-85 (ML Contests) is a report. Leads: the ESL/ISL exercise solutions; Kaggle's "Playground" tabular series as graded practice; Hugging Face TabArena/OpenML tasks as self-benchmarks.
@@ -437,6 +775,11 @@ In catalog order. Each section opens with an overall reading, then its items.
 
 - **LLM-01 · P1 · resources · Talks & video is one talk.** Of the six entries, four are whole YouTube channels (R-74 Yannic Kilcher, R-75 StatQuest, R-76 Trelis Research, R-77 Efficient NLP), one is a course (R-78 CS224N — belongs in Courses), and one is a specific video (R-73). A channel cited "for its reasoning-model explainers" (M10 → R-77) or "serving walkthroughs" (M11 → R-76) gives the reader nothing to click through to. Eleven of 22 modules (M04, M07, M12–M15, M17–M21) cite no talk or course at all. *Action:* run the video search this group never got; replace each channel-level entry with the specific videos the citing module means, and move CS224N to Courses. *Leads to verify (do not add unverified):* Karpathy "Intro to Large Language Models" (2023) and "State of GPT" (2023); CS336 lecture recordings for the data, evaluation and inference lectures (cite the specific lectures for M04/M07/M11); 3Blue1Brown's attention/MLP chapters; Sasha Rush "Large Language Models in Five Formulas"; Neel Nanda's mechanistic-interpretability walkthroughs for M17; a Simon Willison talk on prompt injection / the lethal trifecta for M18; Nathan Lambert's post-training talks for M09/M10; a conference talk on vLLM/PagedAttention for M11.
 - **LLM-02 · P1 · resources · Practice group holds one practice resource.** R-102 LMArena and R-103 HELM are leaderboards (Reference or Tools), R-101 nanoGPT is code (Tools). Only R-100 is a problem set. *Action:* re-file those three and search the group properly. *Leads:* ARENA curriculum (interpretability/RL exercises, M17); Raschka's LLMs-from-scratch exercise repo (M02–M08); Karpathy's nanochat (2025, full pipeline incl. serving — also a capstone scaffold); Lakera Gandalf or an equivalent injection CTF and the AgentDojo benchmark (M18); Hugging Face "smol course" (M08); a Kaggle LLM competition write-up set (M07/M14).
+
+  → 2026-12-16, after the brief changed: the brief's group definitions decide
+  the filing: leaderboards and code are Tools ("what you run or query,
+  leaderboards included"), and Practice is "problem sets and challenges with a
+  way to check the answer".
 - **LLM-03 · P1 · sourcing · Load-bearing claims with no citation.** Each of these is the module's stated non-obvious point and currently rests on nothing in `#resources`:
   - M09 "reward-model overoptimisation, with a measured relationship between KL distance and true-quality decline" → Gao, Schulman & Hilton, *Scaling Laws for Reward Model Overoptimization* (2022).
   - M10 trap callout (chains are not explanations; "demonstrated by perturbing the reasoning") → Turpin et al. 2023 *Language Models Don't Always Say What They Think*; Lanham et al. 2023 *Measuring Faithfulness in Chain-of-Thought Reasoning*. Also self-consistency (Wang et al. 2022) is taught and used in the practice but uncited.
@@ -448,6 +791,9 @@ In catalog order. Each section opens with an overall reading, then its items.
   - M07 "differences of several points from formatting alone" and "a substantial part of ranking movement was formatting" → leads: Zheng et al. 2024 *Large Language Models Are Not Robust Multiple Choice Selectors*; Alzahrani et al. 2024 *When Benchmarks are Targets*; Biderman et al. 2024 *Lessons from the Trenches on Reproducible Evaluation of Language Models*; Miller 2024 *Adding Error Bars to Evals*; LMArena's style-control write-up; Singh et al. 2025 *The Leaderboard Illusion*.
   *Verification:* every lead above is recalled, not checked — resolve each by arXiv title search and read the abstract before writing the sentence (LEARNINGS, "Stop recalling ids", "Read the abstract").
 - **LLM-04 · P1 · coverage · M07 is under-sourced for "the hardest problem here".** Two papers (HELM, MT-Bench), two leaderboards, a harness, a book chapter and R-105 ACL Anthology — the last is a seat-filler citation whose only job is to give R-105 a back-reference. Fix with LLM-03's evaluation leads; cite R-105 from M22 or drop it.
+
+  → 2026-12-16, after the brief changed: R-105 can no longer be parked: it
+  gets a specific instruction in M22 or comes off the page (X-06).
 - **LLM-05 · P1 · coverage · Long-horizon agent reliability lacks its central empirical frame.** M15 gives the 0.95¹⁰ compounding arithmetic and M22 asks "whether per-step reliability improves enough", but neither names METR's task-time-horizon measurement (Kwa et al. 2025, *Measuring AI Ability to Complete Long Tasks*) or its critiques, and "several widely reported advances did not transfer" (M22) names no example (lead: METR's 2025 randomised study of experienced open-source developers). Also absent: context engineering/compaction as a named practice, and computer-use agents with their benchmarks (OSWorld, τ-bench). *Action:* extend M15's failure section and M22; name things.
 - **LLM-06 · P2 · coverage · M14 teaches named techniques without sources.** Late chunking, contextual chunk headers, HyDE, reciprocal rank fusion, graph-based retrieval and cross-encoder reranking are all in Concepts; Work-through has four papers from 2020–2024 and Ragas. *Leads:* Anthropic *Contextual Retrieval* (2024), Gao et al. HyDE (2022), Cormack et al. RRF (2009), Edge et al. GraphRAG (2024), Khattab & Zaharia ColBERT (2020), MTEB (Muennighoff et al. 2022) as the embedding benchmark the module never mentions, and one IR text (Manning, Raghavan & Schütze is free online) so that `#next`'s "fifty years of literature" has an entry point.
 - **LLM-07 · P2 · coverage · M04 (pretraining data) is the thinnest module relative to its own claim.** It opens "the single largest lever" and has 265 words of concepts. Unnamed where names exist: the extraction and language-ID tools the pipeline uses, DCLM / DataComp-LM as the controlled benchmark for filtering decisions, Dolma or *What's In My Big Data?* for corpus auditing, and the "code in the mixture improves reasoning" claim has no source. The line "litigation ongoing in several jurisdictions" is a dead bullet by the depth bar — name the rulings that have actually landed (leads: *Bartz v. Anthropic* and *Kadrey v. Meta* fair-use rulings and the Anthropic settlement, 2025; *Thomson Reuters v. Ross*, 2025; *Getty v. Stability AI* (UK), 2025; *NYT v. OpenAI* status) and date the sentence. Coordinate with AI-05 M21, which has the same exposure.
@@ -455,7 +801,14 @@ In catalog order. Each section opens with an overall reading, then its items.
 - **LLM-09 · P2 · coverage · Small omissions worth one concept bullet each.** (a) Text watermarking as a decoding-time intervention (Kirchenbauer et al. 2023; SynthID-Text, *Nature* 2024) — fits M16, and AI-05 M21 already covers the image side. (b) Latent / non-verbal reasoning and chain-of-thought *monitorability* as an explicit open question in M10 (leads: Coconut, Hao et al. 2024; the 2025 multi-lab *Chain of Thought Monitorability* position paper). (c) Continual learning / persistent memory as a named M22 disagreement. (d) M12's "harder benchmarks requiring aggregation" names none (leads: NoLiMa, BABILong, ∞Bench, Chroma's *Context Rot* report). (e) M03 names multi-head latent attention and MoE routing but cites no MoE or MLA source (cross-link AI-03 M10 rather than duplicate).
 - **LLM-10 · P2 · staleness · Undated "current" claims.** Bylines "current offering" on R-06, R-10, R-78, R-100 hide the year — say which offering's recordings and assignments were verified. R-102's byline "LMSYS" predates LMArena becoming a separate company (2025) and possibly a later rename — check name and URL. Prose anchors that will rot silently: hero "changed in the last eighteen months"; M09 "now the dominant on-policy method", "the current consensus pipeline"; M11 "now supported across the major open serving stacks"; M12 "two thousand tokens to a million in five years". Rewrite each as a dated statement.
 - **LLM-11 · P2 · tags · Core is on 60 of 107 resources**, including R-107 (the ICLR conference) and R-92 (a tokenizer playground). The brief reserves it for "the handful that carry the syllabus". Cut to the 12–20 a reader should actually block out time for.
+
+  → 2026-12-16, after the brief changed: the brief's figure is about one entry
+  in ten — about 11 here, not 12–20 — and R-107, a venue, cannot be Core
+  (X-07).
 - **LLM-12 · P3 · structure.** `#about` is 235 words against a 120–200 contract; `#mastery` has 20 items against "~10". Neither is wrong on its face (the mastery list maps one item per module, which is defensible) — decide the contract rather than trimming blindly; see X-12.
+
+  → 2026-12-16, after the brief changed: withdrawn. The contract was changed
+  to floors and this page meets them (X-12).
 - **LLM-13 · P3 · books.** Five books, one of which (R-05) is the deep-learning text cited for a prerequisite refresher. Leads if the group is searched: Alammar & Grootendorst *Hands-On Large Language Models* (2024); Xiao & Zhu *Foundations of Large Language Models* (arXiv, 2025, free); an IR text per LLM-06.
 
 ### AI-05 · `generative-models-beyond-language` — Generative AI Beyond Language
@@ -478,11 +831,20 @@ In catalog order. Each section opens with an overall reading, then its items.
 - **GEN-10 · P2 · resources.** Books 5 (two are prerequisites from other pages; leads: Murphy *Probabilistic Machine Learning: Advanced Topics* part IV, free; Bishop & Bishop's diffusion chapter; Chan *Tutorial on Diffusion Models for Imaging and Vision*, arXiv 2024; Lai, Song et al. *The Principles of Diffusion Models*, arXiv 2025 — the monograph behind R-08). Courses 4, one of which (R-08) is a tutorial. Core is on 59 of 124. R-117 "CS236 lecture notes" sits under Practice; it is Reference. R-06/R-07/R-09/R-111/R-116 say "current offering".
 - **GEN-11 · P3 · seat-filler citations.** M01 → R-122 ("skim the top-level categories"), M12 → R-123 (a forum: "search before you post"), M19 → R-110 (Spaces) exist to give a Communities/Tools entry a back-reference. They are harmless individually; M12 already has nine better items. Prefer citing these from M22 or the group intro.
 
+  → 2026-12-16, after the brief changed: the group intro is no longer
+  available as a home (X-06). M22 with a specific instruction, or remove the
+  entry.
+
 ### AI-06 · `world-models` — World Models
 
 **Overall.** The strongest page in the library and the one to imitate: every claim about a recent system is hedged to what its source says, vendor numbers are labelled as vendor numbers, Core is on 19 of 190 entries, every video is a specific talk, and M10/M17/M18 teach the reader to distrust the field's own evidence. It is eight days old, so little is stale. The findings are small, with one structural exception.
 
 - **WM-01 · P1 · structure · The page refers to "Parts" the reader never sees.** Prose and resource notes say "Part II", "Part III" and "Part V" eight times (M03 "which organise Part II", M08 "Part III scales up", M09, M17 "every application in Part V", M18, R-168's note, R-189's citation). No Part is defined anywhere on the page — the rail is one flat list of 22 modules and there are no Part headings. The grouping exists only in the session's planning notes (`memory/2026-12-07.md`). *Action:* either introduce the Parts visibly (see X-11 — this page is the clearest case for grouping the rail: the four lineages are the page's thesis and the rail hides them) or replace each "Part N" with module ranges.
+
+  → 2026-12-16, after the brief changed: the brief now has the rule (*Parts*,
+  under the page contract), and the fix needs no stylesheet change: name the
+  five parts and their modules in `#paths` and keep the eight references.
+  Grouping the rail as well still waits on X-11.
 - **WM-02 · P2 · sourcing · M19's central comparison cites only one side.** "World-action models against vision-language-action models" is called "the central live comparison", and the module cites three WAM papers, a WAM tutorial and a robustness study — but no VLA paper. A reader cannot check what a VLA is from this page (grep: no RT-2, OpenVLA or π0 anywhere). *Action:* add one or two canonical VLA sources (leads: Brohan et al. 2023 RT-2; Kim et al. 2024 OpenVLA; Black et al. 2024 π0) and whichever VLA the robustness study (R-106) actually used as its baseline.
 - **WM-03 · P2 · coverage · M20 names the open-loop failure and the non-reactive middle ground but not the reactive closed-loop simulators.** "The remaining limit is that other road users do not react" — the systems built to remove that limit (leads: Waymax; nuPlan's reactive agents; CARLA-based closed-loop benchmarks such as Bench2Drive) are not named, so the evaluation ladder the module builds stops one rung short.
 - **WM-04 · P2 · maintenance · Schedule a re-check rather than an edit.** These sentences were true on 2026-12-07 and are the ones that will go stale first: M14 Genie 4's "stated limits"; M19 "Runway's Praxis-1… benchmark numbers are the vendor's own" and "Cosmos 3 (2026)"; M20 GAIA-4 and the Waymo World Model; M21 "ARC-AGI-3… frontier AI systems scored below 1% at launch" and SIMA 2 as "an initial step"; M22 "the comparisons do not exist yet". When any is revisited, look specifically for independent replications of the vendor-reported results — the page's own M17 standard. `wayve.ai` (R-157, R-158) still answers 520 and Meta's blog (R-145) 400; the brackets are in place.
@@ -507,6 +869,10 @@ In catalog order. Each section opens with an overall reading, then its items.
 - **BS-09 · P2 · contract · Bracketed refusal notes are missing on twelve entries** (R-02–R-04, R-15, R-16, R-43, R-51, R-81–R-83, R-92, R-100) and R-06 (*The Blocksize War*) currently has no working home. R-101 `docs.circom.io` could not be reached. See the link section.
 - **BS-10 · P2 · resources · Talks & video.** Eight entries: R-59 (Devcon Archive), R-60 (a YouTube channel), R-61 (a podcast feed) and R-64 (an archive) are collections; R-62 is the video half of course R-12. That leaves three specific talks (R-58, R-63, R-65). Twelve of 22 modules cite no talk or course (M05, M07–M09, M11–M13, M16–M20). M21 tells the reader to watch "one All Core Devs call in full" from R-60 — pick one. *Leads:* specific Devcon/Devconnect talks via `archive.devcon.org` on Gasper, PBS, statelessness and account abstraction; a16z crypto research seminars; Bitcoin Optech's recorded workshops; SBC (Science of Blockchain Conference) talks for M04–M07; a Paradigm or Flashbots MEV talk for M16. The 2026-08-06 learning about this group was applied (4 → 8) but stopped short of per-module coverage.
 - **BS-11 · P3 · `#about` is 226 words; `#mastery` uses "I can…" where every other page uses "You can…".** Pick one voice library-wide.
+
+  → 2026-12-16, after the brief changed: the `#about` half is withdrawn
+  (X-12). The voice is decided — "You can…" — which is 16 claims to rewrite
+  here.
 - **BS-12 · P3 · frontier.** The 2025–26 wave of payment- and issuer-run chains is a live test of M06's "when you should not use a blockchain at all" and deserves a sentence in M22; coordinate with EF-01 M21.
 
 ### EF-01 · `defi-and-onchain-economics` — DeFi, NFTs and On-Chain Economics
@@ -527,6 +893,9 @@ In catalog order. Each section opens with an overall reading, then its items.
 - **DEFI-08 · P3 · staleness.** M20: the biometric project the module alludes to without naming has been renamed and has a regulatory record worth citing; quadratic-funding and retro-funding programmes both changed operator or method in 2025, so "the evidence is not yet in" should be re-tested. M11's "options… remain unsolved" and M08's reference to current lending designs need a date.
 - **DEFI-09 · P3 · contract.** R-01 (Wiley), R-12 (Cyfrin), R-50 (DefiLlama) refuse automated checks without a bracketed note; R-04 and R-44 are dead links; R-51 now resolves to one year's report on a renamed site (see link section). `#mastery` uses "I can…" (as does CS-01); other pages use "You can…".
 
+  → 2026-12-16, after the brief changed: the voice is decided — "You can…" —
+  which is 19 claims to rewrite here (X-12).
+
 ### MA-01 · `information-theory` — Information Theory
 
 **Overall.** The most finished page. Every module turns on an operational statement, the trap callouts are the field's real errors (differential entropy, "Huffman is optimal", capacity as an operating point, binned mutual information), and the Talks group — rebuilt on 2026-08-07 — is specific throughout. What follows is mostly precision work: three statements to check against their sources, two routes that skip a module the page says is required, and one frontier that has moved.
@@ -543,9 +912,26 @@ In catalog order. Each section opens with an overall reading, then its items.
 - **IT-03 · P2 · coverage · M20's quantum error correction stops at the surface code.** Two developments belong in a page dated 2026: asymptotically good quantum LDPC codes (leads: Panteleev & Kalachev 2021–22; Breuckmann & Eberhardt; IBM's bivariate-bicycle codes, *Nature* 2024) — which is M12's LDPC story lifted into M20 and makes the page's own "M11's parity-check machinery, lifted" thread complete — and the first below-threshold surface-code experiment (lead: Google Quantum AI, *Nature* 2024/25), which turns "a threshold around 1%… what every fault-tolerance roadmap is costed against" from theory into a measured result. Add to M20 and to M21's quantum open problems.
 - **IT-04 · P3 · coverage · Short-blocklength coding since polar.** M10 and Capstone B are about n ≈ 100–500, and M12 ends at CRC-aided polar codes (2016). The line that followed — Arıkan's polarization-adjusted convolutional codes (2019), which sit on the finite-blocklength bound at n = 128, and guessing-based universal decoders (GRAND, Duffy–Médard) — is the natural "what happened next" for exactly that regime. One concept bullet in M12; verify both.
 - **IT-05 · P2 · contract · Refusals not bracketed; `#about` over length.** R-01, R-10 (Wiley) and R-93, R-97–R-100 (GitHub) refuse automated checks and their notes do not say so; R-13 and R-89 could not be reached at all on 2026-12-15 (see link section). `#about` is 219 words against 120–200.
+
+  → 2026-12-16, after the brief changed: the `#about` half is withdrawn
+  (X-12). The refusals stand.
 - **IT-06 · P3 · `#next` asymmetry.** AI-04, AI-01 and AI-06 each link here; this page links to none of them, although M07 and M17 are about language models as compressors, M21 lists tokenisation and text watermarking as open information-theoretic questions, and AI-01's M13 names loopy belief propagation as M12's decoder. A line each for AI-04 and AI-01 would close the loop.
 - **IT-07 · P3 · thin groups.** Communities has three entries and Practice four; arXiv cs.IT (R-91) and IEEE Trans. IT (R-88) are filed under Reference. The 2026-08-07 session searched Talks and not these two. M09 (three citations, all books, no video) and M10 (no video) are the least-sourced modules — leads: a Polyanskiy or Durisi finite-blocklength tutorial; David Tse's Gaussian-channel lectures from *Fundamentals of Wireless Communication* (book free online, also a candidate for M09).
 - **IT-08 · P3 · maintenance.** This page writes resource codes into prose 52 times ("read R-19 first"); `wire.py` does not rewrite them. Any insertion needs the token-mapping renumber from LEARNINGS, or — better — a one-time conversion of those mentions into `cite` anchors so the wiring owns them.
+
+  → 2026-12-16, after the brief changed: now a rule on every page (X-21). On
+  this page it has to follow X-17: the page cannot be re-wired at all until
+  its 23 citation labels match their titles.
+
+- **IT-09 · P1 · markup · Fourteen tags have a malformed class and render as bare text (added 2026-12-16).**
+  `class="tagtag--free"` — a missing space — on R-24, R-25 and R-26 (Courses)
+  and on R-70 to R-74 and R-76 to R-81 (Talks & video). The span matches no rule
+  in `style.css`, so "Free online" appears unstyled beside the styled tags. It
+  came in with commit `2f231ac` on 2026-08-07 and passed the audit and every
+  browser check since, because the audit looked for the parts of a resource and
+  not at the classes inside them; it now warns on an unknown tag class and on a
+  resource with no cost tag. *Action:* `class="tag tag--free"`, and the text
+  `Free` (X-08). Small, visible, and a two-minute fix.
 
 ## Candidate new topics
 
@@ -579,6 +965,11 @@ become a link, so normalise the names first.
 | 1 | Quantum computation | MA-01 |
 | 1 | Digital communications and signal processing | MA-01 |
 | 1 | Stochastic thermodynamics | MA-01 |
+
+→ 2026-12-16, after the brief changed: the brief now says "Topics the library
+lacks are named the same way on every page that points at them, so the mentions
+can be found the day one is built." Four are named two ways — the four rows above
+that carry two names. Choose one name for each on the next visit to either page.
 
 Three the pages do not name but the review suggests considering:
 - **Reinforcement learning** as one page. It is currently three slices on three
@@ -619,6 +1010,27 @@ owner's to make. Each is argued in the item named.
 10. **Whether reviews like this one are a standing practice.** If so, `reviews/`
     belongs in `CLAUDE.md`'s repo map and workflow, alongside the cadence from X-02.
 
+→ 2026-12-16, after the brief changed. Seven of these were taken by default when
+the brief was rewritten, each as the option this review or the brief review
+recommended. A default is not the owner's decision: each is one edit to
+`CLAUDE.md` to reverse, and the item's note says what was chosen.
+
+| # | Item | Status | What the brief now says |
+|---|---|---|---|
+| 1 | X-01 | **open** | The content rule is written (one citation, then plain text). Changing `.assigned li` so the bug cannot recur is still undecided |
+| 2 | X-02 | taken by default | Two dates: `updated` for any edit, `reviewed` for re-research; live fields twice a year, slower ones yearly. Open detail: which date the catalog card shows |
+| 3 | X-06 | taken by default | The tools are unchanged; a resource is assigned by a module or comes off the page |
+| 4 | X-07 | taken by default | Core is about one entry in ten, never a venue or a feed; the audit warns above 15% |
+| 5 | X-08 | taken by default | `Free` or `Paid`, describing the address linked |
+| 6 | X-11 | **partly open** | Parts must be shown in `#paths`. Grouping the rail is permitted and waits on a spacing rule in `style.css`, which is the open half |
+| 7 | X-12 | taken by default | Floors instead of ranges, and "You can…" |
+| 8 | X-15 | taken by default | Seventy words, saying who the page is for; no keyword attribute |
+| 9 | new modules or stated non-goals | **open** | Nothing. The brief's new line against taking a module count from a sibling page bears on it: 20–22 modules is not a reason to refuse one |
+| 10 | reviews as standing practice | taken by default | `reviews/` is in the repo map and "Review" and "Work through the review" are defined |
+
+One more for the owner, raised by the brief review: the brief is now 5,279 words,
+49% longer than it was, and two ways of shortening it were left untaken.
+
 ## Suggested order of work
 
 1. **Mechanical, no research (one short session).** X-01 minimum fix on the eleven
@@ -636,6 +1048,39 @@ owner's to make. Each is argued in the item named.
    items), then Core (X-07) and cost tags (X-08). AI-05, AI-06 and MA-01 are the
    reference for what done looks like.
 6. **Tooling and structure:** X-16, then X-04's ownership table.
+
+### Revised order, 2026-12-16
+
+The order above still holds for the original items. With the items the revised
+brief added, and with the audit now listing the mechanical ones, this is the
+order to use.
+
+1. **Make every page re-wirable (no research; one session).** X-17 on the six
+   pages, with X-21 in the same pass. Nothing that touches a resource can be
+   done safely on those pages until this is.
+2. **Mechanical fixes on all nine pages (no research; one session).** X-01's
+   eleven rows; IT-09; CAI-01; CML-08; X-15(a); the reviewed date (X-02); the
+   cost-tag rename, scripted, then the OpenAlex corrections by hand (X-08); the
+   mastery voice on CS-01 and EF-01 (X-12); the bracketed refusals (X-09); the
+   link-table rows whose replacement was confirmed; the route fixes (X-10).
+   Re-audit and re-render. The measure is the warning count: 85 today.
+3. **The three open decisions** (1, 6 and 9), and confirmation or reversal of the
+   seven defaults.
+4. **Accuracy checks that need a primary source open** — CML-01, IT-02, GEN-06,
+   BS-03, CAI-03 — unchanged.
+5. **Refreshes, most stale first** — CS-01, EF-01, AI-05, AI-04, AI-02, then
+   AI-01 M22 and AI-03 M21. Each is now the brief's "Refresh `<slug>`": the
+   recency pass for every module (Appendix C says where to start), every link,
+   every sentence that states the present, then the reviewed date. Do the page's
+   why-paragraphs (X-18), bylines and dated prose (X-14) and frontier form
+   (X-23) in the same visit, and re-estimate effort last (X-20).
+6. **Resource layer, page by page.** Talks and Practice (X-03), blogs and feeds
+   (X-19), the eleven venue citations (X-06), Core (X-07), the catalog card
+   (X-15(b)), titles (X-22).
+7. **Tooling.** What is left of X-16 — sibling module numbers and
+   `tools/linkcheck.py` — and promote each audit warning to a FAIL as it reaches
+   zero on all nine pages. An owner for each of the nine undecided rows in the
+   ownership table (X-04).
 
 ## Appendix A — how this review was done
 
@@ -683,3 +1128,37 @@ searched-and-sparse: Books on AI-03, AI-04, AI-05; Courses on AI-03, AI-04, AI-0
 EF-01; Articles on AI-02, MA-01; Tools on AI-03, EF-01; Practice on AI-02, AI-03,
 AI-04, EF-01, MA-01, AI-06; Communities on AI-03, AI-04, CS-01, EF-01, MA-01.
 `memory/2026-12-07.md` does explain AI-06's Practice and Communities.
+
+## Appendix C — modules whose newest dated source is before 2024 (added 2026-12-16)
+
+The brief's report now asks for "the year of each module's newest primary
+source; a module on a live subject whose newest source is over two years old
+needs a sentence saying why." This is that list for the pages as they stand,
+printed by the audit: for each module, the latest year in the bylines of the
+resources it cites.
+
+Read it as a prompt, not a verdict. It sees only years written in bylines, so an
+undated byline (X-14) is invisible to it. A module on settled material is
+supposed to be on this list — MA-01 M09 on the Gaussian channel is not stale.
+And a module can cite a 2025 paper and still describe 2022. What the list is
+good for is finding where a recency pass has the most to do: AI-02 has no module
+at all whose newest dated source is from 2024 or later.
+
+| Page | Modules | Which, with the year of the newest dated source |
+|---|---|---|
+| AI-01 | 18 of 22 | M04 2023, M05 2020, M06 2021, M07 2020, M08 2023, M09 2020, M10 2016, M11 2020, M12 2020, M13 2020, M14 2020, M15 2022, M16 2022, M17 2018, M18 2020, M19 2011, M20 2019, M21 2021 |
+| AI-02 | 20 of 20 | M01 2014, M02 2023, M03 2015, M04 2022, M05 2022, M06 2011, M07 2018, M08 2009, M09 2022, M10 2012, M11 2022, M12 2016, M13 2018, M14 2022, M15 2021, M16 2022, M17 2022, M18 2023, M19 2023, M20 2022 |
+| AI-03 | 15 of 21 | M01 2023, M04 2023, M06 2023, M07 2023, M08 2015, M10 2023, M12 2023, M13 2023, M14 2022, M15 2021, M16 2018, M17 2023, M18 2023, M19 2020, M20 2023 |
+| AI-04 | 7 of 22 | M05 2023, M08 2023, M11 2023, M12 2023, M13 2022, M16 2023, M17 2023 |
+| AI-05 | 7 of 22 | M05 2019, M09 2022, M16 2023, M18 2023, M19 2023, M20 2023, M21 2023 |
+| AI-06 | 4 of 22 | M02 2022, M04 2023, M05 2023, M09 2020 |
+| CS-01 | 15 of 22 | M01 2018, M02 2019, M03 2023, M04 2021, M05 2023, M06 2022, M07 2022, M09 2022, M10 2018, M12 2019, M13 2021, M14 2022, M15 2023, M16 2023, M17 2022 |
+| EF-01 | 16 of 22 | M01 2021, M02 2022, M03 2023, M04 2022, M06 2023, M07 2022, M08 2021, M10 2022, M11 2022, M12 2022, M13 2022, M14 2021, M15 2023, M16 2022, M18 2022, M22 2022 |
+| MA-01 | 11 of 21 | M01 2018, M02 2022, M05 2023, M06 2023, M08 2016, M09 2006, M11 2020, M12 2017, M13 2023, M14 2017, M15 2017 |
+
+Where the list and the page items agree: AI-04 M16 and M17 (structured output;
+interpretability) are in LLM-03; AI-05 M16, M20 and M21 are GEN-07, GEN-09 and
+GEN-04; CS-01 M13 to M17 (rollups, data availability, proofs, MEV, other chains)
+are in BS-01 to BS-03 and BS-08. EF-01 M22, "What
+actually replicated", has nothing dated after 2022. AI-02 M19, the page's
+frontier, has nothing after 2023 (CML-02).

@@ -346,3 +346,21 @@ left untouched.
 references, evidence from the nine pages and the tools, and draft wording for
 each proposed rule. `CLAUDE.md` was not edited.
 
+
+---
+
+## 2026-12-15 — the brief reworked, and the topic review re-read against it
+
+> Work on the whole claude file feedback and after that review if it changes any
+> of the topic feedback that you had given.
+
+Read as: apply all thirty `CM-nn` items to `CLAUDE.md`, then say what the revised
+brief does to the page review — without editing a topic page.
+
+→ `CLAUDE.md` rewritten (3,537 → 5,279 words), with the template,
+`ARCHITECTURE.md` (an ownership table), `LEARNINGS.md` and `tools/audit.py`
+(warn-only checks for the new rules, 23 tests) changed to match; an outcome is
+recorded under each item of `reviews/2026-12-15-claude-md-review.md`.
+`reviews/2026-12-15-editorial-review.md` gained 27 notes, eight new items (X-17
+to X-23, IT-09), a decisions table, a revised order of work and Appendix C. No
+topic page was edited. Finished on 2026-12-16.
