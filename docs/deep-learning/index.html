@@ -6,8 +6,8 @@
 <title>Deep Learning — Syllabus Library</title>
 <meta name="description" content="A sequenced study plan for neural networks: backpropagation as reverse-mode autodiff, optimisers and normalisation, the generalisation puzzle, convolutional and recurrent architectures, the transformer in full mechanical detail, efficient attention and state-space models, distributed training and the memory arithmetic, scaling laws, self-supervised and multimodal learning, graph networks, deep reinforcement learning, NTK and implicit bias, mechanistic interpretability, adversarial robustness, and how to debug a training run.">
 <meta name="syllabus:modules" content="23">
-<meta name="syllabus:resources" content="147">
-<meta name="syllabus:updated" content="2026-12-16">
+<meta name="syllabus:resources" content="161">
+<meta name="syllabus:updated" content="2026-12-28">
 <meta name="syllabus:reviewed" content="2026-12-16">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,11 +33,11 @@
     <p class="lede">Deep learning is the discovery that if you stack differentiable functions, feed them enough data and compute, and descend the gradient, the representations you would otherwise have hand-designed appear on their own. This syllabus covers the mechanism one layer below the framework API: how gradients actually flow, why the optimisers and normalisers that work were found empirically before anyone could explain them, what a transformer computes step by step, how a training run is distributed across thousands of accelerators, and what the theory can and cannot yet account for.</p>
     <div class="meta-row">
       <span class="meta">23 modules</span>
-      <span class="meta">147 resources</span>
-      <span class="meta">≈153 hours</span>
+      <span class="meta">161 resources</span>
+      <span class="meta">≈157 hours</span>
       <span class="meta">Intermediate → Advanced</span>
       <span class="meta">Reviewed 2026-12-16</span>
-      <span class="meta">Updated 2026-12-16</span>
+      <span class="meta">Updated 2026-12-28</span>
     </div>
   </div>
 
@@ -83,7 +83,7 @@
       <section class="section" id="about">
         <h2 class="section-title">What this topic is</h2>
         <p>Deep learning is representation learning by gradient descent. Its founding bet is that a stack of simple differentiable transformations, composed deeply enough and fitted to enough data, will discover intermediate representations that no human would have thought to specify — edges into textures into parts into objects, characters into words into syntax into semantics. That bet was made repeatedly from the 1960s onward and lost each time, until the combination of large labelled datasets, GPU compute and a handful of engineering fixes (better initialisation, ReLU, normalisation, residual connections) made deep networks trainable in practice. Nothing in the mathematics changed in 2012; what changed was that the optimisation started working.</p>
-        <p>The field's defining intellectual awkwardness is that practice runs decades ahead of theory. Models with more parameters than training examples interpolate their data exactly and still generalise; the optimisers that work were found by trial; normalisation layers are universal and their mechanism is still contested. Classical statistical learning theory, which explains classical machine learning adequately, does not explain any of this — the bounds it produces are numerically vacuous. This syllabus therefore teaches the mechanism carefully, is explicit about which explanations are established and which are folklore, and treats the theory modules as a report on an open problem rather than as a foundation.</p>
+        <p>The field's defining intellectual awkwardness is that practice runs decades ahead of theory. Models with more parameters than training examples interpolate their data exactly and still generalise; the optimisers that work were found by trial; normalisation layers are universal and their mechanism is still contested. Classical statistical learning theory, which explains classical machine learning adequately, does not explain any of this: its standard bounds are numerically vacuous for these models, and the newer ones that are not (M19) are still far too loose to choose between two networks. This syllabus therefore teaches the mechanism carefully, is explicit about which explanations are established and which are folklore, and treats the theory modules as a report on an open problem rather than as a foundation.</p>
       </section>
 
       <section class="section" id="before-you-start">
@@ -101,10 +101,10 @@
       <section class="section" id="paths">
         <h2 class="section-title">How to use this</h2>
         <ul>
-          <li><strong>Working knowledge (≈62 h):</strong> M01–M09, M22. The mechanism plus one architecture family plus the ability to debug, which is what most applied work requires. Do the M03 autodiff project; it is the single exercise that converts framework use into understanding.</li>
-          <li><strong>The architectures route (≈92 h):</strong> M01–M10, M13–M16. Everything about what the models are, nothing about how they are trained at scale. This is the path toward research or toward reading papers fluently.</li>
-          <li><strong>The systems route (≈67 h):</strong> M01–M05, M08–M12, M22. Light on theory, heavy on what makes a large run finish. <a class="cite" href="#r-130" data-code="R-130">How to Scale Your Model</a> is the continuation.</li>
-          <li><strong>Full course (≈153 h):</strong> every module in order. M18 is the one you can skip without breaking anything later; M17 is skippable if you have no interest in control problems.</li>
+          <li><strong>Working knowledge (≈63 h):</strong> M01–M09, M22. The mechanism plus one architecture family plus the ability to debug, which is what most applied work requires. Do the M03 autodiff project; it is the single exercise that converts framework use into understanding.</li>
+          <li><strong>The architectures route (≈93 h):</strong> M01–M10, M13–M16. Everything about what the models are, nothing about how they are trained at scale. This is the path toward research or toward reading papers fluently.</li>
+          <li><strong>The systems route (≈68 h):</strong> M01–M05, M08–M12, M22. Light on theory, heavy on what makes a large run finish. <a class="cite" href="#r-143" data-code="R-143">How to Scale Your Model</a> is the continuation.</li>
+          <li><strong>Full course (≈157 h):</strong> every module in order. M18 is the one you can skip without breaking anything later; M17 is skippable if you have no interest in control problems.</li>
           <li><strong>Already working in this area:</strong> start at M06, then M11, M19 and M20. Practitioners are usually strongest on architectures and weakest on the generalisation debate, on the memory arithmetic of a distributed run, and on what interpretability has actually established.</li>
         </ul>
       </section>
@@ -175,7 +175,7 @@
             <li><a class="cite" href="#r-13" data-code="R-13">ImageNet Classification with Deep Convolutional Neural Networks</a> — AlexNet. Read section 3 and notice how much of it is engineering rather than novelty.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">Understanding Deep Learning</a> — Chapter 1, which is the clearest modern statement of what the field is trying to do.</li>
           
-            <li><a class="cite" href="#r-140" data-code="R-140">ImageNet</a> — the dataset itself; skim its construction paper and its later audits, because the curation is the achievement.</li>
+            <li><a class="cite" href="#r-154" data-code="R-154">ImageNet</a> — the dataset itself; skim its construction paper and its later audits, because the curation is the achievement.</li>
             <li><a class="cite" href="#r-09" data-code="R-09">Practical Deep Learning for Coders</a> — lesson 1, if you want something working before you understand it — the reverse of this page's order, and a useful counterweight.</li>
           </ul>
 
@@ -222,7 +222,7 @@
             </li>
             <li>What networks represent geometrically
               <ul>
-                <li>A ReLU network is a piecewise-linear function; the number of linear regions grows exponentially in depth and polynomially in width, which is the geometric form of the depth argument</li>
+                <li>A ReLU network is a piecewise-linear function; the <em>largest possible</em> number of linear regions grows exponentially in depth and polynomially in width, which is the geometric form of the depth argument. Typical networks are nowhere near it: at initialisation the average number along any line grows only in proportion to the number of neurons, whatever the depth (Hanin and Rolnick, 2019)</li>
                 <li>Composition as feature reuse: each layer's units are built from the previous layer's, so depth buys sharing rather than raw capacity</li>
               </ul>
             </li>
@@ -236,12 +236,14 @@
             <li><a class="cite" href="#r-03" data-code="R-03">Deep Learning: Foundations and Concepts</a> — Chapter 6, for the modern textbook treatment of network functions.</li>
             <li><a class="cite" href="#r-04" data-code="R-04">Dive into Deep Learning</a> — Chapter 5, which pairs each idea with runnable code in three frameworks.</li>
           
-            <li><a class="cite" href="#r-116" data-code="R-116">Neural Networks</a> — 3Blue1Brown's first two videos, which build the MLP geometrically before any algebra.</li>
+            <li><a class="cite" href="#r-129" data-code="R-129">Neural Networks</a> — 3Blue1Brown's first two videos, which build the MLP geometrically before any algebra.</li>
+            <li><a class="cite" href="#r-116" data-code="R-116">Complexity of Linear Regions in Deep Networks</a> — the introduction, Theorem 1's statement and the figures comparing the bound with trained networks. Read it before the practice.</li>
           </ul>
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Fit a one-dimensional target function — something with several bends, like a damped sine — with ReLU networks of matched parameter count but different shapes: one hidden layer of 256 units, two of 32, four of 16. Plot each fit and, for the shallow one, plot the individual hinge locations. Then count linear regions numerically for each. You are done when the region counts match the depth-versus-width prediction and when you can see, in the plots, what the deep network is reusing that the shallow one is not.</p>
+            <p>Fit a one-dimensional target function — something with several bends, like a damped sine — with three ReLU networks of about 1,000 parameters each: one hidden layer of 330 units, two of 30, four of 17. Plot each fit and, for the shallow one, plot the individual hinge locations. Before counting anything, write down which network you expect to have the most linear pieces. Then count them numerically on the interval, at initialisation and after training.</p>
+            <p>You are done when you can explain why the wide, shallow network has the most (in a check run for this page about 160 pieces, against 28 and 50), why that does not contradict the exponential bound, and what the plots show the four-layer network doing with its pieces that the shallow one is not.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -299,13 +301,13 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-10" data-code="R-10">Neural Networks: Zero to Hero</a> — the micrograd video, in which Karpathy builds a scalar autodiff engine in about a hundred lines. Do it alongside him rather than watching.</li>
             <li><a class="cite" href="#r-02" data-code="R-02">Deep Learning</a> — Chapter 6 sections 6.5, which is the careful general treatment of backpropagation over computation graphs.</li>
-            <li><a class="cite" href="#r-15" data-code="R-15">Learning Representations by Back-Propagating Errors</a> — the 1986 Nature paper. Two pages, and worth reading for what they thought the contribution was.</li>
+            <li><a class="cite" href="#r-15" data-code="R-15">Learning Representations by Back-Propagating Errors</a> — the 1986 Nature paper. Four pages, and worth reading for what they thought the contribution was.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">Understanding Deep Learning</a> — Chapter 7, which is unusually clear on the memory cost of the backward pass.</li>
-            <li><a class="cite" href="#r-132" data-code="R-132">PyTorch documentation</a> — the autograd mechanics page, for what the framework is actually doing to your graph.</li>
+            <li><a class="cite" href="#r-146" data-code="R-146">PyTorch documentation</a> — the autograd mechanics page, for what the framework is actually doing to your graph.</li>
           
-            <li><a class="cite" href="#r-142" data-code="R-142">micrograd</a> — read it only after writing your own; the differences are the ones worth noticing.</li>
-            <li><a class="cite" href="#r-141" data-code="R-141">CS231n assignments</a> — assignment 1's layer-and-gradient implementations, with numerical gradient checks throughout.</li>
-            <li><a class="cite" href="#r-134" data-code="R-134">JAX documentation</a> — the autodiff cookbook, which explains forward and reverse mode as composable transformations.</li>
+            <li><a class="cite" href="#r-156" data-code="R-156">micrograd</a> — read it only after writing your own; the differences are the ones worth noticing.</li>
+            <li><a class="cite" href="#r-155" data-code="R-155">CS231n assignments</a> — assignment 1's layer-and-gradient implementations, with numerical gradient checks throughout.</li>
+            <li><a class="cite" href="#r-148" data-code="R-148">JAX documentation</a> — the autodiff cookbook, which explains forward and reverse mode as composable transformations.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -328,7 +330,7 @@
           <div class="module-head">
             <span class="module-code">M04</span>
             <h3 class="module-title">Optimisers, schedules and the loss landscape</h3>
-            <span class="module-effort">≈8 h</span>
+            <span class="module-effort">≈9 h</span>
           </div>
 
           <p class="module-why">M03 produced a gradient; this module is about what to do with it, and it is where the gap between theory and practice is widest. The classical page's optimisation module assumed convexity and got guarantees; nothing here has guarantees, the methods that work were found empirically, and the explanations for why they work are contested. Knowing which parts are established and which are folklore is what lets you tune a run rather than superstitiously copy a config.</p>
@@ -337,7 +339,7 @@
           <ul class="concepts">
             <li>Stochastic gradient descent and its knobs
               <ul>
-                <li>Mini-batching: gradient noise scaling as 1/√B, and the linear scaling rule relating batch size to learning rate, with its empirically observed breakdown at very large batches</li>
+                <li>Mini-batching: gradient noise scaling as 1/√B, and the linear scaling rule relating batch size to learning rate (Goyal et al., 2017), with its empirically observed breakdown at very large batches</li>
                 <li>Momentum as an exponential moving average of gradients; Nesterov's variant; the physical analogy and its limits</li>
                 <li>Why the noise is not purely a nuisance — SGD's noise is widely believed to bias the solution toward flatter regions, which is one of the candidate explanations in M19</li>
               </ul>
@@ -347,7 +349,7 @@
                 <li>AdaGrad, RMSProp and Adam: per-parameter step sizes from running estimates of the gradient's first and second moments, with bias correction</li>
                 <li>AdamW and the decoupling of weight decay from the adaptive scaling — L2 regularisation and weight decay are <em>not</em> equivalent under Adam, which is a real bug in the original formulation and the reason AdamW has been the default since about 2019</li>
                 <li>Where Adam wins (transformers, sparse gradients, poorly conditioned problems) and where well-tuned SGD with momentum still matches or beats it (convolutional vision models), and the generalisation-gap literature around that comparison</li>
-                <li>Newer optimisers as a live area: Shampoo and SOAP, and Muon, which orthogonalises the update matrix. Muon was reported at about twice AdamW's compute efficiency on large runs (Moonshot, February 2025), but a controlled comparison with equal tuning found the speedups of all such methods shrinking to about 1.1× at 1.2B parameters (Wen et al., September 2025) — AdamW was still the default as of 2026, and M23 takes this up as a disagreement</li>
+                <li>Newer optimisers as a live area: Shampoo and SOAP, and Muon, which orthogonalises the update matrix. As of 2026 AdamW is what a library gives you by default, while several of the largest openly documented training runs had moved to Muon: Kimi K2 at a trillion parameters (July 2025) and DeepSeek-V4 at 1.6 trillion (April 2026). How large the gain is under equal tuning is M23's second disagreement</li>
               </ul>
             </li>
             <li>Learning-rate schedules, which matter as much as the optimiser
@@ -359,8 +361,8 @@
             </li>
             <li>What the landscape actually looks like, as far as anyone knows
               <ul>
-                <li>Saddle points rather than local minima dominate in high dimensions, which reverses the intuition trained on two-dimensional pictures; Li et al.'s (2018) filter-normalised plots are the standard way to look</li>
-                <li>Mode connectivity: independently trained solutions are connected by low-loss paths, so the minima are not isolated basins</li>
+                <li>Saddle points rather than local minima dominate in high dimensions (Dauphin et al., 2014), which reverses the intuition trained on two-dimensional pictures; Li et al.'s (2018) filter-normalised plots are the standard way to look</li>
+                <li>Mode connectivity: independently trained solutions are connected by low-loss paths, so the minima are not isolated basins (Garipov et al., 2018)</li>
                 <li>Sharp versus flat minima and the batch-size debate, including the objection that sharpness is not reparameterisation-invariant (Dinh et al., 2017)</li>
                 <li>Edge of stability (Cohen et al., 2021): full-batch training drives the sharpness up to 2/η, where classical analysis predicts divergence, and hovers there without diverging — an empirical finding that no standard theory fully covers</li>
               </ul>
@@ -372,7 +374,7 @@
             <li><a class="cite" href="#r-16" data-code="R-16">Adam: A Method for Stochastic Optimization</a> — read it for the moment estimates and the bias correction, both of which are simpler than their reputation.</li>
             <li><a class="cite" href="#r-17" data-code="R-17">Decoupled Weight Decay Regularization</a> — AdamW, and the clearest demonstration that a widely used implementation detail was wrong for years.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">Understanding Deep Learning</a> — Chapter 6, on optimisation, and Chapter 20's discussion of why the landscape is navigable.</li>
-            <li><a class="cite" href="#r-133" data-code="R-133">Deep Learning Tuning Playbook</a> — the Google Research guide, which is the most useful practical document on schedules and search strategy in existence.</li>
+            <li><a class="cite" href="#r-147" data-code="R-147">Deep Learning Tuning Playbook</a> — the Google Research guide, which is the most useful practical document on schedules and search strategy in existence.</li>
             <li><a class="cite" href="#r-02" data-code="R-02">Deep Learning</a> — Chapter 8, for the optimisation-difficulty analysis including ill-conditioning and saddle points.</li>
           
             <li><a class="cite" href="#r-08" data-code="R-08">Deep Learning Course</a> — Fleuret's optimisation lectures, which cover the mechanics most courses assume.</li>
@@ -381,11 +383,14 @@
             <li><a class="cite" href="#r-90" data-code="R-90">Gradient Descent on Neural Networks Typically Occurs at the Edge of Stability</a> — the sharpness-at-2/η figures.</li>
             <li><a class="cite" href="#r-91" data-code="R-91">Muon is Scalable for LLM Training</a> — the claimed efficiency and how it was measured.</li>
             <li><a class="cite" href="#r-92" data-code="R-92">Fantastic Pretraining Optimizers and Where to Find Them</a> — the equal-tuning methodology and the speedup-versus-scale result.</li>
+            <li><a class="cite" href="#r-117" data-code="R-117">Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour</a> — section 2, for the linear scaling rule and the warm-up it needs, and the figure showing where it breaks.</li>
+            <li><a class="cite" href="#r-118" data-code="R-118">Identifying and attacking the saddle point problem in high-dimensional non-convex optimization</a> — the introduction and Figure 1: why a random critical point in many dimensions is almost never a minimum.</li>
+            <li><a class="cite" href="#r-119" data-code="R-119">Loss Surfaces, Mode Connectivity, and Fast Ensembling of DNNs</a> — Figure 1, two trained networks joined by a low-loss curve.</li>
           </ul>
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Train the same small network four ways on the same data: SGD, SGD with momentum, Adam, and AdamW — each with a learning-rate range test to pick the maximum stable rate, then with cosine decay. Plot training and validation loss against both steps and wall-clock time. Then repeat the AdamW run with weight decay implemented as an L2 penalty in the loss instead, and compare. You are done when the L2-versus-decoupled difference is visible in your own curves, because that is the AdamW paper's entire claim.</p>
+            <p>Train the same small network four ways on the same data: SGD, SGD with momentum, Adam, and AdamW — each with a learning-rate range test to pick the maximum stable rate, then with cosine decay. Plot training and validation loss against both steps and wall-clock time. Then repeat the AdamW run at the same nominal strength with weight decay implemented as an L2 penalty in the loss, and compare validation loss and the norm of the weights. You are done when the two separate in your own curves by more than your seeds do (use a strength of about 0.1, since at 0.01 on a short run you may see nothing), and when you can say why the same number means two different amounts of regularisation.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -548,7 +553,7 @@
               <ul>
                 <li>Weight sharing and sparse connectivity: a 3×3 kernel over a 224×224 image is nine parameters doing the work of fifty thousand, which is where the sample efficiency comes from</li>
                 <li>Translation equivariance (the feature map shifts when the input shifts) versus invariance (the output does not change), and the fact that pooling and stride buy the second at the cost of the first</li>
-                <li>Receptive field growth with depth, stride and dilation; computing it for a stack is a skill worth having</li>
+                <li>Receptive field growth with depth, stride and dilation; computing it for a stack is a skill worth having. That is the <em>theoretical</em> field. The <em>effective</em> one, the pixels that change the output by a noticeable amount, is roughly Gaussian and covers only a fraction of it (Luo et al., 2016)</li>
                 <li>Padding, stride, channels, and the arithmetic that determines output size and FLOPs</li>
               </ul>
             </li>
@@ -580,16 +585,17 @@
             <li><a class="cite" href="#r-06" data-code="R-06">CS231n: Deep Learning for Computer Vision</a> — the convolutional-network notes, still the best single explanation of the arithmetic and the architectures.</li>
             <li><a class="cite" href="#r-04" data-code="R-04">Dive into Deep Learning</a> — Chapters 7 and 8, which implement each architecture in the lineage so the differences are concrete.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">Understanding Deep Learning</a> — Chapter 10, for the equivariance framing done properly.</li>
+            <li><a class="cite" href="#r-120" data-code="R-120">Understanding the Effective Receptive Field in Deep Convolutional Neural Networks</a> — the introduction and Figure 1, which is the picture your own experiment should reproduce.</li>
           </ul>
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Implement 2D convolution yourself with explicit loops, then as an im2col matrix multiply, and check both against the framework's version. Then train three networks on CIFAR-10 with matched parameter budgets: a plain MLP, a plain deep convolutional network, and the same convolutional network with residual connections. Finally, compute the theoretical receptive field of your deepest network and verify it empirically by occluding input regions. You are done when the receptive-field calculation and the occlusion experiment agree.</p>
+            <p>Implement 2D convolution yourself with explicit loops, then as an im2col matrix multiply, and check both against the framework's version. Then train three networks on CIFAR-10 with matched parameter budgets: a plain MLP, a plain deep convolutional network, and the same convolutional network with residual connections. Finally, for a unit in a middle layer of the plain network, compute the theoretical receptive field by hand and map the effective one by averaging the gradient of that unit with respect to the input over a few hundred images. You are done when no gradient falls outside your calculated field, when you can state what fraction of the field holds 95% of it, and when you can say what occluding a corner of the field should do to the output, and check.</p>
           </div>
 
           <div class="callout callout--trap">
             <h4>Where people go wrong</h4>
-            <p>Attributing a benchmark improvement to an architectural change when the training recipe also changed. Modern augmentation, longer schedules, AdamW, label smoothing and stochastic depth are collectively worth several points of ImageNet accuracy, and papers routinely bundle them with a new block. ConvNeXt is the demonstration: applying those recipes to a plain ResNet closes most of the gap that was attributed to attention. Before believing an architecture claim, check whether the baseline received the same recipe.</p>
+            <p>Attributing a benchmark improvement to an architectural change when the training recipe also changed. Modern augmentation, longer schedules, AdamW, label smoothing and stochastic depth are collectively worth several points of ImageNet accuracy, and papers routinely bundle them with a new block. ConvNeXt is the demonstration: the recipe alone takes a plain ResNet-50 from 76.1% to 78.8% on ImageNet, about half of the gap to the attention-based Swin-T at 81.3%, before any change to the architecture. Before believing an architecture claim, check whether the baseline received the same recipe.</p>
           </div>
 
           <div class="callout callout--check">
@@ -617,7 +623,7 @@
             </li>
             <li>Gated architectures as the engineered fix
               <ul>
-                <li>The LSTM's cell state as an additive path with gated writes — structurally the same trick as a residual connection, arriving nine years earlier</li>
+                <li>The LSTM's cell state as an additive path with gated writes — structurally the same trick as a residual connection, arriving eighteen years earlier</li>
                 <li>Forget, input and output gates, and what each controls; the GRU as the simplified variant with comparable performance</li>
                 <li>What gating bought and what it did not: dependencies of hundreds of steps instead of tens, and no help at all with the sequential-computation bottleneck</li>
               </ul>
@@ -641,7 +647,7 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-25" data-code="R-25">Long Short-Term Memory</a> — Hochreiter and Schmidhuber's 1997 paper, for the vanishing-gradient analysis that motivated the design.</li>
             <li><a class="cite" href="#r-26" data-code="R-26">Neural Machine Translation by Jointly Learning to Align and Translate</a> — Bahdanau et al., where attention is introduced. Read section 3 and note how modest the change is.</li>
-            <li><a class="cite" href="#r-123" data-code="R-123">Understanding LSTM Networks</a> — Olah's diagrams, which are the standard mental model for a reason.</li>
+            <li><a class="cite" href="#r-136" data-code="R-136">Understanding LSTM Networks</a> — Olah's diagrams, which are the standard mental model for a reason.</li>
             <li><a class="cite" href="#r-04" data-code="R-04">Dive into Deep Learning</a> — Chapters 9 and 10, which implement RNNs, LSTMs and Bahdanau attention in sequence.</li>
             <li><a class="cite" href="#r-93" data-code="R-93">Attention is not Explanation</a> — the counterfactual-attention experiments.</li>
             <li><a class="cite" href="#r-94" data-code="R-94">Attention is not not Explanation</a> — the reply, as the other side.</li>
@@ -692,7 +698,7 @@
               <ul>
                 <li>Attention is permutation-equivariant, so position must be injected. Sinusoidal encodings in the original paper; learned absolute embeddings in BERT and GPT-2</li>
                 <li>Relative position (T5 biases, ALiBi) and their extrapolation behaviour</li>
-                <li>RoPE: rotate query and key vectors by a position-dependent angle so that the dot product depends on relative position by construction. The default in open models since LLaMA (2023), and the reason context-length extension is possible at all</li>
+                <li>RoPE: rotate query and key vectors by a position-dependent angle so that the dot product depends on relative position by construction. The default in open models since LLaMA (2023), and what made context-length extension possible. It does not extrapolate by itself: beyond the length it was trained on, quality falls, and it takes a rescaling of the angles to recover it, which <a href="../large-language-models/">Generative AI: Large Language Models</a> M12 covers</li>
               </ul>
             </li>
             <li>The rest of the block, each item a decision
@@ -709,30 +715,30 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-27" data-code="R-27">Attention Is All You Need</a> — the original. Read it after implementing, not before; it is terse and assumes the seq2seq context from M08.</li>
-            <li><a class="cite" href="#r-121" data-code="R-121">The Illustrated Transformer</a> — Alammar's walkthrough, which is the standard first explanation and worth reading before the paper.</li>
-            <li><a class="cite" href="#r-122" data-code="R-122">The Annotated Transformer</a> — the Harvard NLP line-by-line implementation alongside the paper text.</li>
+            <li><a class="cite" href="#r-134" data-code="R-134">The Illustrated Transformer</a> — Alammar's walkthrough, which is the standard first explanation and worth reading before the paper.</li>
+            <li><a class="cite" href="#r-135" data-code="R-135">The Annotated Transformer</a> — the Harvard NLP line-by-line implementation alongside the paper text.</li>
             <li><a class="cite" href="#r-10" data-code="R-10">Neural Networks: Zero to Hero</a> — the "Let's build GPT" video, which constructs a working decoder-only transformer from nothing in two hours.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">Understanding Deep Learning</a> — Chapter 12, for the textbook treatment with the attention arithmetic laid out.</li>
-            <li><a class="cite" href="#r-125" data-code="R-125">A Mathematical Framework for Transformer Circuits</a> — read the residual-stream framing in the first sections; it is the most useful way to think about the architecture even outside interpretability.</li>
+            <li><a class="cite" href="#r-138" data-code="R-138">A Mathematical Framework for Transformer Circuits</a> — read the residual-stream framing in the first sections; it is the most useful way to think about the architecture even outside interpretability.</li>
           
-            <li><a class="cite" href="#r-139" data-code="R-139">nanoGPT</a> — read it against your own implementation once yours trains; the gap is the production detail.</li>
-            <li><a class="cite" href="#r-135" data-code="R-135">Hugging Face Transformers documentation</a> — the modelling source for a model you have just implemented — the reference implementation, annotated.</li>
+            <li><a class="cite" href="#r-153" data-code="R-153">nanoGPT</a> — read it against your own implementation once yours trains; the gap is the production detail.</li>
+            <li><a class="cite" href="#r-149" data-code="R-149">Hugging Face Transformers documentation</a> — the modelling source for a model you have just implemented — the reference implementation, annotated.</li>
             <li><a class="cite" href="#r-11" data-code="R-11">CS25: Transformers United</a> — the seminar talks by the architecture's own authors on why each decision was made.</li>
           </ul>
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Implement a decoder-only transformer from scratch in PyTorch — token and position embeddings, multi-head causal self-attention with RoPE, pre-norm blocks with a SwiGLU feed-forward, and weight tying — and train it on a few megabytes of text. Verify your attention implementation against the framework's fused version to numerical agreement. Then ablate one component at a time: remove the √d scaling, remove position information entirely, switch pre-norm to post-norm. You are done when each ablation's failure mode matches what the mechanism predicts.</p>
+            <p>Implement a decoder-only transformer from scratch in PyTorch — token and position embeddings, multi-head causal self-attention with RoPE, pre-norm blocks with a SwiGLU feed-forward, and weight tying — and train it on a few megabytes of text. Verify your attention implementation against the framework's fused version to numerical agreement. Then ablate one component at a time: remove the √d scaling, remove position information entirely, switch pre-norm to post-norm. Before each run, write down what the mechanism predicts and how large you expect the effect to be. Repeat the √d ablation at two head sizes. You are done when you can explain each result, including the ones that were milder than you predicted: at this scale a missing √d or a post-norm block costs you some loss, not the run.</p>
           </div>
 
           <div class="callout callout--trap">
             <h4>Where people go wrong</h4>
-            <p>Treating the √d scaling as a cosmetic normalisation. Without it, the pre-softmax logits have variance proportional to the head dimension, so at d = 128 the softmax is effectively an argmax from initialisation, gradients through it are near zero, and the model trains extremely poorly or not at all. It is one line and it is load-bearing — which makes it the best available demonstration that in this architecture the small numerical details are not incidental.</p>
+            <p>Treating the √d scaling as a cosmetic normalisation. Without it, the pre-softmax logits have variance proportional to the head dimension, so if queries and keys have unit variance the softmax at d = 128 is close to an argmax from the first step and little gradient passes through it. The opposite mistake is to expect the ablation to be a catastrophe. PyTorch's default initialisation makes queries and keys a third of that size, so a small model without the scaling still trains, only worse, and the damage grows with the head: in a check run for this page the loss after 200 steps was 0.03 higher at a head size of 64, 0.14 at 128 and 0.46 at 384.</p>
           </div>
 
           <div class="callout callout--check">
             <h4>Checkpoint</h4>
-            <p>You've got this when you can: write multi-head causal attention from memory, explain why RoPE extrapolates better than learned absolute embeddings, and say what fraction of a standard transformer's parameters sit in the feed-forward layers rather than in attention.</p>
+            <p>You've got this when you can: write multi-head causal attention from memory, explain why RoPE can be evaluated beyond its training length while a learned position table cannot, and why it still degrades there, and say what fraction of a standard transformer's parameters sit in the feed-forward layers rather than in attention.</p>
           </div>
         </article>
 
@@ -759,7 +765,7 @@
               <ul>
                 <li>Sparse patterns (Longformer, BigBird): local windows plus a few global tokens, with theoretical universality results</li>
                 <li>Low-rank and kernel methods (Linformer, Performer): approximate the softmax kernel to get linear complexity</li>
-                <li>The honest assessment: on realistic benchmarks these usually trade quality for speed, and once FlashAttention made exact attention cheap the case for most of them weakened considerably</li>
+                <li>The honest assessment: on realistic benchmarks these usually trade quality for speed, and once FlashAttention made exact attention cheap the case for most of them weakened considerably. Sparsity came back in 2025 in a different form, chosen by a learned index and built for million-token serving; that is a language-model decision and <a href="../large-language-models/">Generative AI: Large Language Models</a> M03 teaches it</li>
               </ul>
             </li>
             <li>State-space models, the serious alternative
@@ -767,7 +773,7 @@
                 <li>The lineage from continuous linear state-space systems: S4's structured parameterisation, and the connection back to M08's recurrence with a much better-behaved recurrence matrix</li>
                 <li>Mamba's selectivity — making the state-space parameters input-dependent, which breaks the convolutional view and requires a hardware-aware scan implementation</li>
                 <li>The real trade: linear scaling and constant-memory inference, against a fixed-size state that provably cannot do exact recall over long contexts the way attention can (Jelassi et al., 2024: a two-layer transformer copies strings exponentially long in its size, a fixed-state model cannot)</li>
-                <li>Hybrid architectures interleaving SSM and attention layers as the current pragmatic answer, on the reasoning that you need attention only for the recall-heavy operations</li>
+                <li>Hybrid architectures that keep a minority of attention layers and replace the rest with state-space or linear-attention layers, on the reasoning that you need attention only for the recall-heavy operations. Kimi Linear (October 2025) uses three gated linear-attention layers for each full-attention one and reports beating a full-attention model trained with the identical recipe at 48B parameters; the other side of that claim is M23's first disagreement</li>
               </ul>
             </li>
             <li>Mixture of experts — sparsity in parameters rather than in attention
@@ -785,15 +791,16 @@
             <li><a class="cite" href="#r-29" data-code="R-29">Mamba: Linear-Time Sequence Modeling with Selective State Spaces</a> — for the selectivity mechanism and the hardware-aware scan.</li>
             <li><a class="cite" href="#r-30" data-code="R-30">Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer</a> — the paper that introduced the modern MoE layer and its load-balancing loss.</li>
             <li><a class="cite" href="#r-31" data-code="R-31">Efficient Transformers: A Survey</a> — for the taxonomy of the approximate-attention literature, read as a map rather than a menu.</li>
-            <li><a class="cite" href="#r-128" data-code="R-128">The Annotated S4</a> — the line-by-line implementation, which is the only way the state-space parameterisation becomes concrete.</li>
+            <li><a class="cite" href="#r-141" data-code="R-141">The Annotated S4</a> — the line-by-line implementation, which is the only way the state-space parameterisation becomes concrete.</li>
           
-            <li><a class="cite" href="#r-118" data-code="R-118">Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Paper Explained)</a> — the selective-scan mechanism, before the papers.</li>
+            <li><a class="cite" href="#r-131" data-code="R-131">Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Paper Explained)</a> — the selective-scan mechanism, before the papers.</li>
             <li><a class="cite" href="#r-95" data-code="R-95">Repeat After Me: Transformers are Better than State Space Models at Copying</a> — the copying separation, the source for M10's recall claim.</li>
+            <li><a class="cite" href="#r-123" data-code="R-123">Kimi Linear: An Expressive, Efficient Attention Architecture</a> — section 3 for the layer and the comparison table for the matched-recipe claim. Note the ratio of linear to full layers.</li>
           </ul>
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Benchmark attention implementations on your own hardware: a naive PyTorch version, the fused scaled-dot-product-attention kernel, and a windowed sparse version, at sequence lengths from 512 to 16,384. Plot wall-clock time and peak memory against length. Then implement a simple mixture-of-experts feed-forward layer with top-2 routing and log the expert-utilisation histogram over training with and without a load-balancing loss. You are done when you have observed router collapse yourself.</p>
+            <p>Benchmark attention implementations on your own hardware: a naive PyTorch version, the fused scaled-dot-product-attention kernel, and a windowed sparse version, at sequence lengths from 512 to 16,384. Plot wall-clock time and peak memory against length. Then implement a simple mixture-of-experts feed-forward layer with 32 experts and top-2 routing, and log the expert-utilisation histogram over training with and without a load-balancing loss. You are done when you have seen the router abandon experts without the loss and none with it, and can explain why the imbalance feeds itself. Do not expect total collapse at this scale: in a check run for this page the busiest expert took about five times its share and two to five of the 32 received nothing, and with only eight experts none was lost.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -857,9 +864,9 @@
             <li><a class="cite" href="#r-32" data-code="R-32">ZeRO: Memory Optimizations Toward Training Trillion Parameter Models</a> — the memory analysis in section 3 is the clearest itemisation of where training memory goes.</li>
             <li><a class="cite" href="#r-33" data-code="R-33">Mixed Precision Training</a> — for loss scaling and the operations that must stay in fp32.</li>
             <li><a class="cite" href="#r-34" data-code="R-34">GPipe: Efficient Training of Giant Neural Networks Using Pipeline Parallelism</a> — pipeline parallelism and the bubble analysis.</li>
-            <li><a class="cite" href="#r-130" data-code="R-130">How to Scale Your Model</a> — a systems-level treatment of exactly this arithmetic, worked through rather than asserted.</li>
-            <li><a class="cite" href="#r-131" data-code="R-131">The Ultra-Scale Playbook</a> — Hugging Face's guide to distributed training, with runnable configurations for each strategy.</li>
-            <li><a class="cite" href="#r-132" data-code="R-132">PyTorch documentation</a> — the FSDP and distributed guides, which are where the abstractions meet the API.</li>
+            <li><a class="cite" href="#r-143" data-code="R-143">How to Scale Your Model</a> — a systems-level treatment of exactly this arithmetic, worked through rather than asserted.</li>
+            <li><a class="cite" href="#r-144" data-code="R-144">The Ultra-Scale Playbook</a> — Hugging Face's guide to distributed training, with runnable configurations for each strategy.</li>
+            <li><a class="cite" href="#r-146" data-code="R-146">PyTorch documentation</a> — the FSDP and distributed guides, which are where the abstractions meet the API.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -917,17 +924,17 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-35" data-code="R-35">Scaling Laws for Neural Language Models</a> — the original Kaplan et al. paper, read knowing its allocation conclusion was later corrected.</li>
-            <li><a class="cite" href="#r-36" data-code="R-36">Training Compute-Optimal Large Language Models</a> — Chinchilla, including the three independent estimation approaches and why they agree.</li>
+            <li><a class="cite" href="#r-36" data-code="R-36">Training Compute-Optimal Large Language Models</a> — Chinchilla, including the three estimation approaches. Two agreed as published and the third only after refitting, so read them as two and a half witnesses.</li>
             <li><a class="cite" href="#r-37" data-code="R-37">Deep Learning Scaling Is Predictable, Empirically</a> — the earlier Baidu paper that found power-law scaling across four domains before it was famous.</li>
             <li><a class="cite" href="#r-38" data-code="R-38">Are Emergent Abilities of Large Language Models a Mirage?</a> — the metric-discontinuity argument, which is the necessary counterweight to the emergence literature.</li>
           
-            <li><a class="cite" href="#r-145" data-code="R-145">arXiv cs.LG</a> — follow the scaling-law authors rather than the topic; this literature moves by group, not by keyword.</li>
             <li><a class="cite" href="#r-115" data-code="R-115">Chinchilla Scaling: A replication attempt</a> — the refit, and what it says about reporting scaling-law uncertainty.</li>
           </ul>
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Fit your own scaling law. Train a ladder of six small transformers — spanning at least two orders of magnitude in parameters — on the same corpus with matched, properly tuned schedules, and record final loss and compute for each. Fit a power law and extrapolate to a model four times larger than your biggest. Then train that model and check the prediction. You are done when your extrapolation is within a few percent, or when you can explain which of your assumptions broke.</p>
+            <p>Fit your own scaling law. Train a ladder of six small transformers, from about 0.2 to 20 million parameters, on the same corpus with 20 tokens per parameter and matched, properly tuned schedules, and record final loss and compute for each. Fit a power law and extrapolate to a model four times larger than your biggest. Then train that model and check the prediction. You are done when your extrapolation is within a few percent, or when you can explain which of your assumptions broke.</p>
+            <p><strong>Compute:</strong> about 5 GPU-hours on one data-centre card, nearly half of it the final 80-million-parameter run (an estimate from 6 × parameters × tokens operations, not a measurement). Compute grows with the square of model size here, so moving the whole ladder up fivefold costs about 25 times as much. Stopping at 5 million parameters and predicting 20 million fits in an evening.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -1006,7 +1013,8 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Pretrain a small encoder on unlabelled CIFAR-10 two ways — SimCLR-style contrastive and a masked-autoencoder — then evaluate both by linear probe and by full fine-tuning with 1%, 10% and 100% of the labels. Plot accuracy against label fraction for both methods and a from-scratch baseline. Then rerun the contrastive version with only crop augmentation, and with batch size 64 instead of 512. You are done when both ablations degrade in the way the papers predict.</p>
+            <p>Pretrain a small encoder on unlabelled CIFAR-10 two ways — SimCLR-style contrastive and a masked-autoencoder — then evaluate both by linear probe and by full fine-tuning with 1%, 10% and 100% of the labels. Plot accuracy against label fraction for both methods and a from-scratch baseline. Then rerun the contrastive version with only crop augmentation, and with batch size 64 instead of 512. You are done when the crop-only run loses several points of linear-probe accuracy, and when you can say whether your runs resolve the batch-size effect at all: it is the smaller of the two, and it shrinks the longer you train.</p>
+            <p><strong>Compute:</strong> four pretraining runs. With a ResNet-18 on 32-pixel images, plan on one to two hours each on a recent consumer GPU (an estimate; time one epoch and multiply). Dropping the masked autoencoder and training for 100 epochs still shows the crop-only effect.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -1065,10 +1073,10 @@
             <li><a class="cite" href="#r-46" data-code="R-46">Flamingo: a Visual Language Model for Few-Shot Learning</a> — for the cross-attention fusion design and the frozen-backbone pattern.</li>
             <li><a class="cite" href="#r-06" data-code="R-06">CS231n: Deep Learning for Computer Vision</a> — its transformer and multimodal lectures for the course treatment.</li>
           
-            <li><a class="cite" href="#r-117" data-code="R-117">OpenAI CLIP: ConnectingText and Images (Paper Explained)</a> — the CLIP paper read figure by figure.</li>
+            <li><a class="cite" href="#r-130" data-code="R-130">OpenAI CLIP: ConnectingText and Images (Paper Explained)</a> — the CLIP paper read figure by figure.</li>
             <li><a class="cite" href="#r-105" data-code="R-105">Visual Instruction Tuning</a> — the connector recipe and the generated instruction data.</li>
             <li><a class="cite" href="#r-106" data-code="R-106">Sigmoid Loss for Language Image Pre-Training</a> — the loss and the batch-size results.</li>
-            <li><a class="cite" href="#r-119" data-code="R-119">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (Paper Explained)</a> — the data-regime argument.</li>
+            <li><a class="cite" href="#r-132" data-code="R-132">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (Paper Explained)</a> — the data-regime argument.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1268,7 +1276,7 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-50" data-code="R-50">Human-Level Control Through Deep Reinforcement Learning</a> — the DQN paper. Read the methods section for replay and the target network, which are the deadly-triad mitigations.</li>
             <li><a class="cite" href="#r-51" data-code="R-51">Proximal Policy Optimization Algorithms</a> — PPO. Short, and the algorithm you will meet again in RLHF.</li>
-            <li><a class="cite" href="#r-143" data-code="R-143">Spinning Up in Deep RL</a> — OpenAI's guide, with clean single-file implementations and the derivations of the policy-gradient family.</li>
+            <li><a class="cite" href="#r-157" data-code="R-157">Spinning Up in Deep RL</a> — OpenAI's guide, with clean single-file implementations and the derivations of the policy-gradient family.</li>
             <li><a class="cite" href="#r-07" data-code="R-07">CS 285: Deep Reinforcement Learning</a> — Levine's Berkeley course, the standard graduate treatment, with full lecture videos.</li>
             <li><a class="cite" href="#r-52" data-code="R-52">Deep Reinforcement Learning That Matters</a> — the reproducibility study, which should be read before trusting any result in this area including your own.</li>
             <li><a class="cite" href="#r-96" data-code="R-96">Implementation Matters in Deep Policy Gradients: A Case Study on PPO and TRPO</a> — the code-level ablations.</li>
@@ -1277,7 +1285,8 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Implement DQN and PPO from scratch and run each on the same environment with ten random seeds. Plot the mean and the full spread of returns, not just the best run. Then ablate DQN's target network and its replay buffer separately and watch each removal destabilise training in a different way. You are done when your seed spread is wide enough that you would not trust a two-seed comparison — which is the point of the exercise.</p>
+            <p>Implement DQN and PPO from scratch and run each on the same classic-control environment (CartPole or LunarLander) with ten random seeds. Plot the mean and the full spread of returns, not just the best run. Then ablate DQN's target network and its replay buffer separately and watch each removal destabilise training in a different way. You are done when your seed spread is wide enough that you would not trust a two-seed comparison — which is the point of the exercise.</p>
+            <p><strong>Compute:</strong> forty runs: two agents and two ablations, ten seeds each. On classic control they take minutes each and a laptop CPU runs several at once, so allow a day of unattended time. On Atari the same forty runs are weeks on one GPU; do not start there.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -1336,9 +1345,9 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-47" data-code="R-47">How Powerful Are Graph Neural Networks?</a> — the WL bound and GIN. The proof is followable and the result is the most useful thing in this module.</li>
             <li><a class="cite" href="#r-48" data-code="R-48">Semi-Supervised Classification with Graph Convolutional Networks</a> — Kipf and Welling's GCN, the paper that made the area accessible.</li>
-            <li><a class="cite" href="#r-127" data-code="R-127">A Gentle Introduction to Graph Neural Networks</a> — the interactive Distill article, which is the fastest way to build the mental model.</li>
+            <li><a class="cite" href="#r-140" data-code="R-140">A Gentle Introduction to Graph Neural Networks</a> — the interactive Distill article, which is the fastest way to build the mental model.</li>
             <li><a class="cite" href="#r-49" data-code="R-49">Geometric Deep Learning</a> — the blueprint paper, for the symmetry-based framing that unifies convolutions, attention and message passing.</li>
-            <li><a class="cite" href="#r-136" data-code="R-136">PyTorch Geometric</a> — the library and its tutorials, for actually building one.</li>
+            <li><a class="cite" href="#r-150" data-code="R-150">PyTorch Geometric</a> — the library and its tutorials, for actually building one.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1392,7 +1401,7 @@
                 <li>The honest caveats: finding a ticket costs more than training the dense network, and the effect is weaker and more fragile on large models. It is a probe into what training does, not a compression method</li>
               </ul>
             </li>
-            <li>Other threads worth knowing — PAC-Bayes bounds as the family that has produced non-vacuous numbers for real networks (Dziugaite and Roy, 2017), information-bottleneck accounts and their replication difficulties, and the honest position that these are complementary partial descriptions rather than competing complete theories</li>
+            <li>Other threads worth knowing — PAC-Bayes and compression bounds as the family that has produced non-vacuous numbers for real networks (Dziugaite and Roy, 2017), since 2024 for language models people deploy (Lotfi et al.), information-bottleneck accounts and their replication difficulties, and the honest position that these are complementary partial descriptions rather than competing complete theories</li>
           </ul>
 
           <h4>Work through</h4>
@@ -1469,17 +1478,17 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-125" data-code="R-125">A Mathematical Framework for Transformer Circuits</a> — the foundational document. Read the residual-stream and QK/OV decomposition sections carefully.</li>
+            <li><a class="cite" href="#r-138" data-code="R-138">A Mathematical Framework for Transformer Circuits</a> — the foundational document. Read the residual-stream and QK/OV decomposition sections carefully.</li>
             <li><a class="cite" href="#r-56" data-code="R-56">Toy Models of Superposition</a> — where superposition is demonstrated and studied in a setting small enough to understand exactly.</li>
             <li><a class="cite" href="#r-57" data-code="R-57">In-Context Learning and Induction Heads</a> — the strongest available link between a specific circuit and a macroscopic capability.</li>
             <li><a class="cite" href="#r-58" data-code="R-58">Sparse Autoencoders Find Highly Interpretable Features in Language Models</a> — the method that made feature extraction practical at scale.</li>
-            <li><a class="cite" href="#r-126" data-code="R-126">Zoom In: An Introduction to Circuits</a> — the Distill article on circuits in vision models, which is where the programme started and is still the clearest introduction.</li>
-            <li><a class="cite" href="#r-137" data-code="R-137">TransformerLens</a> — the library for running these experiments; it exists to make activation patching a few lines.</li>
+            <li><a class="cite" href="#r-139" data-code="R-139">Zoom In: An Introduction to Circuits</a> — the Distill article on circuits in vision models, which is where the programme started and is still the clearest introduction.</li>
+            <li><a class="cite" href="#r-151" data-code="R-151">TransformerLens</a> — the library for running these experiments; it exists to make activation patching a few lines.</li>
           
-            <li><a class="cite" href="#r-144" data-code="R-144">ARENA curriculum (interpretability exercises)</a> — chapter 1, the interpretability exercises.</li>
-            <li><a class="cite" href="#r-147" data-code="R-147">Transformer Circuits Thread</a> — the running publication venue; read the most recent entries after the foundational ones.</li>
+            <li><a class="cite" href="#r-158" data-code="R-158">ARENA curriculum (interpretability exercises)</a> — chapter 1, the interpretability exercises.</li>
+            <li><a class="cite" href="#r-161" data-code="R-161">Transformer Circuits Thread</a> — the running publication venue; read the most recent entries after the foundational ones.</li>
             <li><a class="cite" href="#r-107" data-code="R-107">Are Sparse Autoencoders Useful? A Case Study in Sparse Probing</a> — the downstream test of sparse autoencoders.</li>
-            <li><a class="cite" href="#r-120" data-code="R-120">A Walkthrough of A Mathematical Framework for Transformer Circuits</a> — the residual-stream and QK/OV sections.</li>
+            <li><a class="cite" href="#r-133" data-code="R-133">A Walkthrough of A Mathematical Framework for Transformer Circuits</a> — the residual-stream and QK/OV sections.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1505,7 +1514,7 @@
             <span class="module-effort">≈7 h</span>
           </div>
 
-          <p class="module-why">A model with excellent test accuracy can be confidently wrong on inputs a human would find identical, systematically over-confident on everything, and dependent on a background correlation that will not survive deployment. These three failures share a cause — the model learned the statistics of the training distribution, which is exactly what it was asked to do — and this module covers what is known about each. It is the deep-learning counterpart to the classical page's shift and calibration material, and the failures are sharper here. It needs M06 and M13; M19's theory explains why the failures are unsurprising, and M22 turns the diagnostics into a procedure.</p>
+          <p class="module-why">A model with excellent test accuracy can be confidently wrong on inputs a human would find identical, badly calibrated, saying 99% when it is right 80% of the time, and dependent on a background correlation that will not survive deployment. These three failures share a cause — the model learned the statistics of the training distribution, which is exactly what it was asked to do — and this module covers what is known about each. It is the deep-learning counterpart to the classical page's shift and calibration material, and the failures are sharper here. It needs M06 and M13; M19's theory explains why the failures are unsurprising, and M22 turns the diagnostics into a procedure.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -1528,7 +1537,7 @@
             </li>
             <li>Calibration
               <ul>
-                <li>Modern networks are systematically over-confident, and — unlike the classical picture — over-confidence <em>increases</em> with model capacity and with training past convergence</li>
+                <li>In 2017 the finding was that modern networks are systematically over-confident and that it gets worse with capacity and with training past convergence (Guo et al.). In 2021 it was that the most recent image models, especially those without convolutions, are among the best calibrated, and that the trend with size had weakened (Minderer et al.). Both were right about the networks they measured, so measure yours</li>
                 <li>Expected calibration error and reliability diagrams; temperature scaling as a one-parameter post-hoc fix that works remarkably well in-distribution</li>
                 <li>Why it fails under shift: temperature scaling fitted on a validation set from the training distribution does not transfer, which is exactly when you needed the confidence</li>
                 <li>Deep ensembles (Lakshminarayanan et al., 2017) as the strong baseline for uncertainty, and MC dropout as the cheap approximation that underperforms it</li>
@@ -1541,12 +1550,13 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-59" data-code="R-59">Explaining and Harnessing Adversarial Examples</a> — Goodfellow et al., for FGSM and the linear-explanation argument.</li>
             <li><a class="cite" href="#r-60" data-code="R-60">Adversarial Examples Are Not Bugs, They Are Features</a> — the non-robust-features experiments, which are the most conceptually interesting result in the area.</li>
-            <li><a class="cite" href="#r-61" data-code="R-61">On Calibration of Modern Neural Networks</a> — Guo et al., which established that capacity increases miscalibration and that temperature scaling largely fixes it in-distribution.</li>
+            <li><a class="cite" href="#r-61" data-code="R-61">On Calibration of Modern Neural Networks</a> — Guo et al., 2017, which found that capacity increased miscalibration and that temperature scaling largely fixes it in-distribution.</li>
             <li><a class="cite" href="#r-62" data-code="R-62">Shortcut Learning in Deep Neural Networks</a> — the survey that gives the failure mode its name and its taxonomy.</li>
-            <li><a class="cite" href="#r-63" data-code="R-63">Obfuscated Gradients Give a False Sense of Security</a> — the paper that broke seven of eight defences at one conference, and the reason evaluation methodology dominates this subfield.</li>
+            <li><a class="cite" href="#r-63" data-code="R-63">Obfuscated Gradients Give a False Sense of Security</a> — of nine defences accepted at one conference, seven relied on obfuscated gradients; the authors broke six completely and one partially. It is the reason evaluation methodology dominates this subfield.</li>
             <li><a class="cite" href="#r-98" data-code="R-98">Do ImageNet Classifiers Generalize to ImageNet?</a> — the accuracy drop and the preserved ranking.</li>
             <li><a class="cite" href="#r-99" data-code="R-99">In Search of Lost Domain Generalization</a> — the model-selection argument and the main table.</li>
             <li><a class="cite" href="#r-100" data-code="R-100">Simple and Scalable Predictive Uncertainty Estimation using Deep Ensembles</a> — the method and the shift experiments.</li>
+            <li><a class="cite" href="#r-121" data-code="R-121">Revisiting the Calibration of Modern Neural Networks</a> — the figure of calibration against accuracy by model family, which revises the 2017 trend.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1603,7 +1613,7 @@
             <li>Reproducibility and hygiene — seeds, deterministic kernels and the throughput they cost, environment and data versioning, and logging enough to reconstruct a run six months later</li>
             <li>When not to use deep learning
               <ul>
-                <li>Tabular data of modest size, where the classical page's boosted trees remain the better default</li>
+                <li>Tabular data, where boosted trees or a model already pretrained on synthetic tables will beat a network you train yourself; <a href="../classical-machine-learning/">Classical Machine Learning</a> M22 weighs the two</li>
                 <li>Small datasets with no relevant pretrained model, where a simpler model plus good features wins</li>
                 <li>Hard latency, memory or energy budgets; requirements for auditability or a provable guarantee; problems a domain expert can express as a rule</li>
                 <li>The honest heuristic: use deep learning when the input is perceptual or sequential, when a pretrained model exists, or when you have enough data that feature engineering has become the bottleneck</li>
@@ -1613,10 +1623,10 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-124" data-code="R-124">A Recipe for Training Neural Networks</a> — Karpathy's essay, which is the single most useful document on this topic and takes twenty minutes.</li>
-            <li><a class="cite" href="#r-133" data-code="R-133">Deep Learning Tuning Playbook</a> — for the systematic search strategy and for what to do when a run is merely mediocre rather than broken.</li>
-            <li><a class="cite" href="#r-132" data-code="R-132">PyTorch documentation</a> — the reproducibility and profiler guides, plus the common-pitfalls notes.</li>
-            <li><a class="cite" href="#r-138" data-code="R-138">Weights &amp; Biases</a> — experiment tracking; the point is not the product but that a run you cannot reconstruct is a run you cannot debug.</li>
+            <li><a class="cite" href="#r-137" data-code="R-137">A Recipe for Training Neural Networks</a> — Karpathy's essay, which is the single most useful document on this topic and takes twenty minutes.</li>
+            <li><a class="cite" href="#r-147" data-code="R-147">Deep Learning Tuning Playbook</a> — for the systematic search strategy and for what to do when a run is merely mediocre rather than broken.</li>
+            <li><a class="cite" href="#r-146" data-code="R-146">PyTorch documentation</a> — the reproducibility and profiler guides, plus the common-pitfalls notes.</li>
+            <li><a class="cite" href="#r-152" data-code="R-152">Weights &amp; Biases</a> — experiment tracking; the point is not the product but that a run you cannot reconstruct is a run you cannot debug.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">Understanding Deep Learning</a> — Chapter 8, for the practical training-and-diagnosis material in textbook form.</li>
           </ul>
 
@@ -1640,40 +1650,40 @@
           <div class="module-head">
             <span class="module-code">M23</span>
             <h3 class="module-title">The frontier: four open disagreements</h3>
-            <span class="module-effort">≈9 h</span>
+            <span class="module-effort">≈12 h</span>
           </div>
 
-          <p class="module-why">Needs M04 (optimisers), M10 (state-space models), M12 (scaling) and M19 (theory), because each disagreement below is about whether one of them still holds. These are questions where competent people hold opposite views on dated evidence; the skill is holding a position with its evidence attached and knowing what would change it.</p>
+          <p class="module-why">Needs M04 (optimisers), M10 (state-space and hybrid models), M12 (scaling) and M19 (theory), because each disagreement below is about whether one of them still holds. These are questions where competent people hold opposite views on dated evidence; the skill is holding a position with its evidence attached and knowing what would change it.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
-            <li>Attention or a fixed-size state? (2024–)
+            <li>How much attention does a model need? (2024–)
               <ul>
-                <li>For attention: Jelassi et al. (February 2024) prove a two-layer transformer can copy strings exponentially long in its size while any fixed-state model cannot, and pretrained transformers beat state-space models at copying and retrieval from context</li>
-                <li>For state-space models and hybrids: at 8B parameters and 3.5T tokens a hybrid of 43% Mamba-2, 7% attention and 50% MLP layers beat a matched transformer on all 12 standard tasks while generating up to eight times faster (Waleffe et al., June 2024); pure state-space models lagged only on copying, in-context learning and long-context reasoning</li>
-                <li>Both readings are compatible with a few attention layers being enough — the open question is how few, and whether the answer moves with context length. Hooker's hardware lottery (2020) is the reminder that the winner is partly chosen by what accelerators do fast</li>
-                <li>What would settle it: matched-data, matched-compute comparisons at frontier scale that vary the share of attention layers and test recall-heavy tasks at 128K tokens and beyond</li>
+                <li>A little is enough: at 8B parameters a hybrid with 7% attention layers matched a transformer on standard tasks while generating up to eight times faster (Waleffe et al., June 2024). In October 2025 Kimi Linear reported that a 48B hybrid beat full attention trained with the identical recipe, including on long contexts and under reinforcement learning, the first such claim at that scale</li>
+                <li>All of it: MiniMax shipped hybrids earlier in 2025 and went back to full attention for M2, in the same month as Kimi Linear. Its explanation is that small hybrids had looked just as good on the leaderboards, and that "clear deficits in complex, multi-hop reasoning" appeared at a larger scale. The theory points the same way: some multi-step tasks that a few layers of full attention can solve defeat a hybrid with two fewer of them, even with exponentially many linear layers added (Ye et al., February 2026), and copying from context needs attention at all (Jelassi et al., February 2024)</li>
+                <li>What would count against each: a hybrid losing to a matched transformer on held-out multi-step reasoning as both grow, or matching it there. The settling experiment has the form of Kimi Linear's comparison and the test set of MiniMax's complaint: one recipe, several sizes, several shares of attention, and evaluation on tasks neither lab chose. Hooker's hardware lottery (2020) is the reminder that the winner is partly chosen by what accelerators do fast</li>
               </ul>
             </li>
-            <li>Is there an optimiser after AdamW? (2025)
+            <li>What is Muon worth over AdamW? (2025–)
               <ul>
-                <li>Yes: Muon, which orthogonalises each weight matrix's update, was reported at about twice AdamW's compute efficiency and used to train a 16B mixture-of-experts model (Liu et al., Moonshot AI, February 2025)</li>
-                <li>Not by much: with equal hyperparameter tuning across scales, the speedups of Muon, SOAP and other matrix-preconditioned methods fell from about 1.4× at 0.1B parameters to 1.1× at 1.2B, and intermediate checkpoints ranked optimisers wrongly (Wen, Hall, Ma and Liang, September 2025)</li>
-                <li>What would count against each: the speedup holding at 10B and beyond under equal tuning, or vanishing there. The experiment is Wen et al.'s protocol run two orders of magnitude larger</li>
+                <li>A lot, and the largest open runs use it: about twice AdamW's compute efficiency was claimed at 16B parameters (Liu et al., Moonshot AI, February 2025); Kimi K2 trained a trillion-parameter model on 15.5 trillion tokens with a stabilised version (July 2025), and DeepSeek-V4 followed at 1.6 trillion (April 2026). NVIDIA's matched study, on a dense 8B model and mixtures of experts up to 72B, found Muon and SOAP ahead of AdamW throughout, and AdamW degrading at very large batches where they did not (Khona et al., July 2026)</li>
+                <li>Less than advertised: with equal hyperparameter tuning, the speedups fell from about 1.4× at 0.1B parameters to 1.1× at 1.2B (Wen, Hall, Ma and Liang, September 2025). And lower pretraining loss is not the goal: with enough pretraining data, models pretrained with AdamW came out better after fine-tuning, sooner the larger the model (Li et al., November 2026)</li>
+                <li>What would count against each: the pretraining advantage vanishing under equal tuning at 10B and beyond, or the fine-tuning reversal failing to appear there. A lab choosing Muon for a huge run is evidence of its judgement, not a controlled comparison. The settling experiment pretrains matched models at that scale with both and compares them after the same post-training</li>
               </ul>
             </li>
             <li>Does training on generated data collapse models? (2024–)
               <ul>
                 <li>Yes: Shumailov et al. (Nature, July 2024) show recursive training on generated data loses the tails of the distribution first and degrades over generations</li>
                 <li>Not if data accumulates: Gerstgrasser et al. (April 2024) show collapse follows from replacing real data with synthetic each generation, and that keeping the real data and adding synthetic data alongside it avoids collapse across language models, diffusion models and VAEs</li>
-                <li>What would settle it: web-scale mixtures in realistic proportions over several model generations, with the tails measured directly rather than average loss. The repeated-epoch results (Muennighoff et al., 2023) bound how far reusing real data can go instead</li>
+                <li>The first study on real web text rather than a simulated loop: 800 language models trained on mixtures of human and AI-written pages found that AI text helps models short of data and hurts models with plenty of it, at proportions the web had already reached, 27.5% of filtered tokens in June 2026 (Russell et al., September 2026). It covers one generation, so it bounds the harm of one step and not of the loop</li>
+                <li>What would settle it: the same measurement across several model generations, with the tails of the distribution measured directly rather than average loss. Meanwhile repeating human text goes further than most expect (Muennighoff et al., 2023), and the 2026 study recommends it before adding AI text</li>
               </ul>
             </li>
             <li>Does the theory describe how real networks learn? (2018–)
               <ul>
                 <li>The kernel view: in the infinite-width limit training is linear in the parameters and the network is a kernel machine (Jacot et al., 2018), which yields convergence and generalisation results</li>
                 <li>The feature-learning view: lazy training is an artefact of the scaling, real networks move their features and outperform their own tangent kernels (Chizat, Oyallon and Bach, 2019), and maximal-update parameterisation exists to keep features learning at width</li>
-                <li>What would settle it for a given model: measure how far the empirical tangent kernel moves during training at the widths actually used. The bound that would end the argument — non-vacuous for a deployed model — does not exist as of 2026</li>
+                <li>What would settle it for a given model: measure how far the empirical tangent kernel moves during training at the widths actually used. Bounds that are non-vacuous for deployed models have existed since 2024 (Lotfi et al., up to LLaMA2-70B) and have not ended the argument, because they are too loose to say which of two models will generalise better. A bound tight enough to choose between models does not exist as of 2026</li>
               </ul>
             </li>
           </ul>
@@ -1690,9 +1700,17 @@
             <li><a class="cite" href="#r-114" data-code="R-114">Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data</a> — the accumulation result, as the other side.</li>
             <li><a class="cite" href="#r-65" data-code="R-65">Scaling Data-Constrained Language Models</a> — the repeated-epoch results that bound how far real data stretches.</li>
             <li><a class="cite" href="#r-109" data-code="R-109">On Lazy Training in Differentiable Programming</a> — reread from M19 for the feature-learning side.</li>
-            <li><a class="cite" href="#r-129" data-code="R-129">The Bitter Lesson</a> — the argument this whole page is downstream of; state it, then criticise it with the hardware lottery.</li>
-            <li><a class="cite" href="#r-145" data-code="R-145">arXiv cs.LG</a> — search the last month for the terms of the disagreement you are following — "hybrid Mamba", "Muon", "model collapse", "feature learning" — rather than reading the listing.</li>
-            <li><a class="cite" href="#r-146" data-code="R-146">ICLR: International Conference on Learning Representations</a> — pick one ICLR paper on one of these disagreements and read its public OpenReview discussion; the objections are the lesson.</li>
+            <li><a class="cite" href="#r-142" data-code="R-142">The Bitter Lesson</a> — the argument this whole page is downstream of; state it, then criticise it with the hardware lottery.</li>
+            <li><a class="cite" href="#r-159" data-code="R-159">arXiv cs.LG</a> — search the last month for the terms of the disagreement you are following — "hybrid Mamba", "Muon", "model collapse", "feature learning" — rather than reading the listing.</li>
+            <li><a class="cite" href="#r-160" data-code="R-160">ICLR: International Conference on Learning Representations</a> — pick one ICLR paper on one of these disagreements and read its public OpenReview discussion; the objections are the lesson.</li>
+            <li><a class="cite" href="#r-123" data-code="R-123">Kimi Linear: An Expressive, Efficient Attention Architecture</a> — reread from M10, now as the evidence that a hybrid can win.</li>
+            <li><a class="cite" href="#r-145" data-code="R-145">Why Did M2 End Up as a Full Attention Model?</a> — the reply from a lab that tried hybrids first, including what its benchmarks failed to show.</li>
+            <li><a class="cite" href="#r-124" data-code="R-124">A Provable Expressiveness Hierarchy in Hybrid Linear-Full Attention</a> — the abstract and the statement of the separation theorem.</li>
+            <li><a class="cite" href="#r-125" data-code="R-125">Kimi K2: Open Agentic Intelligence</a> — the section on MuonClip: what went wrong with Muon at a trillion parameters and how it was fixed.</li>
+            <li><a class="cite" href="#r-126" data-code="R-126">SOAP, Muon, and Beyond: Pushing LLM Pretraining Scales</a> — the figures comparing the three optimisers at matched update size, and the large-batch result.</li>
+            <li><a class="cite" href="#r-127" data-code="R-127">Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap</a> — the reversal after fine-tuning; check the sizes tested before extrapolating.</li>
+            <li><a class="cite" href="#r-128" data-code="R-128">How Much Is an AI Token Worth? Scaling Laws for Wild AI-Generated Web Text</a> — the figure where the value of an AI-written token changes sign.</li>
+            <li><a class="cite" href="#r-122" data-code="R-122">Unlocking Tokens as Data Points for Generalization Bounds on Larger Language Models</a> — the table of bounds; compare them with the measured test error beside them.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1740,7 +1758,7 @@
           <li>You can state why L2 regularisation and weight decay differ under Adam.</li>
           <li>You can state the random-label result and name two explanations of generalisation it rules out.</li>
           <li>You can write multi-head causal attention from memory, including the √d scaling and why it is there.</li>
-          <li>You can explain why RoPE extrapolates better than learned absolute position embeddings.</li>
+          <li>You can explain why RoPE can be evaluated beyond its training length, why a learned position table cannot, and why being able to run is not the same as working.</li>
           <li>You can explain why FlashAttention is faster while computing exactly the same function.</li>
           <li>You can compute a training run's memory budget and pick a parallelism strategy from cluster topology.</li>
           <li>You can derive compute-optimal N and D from a compute budget and say why production runs go past it.</li>
@@ -1968,7 +1986,7 @@
               <span class="r-code">R-15</span>
               <span class="r-title"><a href="https://doi.org/10.1038/323533a0">Learning Representations by Back-Propagating Errors</a></span>
               <span class="r-byline">— David E. Rumelhart, Geoffrey E. Hinton &amp; Ronald J. Williams, <em>Nature</em>, 1986</span>
-              <p class="r-note">Two pages that popularised backpropagation. Read it for what the authors thought was interesting — that the hidden units learn useful internal representations, which is the representation-learning claim stated twenty-six years before it worked at scale. (Nature 403s; Crossref confirms the record.)</p>
+              <p class="r-note">Four pages that popularised backpropagation. Read it for what the authors thought was interesting — that the hidden units learn useful internal representations, which is the representation-learning claim stated twenty-six years before it worked at scale. (Nature 403s; Crossref confirms the record.)</p>
               <div class="r-tags">
                 <span class="tag tag--paid">Paid</span>
                 <span class="tag">Intermediate</span>
@@ -2524,7 +2542,7 @@
               <span class="r-code">R-61</span>
               <span class="r-title"><a href="https://arxiv.org/abs/1706.04599">On Calibration of Modern Neural Networks</a></span>
               <span class="r-byline">— Chuan Guo, Geoff Pleiss, Yu Sun &amp; Kilian Q. Weinberger, 2017</span>
-              <p class="r-note">Modern networks are systematically over-confident, and — contrary to the classical picture — miscalibration <em>increases</em> with capacity. Temperature scaling, a single parameter fitted on validation data, largely fixes it in-distribution. Read the discussion of why it fails under shift, which is when you needed it.</p>
+              <p class="r-note">The 2017 finding that newer, larger networks were over-confident, and that temperature scaling, a single parameter fitted on validation data, largely fixes it in-distribution. The size trend no longer holds for later architectures; the method and the failure under shift do. Read the discussion of why it fails under shift, which is when you needed it.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
@@ -2548,7 +2566,7 @@
               <span class="r-code">R-63</span>
               <span class="r-title"><a href="https://arxiv.org/abs/1802.00420">Obfuscated Gradients Give a False Sense of Security</a></span>
               <span class="r-byline">— Anish Athalye, Nicholas Carlini &amp; David Wagner, 2018</span>
-              <p class="r-note">Seven of eight defences at one conference broken by adaptive attacks, with a diagnostic checklist for spotting gradient masking. The reason robustness claims require adaptive evaluation, and the reason the sensible default assumption about a new defence is that it does not work.</p>
+              <p class="r-note">Seven of the nine defences accepted at ICLR 2018 relied on obfuscated gradients, and adaptive attacks circumvented six completely and one partially. It gives a diagnostic checklist for spotting gradient masking, and it is the reason the sensible default assumption about a new defence is that it does not work.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
@@ -3130,6 +3148,158 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
+            <li class="resource" id="r-116">
+              <span class="r-code">R-116</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/1901.09021">Complexity of Linear Regions in Deep Networks</a></span>
+              <span class="r-byline">— Boris Hanin &amp; David Rolnick, ICML 2019</span>
+              <p class="r-note">Counts what the famous exponential bound only bounds: at initialisation a ReLU network cuts a line into a number of pieces proportional to its neurons, and training does not change that much. The antidote to explaining depth by counting regions.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+                <span class="tag">~20 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m2">M02</a></span>
+            </li>
+            <li class="resource" id="r-117">
+              <span class="r-code">R-117</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/1706.02677">Accurate, Large Minibatch SGD: Training ImageNet in 1 Hour</a></span>
+              <span class="r-byline">— Priya Goyal et al., 2017</span>
+              <p class="r-note">The linear scaling rule, stated with the warm-up that makes it work and the batch size where it stops working. An engineering paper whose rule everyone quotes and whose caveats few do.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Intermediate</span>
+                <span class="tag">~12 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m4">M04</a></span>
+            </li>
+            <li class="resource" id="r-118">
+              <span class="r-code">R-118</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/1406.2572">Identifying and attacking the saddle point problem in high-dimensional non-convex optimization</a></span>
+              <span class="r-byline">— Yann Dauphin et al., NeurIPS 2014</span>
+              <p class="r-note">The argument from statistical physics that high-dimensional error surfaces are full of saddle points rather than bad local minima, with experiments on small networks. The proposed optimiser did not catch on; the picture did.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+                <span class="tag">~9 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m4">M04</a></span>
+            </li>
+            <li class="resource" id="r-119">
+              <span class="r-code">R-119</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/1802.10026">Loss Surfaces, Mode Connectivity, and Fast Ensembling of DNNs</a></span>
+              <span class="r-byline">— Timur Garipov et al., NeurIPS 2018</span>
+              <p class="r-note">Finds simple curves of nearly constant loss joining independently trained networks. It ended the picture of isolated basins and led directly to weight averaging as a cheap ensemble.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Intermediate</span>
+                <span class="tag">~10 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m4">M04</a></span>
+            </li>
+            <li class="resource" id="r-120">
+              <span class="r-code">R-120</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/1701.04128">Understanding the Effective Receptive Field in Deep Convolutional Neural Networks</a></span>
+              <span class="r-byline">— Wenjie Luo, Yujia Li, Raquel Urtasun &amp; Richard Zemel, NeurIPS 2016</span>
+              <p class="r-note">Shows that the pixels which matter to a unit form a Gaussian blob much smaller than the textbook receptive field, and how depth, striding and skip connections change it. Its method, averaging input gradients, is ten lines of code.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Intermediate</span>
+                <span class="tag">~9 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m7">M07</a></span>
+            </li>
+            <li class="resource" id="r-121">
+              <span class="r-code">R-121</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2106.07998">Revisiting the Calibration of Modern Neural Networks</a></span>
+              <span class="r-byline">— Matthias Minderer et al., NeurIPS 2021</span>
+              <p class="r-note">Repeats the 2017 calibration study on later image models and finds the newest, especially the non-convolutional ones, among the best calibrated, with model size mattering less than architecture. Assign it beside Guo et al. and never cite one alone.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Intermediate</span>
+                <span class="tag">~10 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m21">M21</a></span>
+            </li>
+            <li class="resource" id="r-122">
+              <span class="r-code">R-122</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2407.18158">Unlocking Tokens as Data Points for Generalization Bounds on Larger Language Models</a></span>
+              <span class="r-byline">— Sanae Lotfi et al., NeurIPS 2024</span>
+              <p class="r-note">The first non-vacuous generalisation bounds for language models in actual use, up to LLaMA2-70B, by counting tokens rather than documents. It closes the question of whether such a bound can exist and leaves open whether one can be useful.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+                <span class="tag">~30 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m23">M23</a></span>
+            </li>
+            <li class="resource" id="r-123">
+              <span class="r-code">R-123</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2510.26692">Kimi Linear: An Expressive, Efficient Attention Architecture</a></span>
+              <span class="r-byline">— Kimi Team, Moonshot AI, 2025</span>
+              <p class="r-note">A 48B mixture-of-experts model with three gated linear-attention layers for every full-attention one, which reports beating full attention under one training recipe, with much faster long-context decoding. The strongest published case for hybrids, by the lab that sells the model.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+                <span class="tag">~40 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m10">M10</a> <a href="#m23">M23</a></span>
+            </li>
+            <li class="resource" id="r-124">
+              <span class="r-code">R-124</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2602.01763">A Provable Expressiveness Hierarchy in Hybrid Linear-Full Attention</a></span>
+              <span class="r-byline">— Xiaowei Ye, Xiaoyu He, Chao Liao &amp; Chen Wu, 2026</span>
+              <p class="r-note">Proves that trading full-attention layers for linear ones loses something no number of linear layers buys back, on a composition task that needs several steps in one forward pass. Worst-case theory, so it says a gap exists and not how often you will meet it.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+              </div>
+              <span class="r-used">Used in <a href="#m23">M23</a></span>
+            </li>
+            <li class="resource" id="r-125">
+              <span class="r-code">R-125</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2507.20534">Kimi K2: Open Agentic Intelligence</a></span>
+              <span class="r-byline">— Kimi Team, Moonshot AI, 2025</span>
+              <p class="r-note">Here for its pretraining section: Muon at a trillion parameters became unstable through growing attention logits, and a clipping rule on queries and keys fixed it. A production report, not a controlled comparison with AdamW.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+                <span class="tag">~30 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m23">M23</a></span>
+            </li>
+            <li class="resource" id="r-126">
+              <span class="r-code">R-126</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2607.20548">SOAP, Muon, and Beyond: Pushing LLM Pretraining Scales</a></span>
+              <span class="r-byline">— Mikail Khona et al., NVIDIA, 2026</span>
+              <p class="r-note">AdamW, Muon and SOAP on a dense 8B model and mixtures of experts up to 72B, with learning rates matched by update size, which is the nearest thing to a fair comparison at scale so far. The code is open.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+              </div>
+              <span class="r-used">Used in <a href="#m23">M23</a></span>
+            </li>
+            <li class="resource" id="r-127">
+              <span class="r-code">R-127</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2611.03633">Pretraining Data Scale Reverses the Muon-AdamW Fine-Tuning Gap</a></span>
+              <span class="r-byline">— Catherine Li, Jingchu Gai, Andrej Risteski &amp; Jacob Mitchell Springer, 2026</span>
+              <p class="r-note">Asks the question the pretraining curves do not: which optimiser gives the better model after fine-tuning. Past a certain data budget the answer flips to AdamW. New and unreplicated, and it changes what should be measured.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+              </div>
+              <span class="r-used">Used in <a href="#m23">M23</a></span>
+            </li>
+            <li class="resource" id="r-128">
+              <span class="r-code">R-128</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2609.40295">How Much Is an AI Token Worth? Scaling Laws for Wild AI-Generated Web Text</a></span>
+              <span class="r-byline">— Jenna Russell et al., 2026</span>
+              <p class="r-note">Eight hundred models trained on real web text with varying shares of AI-written pages, and a scaling law with separate terms for benefit and harm. The labels come from a commercial detector whose makers are among the authors, so check how sensitive the result is to its errors.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Intermediate</span>
+              </div>
+              <span class="r-used">Used in <a href="#m23">M23</a></span>
+            </li>
           </ol>
         </div>
 
@@ -3137,8 +3307,8 @@
           <h3>Talks &amp; video</h3>
           <p>The best video in this field is not lectures but people building things on screen. Karpathy's series is the outstanding example and is closer to a course than a talk; the rest are authors explaining their own results.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-116">
-              <span class="r-code">R-116</span>
+            <li class="resource" id="r-129">
+              <span class="r-code">R-129</span>
               <span class="r-title"><a href="https://www.3blue1brown.com/?topic=neural-networks">Neural Networks</a></span>
               <span class="r-byline">— Grant Sanderson (3Blue1Brown), ongoing</span>
               <p class="r-note">The visual explanation of gradient descent and backpropagation, and more recently of attention and transformers. Nothing else conveys the geometry of a high-dimensional loss surface or the shape of an attention pattern as directly. Watch before M03 and again before M09.</p>
@@ -3149,8 +3319,8 @@
               </div>
               <span class="r-used">Used in <a href="#m2">M02</a></span>
             </li>
-            <li class="resource" id="r-117">
-              <span class="r-code">R-117</span>
+            <li class="resource" id="r-130">
+              <span class="r-code">R-130</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=T9XSU0pKX2E">OpenAI CLIP: ConnectingText and Images (Paper Explained)</a></span>
               <span class="r-byline">— Yannic Kilcher, 2021</span>
               <p class="r-note">A figure-by-figure reading of the CLIP paper: the contrastive objective, the zero-shot classifier built from class names, and the robustness and limitations sections. Watch it alongside the paper, which is long. (The video's title has the missing space as published.)</p>
@@ -3160,8 +3330,8 @@
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a></span>
             </li>
-            <li class="resource" id="r-118">
-              <span class="r-code">R-118</span>
+            <li class="resource" id="r-131">
+              <span class="r-code">R-131</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=9dSkvxS2EB0">Mamba: Linear-Time Sequence Modeling with Selective State Spaces (Paper Explained)</a></span>
               <span class="r-byline">— Yannic Kilcher, posted after the paper's December 2023 release</span>
               <p class="r-note">The selective state-space model explained: input-dependent transition parameters, why that breaks the convolutional trick, and the hardware-aware parallel scan that recovers speed. Watch it before the Mamba-2 paper.</p>
@@ -3171,8 +3341,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-119">
-              <span class="r-code">R-119</span>
+            <li class="resource" id="r-132">
+              <span class="r-code">R-132</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=TrdevFK_am4">An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale (Paper Explained)</a></span>
               <span class="r-byline">— Yannic Kilcher, 2020</span>
               <p class="r-note">A walkthrough of the vision-transformer paper while it was under anonymous review, with the data-regime result singled out as the real contribution. Watch it before reading Figure 4.</p>
@@ -3182,8 +3352,8 @@
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a></span>
             </li>
-            <li class="resource" id="r-120">
-              <span class="r-code">R-120</span>
+            <li class="resource" id="r-133">
+              <span class="r-code">R-133</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=KV5gbOmHbjU">A Walkthrough of A Mathematical Framework for Transformer Circuits</a></span>
               <span class="r-byline">— Neel Nanda, posted with his written walkthrough in 2022</span>
               <p class="r-note">Nanda reads the founding transformer-circuits paper aloud and says which parts matter and which can be skipped. The fastest way into the residual-stream and QK/OV vocabulary M20 uses.</p>
@@ -3200,8 +3370,8 @@
           <h3>Articles, essays &amp; blogs</h3>
           <p>Several of the best explanations in this field were never published as papers. These are the ones that changed how people think rather than what they knew.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-121">
-              <span class="r-code">R-121</span>
+            <li class="resource" id="r-134">
+              <span class="r-code">R-134</span>
               <span class="r-title"><a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a></span>
               <span class="r-byline">— Jay Alammar, 2018</span>
               <p class="r-note">The standard first explanation of the transformer, and deservedly so — it walks a single token through the whole stack with a diagram at every step. Read it before the paper, then implement, then read the paper. The companion illustrated posts on BERT and on GPT-2 are equally good.</p>
@@ -3212,19 +3382,19 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-122">
-              <span class="r-code">R-122</span>
+            <li class="resource" id="r-135">
+              <span class="r-code">R-135</span>
               <span class="r-title"><a href="https://nlp.seas.harvard.edu/annotated-transformer/">The Annotated Transformer</a></span>
               <span class="r-byline">— Harvard NLP, updated 2022</span>
-              <p class="r-note">The paper's text interleaved with a complete working implementation, line by line. The right thing to read immediately after <a class="cite" href="#r-121" data-code="R-121">The Illustrated Transformer</a> and immediately before writing your own — and the place to check when your implementation disagrees with the reference and you cannot see why.</p>
+              <p class="r-note">The paper's text interleaved with a complete working implementation, line by line. The right thing to read immediately after <a class="cite" href="#r-134" data-code="R-134">The Illustrated Transformer</a> and immediately before writing your own — and the place to check when your implementation disagrees with the reference and you cannot see why.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-123">
-              <span class="r-code">R-123</span>
+            <li class="resource" id="r-136">
+              <span class="r-code">R-136</span>
               <span class="r-title"><a href="https://colah.github.io/posts/2015-08-Understanding-LSTMs/">Understanding LSTM Networks</a></span>
               <span class="r-byline">— Christopher Olah, 2015</span>
               <p class="r-note">The diagrams everyone uses. It builds the LSTM cell gate by gate, motivating each from what the previous one cannot do, and it is the reason the cell-state-as-conveyor-belt mental model is universal. Ten minutes, and it makes M08 straightforward.</p>
@@ -3235,8 +3405,8 @@
               </div>
               <span class="r-used">Used in <a href="#m8">M08</a></span>
             </li>
-            <li class="resource" id="r-124">
-              <span class="r-code">R-124</span>
+            <li class="resource" id="r-137">
+              <span class="r-code">R-137</span>
               <span class="r-title"><a href="https://karpathy.github.io/2019/04/25/recipe/">A Recipe for Training Neural Networks</a></span>
               <span class="r-byline">— Andrej Karpathy, 2019</span>
               <p class="r-note">Twenty minutes, and the most useful document on this page for anyone who has a run that is not working. Its central instruction — become one with the data, then overfit a single batch before anything else — is the discipline that separates a debugging session from a hyperparameter sweep.</p>
@@ -3248,8 +3418,8 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-125">
-              <span class="r-code">R-125</span>
+            <li class="resource" id="r-138">
+              <span class="r-code">R-138</span>
               <span class="r-title"><a href="https://transformer-circuits.pub/2021/framework/index.html">A Mathematical Framework for Transformer Circuits</a></span>
               <span class="r-byline">— Nelson Elhage et al., Anthropic, 2021</span>
               <p class="r-note">The document that founded mechanistic interpretability, and the source of the residual-stream framing — every block reads from and writes to a shared channel — which is the most useful way to think about the transformer even if you never do interpretability. Read the QK/OV decomposition carefully; it is the analytical tool everything else uses.</p>
@@ -3259,8 +3429,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a> <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-126">
-              <span class="r-code">R-126</span>
+            <li class="resource" id="r-139">
+              <span class="r-code">R-139</span>
               <span class="r-title"><a href="https://distill.pub/2020/circuits/zoom-in/">Zoom In: An Introduction to Circuits</a></span>
               <span class="r-byline">— Chris Olah et al., <em>Distill</em>, 2020</span>
               <p class="r-note">Where the circuits programme started, in vision models, with curve detectors traced neuron by neuron and verified by intervention. Still the clearest statement of the three claims the whole field rests on — features are the units, circuits are the computation, and universality across models — and of what evidence each would need.</p>
@@ -3270,8 +3440,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-127">
-              <span class="r-code">R-127</span>
+            <li class="resource" id="r-140">
+              <span class="r-code">R-140</span>
               <span class="r-title"><a href="https://distill.pub/2021/gnn-intro/">A Gentle Introduction to Graph Neural Networks</a></span>
               <span class="r-byline">— Benjamin Sanchez-Lengeling, Emily Reif, Adam Pearce &amp; Alexander B. Wiltschko, <em>Distill</em>, 2021</span>
               <p class="r-note">Interactive, and the fastest route to the message-passing mental model — you can vary the aggregator and the depth and watch the representations change. Do this before the papers in M18; the formalism is much easier once you have manipulated it.</p>
@@ -3282,8 +3452,8 @@
               </div>
               <span class="r-used">Used in <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-128">
-              <span class="r-code">R-128</span>
+            <li class="resource" id="r-141">
+              <span class="r-code">R-141</span>
               <span class="r-title"><a href="https://srush.github.io/annotated-s4/">The Annotated S4</a></span>
               <span class="r-byline">— Sasha Rush &amp; Sidd Karamcheti, 2022</span>
               <p class="r-note">The structured state-space model implemented line by line in JAX with the derivations inline. State-space parameterisations are genuinely hard to follow from the papers, and this is the only treatment that makes the HiPPO matrix and the convolutional-versus-recurrent duality concrete.</p>
@@ -3293,8 +3463,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-129">
-              <span class="r-code">R-129</span>
+            <li class="resource" id="r-142">
+              <span class="r-code">R-142</span>
               <span class="r-title"><a href="http://incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson</a></span>
               <span class="r-byline">— Richard S. Sutton, 2019</span>
               <p class="r-note">One page, and the argument this entire page is downstream of: methods that scale with computation beat methods that encode human knowledge. Be able to state it and to criticise it — its examples are all perception or evaluation problems with cheap simulators or abundant data, which is a real limit on its scope.</p>
@@ -3305,8 +3475,8 @@
               </div>
               <span class="r-used">Used in <a href="#m23">M23</a></span>
             </li>
-            <li class="resource" id="r-130">
-              <span class="r-code">R-130</span>
+            <li class="resource" id="r-143">
+              <span class="r-code">R-143</span>
               <span class="r-title"><a href="https://jax-ml.github.io/scaling-book/">How to Scale Your Model</a></span>
               <span class="r-byline">— Jacob Austin et al., Google DeepMind, 2025</span>
               <p class="r-note">A systems-level treatment of exactly M11's arithmetic — rooflines, collectives, sharding strategies and how to reason about where a large run's time actually goes — worked through rather than asserted. TPU-centric in its examples and general in its reasoning. The best single document on this subject.</p>
@@ -3316,16 +3486,28 @@
               </div>
               <span class="r-used">Used in <a href="#m11">M11</a></span>
             </li>
-            <li class="resource" id="r-131">
-              <span class="r-code">R-131</span>
+            <li class="resource" id="r-144">
+              <span class="r-code">R-144</span>
               <span class="r-title"><a href="https://huggingface.co/spaces/nanotron/ultrascale-playbook">The Ultra-Scale Playbook</a></span>
               <span class="r-byline">— Hugging Face, 2025</span>
-              <p class="r-note">Distributed training from one GPU to thousands, with runnable configurations for each parallelism strategy and measured throughput for each. The practical counterpart to <a class="cite" href="#r-130" data-code="R-130">How to Scale Your Model</a>: that one explains the reasoning, this one shows what the code and the numbers look like.</p>
+              <p class="r-note">Distributed training from one GPU to thousands, with runnable configurations for each parallelism strategy and measured throughput for each. The practical counterpart to <a class="cite" href="#r-143" data-code="R-143">How to Scale Your Model</a>: that one explains the reasoning, this one shows what the code and the numbers look like.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
               </div>
               <span class="r-used">Used in <a href="#m11">M11</a></span>
+            </li>
+            <li class="resource" id="r-145">
+              <span class="r-code">R-145</span>
+              <span class="r-title"><a href="https://www.minimax.io/news/why-did-m2-end-up-as-a-full-attention-model">Why Did M2 End Up as a Full Attention Model?</a></span>
+              <span class="r-byline">— MiniMax, October 2025</span>
+              <p class="r-note">A rare published account of an architecture being abandoned: the lab that had shipped linear-attention hybrids explains why it went back, with multi-hop reasoning, immature infrastructure and weak benchmarks as the reasons. Read it the same day as Kimi Linear.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Intermediate</span>
+                <span class="tag">15 min</span>
+              </div>
+              <span class="r-used">Used in <a href="#m23">M23</a></span>
             </li>
           </ol>
         </div>
@@ -3334,8 +3516,8 @@
           <h3>Reference &amp; documentation</h3>
           <p>The framework documentation is where the abstractions meet reality, and PyTorch's autograd and distributed guides in particular are better than most textbook chapters on the same material.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-132">
-              <span class="r-code">R-132</span>
+            <li class="resource" id="r-146">
+              <span class="r-code">R-146</span>
               <span class="r-title"><a href="https://docs.pytorch.org/docs/stable/index.html">PyTorch documentation</a></span>
               <span class="r-byline">— PyTorch developers, ongoing</span>
               <p class="r-note">Read three sections properly rather than looking things up: autograd mechanics (what the tape actually records, and what <code>detach</code> and <code>no_grad</code> do to it), the FSDP and distributed guides for M11, and the reproducibility notes for M22. The common-pitfalls page is also worth an hour.</p>
@@ -3345,8 +3527,8 @@
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a> <a href="#m11">M11</a> <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-133">
-              <span class="r-code">R-133</span>
+            <li class="resource" id="r-147">
+              <span class="r-code">R-147</span>
               <span class="r-title"><a href="https://github.com/google-research/tuning_playbook">Deep Learning Tuning Playbook</a></span>
               <span class="r-byline">— Varun Godbole, George E. Dahl, Justin Gilmer, Christopher J. Shallue &amp; Zachary Nado, Google Research, 2023</span>
               <p class="r-note">The most useful practical document on hyperparameter search in existence: which parameters to tune in which order, how to run a search that actually tells you something, and when a result is real. Its distinction between scientific, nuisance and fixed hyperparameters is the framing to steal. (GitHub returns 403 to curl; the repository opens normally in a browser.)</p>
@@ -3357,8 +3539,8 @@
               </div>
               <span class="r-used">Used in <a href="#m4">M04</a> <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-134">
-              <span class="r-code">R-134</span>
+            <li class="resource" id="r-148">
+              <span class="r-code">R-148</span>
               <span class="r-title"><a href="https://docs.jax.dev/en/latest/">JAX documentation</a></span>
               <span class="r-byline">— JAX developers, ongoing</span>
               <p class="r-note">Worth reading even if you use PyTorch, because JAX makes the functional structure explicit: <code>grad</code>, <code>vmap</code>, <code>jit</code> and <code>pmap</code> as composable transformations of pure functions. The sharp-bits page and the autodiff cookbook together teach more about what differentiation is than any framework tutorial.</p>
@@ -3368,8 +3550,8 @@
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a></span>
             </li>
-            <li class="resource" id="r-135">
-              <span class="r-code">R-135</span>
+            <li class="resource" id="r-149">
+              <span class="r-code">R-149</span>
               <span class="r-title"><a href="https://huggingface.co/docs/transformers/index">Hugging Face Transformers documentation</a></span>
               <span class="r-byline">— Hugging Face, ongoing</span>
               <p class="r-note">The de facto model registry and the reference implementation of every architecture on this page. Read the modelling source for a model you have just implemented yourself — the gap between your version and theirs is where the production details live, and the attention-implementation switches are a good tour of M10.</p>
@@ -3379,8 +3561,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-136">
-              <span class="r-code">R-136</span>
+            <li class="resource" id="r-150">
+              <span class="r-code">R-150</span>
               <span class="r-title"><a href="https://pytorch-geometric.readthedocs.io/">PyTorch Geometric</a></span>
               <span class="r-byline">— PyG developers, ongoing</span>
               <p class="r-note">The graph library, and its documentation doubles as a survey — the message-passing base class makes the framework in M18 concrete, and the implemented convolution layers are an index of the literature with each one linking its paper.</p>
@@ -3397,8 +3579,8 @@
           <h3>Tools, datasets &amp; playgrounds</h3>
           <p>Implement first, then use these. Two of them — TransformerLens and the tracking tools — exist specifically to make experiments in M20 and M22 possible rather than merely convenient.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-137">
-              <span class="r-code">R-137</span>
+            <li class="resource" id="r-151">
+              <span class="r-code">R-151</span>
               <span class="r-title"><a href="https://transformerlensorg.github.io/TransformerLens/">TransformerLens</a></span>
               <span class="r-byline">— Neel Nanda and contributors, ongoing</span>
               <p class="r-note">The interpretability library: hooks on every internal activation, activation patching and ablation in a few lines, and a consistent interface across small open models. M20's exercises are impractical without it, and its tutorials are themselves a good introduction to the methodology.</p>
@@ -3408,8 +3590,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-138">
-              <span class="r-code">R-138</span>
+            <li class="resource" id="r-152">
+              <span class="r-code">R-152</span>
               <span class="r-title"><a href="https://wandb.ai/site">Weights &amp; Biases</a></span>
               <span class="r-byline">— Weights &amp; Biases, ongoing</span>
               <p class="r-note">Experiment tracking — metrics, gradients, activations, configuration and environment logged automatically per run. The tool matters less than the practice: a run you cannot reconstruct is a run you cannot debug, and M22's diagnostic ladder assumes you have per-layer gradient norms from every run to compare against.</p>
@@ -3419,8 +3601,8 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-139">
-              <span class="r-code">R-139</span>
+            <li class="resource" id="r-153">
+              <span class="r-code">R-153</span>
               <span class="r-title"><a href="https://github.com/karpathy/nanoGPT">nanoGPT</a></span>
               <span class="r-byline">— Andrej Karpathy, ongoing</span>
               <p class="r-note">A complete, readable GPT training implementation in about 300 lines, small enough to hold in your head and real enough to train something useful. Read it against your own M09 implementation; the differences are almost all the production details you skipped. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -3430,8 +3612,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-140">
-              <span class="r-code">R-140</span>
+            <li class="resource" id="r-154">
+              <span class="r-code">R-154</span>
               <span class="r-title"><a href="https://www.image-net.org/">ImageNet</a></span>
               <span class="r-byline">— Stanford Vision Lab, ongoing</span>
               <p class="r-note">The dataset whose construction, more than any algorithm, produced the 2012 result — which is M01's argument in artefact form. Also worth knowing for its documented problems: label noise, ambiguous multi-object images, and the demographic and geographic skew that later audits established. (image-net.org did not answer this session's automated checks on 2026-12-16; the dataset is described in Deng et al., CVPR 2009.)</p>
@@ -3448,8 +3630,8 @@
           <h3>Practice: problem sets &amp; project ideas</h3>
           <p>The assignments that teach most in this field are implementation from scratch, not application of a library. These four are the ones with the best ratio of understanding to hours.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-141">
-              <span class="r-code">R-141</span>
+            <li class="resource" id="r-155">
+              <span class="r-code">R-155</span>
               <span class="r-title"><a href="https://cs231n.stanford.edu/assignments.html">CS231n assignments</a></span>
               <span class="r-byline">— Stanford, Spring 2026 offering</span>
               <p class="r-note">Implement every layer and its analytic gradient in NumPy, check each against a numerical gradient, then build a small network from the pieces. Assignment 2 in particular — batch normalisation and dropout forward and backward by hand — is the exercise that makes M03 and M05 permanent.</p>
@@ -3460,8 +3642,8 @@
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a></span>
             </li>
-            <li class="resource" id="r-142">
-              <span class="r-code">R-142</span>
+            <li class="resource" id="r-156">
+              <span class="r-code">R-156</span>
               <span class="r-title"><a href="https://github.com/karpathy/micrograd">micrograd</a></span>
               <span class="r-byline">— Andrej Karpathy, 2020</span>
               <p class="r-note">A scalar-valued autodiff engine and a neural-network library on top of it, in about 150 lines total. Write it yourself following <a class="cite" href="#r-10" data-code="R-10">Neural Networks: Zero to Hero</a> before reading this, then compare. It is the smallest complete artefact that demonstrates everything M03 claims. (GitHub 403s curl; opens normally in a browser.)</p>
@@ -3472,8 +3654,8 @@
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a></span>
             </li>
-            <li class="resource" id="r-143">
-              <span class="r-code">R-143</span>
+            <li class="resource" id="r-157">
+              <span class="r-code">R-157</span>
               <span class="r-title"><a href="https://spinningup.openai.com/">Spinning Up in Deep RL</a></span>
               <span class="r-byline">— Josh Achiam, OpenAI, 2018</span>
               <p class="r-note">Derivations of the policy-gradient family alongside clean single-file implementations of VPG, TRPO, PPO, DDPG, TD3 and SAC. The "key papers" reading list is a well-curated path through the subfield, and the code is short enough to modify rather than merely run.</p>
@@ -3484,8 +3666,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-144">
-              <span class="r-code">R-144</span>
+            <li class="resource" id="r-158">
+              <span class="r-code">R-158</span>
               <span class="r-title"><a href="https://learn.arena.education/">ARENA curriculum (interpretability exercises)</a></span>
               <span class="r-byline">— ARENA, ongoing, checked 2026-12-16</span>
               <p class="r-note">Exercise notebooks with tests, built from Neel Nanda's original material: transformer internals, induction heads, sparse autoencoders and circuit analysis in chapter 1. Nanda's old getting-started page now redirects elsewhere; this is where the exercises live.</p>
@@ -3502,8 +3684,8 @@
           <h3>Communities &amp; staying current</h3>
           <p>This field publishes to arXiv first and argues in public, so the useful sources are the ones that filter rather than the ones that announce.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-145">
-              <span class="r-code">R-145</span>
+            <li class="resource" id="r-159">
+              <span class="r-code">R-159</span>
               <span class="r-title"><a href="https://arxiv.org/list/cs.LG/recent">arXiv cs.LG</a></span>
               <span class="r-byline">— ongoing</span>
               <p class="r-note">Where everything appears first, at a volume no one can read. Use it with a filter — a specific author, a saved query, or an alerting service — rather than by browsing, and treat a preprint as unreviewed until it has been replicated or scrutinised in public.</p>
@@ -3511,10 +3693,10 @@
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
               </div>
-              <span class="r-used">Used in <a href="#m12">M12</a> <a href="#m23">M23</a></span>
+              <span class="r-used">Used in <a href="#m23">M23</a></span>
             </li>
-            <li class="resource" id="r-146">
-              <span class="r-code">R-146</span>
+            <li class="resource" id="r-160">
+              <span class="r-code">R-160</span>
               <span class="r-title"><a href="https://iclr.cc/">ICLR: International Conference on Learning Representations</a></span>
               <span class="r-byline">— annual; OpenReview discussions checked 2026-12-16</span>
               <p class="r-note">The representation-learning venue, and the one whose reviews are public on OpenReview — which makes it uniquely useful for learning to read papers critically. Read a contested paper's review thread alongside the paper; the objections reviewers raise are the ones you should have raised.</p>
@@ -3524,8 +3706,8 @@
               </div>
               <span class="r-used">Used in <a href="#m23">M23</a></span>
             </li>
-            <li class="resource" id="r-147">
-              <span class="r-code">R-147</span>
+            <li class="resource" id="r-161">
+              <span class="r-code">R-161</span>
               <span class="r-title"><a href="https://transformer-circuits.pub/">Transformer Circuits Thread</a></span>
               <span class="r-byline">— Anthropic, ongoing</span>
               <p class="r-note">The running publication venue for the mechanistic-interpretability programme, updated continuously rather than by conference cycle. Follow it if M20 was the module that caught you — it is one of the few places where negative results and revised interpretations get published as readily as successes.</p>
@@ -3544,7 +3726,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-12-16 · 23 modules · 147 resources</span>
+    <span>Updated 2026-12-28 · 23 modules · 161 resources</span>
   </footer>
 
 </div>
