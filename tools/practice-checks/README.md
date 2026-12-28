@@ -2,9 +2,9 @@
 
 Every topic page tells the reader when an exercise is done. These scripts run the
 exercise and test that sentence, because a finish line written from memory is wrong
-often enough to matter: of the first eleven tried, nine could not be met as written, and about a quarter of
-those tried since needed a correction,
-and the reader has nobody to tell them it was not their fault.
+often enough to matter: of the first eleven tried, nine could not be met as written, about a third of those
+tried since needed a correction, and the reader has nobody to tell them it was not
+their fault.
 
 Each script names the module it checks, says in its docstring what it expects, prints
 what it measured, and ends in `PASS` or `FAIL` (exit code 0 or 1). Seeds are fixed. A
@@ -68,6 +68,16 @@ part of the unit tests, because some need PyTorch.
 | AI-04 | `m01-prediction-is-compression.py` | file size follows loss for three models |
 | | `m05-overtraining-crossover.py` | when the smaller, longer-trained model is cheaper |
 | | `m06-exact-restart.py` | what has to be saved for a bit-identical restart |
+| AI-05 | `m01-four-families.py` | which of four model families blurs, bridges or drops modes |
+| | `m02-codebook.py` | when a codebook collapses; what moving averages repair and what restarts do |
+| | `m03-posterior-collapse.py` | annealing against free bits, and which model has the better bound |
+| | `m04-coupling-flow.py` | exact inversion does not prove the determinant is right |
+| | `m05-mode-collapse.py` | modes covered over training, plain GAN against WGAN-GP |
+| | `m06-annealed-langevin.py` | one noise level against five, from a bad start |
+| | `m07-forward-process.py` | the chain against the closed form; when the final mode is settled |
+| | `m08-solvers.py` | how many network calls Heun needs before it beats Euler |
+| | `m09-guidance.py` | spread shrinks with guidance, then grows off the data |
+| | `m10-straightness.py` | flow matching, two diffusion schedules and one reflow |
 | AI-06 | `m02-mpc-wrong-model.py` | how much model error re-planning absorbs |
 | | `m03-dyna.py` | planning with a clean and with a corrupted model |
 | | `m11-collapse.py` | collapse seen in the spread, missed by the rank |
