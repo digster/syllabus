@@ -863,3 +863,24 @@ the first.
 "Takes effect on 18 January 2027" is true before and after. "As of December it is
 stalled, and must be reintroduced in January" is wrong within a month. For a scheduled
 event, name the day and tell the reader what to check once it has passed.
+
+## An exercise that shows a failure must name what causes it (2026-12-28)
+
+"Train a VQ-VAE and watch the codebook collapse" fails on a small codebook, "make the decoder
+more powerful" does nothing if the decoder stays linear, and a GAN with balanced learning
+rates covers every mode. Demonstrations of a failure mode need the condition that produces
+it, with a number, and so does the repair: moving-average updates are widely listed as a
+fix for codebook collapse and brought back only a tenth of the entries.
+
+## Search per module, not per topic (2026-12-28)
+
+A review that searched `classical-ai` as a subject found its frontier module out of date. One
+query per module found six more changed modules, including two (constraint solvers and SAT)
+that looked like settled history. Query arXiv one request at a time: parallel queries come
+back empty with status 200, which reads as "nothing new".
+
+## Contents pages move under living documents (2026-12-28)
+
+Lecture notes on arXiv are revised. Four rows cited chapters of one set of notes that had
+been renumbered or never matched. Re-read the contents page of anything with a version
+number at every refresh, and cite sections by number and subject, so a mismatch shows.

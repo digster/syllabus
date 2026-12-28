@@ -497,15 +497,25 @@ memory arithmetic in AI-03 M11.
 
 ## What is still open
 
-- **AI-05** needs its own read. In this pass it got only what other items required: the
-  text-diffusion debate it shares with AI-04, and clearer reading rows in M16, M20 and M22.
-  One set of five identical rows is left in M17, and no practice has a compute line.
+Updated at the end of the third session on 2026-12-28.
+
+- ~~AI-01's refresh~~ → done 2026-12-28: every module searched for work since mid-2025, every
+  link checked for status, address and title, and `syllabus:reviewed` moved. Seven modules
+  changed (M05, M06, M07, M16, M19, M21, M22); World Models M21 and M22 followed, because
+  they still said frontier systems scored below 1% on ARC-AGI-3.
 - ~~Two ownership questions from December~~ → decided and done 2026-12-28: EF-01 M22 owns
   *Van Loon*, now with the opinion itself assigned and what it left open; CS-01 M12 owns
   read-only re-entrancy, now with the Curve case and its source. Each page names the other's
   subject in one sentence and links it.
+- **AI-05** has had its mechanical checks and not a full review. Done: every link outside M17
+  confirmed, chapter references read off the contents pages (four were wrong), ten exercises
+  run (seven corrected), compute lines on M07, M13, M14 and M21, and M22 brought up to
+  October 2026. Not done: M17 was not reviewed at all, including its set of five identical
+  rows, and the prose of the other modules was not read as a sceptic would. Its
+  `syllabus:reviewed` date has not moved.
+- **Exercises**: 66 of the 201 have been run (`tools/practice-checks/`). Of the rest, some
+  need a GPU, a pretrained model or the reader's own data and cannot be run here; others
+  are derivations or essays; and some could be run and have not been.
 - **After 26 January 2027**: Glamsterdam and the elliptic-curve disclosures on CS-01 (X-26).
-- **Exercises not run**: AI-04 and AI-06, and those on the other pages without a script in
-  `tools/practice-checks/`.
-- **Refreshes**: only frontier modules were searched for new work, so no page's
-  `syllabus:reviewed` date moved. AI-01, stamped in August, is the next one due.
+- **Refreshes**: MA-01 was last re-researched on 2026-08-07 and is the next one due. AI-03
+  M14 and M17 rest on sources over two years old.

@@ -408,3 +408,12 @@ print compute needs beside exercises that need a GPU.)
 done in part). Seven frontier modules rewritten on 2026 evidence, 32 exercise checks in
 `tools/practice-checks/`, new audit checks (88 tests), 80 sources added or replaced.
 `generative-models-beyond-language` still needs its own review.
+
+> use that split and also work on the things you can work on from still open.
+
+(The split: *Van Loon* belongs to the DeFi page and read-only re-entrancy to the blockchain
+page. "Still open" is the last section of the content review.)
+
+→ Both subjects given one owner; `classical-ai` refreshed in full; 35 more exercises run and
+fourteen corrected; `generative-models-beyond-language` checked for links, chapters,
+exercises and frontier sources, though not reviewed in full.
