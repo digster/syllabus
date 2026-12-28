@@ -42,21 +42,27 @@ part of the unit tests, because some need PyTorch.
 | | `m16-value-iteration.py` | errors against the contraction bound; which discount walks the cliff |
 | | `m17-deadly-triad.py` | divergence with all three ingredients, none without any one of them |
 | | `m19-rrt-star.py` | what more samples buy RRT* and not RRT; a passage too narrow for both |
-| AI-02 | `m02-bias-variance.py` | the decomposition adds up to the measured error |
+| AI-02 | `m01-polynomials.py` | 200 points against 20, degree 1 to 25 |
+| | `m02-bias-variance.py` | the decomposition adds up to the measured error |
 | | `m03-distance-contrast.py` | near and far neighbours in 2 to 1,000 dimensions |
+| | `m04-paths.py` | paths that match the library; how correlated before the lasso drops one |
 | | `m05-calibration.py` | which models calibration helps |
 | | `m06-conditioning.py` | gradient descent and Newton as the condition number grows |
 | | `m07-leakage.py` | leaks that see the label against leaks that do not |
 | | `m08-conformal-coverage.py` | coverage is 0.900, not a little over |
 | | `m09-unscaled-svm.py` | the two ways an unscaled feature breaks an RBF machine |
 | | `m10-impurity-importance.py` | noise columns outrank the real one only when labels are noisy |
+| | `m11-boosting-budget.py` | how much of the lead over a forest is tuning |
 | | `m12-silhouette.py` | the best silhouette on the wrong clustering |
 | | `m13-noise-embeddings.py` | the one setting that makes clusters out of noise |
 | | `m14-anomaly-labels.py` | ten labels against the best detector, won once by each |
 | | `m15-gaussian-process.py` | the band inside and outside the data |
+| | `m16-vc-bound.py` | shattering by enumeration; a bound over one |
 | | `m17-target-encoding.py` | the inversion that gives a leak away |
+| | `m18-kfold-illusion.py` | the same model under two validation schemes |
 | | `m19-causal.py` | a collider improves the prediction and ruins the effect |
 | | `m20-duplicate-feature.py` | SHAP on a duplicated column, by library |
+| | `m21-three-shifts.py` | which shift weighting repairs and which the detector misses |
 | | `m22-double-descent.py` | the peak, the second descent, and ridge removing both |
 | AI-03 | `m02-linear-regions.py` | the wide shallow network has the most pieces |
 | | `m03-autodiff.py` | gradients checked; forward mode costs one pass per parameter |
