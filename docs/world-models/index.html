@@ -294,7 +294,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Write CEM- and MPPI-based MPC for pendulum swing-up using the true dynamics. Then give the planner a wrong model — mass 30% too high, friction removed — while the environment keeps the true one, and compare two executions: the first plan run open-loop, and the same planner re-planning every step. Sweep the model error from 0% to 50%. You are done when you have a success-rate curve for both modes and can explain the gap in one sentence.</p>
+            <p>Write CEM- and MPPI-based MPC for pendulum swing-up using the true dynamics. Then give the planner a wrong model — mass 30% too high, friction removed — while the environment keeps the true one, and compare two executions: the first plan run open-loop, and the same planner re-planning every step. Sweep the model error from 0% to 50%. You are done when you have a success-rate curve for both modes and can explain in one sentence the gap between them, and in another where re-planning stops helping: in a check run for this page it absorbed a 10% error completely, a 30% error mostly and a 50% error not at all.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -958,7 +958,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Train a small I-JEPA (a ViT-Tiny) on an image dataset such as STL-10. Log three quantities through training: prediction loss, per-dimension embedding standard deviation, and effective rank of the embedding matrix. Then remove the EMA target and the stop-gradient and train again; then restore stability with VICReg's variance and covariance terms; then with SIGReg. Linear-probe all four. You are done when your plots show a collapse that is invisible in the loss and obvious in the rank, and the two regularisers recovering from it.</p>
+            <p>Train a small I-JEPA (a ViT-Tiny) on an image dataset such as STL-10. Log three quantities through training: prediction loss, per-dimension embedding standard deviation, and effective rank of the embedding matrix. Then remove the EMA target and the stop-gradient and train again; then restore stability with VICReg's variance and covariance terms; then with SIGReg. Linear-probe all four. You are done when your plots show a collapse that the loss reports as success, when you can say which of the other two quantities gave it away, and when both regularisers recover. Do not expect it to be the rank every time: rank ignores scale, and in a small check run for this page the spread fell tenfold while the effective rank hardly moved.</p>
             <p><strong>Compute:</strong> four pretraining runs of a ViT-Tiny. Expect a few hours each on one consumer GPU (an estimate; time an epoch and multiply). The collapse shows within the first tenth of training, so stop that run early.</p>
           </div>
 
@@ -1196,7 +1196,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Implement LAPO-style latent action learning on a simple rendered environment whose true actions you know. Train the inverse and forward models with a discrete bottleneck of 4, 8 and 32 codes, and measure how well each code set predicts the true action with a linear probe trained on 1% of the labels. Then add a distractor — an object that moves randomly regardless of the agent — and look at what the codes now capture. You are done when you can show the trade-off between bottleneck size and action recovery, and a code that encodes the distractor rather than the agent.</p>
+            <p>Implement LAPO-style latent action learning on a simple rendered environment whose true actions you know. Train the inverse and forward models with a discrete bottleneck of 4, 8 and 32 codes, and measure how well each code set predicts the true action with a linear probe trained on 1% of the labels. Then add a distractor — an object that moves randomly regardless of the agent — and look at what the codes now capture. You are done when you can show a codebook too small to keep the actions apart, and codes that follow the distractor and say nothing about the agent, which happened at every codebook size tried for this page once the distractor was the brighter of the two. If the probe reads chance while prediction is good, look for codes that mean a different action in each place: fully connected networks learn that readily, and convolutions, which treat every place alike, do not.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -1350,7 +1350,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Train a small transformer on random walks through a gridworld with walls, given as sequences of moves, so that the hidden state is the agent's position. Probe its activations for position linearly and with an MLP. Then apply the sequence-distinction test — find pairs of prefixes that end in different positions and check whether the model's continuation distributions tell them apart — and a detour test that inserts unusual but legal loops into routes. You are done when you have either found a model that passes the probes and fails a coherence test, or can explain why yours passed both.</p>
+            <p>Train a small transformer on random walks through a gridworld with walls, given as sequences of moves, so that the hidden state is the agent's position. Probe its activations for position linearly and with an MLP. Then apply the sequence-distinction test — find pairs of prefixes that end in different positions and check whether the model's continuation distributions tell them apart — and a detour test that inserts unusual but legal loops into routes. You are done when you have either found a model that passes the probes and fails a coherence test, or can explain why yours passed both. On a five-by-five grid expect it to pass both, since a world that small is learned outright; enlarge it, or thin the training walks, until something breaks.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -1496,7 +1496,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Build a confounded dataset. In a gridworld, an expert can see which tiles are icy and avoids them; record trajectories whose observations omit the ice. Train a world model on the recordings and query it for the outcome of stepping onto an icy tile — an action the expert never took. Then add increasing amounts of randomly exploring, interventional data and retrain. You are done when you can show the confounded prediction, its correction, and roughly how much interventional data the correction needed.</p>
+            <p>Build a confounded dataset. In a gridworld, an expert can see which tiles are icy and avoids them; record trajectories whose observations omit the ice. Train a world model on the recordings and query it for the outcome of stepping onto an icy tile — an action the expert never took. Then add increasing amounts of randomly exploring, interventional data and retrain. You are done when you can show the confounded prediction, its correction, and roughly how much interventional data the correction needed, first pooled with the recordings and then used alone. The two answers differ enormously: a few hundred interventions suffice alone, while 10,000 pooled with 20,000 recordings still predicted an 8% chance of slipping where the truth was 30%.</p>
           </div>
 
           <div class="callout callout--trap">

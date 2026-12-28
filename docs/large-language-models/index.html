@@ -179,7 +179,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Train a character-level bigram model, an n-gram model with backoff, and a small transformer on the same corpus. Report perplexity and bits-per-byte for each, and then use each as the model in an arithmetic coder to actually compress the corpus. You are done when your compressed sizes rank in the same order as your losses and you can state the exact relationship between the two numbers.</p>
+            <p>Train a character-level bigram model, an n-gram model with backoff, and a small transformer on the same corpus. Report perplexity and bits-per-byte for each, and then use each as the model in an arithmetic coder to actually compress the corpus. You are done when your compressed sizes rank in the same order as your losses and you can state the exact relationship between the two numbers. Do not be surprised if a 5-gram model with back-off beats a transformer you trained for a minute; the relationship holds either way.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -469,7 +469,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Write a budgeting calculator: given a FLOP budget, produce compute-optimal N and D, then produce the alternative allocation that minimises total cost given a projected inference volume and a cost-per-FLOP for each phase. Plot the optimal parameter count against projected traffic. You are done when you can show the crossover point where overtraining a smaller model becomes the cheaper lifetime choice, and state it in tokens served.</p>
+            <p>Write a budgeting calculator: given a FLOP budget, produce compute-optimal N and D, then produce the alternative allocation that minimises total cost given a projected inference volume and a cost-per-FLOP for each phase. Plot the optimal parameter count against projected traffic. You are done when you can show the crossover point where overtraining a smaller model becomes the cheaper lifetime choice, and state it in tokens served. With Chinchilla's published fit, a model of half the size at equal loss needs about 2.5 times the training tokens and pays for itself after roughly 3 × 10<sup>11</sup> tokens served in place of a 10B model.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -534,7 +534,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Train a small model with a deliberately induced loss spike — inject a batch of pathological data mid-run — and implement the three standard recoveries: skip the batch, reduce the learning rate, roll back and reshuffle. Measure the token cost of each. Separately, kill the job at a random step and verify that your restart resumes at exactly the right batch with the same data order. You are done when the restart is bit-identical to an uninterrupted run.</p>
+            <p>Train a small model with a deliberately induced loss spike — inject a batch of pathological data mid-run — and implement the three standard recoveries: skip the batch, reduce the learning rate, roll back and reshuffle. Measure the token cost of each. Separately, kill the job at a random step and verify that your restart resumes at exactly the right batch with the same data order. You are done when the restart is bit-identical to an uninterrupted run, and when you have removed one saved item at a time (optimiser state, learning-rate schedule, random state, position in the data) and seen that each is needed.</p>
           </div>
 
           <div class="callout callout--trap">

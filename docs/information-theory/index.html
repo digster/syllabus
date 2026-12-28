@@ -589,7 +589,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Take a small language model you can run locally, use its next-token probabilities to drive the arithmetic coder you wrote in M06, and compress a text file with it. Compare the result against gzip, xz and zstd on the same file. Then compute what the file size would be if you had to ship the model weights alongside. Done when you have both numbers and can say which comparison is the honest one for which purpose.</p>
+            <p>Take a small language model you can run locally, use its next-token probabilities to drive the arithmetic coder you wrote in M06, and compress a text file with it. Compare the result against gzip, xz and zstd on the same file. Then compute what the file size would be if you had to ship the model weights alongside. Done when you have both numbers and can say which comparison is the honest one for which purpose. With GPT-2 on 60,000 characters expect about half of what xz manages (1.3 to 1.4 bits per byte against 2.7 to 2.8 in a check run for this page), and a break-even point of roughly three gigabytes of text once you ship the 500 MB of weights. Use a text written after the model was trained: a famous novel was probably in its training data, and then you are measuring memory.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -1301,7 +1301,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Train a small classifier twice, once with tanh activations and once with ReLU, and reproduce the information-plane plot by binning the hidden activations. Then re-plot with a different number of bins. Done when you have produced both the "compression phase" and its disappearance from the same network by changing only the activation and the binning — and can state, in one sentence, what that demonstrates about the original claim.</p>
+            <p>Train a small classifier twice, once with tanh activations and once with ReLU, and reproduce the information-plane plot by binning the hidden activations. Then re-plot with a few thousand bins and with a million. Done when you have produced the "compression phase" and made it disappear twice, once by changing the activation and once, on the same tanh network, by changing only the bins (it takes very fine ones, because saturated units differ only far behind the decimal point) — and can state, in one sentence, what that demonstrates about the original claim.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -1540,7 +1540,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>In QuTiP or equivalent, construct a two-qubit Bell state and compute S(A), S(B), S(AB) and S(A|B). Then build the [[9,1,3]] Shor code, apply each of X, Y and Z errors to each physical qubit in turn, measure the stabiliser syndrome, and recover. Done when S(A|B) = −1 for the Bell state and you can explain that number in words, and when all 27 single-qubit error patterns are corrected with the right syndrome each time.</p>
+            <p>In QuTiP or equivalent, construct a two-qubit Bell state and compute S(A), S(B), S(AB) and S(A|B). Then build the [[9,1,3]] Shor code, apply each of X, Y and Z errors to each physical qubit in turn, measure the stabiliser syndrome, and recover. Done when S(A|B) = −1 for the Bell state and you can explain that number in words, and when all 27 single-qubit errors are corrected and you can explain why they produce only 21 different syndromes.</p>
           </div>
 
           <div class="callout callout--trap">

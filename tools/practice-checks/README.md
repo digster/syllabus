@@ -2,7 +2,8 @@
 
 Every topic page tells the reader when an exercise is done. These scripts run the
 exercise and test that sentence, because a finish line written from memory is wrong
-often enough to matter: of the first eleven tried, nine could not be met as written,
+often enough to matter: of the first eleven tried, nine could not be met as written, and about a quarter of
+those tried since needed a correction,
 and the reader has nobody to tell them it was not their fault.
 
 Each script names the module it checks, says in its docstring what it expects, prints
@@ -32,38 +33,63 @@ part of the unit tests, because some need PyTorch.
 
 | Page | Script | What it settles |
 |---|---|---|
-| AI-01 | `m03-fifteen-puzzle.cpp` | disjoint pattern databases beat Manhattan distance; one alone is worse than it |
+| AI-01 | `m02-expansion-order.py` | nodes expanded by four blind searches |
+| | `m03-fifteen-puzzle.cpp` | disjoint pattern databases beat Manhattan distance; one alone is worse than it |
 | | `m05-sudoku.cpp` | node counts with and without propagation |
 | | `m07-connect-four.cpp` | how much deeper alpha-beta searches than minimax |
+| | `m13-inference.py` | elimination orders; how many samples three decimals cost |
 | | `m14-particle-filter.py` | impoverishment, degeneracy, the kidnapped robot and its repair |
 | | `m16-value-iteration.py` | errors against the contraction bound; which discount walks the cliff |
+| | `m17-deadly-triad.py` | divergence with all three ingredients, none without any one of them |
+| | `m19-rrt-star.py` | what more samples buy RRT* and not RRT; a passage too narrow for both |
 | AI-02 | `m02-bias-variance.py` | the decomposition adds up to the measured error |
 | | `m03-distance-contrast.py` | near and far neighbours in 2 to 1,000 dimensions |
 | | `m05-calibration.py` | which models calibration helps |
+| | `m06-conditioning.py` | gradient descent and Newton as the condition number grows |
 | | `m07-leakage.py` | leaks that see the label against leaks that do not |
 | | `m08-conformal-coverage.py` | coverage is 0.900, not a little over |
 | | `m09-unscaled-svm.py` | the two ways an unscaled feature breaks an RBF machine |
 | | `m10-impurity-importance.py` | noise columns outrank the real one only when labels are noisy |
 | | `m12-silhouette.py` | the best silhouette on the wrong clustering |
 | | `m13-noise-embeddings.py` | the one setting that makes clusters out of noise |
+| | `m14-anomaly-labels.py` | ten labels against the best detector, won once by each |
+| | `m15-gaussian-process.py` | the band inside and outside the data |
 | | `m17-target-encoding.py` | the inversion that gives a leak away |
+| | `m19-causal.py` | a collider improves the prediction and ruins the effect |
 | | `m20-duplicate-feature.py` | SHAP on a duplicated column, by library |
 | | `m22-double-descent.py` | the peak, the second descent, and ridge removing both |
 | AI-03 | `m02-linear-regions.py` | the wide shallow network has the most pieces |
 | | `m04-weight-decay.py` | L2 in the loss against decoupled decay |
+| | `m05-depth.py` | fifty layers: residual connections rescue them, normalisation alone does not |
 | | `m09-attention-scaling.py` | the cost of leaving out the square root of d, by head size |
 | | `m10-router-collapse.py` | abandoned experts with and without a balancing loss |
 | | `m18-over-smoothing.py` | graph convolutions by depth; only sum can count |
+| | `m19-implicit-bias.py` | how slowly gradient descent finds the maximum margin, and which one |
+| AI-04 | `m01-prediction-is-compression.py` | file size follows loss for three models |
+| | `m05-overtraining-crossover.py` | when the smaller, longer-trained model is cheaper |
+| | `m06-exact-restart.py` | what has to be saved for a bit-identical restart |
+| AI-06 | `m02-mpc-wrong-model.py` | how much model error re-planning absorbs |
+| | `m03-dyna.py` | planning with a clean and with a corrupted model |
+| | `m11-collapse.py` | collapse seen in the spread, missed by the rank |
+| | `m14-latent-actions.py` | codes that follow the agent, the distractor, or neither |
+| | `m16-probes-and-coherence.py` | a world small enough to be learned outright |
+| | `m18-confounded-ice.py` | interventions alone against interventions pooled with recordings |
 | CS-01 | `m04-double-spend.py` | the exact double-spend chance against the whitepaper's; the selfish-mining threshold |
 | | `m14-sampling.py` | samples needed to notice missing data |
-| EF-01 | `m11-scoring-rule.py` | the market maker's worst loss |
+| EF-01 | `m06-curves.py` | StableSwap against constant product; idle time of a range position |
+| | `m09-terra.py` | the collapse, and what a redemption cap does instead |
+| | `m11-scoring-rule.py` | the market maker's worst loss |
+| | `m21-quadratic-funding.py` | pairwise bounding stops two colluders and not fifty |
 | | `capstone-twap.py` | a flash loan moves the spot price and not the average |
 | MA-01 | `m02-text-entropy.py` | seven bits-per-character figures for a book you supply |
 | | `m06-arithmetic-coder.py` | a coder within 0.01 bits of entropy that decodes exactly |
+| | `m07-language-model-coder.py` | GPT-2 as a compressor, with and without its weights (downloads 550 MB) |
 | | `m08-random-codes.py` | block error below and above capacity |
 | | `m13-transform-coding.py` | a photograph below the Gaussian curve, a Gaussian above it |
+| | `m17-information-plane.py` | a compression phase that a million bins remove |
 | | `m18-mutual-information.py` | binning against nearest neighbours, with the truth known |
 | | `m19-kelly.py` | side information is worth its bits, whatever the odds |
+| | `m20-shor-code.py` | 27 errors, 21 syndromes |
 
 ## Adding one
 
@@ -71,5 +97,5 @@ Name it `mNN-what-it-checks`, fix the seed, keep it under about a minute, and as
 sentence on the page rather than something easier. If the exercise needs a GPU, a
 dataset with a licence or a paid model, do not fake it here: write a finish line on the
 page that a source supports, and a compute line (see `CLAUDE.md`, *Page contract*).
-Not yet checked this way: the language-model, world-model and generative-model pages,
-whose exercises mostly need pretrained models or a GPU.
+Not checked this way: the generative-models page; the exercises of AI-04 and AI-06 that need
+a GPU, a paid model or a simulator; and exercises whose finish line is a write-up.

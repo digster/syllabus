@@ -455,7 +455,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Build a 50-layer plain MLP and instrument it: log the mean and variance of activations and of gradients at every layer at initialisation. Try three initialisations (small constant, Xavier, He) and observe which keeps both flat. Then train it and watch it fail. Add residual connections and train again; add normalisation and train again. You are done when you have four training curves and per-layer gradient-norm plots that explain each outcome.</p>
+            <p>Build a 50-layer plain MLP and instrument it: log the mean and variance of activations and of gradients at every layer at initialisation. Try three initialisations (small constant, Xavier, He) and observe which keeps both flat. Then train it and watch it fail. Then train it with residual connections only, with normalisation only, and with both. You are done when you have four training curves and per-layer gradient-norm plots that explain each outcome, including the one that surprises people: at fifty layers normalisation without residual connections may not rescue the network at all.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -1418,7 +1418,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Demonstrate implicit bias directly. Take a linearly separable two-dimensional dataset with infinitely many separating hyperplanes and train an unregularised linear model with logistic loss by gradient descent for a very long time. Plot the decision boundary at increasing step counts and show it converging to the maximum-margin solution. Then run iterative magnitude pruning on a small network on MNIST, and compare three conditions at each sparsity level: the winning ticket, the same mask with random reinitialisation, and a random mask. You are done when the reinitialisation control fails as the hypothesis predicts.</p>
+            <p>Demonstrate implicit bias directly. Take a linearly separable two-dimensional dataset with infinitely many separating hyperplanes and train an unregularised linear model with logistic loss by gradient descent for a very long time. Plot the decision boundary at increasing step counts and measure its angle to the maximum-margin solution. Convergence is logarithmic, so expect it to be several degrees out after a million steps and still closing; and if you learn an intercept like any other weight, compare with a support vector machine that penalises its intercept too, because that is where gradient descent is going. Then run iterative magnitude pruning on a small network on MNIST, and compare three conditions at each sparsity level: the winning ticket, the same mask with random reinitialisation, and a random mask. You are done when the reinitialisation control fails as the hypothesis predicts.</p>
           </div>
 
           <div class="callout callout--trap">

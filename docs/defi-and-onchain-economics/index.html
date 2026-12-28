@@ -499,7 +499,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Implement a constant-product AMM in a spreadsheet and in Solidity, with a fee. Verify they agree. Compute the output and slippage for trades of 0.1%, 1% and 10% of reserves. Then implement StableSwap's invariant numerically and plot its price curve against constant product for the same reserves — the flat region is the point. Finally, simulate a v3 position with a ±5% range against a random walk and measure how often it goes out of range. Done when you can state, for your v3 position, the fraction of time it earned nothing.</p>
+            <p>Implement a constant-product AMM in a spreadsheet and in Solidity, with a fee. Verify they agree. Compute the output and slippage for trades of 0.1%, 1% and 10% of reserves. Then implement StableSwap's invariant numerically and plot its price curve against constant product for the same reserves — the flat region is the point. Finally, simulate a v3 position with a ±5% range held for thirty days against a random walk, at annual volatilities of 30%, 60% and 100%, and measure how often it is out of range. Done when you can state, for each volatility, the fraction of time it earned nothing: about 36%, 61% and 74%, with a wide spread between runs.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -704,7 +704,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Model the Terra death spiral: implement the UST/LUNA mint-burn arbitrage, seed it with the approximate pre-collapse supply and price, then introduce a large UST sell and let the mechanism run. Vary the redemption cap and see whether any value stops the spiral. Then, separately, chart USDC's price and SVB news over the March 2023 weekend and mark the exact moment redemption reopened. Done when your Terra model reproduces the reflexive collapse and you can state what parameter, if any, would have prevented it.</p>
+            <p>Model the Terra death spiral: implement the UST/LUNA mint-burn arbitrage, seed it with the approximate pre-collapse supply and price, then introduce a large UST sell and let the mechanism run. Vary the redemption cap and see whether any value stops the spiral. Then, separately, chart USDC's price and SVB news over the March 2023 weekend and mark the exact moment redemption reopened. Done when your Terra model absorbs a small exit and collapses under a large one, and you can state what a redemption cap does: it saves LUNA by leaving UST holders in a queue, so the peg breaks instead. Then say what, if anything, would have prevented both.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -1499,7 +1499,7 @@
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Implement quadratic funding over a synthetic donation set: compute the matching allocation for a matching pool split across five projects. Then introduce a Sybil attacker who splits one large donation across 50 addresses, and measure how much matching they capture. Then implement pairwise-bounded matching (the standard collusion-resistant variant) and measure how much the attack is blunted. Done when you can state the attacker's return on investment before and after the mitigation.</p>
+            <p>Implement quadratic funding over a synthetic donation set: compute the matching allocation for a matching pool split across five projects. Then introduce a Sybil attacker who splits one large donation across 50 addresses, and measure how much matching they capture. Then implement pairwise-bounded matching (the standard collusion-resistant variant) and repeat the attack, once as two colluders giving $500 each and once as fifty giving $20 each. Done when you can state the attacker's return on investment in all four cases and explain why the mitigation stops the first attack and not the second: it bounds what each <em>pair</em> can draw, fifty small donors make 1,225 pairs that are all under the bound, and a fixed pool shares out whatever is claimed. That is why real rounds also spend money on telling people from addresses.</p>
           </div>
 
           <div class="callout callout--trap">
