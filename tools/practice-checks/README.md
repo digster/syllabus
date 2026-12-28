@@ -59,12 +59,18 @@ part of the unit tests, because some need PyTorch.
 | | `m20-duplicate-feature.py` | SHAP on a duplicated column, by library |
 | | `m22-double-descent.py` | the peak, the second descent, and ridge removing both |
 | AI-03 | `m02-linear-regions.py` | the wide shallow network has the most pieces |
+| | `m03-autodiff.py` | gradients checked; forward mode costs one pass per parameter |
 | | `m04-weight-decay.py` | L2 in the loss against decoupled decay |
 | | `m05-depth.py` | fifty layers: residual connections rescue them, normalisation alone does not |
+| | `m06-random-labels.py` | how long memorising noise takes, with and without regularisation |
+| | `m07-receptive-field.py` | three convolutions that agree; the field a unit really uses |
+| | `m08-alignment.py` | accuracy against length with and without attention |
 | | `m09-attention-scaling.py` | the cost of leaving out the square root of d, by head size |
 | | `m10-router-collapse.py` | abandoned experts with and without a balancing loss |
 | | `m18-over-smoothing.py` | graph convolutions by depth; only sum can count |
 | | `m19-implicit-bias.py` | how slowly gradient descent finds the maximum margin, and which one |
+| | `m21-attacks-and-calibration.py` | FGSM, PGD, transfer, and a temperature that stops being right |
+| | `m22-six-bugs.py` | which planted bugs the training loss gives away |
 | AI-04 | `m01-prediction-is-compression.py` | file size follows loss for three models |
 | | `m05-overtraining-crossover.py` | when the smaller, longer-trained model is cheaper |
 | | `m06-exact-restart.py` | what has to be saved for a bit-identical restart |
