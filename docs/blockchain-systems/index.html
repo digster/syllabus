@@ -6,7 +6,7 @@
 <title>Blockchain Systems — Syllabus Library</title>
 <meta name="description" content="A sequenced study plan for the engineering of permissionless blockchains: cryptographic primitives, Nakamoto and Byzantine consensus, the EVM, contract security, rollups and data availability, zero-knowledge proofs, alternative L1 architectures, and the governance process that ships all of it.">
 <meta name="syllabus:modules" content="23">
-<meta name="syllabus:resources" content="159">
+<meta name="syllabus:resources" content="160">
 <meta name="syllabus:updated" content="2026-12-28">
 <meta name="syllabus:reviewed" content="2026-12-16">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@
     <p class="lede">How to build a ledger that strangers maintain together without trusting each other, and what that costs. The syllabus runs from hash functions and the double-spend problem through Nakamoto consensus, Byzantine agreement, the EVM, rollups and zero-knowledge proofs, to the parts that are still unsolved. It treats the chain as a distributed system with an adversary who is paid to break it — because that is what it is.</p>
     <div class="meta-row">
       <span class="meta">23 modules</span>
-      <span class="meta">159 resources</span>
+      <span class="meta">160 resources</span>
       <span class="meta">≈227 hours</span>
       <span class="meta">Intermediate → Advanced</span>
       <span class="meta">Reviewed 2026-12-16</span>
@@ -241,11 +241,11 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-09" data-code="R-09">A Graduate Course in Applied Cryptography</a> — chapters 8 (hashes), 13 (signatures) and 15 (elliptic curves). Skip the security proofs on a first pass; read the definitions carefully.</li>
-            <li><a class="cite" href="#r-153" data-code="R-153">The Cryptopals Crypto Challenges</a> — sets 1–2 now, and set 8 once you have implemented ECDSA. Breaking a primitive teaches its guarantee better than reading the definition does.</li>
+            <li><a class="cite" href="#r-154" data-code="R-154">The Cryptopals Crypto Challenges</a> — sets 1–2 now, and set 8 once you have implemented ECDSA. Breaking a primitive teaches its guarantee better than reading the definition does.</li>
             <li><a class="cite" href="#r-11" data-code="R-11">CS251: Cryptocurrencies and Blockchain Technologies</a> — the cryptographic-background lectures, if you would rather have this material presented than look it up.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">Bitcoin and Cryptocurrency Technologies: A Comprehensive Introduction</a> — chapter 1 in full. It is the tightest treatment of exactly the subset a chain needs.</li>
             <li><a class="cite" href="#r-04" data-code="R-04">Programming Bitcoin</a> — chapters 1–4. Song makes you implement finite field arithmetic and secp256k1 from scratch, which is the only way this becomes concrete.</li>
-            <li><a class="cite" href="#r-119" data-code="R-119">Bitcoin Improvement Proposals</a> — BIP-32, BIP-39 and BIP-340 (Schnorr). Read BIP-340's design rationale section especially.</li>
+            <li><a class="cite" href="#r-120" data-code="R-120">Bitcoin Improvement Proposals</a> — BIP-32, BIP-39 and BIP-340 (Schnorr). Read BIP-340's design rationale section especially.</li>
             <li><a class="cite" href="#r-07" data-code="R-07">Upgrading Ethereum: A Technical Handbook on Ethereum's Move to Proof of Stake and Beyond</a> — the BLS signatures section of part 2, for why the beacon chain made a different choice from Bitcoin.</li>
           </ul>
 
@@ -308,8 +308,8 @@
             <li><a class="cite" href="#r-19" data-code="R-19">Bitcoin: A Peer-to-Peer Electronic Cash System</a> — all nine pages, twice. Once for the idea, once noticing what it does not specify.</li>
             <li><a class="cite" href="#r-02" data-code="R-02">Mastering Bitcoin: Programming the Open Blockchain</a> — chapters 6 (transactions), 7 (authorization and authentication) and 8. This is the current third edition and covers Taproot; older copies do not.</li>
             <li><a class="cite" href="#r-05" data-code="R-05">Grokking Bitcoin</a> — chapters 2–5 if the material is new. Rosenbaum builds the system incrementally and the diagrams are unusually good.</li>
-            <li><a class="cite" href="#r-120" data-code="R-120">Bitcoin developer documentation</a> — the transaction and script reference sections, used as a lookup rather than read straight through.</li>
-            <li><a class="cite" href="#r-158" data-code="R-158">Bitcoin Optech</a> — the Topics index, particularly "Transaction relay policy" and "Package relay".</li>
+            <li><a class="cite" href="#r-121" data-code="R-121">Bitcoin developer documentation</a> — the transaction and script reference sections, used as a lookup rather than read straight through.</li>
+            <li><a class="cite" href="#r-159" data-code="R-159">Bitcoin Optech</a> — the Topics index, particularly "Transaction relay policy" and "Package relay".</li>
             <li><a class="cite" href="#r-82" data-code="R-82">Taproot, and Schnorr, and SIGHASH_NOINPUT, oh my!</a> — the whole talk, for why Taproot looks the way it does, from the person who designed it.</li>
           </ul>
 
@@ -446,9 +446,9 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-41" data-code="R-41">Eclipse Attacks on Bitcoin's Peer-to-Peer Network</a> — the whole paper, including the countermeasures section.</li>
             <li><a class="cite" href="#r-42" data-code="R-42">Bandwidth-Efficient Transaction Relay for Bitcoin</a> — sections 1–4, for what flooding actually costs and how reconciliation fixes it.</li>
-            <li><a class="cite" href="#r-158" data-code="R-158">Bitcoin Optech</a> — the "Compact block relay", "Erlay" and "Package relay" topic pages.</li>
+            <li><a class="cite" href="#r-159" data-code="R-159">Bitcoin Optech</a> — the "Compact block relay", "Erlay" and "Package relay" topic pages.</li>
             <li><a class="cite" href="#r-02" data-code="R-02">Mastering Bitcoin: Programming the Open Blockchain</a> — Chapter 10 on the network, for the concrete message types.</li>
-            <li><a class="cite" href="#r-114" data-code="R-114">Ethereum developer documentation</a> — the networking-layer pages on discv5 and devp2p, to see the same problems solved differently.</li>
+            <li><a class="cite" href="#r-115" data-code="R-115">Ethereum developer documentation</a> — the networking-layer pages on discv5 and devp2p, to see the same problems solved differently.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -668,8 +668,8 @@
             <li><a class="cite" href="#r-07" data-code="R-07">Upgrading Ethereum: A Technical Handbook on Ethereum's Move to Proof of Stake and Beyond</a> — the incentives and rewards sections of part 2, for exactly how each reward is computed.</li>
             <li><a class="cite" href="#r-40" data-code="R-40">Time is Money: Strategic Timing Games in Proof-of-Stake Protocols</a> — the whole paper; it is the cleanest demonstration that reward structure drives protocol-adjacent behaviour.</li>
             <li><a class="cite" href="#r-91" data-code="R-91">Protocol Priorities Update for 2026</a> — for where the Foundation currently places staking centralisation among its concerns.</li>
-            <li><a class="cite" href="#r-156" data-code="R-156">ethresear.ch</a> — the issuance-curve and MEV-burn threads. Read the disagreements, not the summaries.</li>
-            <li><a class="cite" href="#r-146" data-code="R-146">clientdiversity.org</a> — for the current operator and client distribution, which is the empirical input to all of this.</li>
+            <li><a class="cite" href="#r-157" data-code="R-157">ethresear.ch</a> — the issuance-curve and MEV-burn threads. Read the disagreements, not the summaries.</li>
+            <li><a class="cite" href="#r-147" data-code="R-147">clientdiversity.org</a> — for the current operator and client distribution, which is the empirical input to all of this.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -738,11 +738,11 @@
             <li><a class="cite" href="#r-20" data-code="R-20">Ethereum: A Secure Decentralised Generalised Transaction Ledger (Yellow Paper)</a> — sections 2–4 and 9, plus appendix H. Dense and worth it; it is the actual definition.</li>
             <li><a class="cite" href="#r-21" data-code="R-21">Ethereum Whitepaper</a> — the sections arguing for Turing-completeness and for gas, to see which constraints were chosen deliberately and which were discovered later.</li>
             <li><a class="cite" href="#r-03" data-code="R-03">Mastering Ethereum (second edition)</a> — Chapter 14 on the virtual machine, after chapters 2 and 6 on accounts and transactions if you want the slower introduction.</li>
-            <li><a class="cite" href="#r-141" data-code="R-141">evm.codes</a> — work through the opcode reference and run the interactive playground on a small program.</li>
-            <li><a class="cite" href="#r-142" data-code="R-142">Remix IDE</a> — deploy a five-line contract and step its execution in the debugger, watching the stack and storage change per opcode.</li>
-            <li><a class="cite" href="#r-116" data-code="R-116">Ethereum Improvement Proposals</a> — EIP-1559 and EIP-2929 in full, including rationale; then EIP-7607, the Fusaka meta-EIP, where EOF's removal is recorded, and the EOF EIPs it lists.</li>
+            <li><a class="cite" href="#r-142" data-code="R-142">evm.codes</a> — work through the opcode reference and run the interactive playground on a small program.</li>
+            <li><a class="cite" href="#r-143" data-code="R-143">Remix IDE</a> — deploy a five-line contract and step its execution in the debugger, watching the stack and storage change per opcode.</li>
+            <li><a class="cite" href="#r-117" data-code="R-117">Ethereum Improvement Proposals</a> — EIP-1559 and EIP-2929 in full, including rationale; then EIP-7607, the Fusaka meta-EIP, where EOF's removal is recorded, and the EOF EIPs it lists.</li>
             <li><a class="cite" href="#r-57" data-code="R-57">Empirical Analysis of EIP-1559: Transaction Fees, Waiting Time, and Consensus Security</a> — for what actually changed after deployment versus what was predicted.</li>
-            <li><a class="cite" href="#r-117" data-code="R-117">Ethereum execution specs</a> — the state transition function in Python, which is more readable than the Yellow Paper for implementation questions.</li>
+            <li><a class="cite" href="#r-118" data-code="R-118">Ethereum execution specs</a> — the state transition function in Python, which is more readable than the Yellow Paper for implementation questions.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -808,11 +808,11 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-121" data-code="R-121">Solidity documentation</a> — the language reference plus the "Security Considerations" page, which is short and dense.</li>
-            <li><a class="cite" href="#r-140" data-code="R-140">Foundry</a> — the Foundry Book front to back on testing, fuzzing and forking. This is the toolchain the rest of the page assumes.</li>
+            <li><a class="cite" href="#r-122" data-code="R-122">Solidity documentation</a> — the language reference plus the "Security Considerations" page, which is short and dense.</li>
+            <li><a class="cite" href="#r-141" data-code="R-141">Foundry</a> — the Foundry Book front to back on testing, fuzzing and forking. This is the toolchain the rest of the page assumes.</li>
             <li><a class="cite" href="#r-16" data-code="R-16">Cyfrin Updraft</a> — the Solidity and Foundry tracks, if you have not written contracts before.</li>
-            <li><a class="cite" href="#r-123" data-code="R-123">OpenZeppelin Contracts documentation</a> — read the proxy and access-control implementations as reference code, not as a dependency to import blindly.</li>
-            <li><a class="cite" href="#r-124" data-code="R-124">Solidity by Example</a> — for quick, correct patterns when you need one.</li>
+            <li><a class="cite" href="#r-124" data-code="R-124">OpenZeppelin Contracts documentation</a> — read the proxy and access-control implementations as reference code, not as a dependency to import blindly.</li>
+            <li><a class="cite" href="#r-125" data-code="R-125">Solidity by Example</a> — for quick, correct patterns when you need one.</li>
             <li><a class="cite" href="#r-17" data-code="R-17">Speedrun Ethereum</a> — the first three challenges, as the build-something counterweight to reading a language reference.</li>
             <li><a class="cite" href="#r-03" data-code="R-03">Mastering Ethereum (second edition)</a> — Chapter 7 on contracts and Solidity, then chapter 9 on security, which M12 continues.</li>
             <li><a class="cite" href="#r-96" data-code="R-96">Vyper Nonreentrancy Lock Vulnerability Technical Post-Mortem Report</a> — the root-cause and timeline sections, for a guarantee that failed in the compiler.</li>
@@ -877,10 +877,10 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-116" data-code="R-116">Ethereum Improvement Proposals</a> — ERC-4337 and EIP-7702 in full, rationale and security considerations included.</li>
-            <li><a class="cite" href="#r-114" data-code="R-114">Ethereum developer documentation</a> — the account abstraction pages, for the current shipped state rather than the proposal state.</li>
+            <li><a class="cite" href="#r-117" data-code="R-117">Ethereum Improvement Proposals</a> — ERC-4337 and EIP-7702 in full, rationale and security considerations included.</li>
+            <li><a class="cite" href="#r-115" data-code="R-115">Ethereum developer documentation</a> — the account abstraction pages, for the current shipped state rather than the proposal state.</li>
             <li><a class="cite" href="#r-93" data-code="R-93">Building on Ethereum in 2026: what has changed</a> — for what has actually been adopted, which lags the specifications considerably.</li>
-            <li><a class="cite" href="#r-140" data-code="R-140">Foundry</a> — used here to write and test a minimal account contract against a local EntryPoint.</li>
+            <li><a class="cite" href="#r-141" data-code="R-141">Foundry</a> — used here to write and test a minimal account contract against a local EntryPoint.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -913,7 +913,7 @@
             <li>Re-entrancy, properly generalised
               <ul>
                 <li>Classic single-function re-entry (The DAO, 2016, 3.6M ETH, and the fork that created Ethereum Classic); cross-function re-entry through a shared state variable; cross-contract re-entry through a shared dependency</li>
-                <li><strong>Read-only re-entrancy</strong>, which is the one that still catches good teams: a view function returns a stale value mid-callback, and a third protocol reading it prices something wrong. Nothing is mutated by the attacker in the victim contract at all</li>
+                <li><strong>Read-only re-entrancy</strong>, which is the one that still catches good teams: a view function returns a stale value mid-callback, and a third protocol reading it prices something wrong. Nothing is mutated by the attacker in the victim contract at all. The worked case is Curve in 2022: during a withdrawal its pools reported a wrong share price, and lending protocols that used the price as an oracle, holding over $100m between them, could have been drained until researchers warned them. The loss falls on whoever read the number, not on whoever was called</li>
                 <li>Checks-Effects-Interactions and reentrancy guards as mitigations, and why a guard on one contract does not protect a reader of it</li>
               </ul>
             </li>
@@ -949,18 +949,19 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-150" data-code="R-150">Ethernaut</a> — every level. It is the fastest route from "I know what re-entrancy is" to "I can find it".</li>
-            <li><a class="cite" href="#r-151" data-code="R-151">Damn Vulnerable DeFi</a> — all challenges. These are protocol-logic bugs rather than syntax bugs, which is the harder and more realistic class.</li>
-            <li><a class="cite" href="#r-122" data-code="R-122">Smart contract security</a> — the whole page as an index into the primary sources.</li>
-            <li><a class="cite" href="#r-125" data-code="R-125">OWASP Smart Contract Top 10</a> — the current list, used as a coverage check on your own review process.</li>
-            <li><a class="cite" href="#r-143" data-code="R-143">Slither</a> — run it on your own M10 vault and read every finding, including the false positives.</li>
-            <li><a class="cite" href="#r-140" data-code="R-140">Foundry</a> — the invariant-testing chapter, which is the highest-leverage part of the book.</li>
-            <li><a class="cite" href="#r-155" data-code="R-155">Secureum</a> — the Epoch 0 slides and the RACE quizzes; the quizzes are calibrated harder than most audits.</li>
-            <li><a class="cite" href="#r-148" data-code="R-148">Etherscan</a> — take one exploit transaction from a post-mortem and read it in the state-diff and internal-trace views until you can narrate what happened.</li>
+            <li><a class="cite" href="#r-151" data-code="R-151">Ethernaut</a> — every level. It is the fastest route from "I know what re-entrancy is" to "I can find it".</li>
+            <li><a class="cite" href="#r-152" data-code="R-152">Damn Vulnerable DeFi</a> — all challenges. These are protocol-logic bugs rather than syntax bugs, which is the harder and more realistic class.</li>
+            <li><a class="cite" href="#r-123" data-code="R-123">Smart contract security</a> — the whole page as an index into the primary sources.</li>
+            <li><a class="cite" href="#r-126" data-code="R-126">OWASP Smart Contract Top 10</a> — the current list, used as a coverage check on your own review process.</li>
+            <li><a class="cite" href="#r-144" data-code="R-144">Slither</a> — run it on your own M10 vault and read every finding, including the false positives.</li>
+            <li><a class="cite" href="#r-141" data-code="R-141">Foundry</a> — the invariant-testing chapter, which is the highest-leverage part of the book.</li>
+            <li><a class="cite" href="#r-156" data-code="R-156">Secureum</a> — the Epoch 0 slides and the RACE quizzes; the quizzes are calibrated harder than most audits.</li>
+            <li><a class="cite" href="#r-149" data-code="R-149">Etherscan</a> — take one exploit transaction from a post-mortem and read it in the state-diff and internal-trace views until you can narrate what happened.</li>
             <li><a class="cite" href="#r-58" data-code="R-58">Flash Boys 2.0: Frontrunning, Transaction Reordering, and Consensus Instability in Decentralized Exchanges</a> — for why the mempool is an adversary, not just a queue.</li>
             <li><a class="cite" href="#r-97" data-code="R-97">Bybit Hack: In-Depth Technical Analysis</a> — the attack-chain section, for a theft that needed no contract bug and no stolen key.</li>
             <li><a class="cite" href="#r-98" data-code="R-98">Balancer hack analysis and guidance for the DeFi ecosystem</a> — the root-cause section, for a rounding error at scale.</li>
-            <li><a class="cite" href="#r-139" data-code="R-139">State of Crypto Security Report 2026</a> — the split between incidents an audit could have caught and the rest. One theft, Bybit's, dominates the total, so read the counts as well as the sums.</li>
+            <li><a class="cite" href="#r-140" data-code="R-140">State of Crypto Security Report 2026</a> — the split between incidents an audit could have caught and the rest. One theft, Bybit's, dominates the total, so read the counts as well as the sums.</li>
+            <li><a class="cite" href="#r-114" data-code="R-114">Curve LP Oracle Manipulation: Post Mortem</a> — the sequence of calls in the attack. Mark which contract is entered, which is read and which loses money; they are three different contracts.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1026,11 +1027,11 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-84" data-code="R-84">An Incomplete Guide to Rollups</a> — the whole post. It remains the clearest single explanation of the design space.</li>
             <li><a class="cite" href="#r-43" data-code="R-43">Fraud and Data Availability Proofs: Maximising Light Client Security and Scaling Blockchains with Dishonest Majorities</a> — sections 1–4, for why fraud proofs need data and what happens when they do not get it.</li>
-            <li><a class="cite" href="#r-145" data-code="R-145">ETHBEAT (formerly L2BEAT): layer-2 summary</a> — the Stages page and then two individual rollup risk pages read in full.</li>
-            <li><a class="cite" href="#r-126" data-code="R-126">Arbitrum documentation</a> — the "Inside Arbitrum" section on the fraud-proof protocol and the delayed inbox.</li>
-            <li><a class="cite" href="#r-127" data-code="R-127">OP Stack documentation</a> — the fault-proof and derivation-pipeline pages, for the contrasting implementation.</li>
+            <li><a class="cite" href="#r-146" data-code="R-146">ETHBEAT (formerly L2BEAT): layer-2 summary</a> — the Stages page and then two individual rollup risk pages read in full.</li>
+            <li><a class="cite" href="#r-127" data-code="R-127">Arbitrum documentation</a> — the "Inside Arbitrum" section on the fraud-proof protocol and the delayed inbox.</li>
+            <li><a class="cite" href="#r-128" data-code="R-128">OP Stack documentation</a> — the fault-proof and derivation-pipeline pages, for the contrasting implementation.</li>
             <li><a class="cite" href="#r-86" data-code="R-86">Endgame</a> — for why the roadmap concluded that block production centralises and validation must not.</li>
-            <li><a class="cite" href="#r-133" data-code="R-133">Overview of BoLD</a> — the overview and the delay-attack section, for what made Arbitrum's validation permissionless.</li>
+            <li><a class="cite" href="#r-134" data-code="R-134">Overview of BoLD</a> — the overview and the delay-attack section, for what made Arbitrum's validation permissionless.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1181,11 +1182,11 @@
             <li><a class="cite" href="#r-45" data-code="R-45">On the Size of Pairing-Based Non-Interactive Arguments</a> — for Groth16, once the pipeline is familiar.</li>
             <li><a class="cite" href="#r-87" data-code="R-87">How do trusted setups work?</a> — the clearest plain-language account of what the ceremony assumes.</li>
             <li><a class="cite" href="#r-88" data-code="R-88">Zero Knowledge Canon</a> — as the curated index for going deeper on any one branch.</li>
-            <li><a class="cite" href="#r-144" data-code="R-144">Circom</a> — the documentation, used as the practical on-ramp to writing a circuit.</li>
-            <li><a class="cite" href="#r-154" data-code="R-154">ZK Hack</a> — the under-constrained-circuit puzzles, which teach the bug class that ordinary testing cannot see.</li>
+            <li><a class="cite" href="#r-145" data-code="R-145">Circom</a> — the documentation, used as the practical on-ramp to writing a circuit.</li>
+            <li><a class="cite" href="#r-155" data-code="R-155">ZK Hack</a> — the under-constrained-circuit puzzles, which teach the bug class that ordinary testing cannot see.</li>
             <li><a class="cite" href="#r-79" data-code="R-79">Ethproofs, zkVM Benchmarks &amp; the Unstoppable Rise of ZK with Justin Drake (ZK Podcast)</a> — the whole episode, for how proving moved from bespoke zkEVM circuits to zkVMs and what Ethproofs measures.</li>
             <li><a class="cite" href="#r-60" data-code="R-60">Shipping an L1 zkEVM #1: Realtime Proving</a> — the definition and its reasoning, condition by condition.</li>
-            <li><a class="cite" href="#r-149" data-code="R-149">Ethproofs</a> — compare two provers on the same blocks: latency, cost per proof, hardware.</li>
+            <li><a class="cite" href="#r-150" data-code="R-150">Ethproofs</a> — compare two provers on the same blocks: latency, cost per proof, hardware.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1250,9 +1251,9 @@
             <li><a class="cite" href="#r-58" data-code="R-58">Flash Boys 2.0: Frontrunning, Transaction Reordering, and Consensus Instability in Decentralized Exchanges</a> — the whole paper; it is the founding document and its consensus-instability argument is the part most often skipped.</li>
             <li><a class="cite" href="#r-59" data-code="R-59">Quantifying Blockchain Extractable Value: How dark is the forest?</a> — for the measurement methodology and magnitudes.</li>
             <li><a class="cite" href="#r-85" data-code="R-85">MEV-Boost: Merge ready Flashbots Architecture</a> — the design note itself, for where relays came from and what they were trusted to do.</li>
-            <li><a class="cite" href="#r-147" data-code="R-147">mevboost.pics</a> — current builder and relay market share. Look at it before forming any view.</li>
-            <li><a class="cite" href="#r-116" data-code="R-116">Ethereum Improvement Proposals</a> — EIP-7732 (ePBS) and EIP-7805 (FOCIL).</li>
-            <li><a class="cite" href="#r-156" data-code="R-156">ethresear.ch</a> — the ePBS and inclusion-list threads, for the disagreements that the EIPs summarise away.</li>
+            <li><a class="cite" href="#r-148" data-code="R-148">mevboost.pics</a> — current builder and relay market share. Look at it before forming any view.</li>
+            <li><a class="cite" href="#r-117" data-code="R-117">Ethereum Improvement Proposals</a> — EIP-7732 (ePBS) and EIP-7805 (FOCIL).</li>
+            <li><a class="cite" href="#r-157" data-code="R-157">ethresear.ch</a> — the ePBS and inclusion-list threads, for the disagreements that the EIPs summarise away.</li>
             <li><a class="cite" href="#r-40" data-code="R-40">Time is Money: Strategic Timing Games in Proof-of-Stake Protocols</a> — re-read here in its MEV framing.</li>
             <li><a class="cite" href="#r-99" data-code="R-99">Introducing BuilderNet</a> — the trust-model section, against ePBS.</li>
             <li><a class="cite" href="#r-100" data-code="R-100">Peraire-Bueno brothers acquitted of wire fraud in $25 million Ethereum MEV case</a> — the whole report, for what the relay trust gap allowed and how the case ended.</li>
@@ -1329,17 +1330,17 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-53" data-code="R-53">Solana: A New Architecture for a High Performance Blockchain</a> — for Proof of History as originally argued, allowing for its age.</li>
-            <li><a class="cite" href="#r-128" data-code="R-128">Solana documentation</a> — the accounts model and transaction-processing pages, which are where Sealevel becomes concrete.</li>
+            <li><a class="cite" href="#r-129" data-code="R-129">Solana documentation</a> — the accounts model and transaction-processing pages, which are where Sealevel becomes concrete.</li>
             <li><a class="cite" href="#r-52" data-code="R-52">Block-STM: Scaling Blockchain Execution by Turning Ordering Curse to a Performance Blessing</a> — the whole paper. The evaluation section's contention analysis is the honest part.</li>
             <li><a class="cite" href="#r-49" data-code="R-49">Narwhal and Tusk: A DAG-based Mempool and Efficient BFT Consensus</a> — sections 1–4, for the mempool/ordering split.</li>
             <li><a class="cite" href="#r-50" data-code="R-50">Bullshark: DAG BFT Protocols Made Practical</a> — for the zero-message-overhead ordering rule.</li>
             <li><a class="cite" href="#r-51" data-code="R-51">Mysticeti: Reaching the Limits of Latency with Uncertified DAGs</a> — sections 1–3 and the evaluation, for what Sui runs now.</li>
-            <li><a class="cite" href="#r-131" data-code="R-131">The Move Book</a> — the resources and abilities chapters, which are the point of the language.</li>
-            <li><a class="cite" href="#r-132" data-code="R-132">Sui documentation</a> — the object model and consensus pages, for the owned-versus-shared distinction.</li>
-            <li><a class="cite" href="#r-129" data-code="R-129">Cosmos SDK documentation</a> — the architecture overview and module system.</li>
-            <li><a class="cite" href="#r-130" data-code="R-130">IBC Protocol</a> — the light-client and packet-lifecycle specifications.</li>
+            <li><a class="cite" href="#r-132" data-code="R-132">The Move Book</a> — the resources and abilities chapters, which are the point of the language.</li>
+            <li><a class="cite" href="#r-133" data-code="R-133">Sui documentation</a> — the object model and consensus pages, for the owned-versus-shared distinction.</li>
+            <li><a class="cite" href="#r-130" data-code="R-130">Cosmos SDK documentation</a> — the architecture overview and module system.</li>
+            <li><a class="cite" href="#r-131" data-code="R-131">IBC Protocol</a> — the light-client and packet-lifecycle specifications.</li>
             <li><a class="cite" href="#r-61" data-code="R-61">Alpenglow: A New Consensus for Solana</a> — the post and the whitepaper's overview, for what replaced Tower BFT.</li>
-            <li><a class="cite" href="#r-134" data-code="R-134">Monad parallel execution</a> — the whole note, read against Block-STM.</li>
+            <li><a class="cite" href="#r-135" data-code="R-135">Monad parallel execution</a> — the whole note, read against Block-STM.</li>
             <li><a class="cite" href="#r-101" data-code="R-101">Inside the $223M Cetus Exploit: Root Cause and Impact Analysis</a> — the root-cause section, for the class of bug Move does not prevent.</li>
           </ul>
 
@@ -1404,9 +1405,9 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-54" data-code="R-54">SoK: Communication Across Distributed Ledgers</a> — the whole paper; it is the taxonomy the rest of the literature uses.</li>
-            <li><a class="cite" href="#r-130" data-code="R-130">IBC Protocol</a> — the light-client specification, as the trust-minimised reference point.</li>
-            <li><a class="cite" href="#r-126" data-code="R-126">Arbitrum documentation</a> — the bridging section, to see how a canonical rollup bridge differs from an external one.</li>
-            <li><a class="cite" href="#r-152" data-code="R-152">rekt.news leaderboard</a> — the bridge entries on the leaderboard. Read four post-mortems and classify each failure as code, key management or operational.</li>
+            <li><a class="cite" href="#r-131" data-code="R-131">IBC Protocol</a> — the light-client specification, as the trust-minimised reference point.</li>
+            <li><a class="cite" href="#r-127" data-code="R-127">Arbitrum documentation</a> — the bridging section, to see how a canonical rollup bridge differs from an external one.</li>
+            <li><a class="cite" href="#r-153" data-code="R-153">rekt.news leaderboard</a> — the bridge entries on the leaderboard. Read four post-mortems and classify each failure as code, key management or operational.</li>
             <li><a class="cite" href="#r-94" data-code="R-94">Possible futures of the Ethereum protocol</a> — the sections on interoperability and chain abstraction.</li>
             <li><a class="cite" href="#r-102" data-code="R-102">IBC Eureka Technical Walkthrough</a> — the light-client and relayer sections, for a shipped proof-of-consensus bridge.</li>
             <li><a class="cite" href="#r-103" data-code="R-103">Slashing Goes Live on Mainnet</a> — the operator-set section, for what restakers opted into.</li>
@@ -1460,7 +1461,7 @@
             </li>
             <li>The legal layer, stated as fact rather than opinion
               <ul>
-                <li>OFAC sanctioned Tornado Cash's addresses in August 2022 — the first sanctioning of software rather than persons. In <em>Van Loon</em> (Fifth Circuit, November 2024) the court held that the immutable smart contracts were not "property" of a foreign national and so could not be designated; OFAC delisted the addresses in March 2025</li>
+                <li>Whether code can be sanctioned at all was decided on Tornado Cash's own contracts between 2022 and 2025. <a href="../defi-and-onchain-economics/">DeFi, NFTs and On-Chain Economics</a> M22 teaches the ruling. What matters for a designer is the line it drew, between contracts nobody can change and contracts somebody can: M10's upgradeability is also a legal property</li>
                 <li>The developer-liability question is separate, and as of 2026-12-16 unsettled. In the Netherlands Alexey Pertsev was convicted of money laundering in May 2024 and sentenced to 64 months, and is appealing. In the US a jury convicted Roman Storm in August 2025 of conspiring to run an unlicensed money-transmitting business and deadlocked on the laundering and sanctions counts, whose retrial is set for April 2027. Samourai Wallet's founders pleaded guilty to the money-transmitting charge and were sentenced in November 2025 to five and four years. What is settled is narrower than either side's summary of it</li>
               </ul>
             </li>
@@ -1476,7 +1477,7 @@
             <li><a class="cite" href="#r-48" data-code="R-48">Zerocash: Decentralized Anonymous Payments from Bitcoin</a> — sections 1–4, for the commitment/nullifier construction that everything else copies.</li>
             <li><a class="cite" href="#r-08" data-code="R-08">Proofs, Arguments, and Zero-Knowledge</a> — the zero-knowledge chapters specifically, now read for privacy rather than succinctness.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">Bitcoin and Cryptocurrency Technologies: A Comprehensive Introduction</a> — chapter 6 on anonymity, which is still the clearest account of the deanonymisation heuristics.</li>
-            <li><a class="cite" href="#r-116" data-code="R-116">Ethereum Improvement Proposals</a> — ERC-5564 stealth addresses, as the minimal-privacy-on-Ethereum proposal.</li>
+            <li><a class="cite" href="#r-117" data-code="R-117">Ethereum Improvement Proposals</a> — ERC-5564 stealth addresses, as the minimal-privacy-on-Ethereum proposal.</li>
             <li><a class="cite" href="#r-94" data-code="R-94">Possible futures of the Ethereum protocol</a> — the privacy sections, for where the roadmap places this.</li>
             <li><a class="cite" href="#r-104" data-code="R-104">Tornado Cash developer Alexey Pertsev sentenced to 64 months: report</a> — the Dutch verdict as reported.</li>
             <li><a class="cite" href="#r-105" data-code="R-105">Roman Storm's Tornado Cash Retrial Pushed to April 2027</a> — where the US case stood in late 2026.</li>
@@ -1497,7 +1498,7 @@
 
           <div class="callout callout--check">
             <h4>Checkpoint</h4>
-            <p>You've got this when you can: explain what a nullifier is and why a shielded pool cannot work without one; and state precisely what the <em>Van Loon</em> holding decided and what it did not.</p>
+            <p>You've got this when you can: explain what a nullifier is and why a shielded pool cannot work without one; and say what an association set lets an honest user prove about a withdrawal without revealing which deposit it came from.</p>
           </div>
         </article>
 
@@ -1544,13 +1545,13 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-146" data-code="R-146">clientdiversity.org</a> — current distribution, then the "why it matters" material.</li>
+            <li><a class="cite" href="#r-147" data-code="R-147">clientdiversity.org</a> — current distribution, then the "why it matters" material.</li>
             <li><a class="cite" href="#r-95" data-code="R-95">Verkle trees</a> — Buterin's explainer, for why witness size is the metric.</li>
-            <li><a class="cite" href="#r-115" data-code="R-115">Ethereum roadmap</a> — the statelessness and Verge sections.</li>
+            <li><a class="cite" href="#r-116" data-code="R-116">Ethereum roadmap</a> — the statelessness and Verge sections.</li>
             <li><a class="cite" href="#r-94" data-code="R-94">Possible futures of the Ethereum protocol</a> — The Verge and The Purge sections in full.</li>
-            <li><a class="cite" href="#r-118" data-code="R-118">Ethereum consensus specs</a> — the light-client specification, for what a sync committee actually proves.</li>
-            <li><a class="cite" href="#r-114" data-code="R-114">Ethereum developer documentation</a> — the node and client architecture pages, for the execution/consensus client split in practice.</li>
-            <li><a class="cite" href="#r-135" data-code="R-135">Prysm mainnet postmortems</a> — the Fusaka incident entry in full.</li>
+            <li><a class="cite" href="#r-119" data-code="R-119">Ethereum consensus specs</a> — the light-client specification, for what a sync committee actually proves.</li>
+            <li><a class="cite" href="#r-115" data-code="R-115">Ethereum developer documentation</a> — the node and client architecture pages, for the execution/consensus client split in practice.</li>
+            <li><a class="cite" href="#r-136" data-code="R-136">Prysm mainnet postmortems</a> — the Fusaka incident entry in full.</li>
             <li><a class="cite" href="#r-108" data-code="R-108">Ethereum's Holesky testnet regains finality after weeks of disruption amid Pectra testing</a> — the whole report.</li>
           </ul>
 
@@ -1616,11 +1617,11 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-06" data-code="R-06">The Blocksize War</a> — the whole book; it is the best-documented account of a governance crisis in this field.</li>
-            <li><a class="cite" href="#r-116" data-code="R-116">Ethereum Improvement Proposals</a> — EIP-1 (the process itself), then follow one recent EIP through its whole history.</li>
-            <li><a class="cite" href="#r-157" data-code="R-157">Ethereum Magicians</a> — pick a contentious EIP thread and read it end to end.</li>
+            <li><a class="cite" href="#r-117" data-code="R-117">Ethereum Improvement Proposals</a> — EIP-1 (the process itself), then follow one recent EIP through its whole history.</li>
+            <li><a class="cite" href="#r-158" data-code="R-158">Ethereum Magicians</a> — pick a contentious EIP thread and read it end to end.</li>
             <li><a class="cite" href="#r-78" data-code="R-78">All Core Devs – Execution (ACDE) #250, December 3, 2026</a> — the whole call, then its written summary on Ethereum Magicians. Note how a headliner already chosen gets reopened, and who has to agree.</li>
-            <li><a class="cite" href="#r-158" data-code="R-158">Bitcoin Optech</a> — the newsletter archive across a soft-fork activation period, for the contrasting culture.</li>
-            <li><a class="cite" href="#r-159" data-code="R-159">Ethereum Foundation Blog</a> — the upgrade announcement posts for Dencun, Pectra and Fusaka, read as the official record of what each bundle actually contained.</li>
+            <li><a class="cite" href="#r-159" data-code="R-159">Bitcoin Optech</a> — the newsletter archive across a soft-fork activation period, for the contrasting culture.</li>
+            <li><a class="cite" href="#r-160" data-code="R-160">Ethereum Foundation Blog</a> — the upgrade announcement posts for Dencun, Pectra and Fusaka, read as the official record of what each bundle actually contained.</li>
             <li><a class="cite" href="#r-91" data-code="R-91">Protocol Priorities Update for 2026</a> — for how priorities are currently being set and communicated.</li>
             <li><a class="cite" href="#r-63" data-code="R-63">Glamsterdam Testnet Announcement</a> — the overview and the activation table, for what a fork bundles and how it is rolled out.</li>
             <li><a class="cite" href="#r-109" data-code="R-109">Checkpoint #9: Apr 2026</a> — the Hegotá section, for a headliner choice that was reopened eight months later.</li>
@@ -1682,13 +1683,13 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-138" data-code="R-138">Ordinal Theory Handbook</a> — the overview, the inscriptions chapter and the envelope format, with a mainnet inscription open in a block explorer.</li>
+            <li><a class="cite" href="#r-139" data-code="R-139">Ordinal Theory Handbook</a> — the overview, the inscriptions chapter and the envelope format, with a mainnet inscription open in a block explorer.</li>
             <li><a class="cite" href="#r-65" data-code="R-65">BRC-20: Hope or Hype</a> — the measurement sections, for how token issuance on inscriptions rose and fell.</li>
             <li><a class="cite" href="#r-66" data-code="R-66">Bitcoin Core 30.0 release notes</a> — the policy section on -datacarriersize and multiple OP_RETURN outputs.</li>
-            <li><a class="cite" href="#r-119" data-code="R-119">Bitcoin Improvement Proposals</a> — BIP-110 for the closed data-limit soft fork, BIP-119 and BIP-347 for covenants, and BIP-360 for the post-quantum output type M23 returns to.</li>
+            <li><a class="cite" href="#r-120" data-code="R-120">Bitcoin Improvement Proposals</a> — BIP-110 for the closed data-limit soft fork, BIP-119 and BIP-347 for covenants, and BIP-360 for the post-quantum output type M23 returns to.</li>
             <li><a class="cite" href="#r-67" data-code="R-67">BitVM: Compute Anything on Bitcoin</a> — sections 1–3, for how a challenge game runs without a new opcode.</li>
             <li><a class="cite" href="#r-68" data-code="R-68">Bridging Bitcoin to Second Layers via BitVM2</a> — the protocol overview and the mainnet challenge, for what a permissionless BitVM bridge costs.</li>
-            <li><a class="cite" href="#r-158" data-code="R-158">Bitcoin Optech</a> — the OP_RETURN and covenants topic pages, for the technical record without the shouting.</li>
+            <li><a class="cite" href="#r-159" data-code="R-159">Bitcoin Optech</a> — the OP_RETURN and covenants topic pages, for the technical record without the shouting.</li>
             <li><a class="cite" href="#r-06" data-code="R-06">The Blocksize War</a> — the chapters on the user-activated soft fork, read against the 2025 fight: what was the same, and what was not.</li>
           </ul>
 
@@ -1766,17 +1767,17 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-94" data-code="R-94">Possible futures of the Ethereum protocol</a> — the whole series. It is the most structured statement of what remains open.</li>
             <li><a class="cite" href="#r-91" data-code="R-91">Protocol Priorities Update for 2026</a> — current priorities, which differ from the 2022 roadmap in instructive ways.</li>
-            <li><a class="cite" href="#r-115" data-code="R-115">Ethereum roadmap</a> — including the single-slot-finality and statelessness pages.</li>
+            <li><a class="cite" href="#r-116" data-code="R-116">Ethereum roadmap</a> — including the single-slot-finality and statelessness pages.</li>
             <li><a class="cite" href="#r-56" data-code="R-56">Verifiable Delay Functions</a> — for the randomness problem that SSF and leader election keep running into.</li>
-            <li><a class="cite" href="#r-156" data-code="R-156">ethresear.ch</a> — the current front page. Whatever is being argued there is more current than this page.</li>
+            <li><a class="cite" href="#r-157" data-code="R-157">ethresear.ch</a> — the current front page. Whatever is being argued there is more current than this page.</li>
             <li><a class="cite" href="#r-18" data-code="R-18">Ethereum Protocol Fellowship wiki</a> — the study-group material, which is the best-organised map of open protocol work.</li>
             <li><a class="cite" href="#r-77" data-code="R-77">lean Ethereum Part 1: Introduction with Justin Drake (ZK Podcast)</a> — the whole episode, for how the Beam Chain proposal turned into the lean Ethereum programme and what is still research.</li>
             <li><a class="cite" href="#r-81" data-code="R-81">Beam Chain keynote, Devcon SEA (archived as "Keynote title redacted")</a> — a live example of a roadmap item entering the discourse. Note how much of it is provisional.</li>
             <li><a class="cite" href="#r-64" data-code="R-64">Joint statement from Anthropic and OpenAI on recent advances in cryptography</a> — the whole statement, for exactly what was and was not disclosed.</li>
             <li><a class="cite" href="#r-110" data-code="R-110">Why Bitcoin needs to move off secp256k1 quickly</a> — the opening post and the replies, as the two sides of the disagreement.</li>
             <li><a class="cite" href="#r-78" data-code="R-78">All Core Devs – Execution (ACDE) #250, December 3, 2026</a> — the Hegotá discussion, for a chain beginning to change its plans on an unpublished warning.</li>
-            <li><a class="cite" href="#r-136" data-code="R-136">A more secure Ethereum</a> — the lean Ethereum and post-quantum sections, for what is research and what is scheduled.</li>
-            <li><a class="cite" href="#r-137" data-code="R-137">zkEVM for L1 block verification</a> — the whole page, for the plan to verify proofs instead of re-executing.</li>
+            <li><a class="cite" href="#r-137" data-code="R-137">A more secure Ethereum</a> — the lean Ethereum and post-quantum sections, for what is research and what is scheduled.</li>
+            <li><a class="cite" href="#r-138" data-code="R-138">zkEVM for L1 block verification</a> — the whole page, for the plan to verify proofs instead of re-executing.</li>
             <li><a class="cite" href="#r-111" data-code="R-111">Tempo's stablecoin blockchain goes live with support for 'AI agent' transactions</a> — the whole report, read against M06's "when not to use a blockchain".</li>
             <li><a class="cite" href="#r-70" data-code="R-70">A security warning about the BN254 curve</a> — all of it, noting what it recommends and what it leaves unexplained.</li>
             <li><a class="cite" href="#r-71" data-code="R-71">PQAI #2: Cryptographic War Mode</a> — the priorities it changes and the dates it commits to.</li>
@@ -3255,6 +3256,18 @@
               </div>
               <span class="r-used">Used in <a href="#m23">M23</a></span>
             </li>
+            <li class="resource" id="r-114">
+              <span class="r-code">R-114</span>
+              <span class="r-title"><a href="https://www.chainsecurity.com/blog/curve-lp-oracle-manipulation-post-mortem">Curve LP Oracle Manipulation: Post Mortem</a></span>
+              <span class="r-byline">— ChainSecurity, October 2022</span>
+              <p class="r-note">How read-only re-entrancy was found in production, by the auditors who found it: the vulnerable view function, the protocols that trusted it, and the disclosure. The clearest source for a bug class that a guard on the victim does not stop.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+                <span class="tag">15 min</span>
+              </div>
+              <span class="r-used">Used in <a href="#m12">M12</a></span>
+            </li>
           </ol>
         </div>
 
@@ -3262,8 +3275,8 @@
           <h3>Reference &amp; documentation</h3>
           <p>Specifications over documentation over blog posts, in that order, whenever they disagree. The execution and consensus specs are the ground truth for Ethereum; everything else here is a convenience layer over them.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-114">
-              <span class="r-code">R-114</span>
+            <li class="resource" id="r-115">
+              <span class="r-code">R-115</span>
               <span class="r-title"><a href="https://ethereum.org/developers/docs/">Ethereum developer documentation</a></span>
               <span class="r-byline">— ethereum.org, ongoing</span>
               <p class="r-note">The maintained overview of every layer, kept current through upgrades in a way that no book is. Use the networking, node-architecture and account-abstraction sections here; go to the specs when you need exact behaviour.</p>
@@ -3274,8 +3287,8 @@
               </div>
               <span class="r-used">Used in <a href="#m5">M05</a> <a href="#m11">M11</a> <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-115">
-              <span class="r-code">R-115</span>
+            <li class="resource" id="r-116">
+              <span class="r-code">R-116</span>
               <span class="r-title"><a href="https://ethereum.org/roadmap/">Ethereum roadmap</a></span>
               <span class="r-byline">— ethereum.org, ongoing</span>
               <p class="r-note">The current shipped-and-planned state, updated as things change — which they do. Treat every date as a guess and every unshipped item as provisional; the value is in the dependency structure between items, not the schedule.</p>
@@ -3286,8 +3299,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a> <a href="#m23">M23</a></span>
             </li>
-            <li class="resource" id="r-116">
-              <span class="r-code">R-116</span>
+            <li class="resource" id="r-117">
+              <span class="r-code">R-117</span>
               <span class="r-title"><a href="https://eips.ethereum.org/">Ethereum Improvement Proposals</a></span>
               <span class="r-byline">— Ethereum community, ongoing</span>
               <p class="r-note">The specification of every change, with a Rationale section that is usually the best explanation of why the design is what it is. Read EIP-1 first for the process itself. EIP-1559, 2929, 4337, 4844, 7702, 7732 and 7805 are the ones this syllabus assigns.</p>
@@ -3299,8 +3312,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a> <a href="#m11">M11</a> <a href="#m16">M16</a> <a href="#m19">M19</a> <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-117">
-              <span class="r-code">R-117</span>
+            <li class="resource" id="r-118">
+              <span class="r-code">R-118</span>
               <span class="r-title"><a href="https://github.com/ethereum/execution-specs">Ethereum execution specs</a></span>
               <span class="r-byline">— Ethereum Foundation, ongoing</span>
               <p class="r-note">The state transition function as executable Python, one directory per fork. Far more readable than the Yellow Paper for implementation questions, and it is the artefact clients are tested against. Diff two forks to see exactly what an upgrade changed. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -3311,8 +3324,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-118">
-              <span class="r-code">R-118</span>
+            <li class="resource" id="r-119">
+              <span class="r-code">R-119</span>
               <span class="r-title"><a href="https://github.com/ethereum/consensus-specs">Ethereum consensus specs</a></span>
               <span class="r-byline">— Ethereum Foundation, ongoing</span>
               <p class="r-note">The beacon chain specification, including the light-client protocol and the fork-choice rule as executable pseudocode. Read alongside <a class="cite" href="#r-07" data-code="R-07">Upgrading Ethereum: A Technical Handbook on Ethereum's Move to Proof of Stake and Beyond</a>, which annotates it — the specs alone are terse to the point of hostility. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -3323,8 +3336,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-119">
-              <span class="r-code">R-119</span>
+            <li class="resource" id="r-120">
+              <span class="r-code">R-120</span>
               <span class="r-title"><a href="https://github.com/bitcoin/bips">Bitcoin Improvement Proposals</a></span>
               <span class="r-byline">— Bitcoin community, ongoing</span>
               <p class="r-note">BIP-32 and BIP-39 for the wallet stack, BIP-141 for SegWit, BIP-340/341/342 for Schnorr and Taproot, BIP-152 for compact blocks. BIP-340's design-rationale section is unusually good and worth reading even if you never touch Bitcoin. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -3335,8 +3348,8 @@
               </div>
               <span class="r-used">Used in <a href="#m2">M02</a> <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-120">
-              <span class="r-code">R-120</span>
+            <li class="resource" id="r-121">
+              <span class="r-code">R-121</span>
               <span class="r-title"><a href="https://developer.bitcoin.org/">Bitcoin developer documentation</a></span>
               <span class="r-byline">— Bitcoin community, ongoing</span>
               <p class="r-note">Transaction format, script opcodes, RPC reference and the p2p message types. A lookup resource rather than a read-through; use it while doing M03's raw-transaction exercise.</p>
@@ -3347,8 +3360,8 @@
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a></span>
             </li>
-            <li class="resource" id="r-121">
-              <span class="r-code">R-121</span>
+            <li class="resource" id="r-122">
+              <span class="r-code">R-122</span>
               <span class="r-title"><a href="https://docs.soliditylang.org/">Solidity documentation</a></span>
               <span class="r-byline">— Solidity team, ongoing</span>
               <p class="r-note">The language reference, and specifically the "Security Considerations" and "Layout of State Variables in Storage" pages, which are short, dense and directly load-bearing for M10 and M12. Pin the version — semantics changed materially at 0.8.0.</p>
@@ -3359,8 +3372,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-122">
-              <span class="r-code">R-122</span>
+            <li class="resource" id="r-123">
+              <span class="r-code">R-123</span>
               <span class="r-title"><a href="https://ethereum.org/developers/docs/smart-contracts/security/">Smart contract security</a></span>
               <span class="r-byline">— ethereum.org, ongoing</span>
               <p class="r-note">A maintained index into the primary security literature — bug classes, tooling, audit practices — rather than a tutorial. Use it as a coverage check on your own review checklist and follow the outbound links.</p>
@@ -3371,8 +3384,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-123">
-              <span class="r-code">R-123</span>
+            <li class="resource" id="r-124">
+              <span class="r-code">R-124</span>
               <span class="r-title"><a href="https://docs.openzeppelin.com/contracts/">OpenZeppelin Contracts documentation</a></span>
               <span class="r-byline">— OpenZeppelin, ongoing</span>
               <p class="r-note">The de-facto standard library, and more usefully a set of well-audited reference implementations for proxies, access control and token standards. Read the proxy source before using a proxy; the documentation explains the storage-slot design that M10 depends on.</p>
@@ -3383,8 +3396,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-124">
-              <span class="r-code">R-124</span>
+            <li class="resource" id="r-125">
+              <span class="r-code">R-125</span>
               <span class="r-title"><a href="https://solidity-by-example.org/">Solidity by Example</a></span>
               <span class="r-byline">— ongoing</span>
               <p class="r-note">Minimal, correct, runnable examples of every common pattern and several common attacks, one page each. The fastest way to check a pattern you half-remember, and the attack examples are compact enough to read in a minute.</p>
@@ -3395,8 +3408,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-125">
-              <span class="r-code">R-125</span>
+            <li class="resource" id="r-126">
+              <span class="r-code">R-126</span>
               <span class="r-title"><a href="https://owasp.org/www-project-smart-contract-top-10/">OWASP Smart Contract Top 10</a></span>
               <span class="r-byline">— OWASP, ongoing, checked 2026-12-16</span>
               <p class="r-note">The current consensus list of the most damaging contract vulnerability classes, with loss figures. Use it as a coverage check rather than a curriculum — checklists find the previous year's bugs, which is necessary and not sufficient.</p>
@@ -3407,8 +3420,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-126">
-              <span class="r-code">R-126</span>
+            <li class="resource" id="r-127">
+              <span class="r-code">R-127</span>
               <span class="r-title"><a href="https://docs.arbitrum.io/">Arbitrum documentation</a></span>
               <span class="r-byline">— Offchain Labs, ongoing</span>
               <p class="r-note">The "Inside Arbitrum" section documents multi-round interactive fraud proofs and the delayed inbox in genuine detail — the best available description of a working optimistic-rollup dispute protocol. The bridging section is the reference for how a canonical rollup bridge differs from a third-party one.</p>
@@ -3419,11 +3432,11 @@
               </div>
               <span class="r-used">Used in <a href="#m13">M13</a> <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-127">
-              <span class="r-code">R-127</span>
+            <li class="resource" id="r-128">
+              <span class="r-code">R-128</span>
               <span class="r-title"><a href="https://docs.optimism.io/">OP Stack documentation</a></span>
               <span class="r-byline">— Optimism Collective, ongoing</span>
-              <p class="r-note">The derivation pipeline and fault-proof pages, which document a deliberately different implementation of the same idea as <a class="cite" href="#r-121" data-code="R-121">Solidity documentation</a>. Reading the two side by side is the fastest way to see which parts of a rollup are essential and which are one team's choices.</p>
+              <p class="r-note">The derivation pipeline and fault-proof pages, which document a deliberately different implementation of the same idea as <a class="cite" href="#r-122" data-code="R-122">Solidity documentation</a>. Reading the two side by side is the fastest way to see which parts of a rollup are essential and which are one team's choices.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
@@ -3431,8 +3444,8 @@
               </div>
               <span class="r-used">Used in <a href="#m13">M13</a></span>
             </li>
-            <li class="resource" id="r-128">
-              <span class="r-code">R-128</span>
+            <li class="resource" id="r-129">
+              <span class="r-code">R-129</span>
               <span class="r-title"><a href="https://solana.com/docs">Solana documentation</a></span>
               <span class="r-byline">— Solana Foundation, ongoing</span>
               <p class="r-note">The accounts model and transaction-processing pages are where Sealevel's declare-your-state-access design becomes concrete. Read these rather than the whitepaper for how the deployed system works — the two have diverged considerably. (The site answers automated link checks with a 429 rate-limit page; it opens normally in a browser.)</p>
@@ -3443,8 +3456,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-129">
-              <span class="r-code">R-129</span>
+            <li class="resource" id="r-130">
+              <span class="r-code">R-130</span>
               <span class="r-title"><a href="https://docs.cosmos.network/">Cosmos SDK documentation</a></span>
               <span class="r-byline">— Interchain Foundation, ongoing</span>
               <p class="r-note">The application-specific-chain thesis as an actual framework: modules, ABCI, and the separation between the state machine and CometBFT underneath. The architecture overview is the part that matters for M17.</p>
@@ -3455,8 +3468,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-130">
-              <span class="r-code">R-130</span>
+            <li class="resource" id="r-131">
+              <span class="r-code">R-131</span>
               <span class="r-title"><a href="https://ibcprotocol.dev/">IBC Protocol</a></span>
               <span class="r-byline">— Interchain Foundation, ongoing</span>
               <p class="r-note">The light-client and packet-lifecycle specifications for the one widely-deployed trust-minimised interoperability protocol. This is the security benchmark M18 measures other bridges against, so read the light-client spec specifically rather than the overview.</p>
@@ -3467,8 +3480,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a> <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-131">
-              <span class="r-code">R-131</span>
+            <li class="resource" id="r-132">
+              <span class="r-code">R-132</span>
               <span class="r-title"><a href="https://move-book.com/">The Move Book</a></span>
               <span class="r-byline">— Move community, ongoing</span>
               <p class="r-note">Move's linear resource types are the most interesting language-level answer to contract safety that exists, and the abilities and resources chapters are where that becomes clear. Read those two even if you never write Move — they change how you read Solidity.</p>
@@ -3479,8 +3492,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-132">
-              <span class="r-code">R-132</span>
+            <li class="resource" id="r-133">
+              <span class="r-code">R-133</span>
               <span class="r-title"><a href="https://docs.sui.io/">Sui documentation</a></span>
               <span class="r-byline">— Mysten Labs, ongoing</span>
               <p class="r-note">The object model and consensus pages document the owned-versus-shared object distinction that lets some transactions bypass consensus entirely. That is the single most unusual design decision among current L1s and it is explained clearly here.</p>
@@ -3491,8 +3504,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-133">
-              <span class="r-code">R-133</span>
+            <li class="resource" id="r-134">
+              <span class="r-code">R-134</span>
               <span class="r-title"><a href="https://docs.arbitrum.io/how-arbitrum-works/bold/gentle-introduction">Overview of BoLD</a></span>
               <span class="r-byline">— Offchain Labs, Arbitrum documentation, ongoing, checked 2026-12-16</span>
               <p class="r-note">The gentle introduction to Arbitrum's Bounded Liquidity Delay dispute protocol: why the older allow-listed validator design was open to delay attacks, how BoLD bounds a challenge's duration whoever joins it, and what that buys toward Stage 2. Read the overview and the section on delay attacks.</p>
@@ -3503,8 +3516,8 @@
               </div>
               <span class="r-used">Used in <a href="#m13">M13</a></span>
             </li>
-            <li class="resource" id="r-134">
-              <span class="r-code">R-134</span>
+            <li class="resource" id="r-135">
+              <span class="r-code">R-135</span>
               <span class="r-title"><a href="https://docs.monad.xyz/monad-arch/execution/parallel-execution">Monad parallel execution</a></span>
               <span class="r-byline">— Monad Foundation, documentation, ongoing, checked 2026-12-16</span>
               <p class="r-note">The design note for optimistic parallel execution of unmodified EVM transactions: execute in parallel, track each transaction's reads, and re-execute the ones whose inputs changed. Read it next to Block-STM to see the same optimistic idea applied to the EVM.</p>
@@ -3515,8 +3528,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-135">
-              <span class="r-code">R-135</span>
+            <li class="resource" id="r-136">
+              <span class="r-code">R-136</span>
               <span class="r-title"><a href="https://prysm.offchainlabs.com/docs/resources/mainnet-postmortems/">Prysm mainnet postmortems</a></span>
               <span class="r-byline">— Offchain Labs, Prysm documentation, ongoing, checked 2026-12-16</span>
               <p class="r-note">The client team's own reports of its mainnet incidents, including the Fusaka-day resource exhaustion of 2025-12-04: cause, impacted epochs, missed slots, rewards lost and fixes. The most concrete public evidence for M20's client-diversity argument; read the Fusaka entry in full.</p>
@@ -3527,8 +3540,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-136">
-              <span class="r-code">R-136</span>
+            <li class="resource" id="r-137">
+              <span class="r-code">R-137</span>
               <span class="r-title"><a href="https://ethereum.org/roadmap/security/">A more secure Ethereum</a></span>
               <span class="r-byline">— ethereum.org, ongoing, checked 2026-12-16</span>
               <p class="r-note">The roadmap page for consensus and post-quantum work: the path from single-slot finality to the lean Ethereum programme's Minimmit, hash-based validator signatures with a minimal zkVM to aggregate them, and which items are research with no fork assigned. Read it for the current state, and check its date.</p>
@@ -3539,8 +3552,8 @@
               </div>
               <span class="r-used">Used in <a href="#m23">M23</a></span>
             </li>
-            <li class="resource" id="r-137">
-              <span class="r-code">R-137</span>
+            <li class="resource" id="r-138">
+              <span class="r-code">R-138</span>
               <span class="r-title"><a href="https://ethereum.org/roadmap/zkevm/">zkEVM for L1 block verification</a></span>
               <span class="r-byline">— ethereum.org, ongoing, checked 2026-12-16</span>
               <p class="r-note">The roadmap page for letting validators check proofs instead of re-executing blocks: optional proofs first, the real-time proving targets, and the statement that it is in active research rather than in production clients. Read it with Ethproofs open.</p>
@@ -3551,8 +3564,8 @@
               </div>
               <span class="r-used">Used in <a href="#m23">M23</a></span>
             </li>
-            <li class="resource" id="r-138">
-              <span class="r-code">R-138</span>
+            <li class="resource" id="r-139">
+              <span class="r-code">R-139</span>
               <span class="r-title"><a href="https://docs.ordinals.com/">Ordinal Theory Handbook</a></span>
               <span class="r-byline">— Casey Rodarmor and contributors, ongoing, checked 2026-12-16</span>
               <p class="r-note">The protocol's own documentation: how satoshis are numbered, how an inscription is wrapped in an unexecuted Taproot script branch, and the conventions that grew up around it. Read the overview and the inscriptions chapter with a real inscription transaction decoded beside it.</p>
@@ -3563,8 +3576,8 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-139">
-              <span class="r-code">R-139</span>
+            <li class="resource" id="r-140">
+              <span class="r-code">R-140</span>
               <span class="r-title"><a href="https://www.coingecko.com/research/publications/state-of-crypto-security-report-2026">State of Crypto Security Report 2026</a></span>
               <span class="r-byline">— CoinGecko, 2026</span>
               <p class="r-note">Two hundred and forty-five incidents from January 2025 to July 2026, classified by cause, by whether the platform had been audited, and by whether an audit could have helped. The headline is easy to misread: audited platforms lose most of the money because audited platforms hold most of it. (CoinGecko answers automated checks with a challenge page; it opens normally in a browser.)</p>
@@ -3582,8 +3595,8 @@
           <h3>Tools, datasets &amp; playgrounds</h3>
           <p>Install Foundry first; almost every exercise on this page assumes it. The dashboards are here because several arguments in M08, M13, M16 and M20 turn on current numbers that no syllabus can keep accurate.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-140">
-              <span class="r-code">R-140</span>
+            <li class="resource" id="r-141">
+              <span class="r-code">R-141</span>
               <span class="r-title"><a href="https://getfoundry.sh/">Foundry</a></span>
               <span class="r-byline">— Paradigm and contributors, ongoing</span>
               <p class="r-note">Tests written in Solidity, a fast local node in <code>anvil</code>, raw RPC in <code>cast</code>, and mainnet forking that makes integration tests real. The invariant-testing chapter of the Foundry Book is the highest-leverage reading in the whole toolchain.</p>
@@ -3595,8 +3608,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a> <a href="#m11">M11</a> <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-141">
-              <span class="r-code">R-141</span>
+            <li class="resource" id="r-142">
+              <span class="r-code">R-142</span>
               <span class="r-title"><a href="https://www.evm.codes/">evm.codes</a></span>
               <span class="r-byline">— smlXL, ongoing</span>
               <p class="r-note">Every opcode with its gas cost, stack effect and fork history, plus an interactive playground that steps through execution showing stack, memory and storage. The fastest way to make M09 concrete, and the reference you will keep open while writing assembly.</p>
@@ -3607,8 +3620,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-142">
-              <span class="r-code">R-142</span>
+            <li class="resource" id="r-143">
+              <span class="r-code">R-143</span>
               <span class="r-title"><a href="https://remix.ethereum.org/">Remix IDE</a></span>
               <span class="r-byline">— Ethereum Foundation, ongoing</span>
               <p class="r-note">A browser IDE with a step-through EVM debugger that shows stack and storage per opcode. Worse than Foundry for real projects and better than anything for the first time you want to watch a transaction execute instruction by instruction.</p>
@@ -3619,8 +3632,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-143">
-              <span class="r-code">R-143</span>
+            <li class="resource" id="r-144">
+              <span class="r-code">R-144</span>
               <span class="r-title"><a href="https://github.com/crytic/slither">Slither</a></span>
               <span class="r-byline">— Trail of Bits, ongoing</span>
               <p class="r-note">Static analysis for Solidity: fast, catches known patterns, noisy. Its real value is the printers — inheritance graphs, function summaries, storage layouts — which give you a map of an unfamiliar codebase in seconds. Run it on your own code and read the false positives too. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -3631,8 +3644,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-144">
-              <span class="r-code">R-144</span>
+            <li class="resource" id="r-145">
+              <span class="r-code">R-145</span>
               <span class="r-title"><a href="https://docs.circom.io/">Circom</a></span>
               <span class="r-byline">— iden3, ongoing</span>
               <p class="r-note">A circuit language with a shallow enough learning curve to get a working proof in an afternoon, plus snarkjs for setup, proving and Solidity verifier generation. The practical on-ramp for M15's exercise; not what you would choose for a production zkEVM. (docs.circom.io could not be reached from this environment on 2026-12-15 or 2026-12-16; the compiler's repository is github.com/iden3/circom.)</p>
@@ -3643,8 +3656,8 @@
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a></span>
             </li>
-            <li class="resource" id="r-145">
-              <span class="r-code">R-145</span>
+            <li class="resource" id="r-146">
+              <span class="r-code">R-146</span>
               <span class="r-title"><a href="https://ethbeat.org/layer2s/summary">ETHBEAT (formerly L2BEAT): layer-2 summary</a></span>
               <span class="r-byline">— ETHBEAT, ongoing, checked 2026-12-16</span>
               <p class="r-note">The best-maintained empirical source on rollups: per-rollup risk analysis, stage classification, upgrade-key inventories and proof-system status, all with contract addresses. Renamed from L2BEAT to ETHBEAT in November 2026 as its scope widened beyond layer 2; old l2beat.com links redirect. Check it before believing any decentralisation claim, including ones in this syllabus.</p>
@@ -3655,8 +3668,8 @@
               </div>
               <span class="r-used">Used in <a href="#m13">M13</a></span>
             </li>
-            <li class="resource" id="r-146">
-              <span class="r-code">R-146</span>
+            <li class="resource" id="r-147">
+              <span class="r-code">R-147</span>
               <span class="r-title"><a href="https://clientdiversity.org/">clientdiversity.org</a></span>
               <span class="r-byline">— Ethereum community, ongoing</span>
               <p class="r-note">Current execution- and consensus-client distribution against the safety thresholds, with the argument for why supermajority clients are a safety problem rather than a preference. The number to check before making any claim about M20.</p>
@@ -3667,8 +3680,8 @@
               </div>
               <span class="r-used">Used in <a href="#m8">M08</a> <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-147">
-              <span class="r-code">R-147</span>
+            <li class="resource" id="r-148">
+              <span class="r-code">R-148</span>
               <span class="r-title"><a href="https://mevboost.pics/">mevboost.pics</a></span>
               <span class="r-byline">— Toni Wahrstätter, ongoing</span>
               <p class="r-note">Live builder and relay market share, censorship rates and payment distributions. Concentration in block building is an empirical claim and this is where you check it — the figures move, so look rather than quoting M16.</p>
@@ -3679,8 +3692,8 @@
               </div>
               <span class="r-used">Used in <a href="#m16">M16</a></span>
             </li>
-            <li class="resource" id="r-148">
-              <span class="r-code">R-148</span>
+            <li class="resource" id="r-149">
+              <span class="r-code">R-149</span>
               <span class="r-title"><a href="https://etherscan.io/">Etherscan</a></span>
               <span class="r-byline">— Etherscan, ongoing</span>
               <p class="r-note">The block explorer, and specifically its verified-source view, internal-transaction traces and state-diff panels — which is where you actually read an exploit transaction. Its centrality is itself a fact worth noticing about M20's RPC problem. (Cloudflare challenges automated link checks; opens normally in a browser.)</p>
@@ -3691,8 +3704,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-149">
-              <span class="r-code">R-149</span>
+            <li class="resource" id="r-150">
+              <span class="r-code">R-150</span>
               <span class="r-title"><a href="https://ethproofs.org/">Ethproofs</a></span>
               <span class="r-byline">— Ethereum Foundation and proving teams, ongoing, checked 2026-12-16</span>
               <p class="r-note">A live table of zkVM provers proving Ethereum mainnet blocks: latency, cost per proof and hardware for each team. The empirical check on any claim about proving speed in M15 and M23; compare two teams on the same block range rather than reading the leaderboard top.</p>
@@ -3709,8 +3722,8 @@
           <h3>Practice: problem sets &amp; project ideas</h3>
           <p>Do Ethernaut before Damn Vulnerable DeFi — the first teaches bug classes, the second teaches protocol-logic reasoning, and the order matters. Everything here is free and self-marking.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-150">
-              <span class="r-code">R-150</span>
+            <li class="resource" id="r-151">
+              <span class="r-code">R-151</span>
               <span class="r-title"><a href="https://ethernaut.openzeppelin.com/">Ethernaut</a></span>
               <span class="r-byline">— OpenZeppelin, ongoing</span>
               <p class="r-note">A sequence of deliberately vulnerable contracts you must exploit from a browser console. It is the fastest route from knowing what re-entrancy is to being able to spot it, and the later levels on delegatecall and storage collisions map directly onto M09 and M10.</p>
@@ -3722,8 +3735,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-151">
-              <span class="r-code">R-151</span>
+            <li class="resource" id="r-152">
+              <span class="r-code">R-152</span>
               <span class="r-title"><a href="https://www.damnvulnerabledefi.xyz/">Damn Vulnerable DeFi</a></span>
               <span class="r-byline">— Tincho and contributors, ongoing</span>
               <p class="r-note">Protocol-logic exploitation rather than syntax bugs: flash loans, oracle manipulation, governance capture, each as a Foundry challenge. Harder and more realistic than Ethernaut, and the closest free approximation of what auditing actually involves.</p>
@@ -3734,8 +3747,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-152">
-              <span class="r-code">R-152</span>
+            <li class="resource" id="r-153">
+              <span class="r-code">R-153</span>
               <span class="r-title"><a href="https://rekt.news/leaderboard">rekt.news leaderboard</a></span>
               <span class="r-byline">— rekt, ongoing</span>
               <p class="r-note">Every major on-chain loss, ranked by size, each with a post-mortem. Use it as a dataset: pick four bridge failures and classify each as a code bug, a key compromise or an operational failure. The distribution will surprise you and it should change where you look first.</p>
@@ -3746,8 +3759,8 @@
               </div>
               <span class="r-used">Used in <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-153">
-              <span class="r-code">R-153</span>
+            <li class="resource" id="r-154">
+              <span class="r-code">R-154</span>
               <span class="r-title"><a href="https://cryptopals.com/">The Cryptopals Crypto Challenges</a></span>
               <span class="r-byline">— Thomas Ptacek, Sean Devlin, Alex Balducci &amp; Marcin Wielgoszewski, ongoing</span>
               <p class="r-note">Break real cryptography by implementing the attacks. Sets 1–2 and 8 are the relevant ones here — set 8 includes elliptic-curve attacks and is the best available companion to M02's nonce-reuse exercise. Not blockchain-specific, and better for it.</p>
@@ -3758,8 +3771,8 @@
               </div>
               <span class="r-used">Used in <a href="#m2">M02</a></span>
             </li>
-            <li class="resource" id="r-154">
-              <span class="r-code">R-154</span>
+            <li class="resource" id="r-155">
+              <span class="r-code">R-155</span>
               <span class="r-title"><a href="https://zkhack.dev/">ZK Hack</a></span>
               <span class="r-byline">— ZK Hack, ongoing</span>
               <p class="r-note">Puzzles that require breaking a deliberately flawed ZK construction — weak Fiat–Shamir transcripts, under-constrained circuits, bad randomness. The under-constrained-circuit puzzles are the important ones: that bug class is the leading cause of real ZK failures and is invisible to ordinary testing. (zkhack.dev did not answer this session's automated checks on 2026-12-16; it answered on 2026-08-06.)</p>
@@ -3770,8 +3783,8 @@
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a></span>
             </li>
-            <li class="resource" id="r-155">
-              <span class="r-code">R-155</span>
+            <li class="resource" id="r-156">
+              <span class="r-code">R-156</span>
               <span class="r-title"><a href="https://secureum.substack.com/">Secureum</a></span>
               <span class="r-byline">— Rajeev Gopalakrishna, ongoing</span>
               <p class="r-note">The Epoch 0 slide decks are a dense, well-organised survey of everything a contract auditor needs, and the RACE quizzes are calibrated harder than most real audits. Use the quizzes as a diagnostic before deciding you have finished M12.</p>
@@ -3789,8 +3802,8 @@
           <h3>Communities &amp; staying current</h3>
           <p>Everything on this page has a shelf life. These four are where the field argues with itself in public, and reading the arguments is how you find out what a specification left unsaid. Note that Week in Ethereum News, long the standard weekly, ended in January 2025 — Bitcoin Optech is the surviving equivalent for the Bitcoin side.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-156">
-              <span class="r-code">R-156</span>
+            <li class="resource" id="r-157">
+              <span class="r-code">R-157</span>
               <span class="r-title"><a href="https://ethresear.ch/">ethresear.ch</a></span>
               <span class="r-byline">— Ethereum Foundation, ongoing</span>
               <p class="r-note">Where protocol research is posted and argued before it becomes an EIP. The threads on issuance, ePBS, inclusion lists and single-slot finality are the live versions of M08, M16 and M23. Read the disagreements rather than the summaries — the summaries are always downstream of these.</p>
@@ -3801,8 +3814,8 @@
               </div>
               <span class="r-used">Used in <a href="#m8">M08</a> <a href="#m16">M16</a> <a href="#m23">M23</a></span>
             </li>
-            <li class="resource" id="r-157">
-              <span class="r-code">R-157</span>
+            <li class="resource" id="r-158">
+              <span class="r-code">R-158</span>
               <span class="r-title"><a href="https://ethereum-magicians.org/">Ethereum Magicians</a></span>
               <span class="r-byline">— Ethereum community, ongoing</span>
               <p class="r-note">Where EIPs are debated by the people who will implement them. Pick a contentious proposal and read the thread end to end for M21 — this is what "rough consensus" looks like from the inside, and it is messier and more legitimate than either its critics or its defenders suggest.</p>
@@ -3813,8 +3826,8 @@
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-158">
-              <span class="r-code">R-158</span>
+            <li class="resource" id="r-159">
+              <span class="r-code">R-159</span>
               <span class="r-title"><a href="https://bitcoinops.org/">Bitcoin Optech</a></span>
               <span class="r-byline">— Bitcoin Optech, 2018–</span>
               <p class="r-note">A weekly newsletter plus a topic index that is the best-organised reference on Bitcoin's mempool policy, relay behaviour and soft-fork activation anywhere. The Topics pages are the ones M03 and M05 assign; the archive across an activation period is the M21 reading.</p>
@@ -3825,8 +3838,8 @@
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a> <a href="#m5">M05</a> <a href="#m21">M21</a> <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-159">
-              <span class="r-code">R-159</span>
+            <li class="resource" id="r-160">
+              <span class="r-code">R-160</span>
               <span class="r-title"><a href="https://blog.ethereum.org/">Ethereum Foundation Blog</a></span>
               <span class="r-byline">— Ethereum Foundation, 2014–</span>
               <p class="r-note">Official announcements, upgrade specifications and the annual protocol-priorities posts. The lowest-noise source for what has actually shipped and when, which matters because secondary coverage of upgrades is unreliable about scope and timing.</p>
@@ -3846,7 +3859,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-12-28 · 23 modules · 159 resources</span>
+    <span>Updated 2026-12-28 · 23 modules · 160 resources</span>
   </footer>
 
 </div>

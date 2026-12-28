@@ -123,6 +123,8 @@ Added on 2026-12-16, while working through `reviews/2026-12-15-editorial-review.
 | Training-data copyright: text and the US rulings | AI-04 M04 | AI-05 M21 links it |
 | Image provenance, watermarking, the UK image case, AI Act Article 50 | AI-05 M21 | AI-04 M04 links it; AI-04 M16 owns *text* watermarking |
 | Prediction markets | EF-01 M11 | CS-01 does not teach them |
+| Tornado Cash sanctions and *Van Loon* | EF-01 M22 (the ruling and its limits) | CS-01 M19 names it in a sentence; it owns the developer-liability cases (Pertsev, Storm, Samourai), which EF-01 links |
+| Read-only re-entrancy | CS-01 M12 | EF-01 M14 names it in a sentence, as a reason to distrust a price read mid-transaction |
 | Bitcoin after Taproot: inscriptions, relay policy, BitVM, covenants | CS-01 M22 | EF-01 M17 links it for inscriptions as NFTs |
 | Post-quantum migration of blockchains, and the December 2026 elliptic-curve claims | CS-01 M23 (as a disagreement) | CS-01 M02, M14 and M15 point to it; MA-01 M20 owns quantum information itself |
 | Quantum LDPC codes and below-threshold surface codes | MA-01 M20 | — |
@@ -136,8 +138,6 @@ Observed on the pages on 2026-12-15 and still open — decision 9 in the review 
 | Protocol layer versus economic layer | CS-01 teaches consensus, execution, scaling, bridges, privacy and protocol governance; EF-01 teaches markets, lending, stablecoins, oracles, NFTs, DAO governance and regulation | none — both pages say so |
 | MEV | CS-01 M16 teaches the plumbing, EF-01 M13 the market; each says they are two halves | none |
 | Erasure coding and data availability | MA-01 M11 owns the code, CS-01 M14 the sampling argument | none |
-| Tornado Cash sanctions and *Van Loon* | taught in near-identical sentences on CS-01 M19 and EF-01 M22 | which page owns it |
-| Read-only re-entrancy | taught on CS-01 M12 and again on EF-01 M14 | which page owns it |
 | Mechanistic interpretability | AI-03 M20 owns the methods, AI-04 M17 the results on language models; levelled on 2026-12-16 and cross-linked | keep the split, and keep them level |
 | Whether language models plan or model the world | AI-01 M22 (planning), AI-04 M15 and M22 (agents), AI-06 M16 (implicit world models) | as of 2026-12-28 AI-01 M22 holds the planning evaluations and the other two link it; one owner, or a rule for keeping three in step, is still undecided |
 

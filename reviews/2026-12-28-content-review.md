@@ -76,7 +76,7 @@ holds, and prose that clears the depth bar on every page covered. What is left i
 |---|---|---|
 | X-24 | Keep the scripts that check exercises in the repository? | Yes, under `tools/practice-checks/`; otherwise each session starts again. **Decided 2026-12-28: yes** |
 | X-28 | Require a compute line beside practices that need a GPU? | Yes; the hours mislead without it. **Decided 2026-12-28: yes** |
-| from December, still open | Which page owns *Van Loon* (CS-01 M19 or EF-01 M22) and read-only re-entrancy (CS-01 M12 or EF-01 M14)? Both are still taught twice | EF-01 for the ruling, CS-01 for the bug class |
+| from December, still open | Which page owns *Van Loon* (CS-01 M19 or EF-01 M22) and read-only re-entrancy (CS-01 M12 or EF-01 M14)? Both are still taught twice | EF-01 for the ruling, CS-01 for the bug class. **Decided 2026-12-28: as recommended** |
 
 ## Cross-cutting findings
 
@@ -500,8 +500,10 @@ memory arithmetic in AI-03 M11.
 - **AI-05** needs its own read. In this pass it got only what other items required: the
   text-diffusion debate it shares with AI-04, and clearer reading rows in M16, M20 and M22.
   One set of five identical rows is left in M17, and no practice has a compute line.
-- **Two ownership questions from December**: *Van Loon* (CS-01 M19 or EF-01 M22) and
-  read-only re-entrancy (CS-01 M12 or EF-01 M14). Both are the owner's.
+- ~~Two ownership questions from December~~ → decided and done 2026-12-28: EF-01 M22 owns
+  *Van Loon*, now with the opinion itself assigned and what it left open; CS-01 M12 owns
+  read-only re-entrancy, now with the Curve case and its source. Each page names the other's
+  subject in one sentence and links it.
 - **After 26 January 2027**: Glamsterdam and the elliptic-curve disclosures on CS-01 (X-26).
 - **Exercises not run**: AI-04 and AI-06, and those on the other pages without a script in
   `tools/practice-checks/`.
