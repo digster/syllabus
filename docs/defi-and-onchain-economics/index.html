@@ -6,8 +6,8 @@
 <title>DeFi, NFTs and On-Chain Economics — Syllabus Library</title>
 <meta name="description" content="A sequenced study plan for what was built on top of blockchains: automated market makers and LP economics, lending and liquidation, stablecoins, oracles, on-chain derivatives, MEV as a market, NFTs, DAO governance, public-goods funding, regulation, and the empirical record of what actually worked.">
 <meta name="syllabus:modules" content="23">
-<meta name="syllabus:resources" content="105">
-<meta name="syllabus:updated" content="2026-12-16">
+<meta name="syllabus:resources" content="107">
+<meta name="syllabus:updated" content="2026-12-28">
 <meta name="syllabus:reviewed" content="2026-12-16">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,11 +33,11 @@
     <p class="lede">What people built once there was a programmable ledger, and whether it works. The syllabus runs from market microstructure and the constant-product invariant through lending, stablecoins, oracles, perpetuals and MEV, then into NFTs, DAO governance and the regulatory perimeter — and ends with the empirical record, which is less flattering than the marketing and more interesting than the dismissals.</p>
     <div class="meta-row">
       <span class="meta">23 modules</span>
-      <span class="meta">105 resources</span>
+      <span class="meta">107 resources</span>
       <span class="meta">≈189 hours</span>
       <span class="meta">Intermediate → Advanced</span>
       <span class="meta">Reviewed 2026-12-16</span>
-      <span class="meta">Updated 2026-12-16</span>
+      <span class="meta">Updated 2026-12-28</span>
     </div>
   </div>
 
@@ -101,7 +101,7 @@
       <section class="section" id="paths">
         <h2 class="section-title">How to use this</h2>
         <ul>
-          <li><strong>Working knowledge (≈80 h):</strong> M01–M02, M04, M06–M10, M14. That is the mechanical core — you will be able to read any DeFi protocol and say what it does and how it breaks. Do the M14 exploit reconstruction as your project.</li>
+          <li><strong>Working knowledge (≈80 h):</strong> M01–M02, M04, M06–M10, M14. That is the mechanical core — you will be able to read any DeFi protocol and say what it does and how it breaks. Do the M14 exploit reconstruction as your project. M14 also names M12: take from its first concept only how a perpetual position is margined, since the Mango Markets exploit borrowed against one.</li>
           <li><strong>Full course (≈189 h):</strong> every module in order. M06 is the load-bearing one — M07, M08, M10, M12, M13 and M14 all assume you can reason about a bonding curve and about who is losing money to whom.</li>
           <li><strong>Coming from traditional finance:</strong> skim M04 (it is your day job), read M06 and M07 carefully — the AMM is a genuinely new market-making object and LVR is the result that makes it legible — then M09, M12 and M22.</li>
           <li><strong>Engineer who wants to build:</strong> M02, M06, M08, M10, M14 and M16, with <a href="../blockchain-systems/">Blockchain Systems</a> M12 read alongside. Skip M18 and M21 on this route.</li>
@@ -203,7 +203,7 @@
           <ul class="concepts">
             <li>ERC-20 and its four famous defects
               <ul>
-                <li>The approve race condition: changing an allowance from a non-zero value is front-runnable, which is why <code>increaseAllowance</code> exists and why the standard's own comment warns about it</li>
+                <li>The approve race condition: changing an allowance from a non-zero value is front-runnable, which is why the standard's own comment warns about it. OpenZeppelin added <code>increaseAllowance</code> to avoid it and removed it again in version 5 (2023) as non-standard; the usual answers since are approving the exact amount for one use and signed permits</li>
                 <li>Tokens that do not return a boolean (USDT is the famous one), which is why <code>SafeERC20</code> exists and why naive integrations revert or, worse, silently succeed</li>
                 <li>Fee-on-transfer and rebasing tokens: the amount received is not the amount sent, and the balance changes without a transfer. Any protocol that caches balances instead of measuring them breaks</li>
                 <li>Decimals are not 18. Assuming they are is a live bug class</li>
@@ -231,8 +231,8 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-76" data-code="R-76">Ethereum Improvement Proposals</a> — ERC-20, ERC-721, ERC-1155, ERC-2612 and ERC-4626, including each one's rationale and security sections.</li>
-            <li><a class="cite" href="#r-77" data-code="R-77">OpenZeppelin Contracts documentation</a> — the ERC-20, ERC-4626 and SafeERC20 implementations, read as source rather than as API docs.</li>
+            <li><a class="cite" href="#r-78" data-code="R-78">Ethereum Improvement Proposals</a> — ERC-20, ERC-721, ERC-1155, ERC-2612 and ERC-4626, including each one's rationale and security sections.</li>
+            <li><a class="cite" href="#r-79" data-code="R-79">OpenZeppelin Contracts documentation</a> — the ERC-20, ERC-4626 and SafeERC20 implementations, read as source rather than as API docs.</li>
             <li><a class="cite" href="#r-12" data-code="R-12">Cyfrin Updraft</a> — the token and vault sections, if you have not implemented these before.</li>
             <li><a class="cite" href="#r-14" data-code="R-14">SoK: Decentralized Finance (DeFi) Attacks</a> — the sections on token-level and accounting bugs.</li>
           </ul>
@@ -298,8 +298,8 @@
             <li><a class="cite" href="#r-05" data-code="R-05">The Infinite Machine</a> — the ICO chapters, where most of the distribution patterns in this module were first established.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">DeFi and the Future of Finance</a> — the chapters on incentives and governance tokens.</li>
             <li><a class="cite" href="#r-13" data-code="R-13">SoK: Decentralized Finance (DeFi)</a> — the incentive and governance sections.</li>
-            <li><a class="cite" href="#r-92" data-code="R-92">Token Terminal</a> — pull revenue, fees and token-incentive figures for three protocols and compare emissions against fees earned.</li>
-            <li><a class="cite" href="#r-55" data-code="R-55">State of Crypto 2025: The year crypto went mainstream</a> — read critically, as an interested party's account of what tokens are for.</li>
+            <li><a class="cite" href="#r-94" data-code="R-94">Token Terminal</a> — pull revenue, fees and token-incentive figures for three protocols and compare emissions against fees earned.</li>
+            <li><a class="cite" href="#r-57" data-code="R-57">State of Crypto 2025: The year crypto went mainstream</a> — read critically, as an interested party's account of what tokens are for.</li>
             <li><a class="cite" href="#r-39" data-code="R-39">The Memecoin Phenomenon: An In-Depth Study of Solana's Blockchain Trends</a> — the bonding-curve mechanics and the graduation rate.</li>
           </ul>
 
@@ -421,10 +421,10 @@
             <li><a class="cite" href="#r-03" data-code="R-03">Number Go Up: Inside Crypto's Wild Rise and Staggering Fall</a> — the Tether and exchange chapters. Faux is a reporter, not an engineer, and the reporting on what these companies were actually doing is the value.</li>
             <li><a class="cite" href="#r-04" data-code="R-04">The Cryptopians: Idealism, Greed, Lies, and the Making of the First Big Cryptocurrency Craze</a> — for the governance and custody dysfunction in the early Ethereum ecosystem, which set several later patterns.</li>
             <li><a class="cite" href="#r-08" data-code="R-08">Bitcoin and Cryptocurrency Technologies: A Comprehensive Introduction</a> — chapter 4 on wallets and key management, which remains the clearest treatment.</li>
-            <li><a class="cite" href="#r-84" data-code="R-84">Safe documentation</a> — the multisig model and module system, as the standard on-chain custody arrangement.</li>
-            <li><a class="cite" href="#r-54" data-code="R-54">2026 Crypto Crime Report</a> — the sections on where funds are actually stolen, which is a useful correction to where people expect them to be stolen.</li>
-            <li><a class="cite" href="#r-49" data-code="R-49">How the $1.5 Billion Bybit Hack Could Have Been Prevented (Unchained, Ep. 791)</a> — the whole episode, for custody failing at the signing step.</li>
-            <li><a class="cite" href="#r-59" data-code="R-59">Bybit Hack: In-Depth Technical Analysis</a> — the attack-chain section, for a 2-of-n multisig drained by its own signers.</li>
+            <li><a class="cite" href="#r-86" data-code="R-86">Safe documentation</a> — the multisig model and module system, as the standard on-chain custody arrangement.</li>
+            <li><a class="cite" href="#r-56" data-code="R-56">2026 Crypto Crime Report</a> — the sections on where funds are actually stolen, which is a useful correction to where people expect them to be stolen.</li>
+            <li><a class="cite" href="#r-51" data-code="R-51">How the $1.5 Billion Bybit Hack Could Have Been Prevented (Unchained, Ep. 791)</a> — the whole episode, for custody failing at the signing step.</li>
+            <li><a class="cite" href="#r-61" data-code="R-61">Bybit Hack: In-Depth Technical Analysis</a> — the attack-chain section, for a 2-of-n multisig drained by its own signers.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -492,8 +492,8 @@
             <li><a class="cite" href="#r-17" data-code="R-17">Uniswap v4 Core</a> — for the hook architecture and flash accounting.</li>
             <li><a class="cite" href="#r-18" data-code="R-18">An analysis of Uniswap markets</a> — the formal treatment of why CFMM prices track external markets, and under what conditions.</li>
             <li><a class="cite" href="#r-19" data-code="R-19">Improved Price Oracles: Constant Function Market Makers</a> — Angeris and Chitra's general CFMM framework; this is the paper that makes the whole family one object.</li>
-            <li><a class="cite" href="#r-80" data-code="R-80">Curve documentation</a> — the StableSwap invariant and the amplification parameter.</li>
-            <li><a class="cite" href="#r-100" data-code="R-100">Uniswap V3 Development Book</a> — build a v3 clone from scratch; this is the fastest route from reading the maths to believing it.</li>
+            <li><a class="cite" href="#r-82" data-code="R-82">Curve documentation</a> — the StableSwap invariant and the amplification parameter.</li>
+            <li><a class="cite" href="#r-102" data-code="R-102">Uniswap V3 Development Book</a> — build a v3 clone from scratch; this is the fastest route from reading the maths to believing it.</li>
             <li><a class="cite" href="#r-10" data-code="R-10">CS251: Cryptocurrencies and Blockchain Technologies</a> — the AMM lectures, which treat the invariant with more rigour than the whitepapers do.</li>
           </ul>
 
@@ -532,7 +532,7 @@
             </li>
             <li>Loss-versus-rebalancing, the right benchmark
               <ul>
-                <li>Compare the LP against a rebalancing strategy that holds the same instantaneous exposure but trades at the market price rather than at the pool's stale quote. The difference is exactly what arbitrageurs extract, it is always non-negative, and it accrues monotonically with volatility and with block time</li>
+                <li>Compare the LP against a rebalancing strategy that holds the same instantaneous exposure but trades at the market price rather than at the pool's stale quote. The difference is exactly what arbitrageurs extract, it is always non-negative, and it accrues monotonically with volatility. In a model with fees and discrete blocks it also grows with the time between blocks, so faster chains lose less to it (Milionis, Moallemi and Roughgarden, 2023)</li>
                 <li>Milionis, Moallemi, Roughgarden and Zhang give a closed form for constant product: LVR scales with σ²/8 per unit time. The practical consequence is that an LP is short volatility and short latency, whether or not they intended to be</li>
                 <li>The design responses this motivates: dynamic fees, auctioning the right to arbitrage the pool first, oracle-aware AMMs, and shorter block times. All of them are attempts to keep LVR inside the pool</li>
               </ul>
@@ -540,7 +540,7 @@
             <li>The full LP profit-and-loss decomposition
               <ul>
                 <li>Fee income, minus LVR, minus gas, plus incentive emissions. Only fees and LVR are structural; emissions are a subsidy that ends. Do the arithmetic for a real pool before believing any advertised APY</li>
-                <li>The v3-specific empirical finding: a majority of concentrated-liquidity positions studied underperform simply holding, once LVR is accounted for. This is not a fringe claim, and it should reset your prior</li>
+                <li>The v3-specific evidence is measured against simply holding, not against rebalancing: over 17 pools with 43% of Uniswap v3's deposits, positions earned $199.3m in fees and lost $260.1m to impermanent loss (Loesch et al., 2021). A second study finds returns that vary wildly between positions, with active management no guarantee (Heimbach et al., 2022). Both are from the protocol's first year, and neither measures LVR, so the number this module argues for is one you will have to compute</li>
               </ul>
             </li>
             <li>Active strategies and who actually wins
@@ -557,8 +557,9 @@
             <li><a class="cite" href="#r-21" data-code="R-21">Impermanent Loss in Uniswap v3</a> — for the concentrated-liquidity case worked explicitly.</li>
             <li><a class="cite" href="#r-22" data-code="R-22">Risks and Returns of Uniswap V3 Liquidity Providers</a> — the empirical study. Read the distribution of outcomes, not the average.</li>
             <li><a class="cite" href="#r-18" data-code="R-18">An analysis of Uniswap markets</a> — re-read here for the arbitrage-equilibrium argument that LVR quantifies.</li>
-            <li><a class="cite" href="#r-93" data-code="R-93">Dune Analytics</a> — find or fork a dashboard computing LP returns for a specific pool, and reproduce its methodology yourself.</li>
-            <li><a class="cite" href="#r-53" data-code="R-53">am-AMM: An Auction-Managed Automated Market Maker</a> — sections 1–4, for an LVR mitigation worked out as a mechanism.</li>
+            <li><a class="cite" href="#r-95" data-code="R-95">Dune Analytics</a> — find or fork a dashboard computing LP returns for a specific pool, and reproduce its methodology yourself.</li>
+            <li><a class="cite" href="#r-55" data-code="R-55">am-AMM: An Auction-Managed Automated Market Maker</a> — sections 1–4, for an LVR mitigation worked out as a mechanism.</li>
+            <li><a class="cite" href="#r-49" data-code="R-49">Automated Market Making and Arbitrage Profits in the Presence of Fees</a> — the abstract and the result on block time; it is the 2022 model made discrete.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -625,11 +626,11 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-23" data-code="R-23">An Empirical Study of DeFi Liquidations: Incentives, Risks, and Instabilities</a> — the whole paper, for how liquidations actually behave rather than how they are specified.</li>
-            <li><a class="cite" href="#r-78" data-code="R-78">Aave documentation</a> — the risk parameters, rate strategy and liquidation sections, with a live market open beside them.</li>
-            <li><a class="cite" href="#r-79" data-code="R-79">Compound documentation</a> — the interest-rate model and the comptroller, as the contrasting implementation that most later protocols forked.</li>
+            <li><a class="cite" href="#r-80" data-code="R-80">Aave documentation</a> — the risk parameters, rate strategy and liquidation sections, with a live market open beside them.</li>
+            <li><a class="cite" href="#r-81" data-code="R-81">Compound documentation</a> — the interest-rate model and the comptroller, as the contrasting implementation that most later protocols forked.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">DeFi and the Future of Finance</a> — the lending chapters, for the framing against traditional secured lending.</li>
             <li><a class="cite" href="#r-13" data-code="R-13">SoK: Decentralized Finance (DeFi)</a> — the lending and liquidation sections of the taxonomy.</li>
-            <li><a class="cite" href="#r-60" data-code="R-60">Elixir sunsets deUSD synthetic stablecoin following Stream Finance unwinding, aims for full redemptions</a> — the whole report, as the 2025 test of curated, isolated lending.</li>
+            <li><a class="cite" href="#r-62" data-code="R-62">Elixir sunsets deUSD synthetic stablecoin following Stream Finance unwinding, aims for full redemptions</a> — the whole report, as the 2025 test of curated, isolated lending.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -662,7 +663,7 @@
             <li>Fiat-backed: a claim on an issuer's reserves
               <ul>
                 <li>USDC and USDT hold cash and short-dated Treasuries and redeem at par to approved parties. The peg holds because arbitrage against redemption holds it, so the mechanism is only as strong as redemption access — which retail does not have</li>
-                <li>The March 2023 USDC depeg: $3.3bn of reserves at Silicon Valley Bank, and USDC traded to $0.88 over a weekend when redemption was closed. The reserves were fine; the redemption channel was not. This is the mechanism to understand, not the headline</li>
+                <li>The March 2023 USDC depeg: $3.3bn of about $40bn in reserves was an uninsured deposit at Silicon Valley Bank when it failed on a Friday, and USDC traded to $0.88 over a weekend when redemption was closed. Two things were wrong at once. Nobody could redeem, and nobody knew what 8% of the backing was worth until regulators announced on Sunday evening that every depositor would be made whole. The peg returned because the public authorities absorbed the loss, not because there had never been one</li>
                 <li>Attestation versus audit, reserve composition disclosure, and why Tether's history of both is the standing argument in this area</li>
               </ul>
             </li>
@@ -683,7 +684,7 @@
             <li>The current landscape and the regulatory turn
               <ul>
                 <li>Yield-bearing and institutionally issued stablecoins — PYUSD, tokenised Treasury funds — and the delta-neutral "synthetic dollar" designs whose backing is a funding-rate trade rather than a reserve — Ethena's USDe is the largest. Read the last of those against M12: their yield is a basis trade and it can invert, and on 2025-10-10 USDe traded below $0.66 on one exchange whose collateral system priced it from its own order book (M10)</li>
-                <li>The GENIUS Act (Public Law 119-27, July 2025) imposes 1:1 reserve requirements in cash and short-dated instruments, monthly disclosure, and a federal/state licensing path, and excludes compliant payment stablecoins from securities treatment. MiCA has been fully applicable in the EU since December 2024. The regulatory perimeter is now the binding constraint on design, which was not true two years ago</li>
+                <li>The GENIUS Act (Public Law 119-27, July 2025) imposes 1:1 reserve requirements in cash and short-dated instruments, monthly disclosure, and a federal/state licensing path, and excludes compliant payment stablecoins from securities treatment. MiCA has been fully applicable in the EU since December 2024. The Act takes effect on 18 January 2027. Since 2025 the regulatory perimeter has been the binding constraint on design, which it was not before</li>
               </ul>
             </li>
           </ul>
@@ -691,13 +692,14 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-29" data-code="R-29">What Drives the (In)stability of a Stablecoin?</a> — the whole paper, for depeg dynamics treated empirically rather than anecdotally.</li>
-            <li><a class="cite" href="#r-81" data-code="R-81">Sky documentation</a> — the CDP mechanics, stability fee and peg stability module, read as the reference CDP implementation.</li>
+            <li><a class="cite" href="#r-83" data-code="R-83">Sky documentation</a> — the CDP mechanics, stability fee and peg stability module, read as the reference CDP implementation.</li>
             <li><a class="cite" href="#r-37" data-code="R-37">GENIUS Act (Public Law 119-27)</a> — the reserve, disclosure and licensing sections. Read the statute rather than commentary on it; it is more specific than the summaries suggest.</li>
             <li><a class="cite" href="#r-38" data-code="R-38">Markets in Crypto-Assets Regulation (MiCA)</a> — the asset-referenced and e-money token titles, for the contrasting European approach.</li>
             <li><a class="cite" href="#r-03" data-code="R-03">Number Go Up: Inside Crypto's Wild Rise and Staggering Fall</a> — the Tether reporting, for how the largest stablecoin's reserves became a public question.</li>
             <li><a class="cite" href="#r-36" data-code="R-36">DeFi risks and the decentralisation illusion</a> — the BIS view of stablecoins as a run-prone liability, which is the framing regulators brought to the statute.</li>
             <li><a class="cite" href="#r-07" data-code="R-07">Broken Money</a> — the payment-systems chapters, for why a dollar-denominated settlement rail is worth anything in the first place.</li>
-            <li><a class="cite" href="#r-88" data-code="R-88">Ethena documentation</a> — the mechanism and risk sections: what backs USDe, and what happens when funding inverts.</li>
+            <li><a class="cite" href="#r-90" data-code="R-90">Ethena documentation</a> — the mechanism and risk sections: what backs USDe, and what happens when funding inverts.</li>
+            <li><a class="cite" href="#r-50" data-code="R-50">Joint Statement by Treasury, Federal Reserve, and FDIC</a> — half a page. Note the date and the words "systemic risk exception": this is what restored USDC.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -707,12 +709,12 @@
 
           <div class="callout callout--trap">
             <h4>Where people go wrong</h4>
-            <p>Treating the peg as the thing to watch. The peg is an output; the mechanism holding it is the thing. UST held its peg for two years while its stabilisation mechanism was structurally reflexive, and USDC broke its peg while fully backed by assets that were never at risk of loss. The questions are always: who can redeem, at what size, on what timescale, and what happens to the backing if everyone tries at once. A stablecoin that has never depegged has not thereby demonstrated anything.</p>
+            <p>Treating the peg as the thing to watch. The peg is an output; the mechanism holding it is the thing. UST held its peg for two years while its stabilisation mechanism was structurally reflexive, and USDC broke its peg while its issuer reported full backing, because part of that backing was a bank deposit above the insured limit. The questions are always: who can redeem, at what size, on what timescale, and what happens to the backing if everyone tries at once. A stablecoin that has never depegged has not thereby demonstrated anything.</p>
           </div>
 
           <div class="callout callout--check">
             <h4>Checkpoint</h4>
-            <p>You've got this when you can: explain the UST collapse as a mechanism in four sentences, without using the word "confidence" as an explanation; and say why USDC depegged in March 2023 despite being fully backed.</p>
+            <p>You've got this when you can: explain the UST collapse as a mechanism in four sentences, without using the word "confidence" as an explanation; and say what two things broke USDC's peg in March 2023, and who repaired each.</p>
           </div>
         </article>
 
@@ -765,11 +767,11 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-25" data-code="R-25">SoK: Oracles from the Ground Truth to Market Manipulation</a> — the whole paper; it is the systematisation this module follows.</li>
-            <li><a class="cite" href="#r-82" data-code="R-82">Chainlink documentation</a> — the data-feeds architecture, deviation thresholds and heartbeats. Note what the docs say about staleness checks being the integrator's job.</li>
-            <li><a class="cite" href="#r-83" data-code="R-83">Pyth Network documentation</a> — the pull model and the confidence interval, which is a genuinely useful piece of metadata most oracles do not provide.</li>
+            <li><a class="cite" href="#r-84" data-code="R-84">Chainlink documentation</a> — the data-feeds architecture, deviation thresholds and heartbeats. Note what the docs say about staleness checks being the integrator's job.</li>
+            <li><a class="cite" href="#r-85" data-code="R-85">Pyth Network documentation</a> — the pull model and the confidence interval, which is a genuinely useful piece of metadata most oracles do not provide.</li>
             <li><a class="cite" href="#r-15" data-code="R-15">Uniswap v2 Core</a> — the TWAP oracle section specifically, which is where on-chain price oracles came from.</li>
             <li><a class="cite" href="#r-14" data-code="R-14">SoK: Decentralized Finance (DeFi) Attacks</a> — the oracle-manipulation attack taxonomy with worked cases.</li>
-            <li><a class="cite" href="#r-61" data-code="R-61">Binance pays $283 million in compensation following Friday's depegs, covering user losses</a> — the whole report: an oracle that read its own order book.</li>
+            <li><a class="cite" href="#r-63" data-code="R-63">Binance pays $283 million in compensation following Friday's depegs, covering user losses</a> — the whole report: an oracle that read its own order book.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -830,11 +832,11 @@
             <li><a class="cite" href="#r-44" data-code="R-44">Prediction Markets</a> — the whole paper: when a price is a forecast, and the evidence that it can beat polls.</li>
             <li><a class="cite" href="#r-45" data-code="R-45">Interpreting the predictions of prediction markets</a> — the model and the bounds, for why a price is not the average belief.</li>
             <li><a class="cite" href="#r-46" data-code="R-46">Combinatorial Information Market Design</a> — the market-scoring-rule sections and the loss bound.</li>
-            <li><a class="cite" href="#r-71" data-code="R-71">pm-AMM: A Uniform AMM for Prediction Markets</a> — the whole post, read after M07: LVR applied to outcome tokens.</li>
-            <li><a class="cite" href="#r-91" data-code="R-91">How does UMA work?</a> — the optimistic-oracle and dispute sections, for how a market is resolved.</li>
-            <li><a class="cite" href="#r-72" data-code="R-72">Polymarket says governance attack by UMA whale to hijack a bet's resolution is 'unprecedented'</a> — the whole report: a resolution that went wrong.</li>
-            <li><a class="cite" href="#r-73" data-code="R-73">Kalshi's Legal Tussle With CFTC Nears End as Regulator Drops Appeal</a> — the end of the election-contract case.</li>
-            <li><a class="cite" href="#r-74" data-code="R-74">Polymarket can go live in the US following CFTC ruling, CEO says</a> — how an offshore venue came back inside the perimeter.</li>
+            <li><a class="cite" href="#r-73" data-code="R-73">pm-AMM: A Uniform AMM for Prediction Markets</a> — the whole post, read after M07: LVR applied to outcome tokens.</li>
+            <li><a class="cite" href="#r-93" data-code="R-93">How does UMA work?</a> — the optimistic-oracle and dispute sections, for how a market is resolved.</li>
+            <li><a class="cite" href="#r-74" data-code="R-74">Polymarket says governance attack by UMA whale to hijack a bet's resolution is 'unprecedented'</a> — the whole report: a resolution that went wrong.</li>
+            <li><a class="cite" href="#r-75" data-code="R-75">Kalshi's Legal Tussle With CFTC Nears End as Regulator Drops Appeal</a> — the end of the election-contract case.</li>
+            <li><a class="cite" href="#r-76" data-code="R-76">Polymarket can go live in the US following CFTC ruling, CEO says</a> — how an offshore venue came back inside the perimeter.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -894,12 +896,12 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-26" data-code="R-26">Fundamentals of Perpetual Futures</a> — the whole paper, for the funding mechanism derived properly rather than described.</li>
-            <li><a class="cite" href="#r-85" data-code="R-85">Hyperliquid documentation</a> — the order-book, margin and liquidation mechanics of the highest-volume on-chain perp venue.</li>
-            <li><a class="cite" href="#r-86" data-code="R-86">GMX documentation</a> — the pool-as-counterparty model, read specifically for what risk the liquidity providers are taking.</li>
-            <li><a class="cite" href="#r-87" data-code="R-87">dYdX documentation</a> — the app-chain order-book design, as the third point of comparison.</li>
+            <li><a class="cite" href="#r-87" data-code="R-87">Hyperliquid documentation</a> — the order-book, margin and liquidation mechanics of the highest-volume on-chain perp venue.</li>
+            <li><a class="cite" href="#r-88" data-code="R-88">GMX documentation</a> — the pool-as-counterparty model, read specifically for what risk the liquidity providers are taking.</li>
+            <li><a class="cite" href="#r-89" data-code="R-89">dYdX documentation</a> — the app-chain order-book design, as the third point of comparison.</li>
             <li><a class="cite" href="#r-02" data-code="R-02">Trading and Exchanges: Market Microstructure for Practitioners</a> — the chapters on futures and margin, for the traditional-market baseline these depart from.</li>
-            <li><a class="cite" href="#r-51" data-code="R-51">Perpetual Swaps 101 – with Su Zhu and Hasu (Uncommon Core)</a> — the whole episode, the clearest spoken derivation of the funding mechanism.</li>
-            <li><a class="cite" href="#r-67" data-code="R-67">Inside the $19B Flash Crash</a> — the whole piece, for a liquidation waterfall run to its last step.</li>
+            <li><a class="cite" href="#r-53" data-code="R-53">Perpetual Swaps 101 – with Su Zhu and Hasu (Uncommon Core)</a> — the whole episode, the clearest spoken derivation of the funding mechanism.</li>
+            <li><a class="cite" href="#r-69" data-code="R-69">Inside the $19B Flash Crash</a> — the whole piece, for a liquidation waterfall run to its last step.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -925,7 +927,7 @@
             <span class="module-effort">≈9 h</span>
           </div>
 
-          <p class="module-why">Ordering is valuable, and by now you know exactly why: an AMM quotes a stale price (M06), an oracle updates on a threshold (M10), and a liquidation pays a bounty (M08). Every one of those creates a race. This module covers the <em>market</em> — the strategies, the money, who ultimately pays. The <em>plumbing</em> — builders, relays, ePBS — is M17 of <a href="../blockchain-systems/">Blockchain Systems</a>, and the two are written to be read together.</p>
+          <p class="module-why">Ordering is valuable, and by now you know exactly why: an AMM quotes a stale price (M06), an oracle updates on a threshold (M10), and a liquidation pays a bounty (M08). Every one of those creates a race. This module covers the <em>market</em> — the strategies, the money, who ultimately pays. The <em>plumbing</em> — builders, relays, ePBS — is M16 of <a href="../blockchain-systems/">Blockchain Systems</a>, and the two are written to be read together.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -961,11 +963,11 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-27" data-code="R-27">Flash Boys 2.0: Frontrunning, Transaction Reordering, and Consensus Instability in Decentralized Exchanges</a> — the whole paper. The founding document; read the taxonomy and the consensus-instability argument together.</li>
             <li><a class="cite" href="#r-28" data-code="R-28">Quantifying Blockchain Extractable Value: How dark is the forest?</a> — for the measurement methodology, which is what lets you check any claim about magnitudes.</li>
-            <li><a class="cite" href="#r-56" data-code="R-56">MEV-Share: programmably private orderflow to share MEV with users</a> — the whole design, for an order-flow auction from the party that built it.</li>
-            <li><a class="cite" href="#r-50" data-code="R-50">MEV for the Next Trillion, Devcon VI</a> — the lead author of Flash Boys 2.0, three years on, franker about the trade-offs than the paper is.</li>
-            <li><a class="cite" href="#r-93" data-code="R-93">Dune Analytics</a> — find a sandwich-attack dashboard and reproduce one of its queries against raw transaction data.</li>
+            <li><a class="cite" href="#r-58" data-code="R-58">MEV-Share: programmably private orderflow to share MEV with users</a> — the whole design, for an order-flow auction from the party that built it.</li>
+            <li><a class="cite" href="#r-52" data-code="R-52">MEV for the Next Trillion, Devcon VI</a> — the lead author of Flash Boys 2.0, three years on, franker about the trade-offs than the paper is.</li>
+            <li><a class="cite" href="#r-95" data-code="R-95">Dune Analytics</a> — find a sandwich-attack dashboard and reproduce one of its queries against raw transaction data.</li>
             <li><a class="cite" href="#r-20" data-code="R-20">Automated Market Making and Loss-Versus-Rebalancing</a> — re-read here: arbitrage MEV and LVR are the same money seen from two sides.</li>
-            <li><a class="cite" href="#r-102" data-code="R-102">ethresear.ch</a> — the MEV and order-flow-auction threads, where the mitigation proposals are argued before they ship.</li>
+            <li><a class="cite" href="#r-104" data-code="R-104">ethresear.ch</a> — the MEV and order-flow-auction threads, where the mitigation proposals are argued before they ship.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1031,10 +1033,10 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-24" data-code="R-24">Attacking the DeFi Ecosystem with Flash Loans for Fun and Profit</a> — the whole paper, including the optimisation framing of maximising an attack's profit.</li>
             <li><a class="cite" href="#r-14" data-code="R-14">SoK: Decentralized Finance (DeFi) Attacks</a> — the full taxonomy with the incident dataset. This is the reference for the module.</li>
-            <li><a class="cite" href="#r-98" data-code="R-98">Damn Vulnerable DeFi</a> — the flash-loan, oracle and governance challenges. Do them before reading the solutions.</li>
-            <li><a class="cite" href="#r-94" data-code="R-94">rekt.news leaderboard</a> — pick four incidents above $50m and reconstruct each from its post-mortem and its on-chain trace.</li>
-            <li><a class="cite" href="#r-95" data-code="R-95">Etherscan</a> — used to read the exploit transactions themselves in the internal-trace and state-diff views.</li>
-            <li><a class="cite" href="#r-99" data-code="R-99">Foundry</a> — write the exploits as forked-mainnet tests; this is how security researchers actually work.</li>
+            <li><a class="cite" href="#r-100" data-code="R-100">Damn Vulnerable DeFi</a> — the flash-loan, oracle and governance challenges. Do them before reading the solutions.</li>
+            <li><a class="cite" href="#r-96" data-code="R-96">rekt.news leaderboard</a> — pick four incidents above $50m and reconstruct each from its post-mortem and its on-chain trace.</li>
+            <li><a class="cite" href="#r-97" data-code="R-97">Etherscan</a> — used to read the exploit transactions themselves in the internal-trace and state-diff views.</li>
+            <li><a class="cite" href="#r-101" data-code="R-101">Foundry</a> — write the exploits as forked-mainnet tests; this is how security researchers actually work.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1100,8 +1102,8 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-01" data-code="R-01">DeFi and the Future of Finance</a> — the chapters on yield and risk, for the finance-faculty framing of exactly this question.</li>
             <li><a class="cite" href="#r-13" data-code="R-13">SoK: Decentralized Finance (DeFi)</a> — the risk taxonomy sections.</li>
-            <li><a class="cite" href="#r-96" data-code="R-96">DefiLlama</a> — take the top ten yield opportunities and decompose each into the five sources above. Most will not survive it.</li>
-            <li><a class="cite" href="#r-92" data-code="R-92">Token Terminal</a> — protocol revenue versus token incentives, which is the same question at the protocol rather than the position level.</li>
+            <li><a class="cite" href="#r-98" data-code="R-98">DefiLlama</a> — take the top ten yield opportunities and decompose each into the five sources above. Most will not survive it.</li>
+            <li><a class="cite" href="#r-94" data-code="R-94">Token Terminal</a> — protocol revenue versus token incentives, which is the same question at the protocol rather than the position level.</li>
             <li><a class="cite" href="#r-36" data-code="R-36">DeFi risks and the decentralisation illusion</a> — the BIS analysis of leverage and procyclicality, which is where these yields go in a drawdown.</li>
           </ul>
 
@@ -1161,12 +1163,12 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-92" data-code="R-92">Token Terminal</a> — pull fees, revenue, incentives and treasury composition for five protocols and build the comparison yourself.</li>
-            <li><a class="cite" href="#r-96" data-code="R-96">DefiLlama</a> — TVL, revenue and the fee/revenue split, cross-checked against the above. Where the two disagree, find out why.</li>
+            <li><a class="cite" href="#r-94" data-code="R-94">Token Terminal</a> — pull fees, revenue, incentives and treasury composition for five protocols and build the comparison yourself.</li>
+            <li><a class="cite" href="#r-98" data-code="R-98">DefiLlama</a> — TVL, revenue and the fee/revenue split, cross-checked against the above. Where the two disagree, find out why.</li>
             <li><a class="cite" href="#r-33" data-code="R-33">Emergent Outcomes of the veToken Model</a> — re-read here for emissions as a business cost rather than as a governance design.</li>
-            <li><a class="cite" href="#r-55" data-code="R-55">State of Crypto 2025: The year crypto went mainstream</a> — the industry's own account of where value accrues, useful precisely because it is an interested one.</li>
+            <li><a class="cite" href="#r-57" data-code="R-57">State of Crypto 2025: The year crypto went mainstream</a> — the industry's own account of where value accrues, useful precisely because it is an interested one.</li>
             <li><a class="cite" href="#r-40" data-code="R-40">UNIfication</a> — the whole proposal, as the decision this module describes, made.</li>
-            <li><a class="cite" href="#r-62" data-code="R-62">Uniswap governance passes major 'UNIfication' proposal; 100 million token burn imminent</a> — the result and the scope of what passed.</li>
+            <li><a class="cite" href="#r-64" data-code="R-64">Uniswap governance passes major 'UNIfication' proposal; 100 million token burn imminent</a> — the result and the scope of what passed.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1224,8 +1226,8 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-76" data-code="R-76">Ethereum Improvement Proposals</a> — ERC-721, ERC-1155 and ERC-2981, with attention to what each one does not specify.</li>
-            <li><a class="cite" href="#r-77" data-code="R-77">OpenZeppelin Contracts documentation</a> — the ERC-721 implementation and its enumerable and URI-storage extensions.</li>
+            <li><a class="cite" href="#r-78" data-code="R-78">Ethereum Improvement Proposals</a> — ERC-721, ERC-1155 and ERC-2981, with attention to what each one does not specify.</li>
+            <li><a class="cite" href="#r-79" data-code="R-79">OpenZeppelin Contracts documentation</a> — the ERC-721 implementation and its enumerable and URI-storage extensions.</li>
             <li><a class="cite" href="#r-14" data-code="R-14">SoK: Decentralized Finance (DeFi) Attacks</a> — the NFT-specific incidents, for mint and marketplace exploits.</li>
             <li><a class="cite" href="#r-12" data-code="R-12">Cyfrin Updraft</a> — the NFT sections, if you want to implement the storage variants yourself.</li>
           </ul>
@@ -1295,8 +1297,8 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-31" data-code="R-31">NFT Wash Trading: Quantifying suspicious behaviour in NFT markets</a> — the whole paper, for detection methodology and magnitude estimates.</li>
             <li><a class="cite" href="#r-30" data-code="R-30">Crypto Wash Trading</a> — the fungible-market counterpart; the statistical tests are the part to take away.</li>
-            <li><a class="cite" href="#r-93" data-code="R-93">Dune Analytics</a> — pull a collection's full trade history and compute the fraction of tokens that have never traded.</li>
-            <li><a class="cite" href="#r-54" data-code="R-54">2026 Crypto Crime Report</a> — the market-manipulation sections, for how this is measured at scale.</li>
+            <li><a class="cite" href="#r-95" data-code="R-95">Dune Analytics</a> — pull a collection's full trade history and compute the fraction of tokens that have never traded.</li>
+            <li><a class="cite" href="#r-56" data-code="R-56">2026 Crypto Crime Report</a> — the market-manipulation sections, for how this is measured at scale.</li>
             <li><a class="cite" href="#r-06" data-code="R-06">Attack of the 50 Foot Blockchain</a> — Gerard as the sceptical baseline. He is often unfair and frequently correct, and reading him against the industry sources is the exercise.</li>
           </ul>
 
@@ -1357,12 +1359,12 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-57" data-code="R-57">Moving beyond coin voting governance</a> — Buterin's own critique of the standard mechanism, written from inside it.</li>
-            <li><a class="cite" href="#r-58" data-code="R-58">DAOs are not corporations</a> — for the argument that decentralisation in governance should be evaluated as fault tolerance rather than as democracy.</li>
-            <li><a class="cite" href="#r-77" data-code="R-77">OpenZeppelin Contracts documentation</a> — the Governor and TimelockController implementations, which are what most on-chain governance actually runs.</li>
-            <li><a class="cite" href="#r-75" data-code="R-75">Snapshot documentation</a> — the off-chain voting model and its strategy system.</li>
-            <li><a class="cite" href="#r-84" data-code="R-84">Safe documentation</a> — the multisig and module architecture that sits under most governance executors.</li>
-            <li><a class="cite" href="#r-63" data-code="R-63">DUNI: Reimagining Uniswap Governance</a> — the whole page, as the worked example of a legal wrapper.</li>
+            <li><a class="cite" href="#r-59" data-code="R-59">Moving beyond coin voting governance</a> — Buterin's own critique of the standard mechanism, written from inside it.</li>
+            <li><a class="cite" href="#r-60" data-code="R-60">DAOs are not corporations</a> — for the argument that decentralisation in governance should be evaluated as fault tolerance rather than as democracy.</li>
+            <li><a class="cite" href="#r-79" data-code="R-79">OpenZeppelin Contracts documentation</a> — the Governor and TimelockController implementations, which are what most on-chain governance actually runs.</li>
+            <li><a class="cite" href="#r-77" data-code="R-77">Snapshot documentation</a> — the off-chain voting model and its strategy system.</li>
+            <li><a class="cite" href="#r-86" data-code="R-86">Safe documentation</a> — the multisig and module architecture that sits under most governance executors.</li>
+            <li><a class="cite" href="#r-65" data-code="R-65">DUNI: Reimagining Uniswap Governance</a> — the whole page, as the worked example of a legal wrapper.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1422,11 +1424,11 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-32" data-code="R-32">On the Centralization of Governance Power in Decentralized Autonomous Organizations</a> — the whole paper; it is the current systematic measurement.</li>
-            <li><a class="cite" href="#r-57" data-code="R-57">Moving beyond coin voting governance</a> — re-read here against the evidence rather than as a design document.</li>
-            <li><a class="cite" href="#r-94" data-code="R-94">rekt.news leaderboard</a> — the Beanstalk entry, then reconstruct the proposal from the transaction.</li>
+            <li><a class="cite" href="#r-59" data-code="R-59">Moving beyond coin voting governance</a> — re-read here against the evidence rather than as a design document.</li>
+            <li><a class="cite" href="#r-96" data-code="R-96">rekt.news leaderboard</a> — the Beanstalk entry, then reconstruct the proposal from the transaction.</li>
             <li><a class="cite" href="#r-14" data-code="R-14">SoK: Decentralized Finance (DeFi) Attacks</a> — the governance-attack category.</li>
             <li><a class="cite" href="#r-33" data-code="R-33">Emergent Outcomes of the veToken Model</a> — for vote markets as the equilibrium of transferable governance power.</li>
-            <li><a class="cite" href="#r-64" data-code="R-64">$24 million Compound Finance proposal passed by whale over DAO objections</a> — the whole report: capture by purchase, within the rules.</li>
+            <li><a class="cite" href="#r-66" data-code="R-66">$24 million Compound Finance proposal passed by whale over DAO objections</a> — the whole report: capture by purchase, within the rules.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1486,13 +1488,13 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-34" data-code="R-34">A Flexible Design for Funding Public Goods</a> — Buterin, Hitzig and Weyl's quadratic funding paper. Work the optimality argument and then locate exactly which assumption Sybils break.</li>
-            <li><a class="cite" href="#r-90" data-code="R-90">ENS documentation</a> — the registry, resolver and renewal model, as the case where the mechanism shipped and stuck.</li>
-            <li><a class="cite" href="#r-101" data-code="R-101">Ethereum Attestation Service documentation</a> — the attestation schema model, as the general-purpose reputation primitive.</li>
-            <li><a class="cite" href="#r-58" data-code="R-58">DAOs are not corporations</a> — for why decentralisation should be argued as fault tolerance, which reframes the identity problem usefully.</li>
+            <li><a class="cite" href="#r-92" data-code="R-92">ENS documentation</a> — the registry, resolver and renewal model, as the case where the mechanism shipped and stuck.</li>
+            <li><a class="cite" href="#r-103" data-code="R-103">Ethereum Attestation Service documentation</a> — the attestation schema model, as the general-purpose reputation primitive.</li>
+            <li><a class="cite" href="#r-60" data-code="R-60">DAOs are not corporations</a> — for why decentralisation should be argued as fault tolerance, which reframes the identity problem usefully.</li>
             <li><a class="cite" href="#r-32" data-code="R-32">On the Centralization of Governance Power in Decentralized Autonomous Organizations</a> — re-read for why one-person-one-vote is the missing alternative and what it would require.</li>
-            <li><a class="cite" href="#r-65" data-code="R-65">Kenya court rules against Sam Altman's World, orders data deletion and halts biometrics collection</a> — the court's reasons, for the consent cost of biometric uniqueness.</li>
-            <li><a class="cite" href="#r-66" data-code="R-66">Retro Funding 2025</a> — the changes and their stated reasons, against the open question above.</li>
-            <li><a class="cite" href="#r-105" data-code="R-105">GG24 Domains and Allocations</a> — compare the mechanisms chosen per domain.</li>
+            <li><a class="cite" href="#r-67" data-code="R-67">Kenya court rules against Sam Altman's World, orders data deletion and halts biometrics collection</a> — the court's reasons, for the consent cost of biometric uniqueness.</li>
+            <li><a class="cite" href="#r-68" data-code="R-68">Retro Funding 2025</a> — the changes and their stated reasons, against the open question above.</li>
+            <li><a class="cite" href="#r-107" data-code="R-107">GG24 Domains and Allocations</a> — compare the mechanisms chosen per domain.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1532,8 +1534,8 @@
             </li>
             <li>Stablecoins, where there is now a statute
               <ul>
-                <li>The GENIUS Act (Public Law 119-27, signed 18 July 2025) creates a federal framework for payment stablecoins: 1:1 reserves in cash and short-dated instruments, monthly reserve disclosure, a licensing path for bank and non-bank issuers, and explicit exclusion of compliant payment stablecoins from securities treatment. The OCC's implementing rule was finalised on 2026-10-21 and, with the statute, takes effect on 2027-01-18; anti-money-laundering rules are a separate Treasury rulemaking</li>
-                <li>The CLARITY Act, addressing market structure and the SEC/CFTC boundary more broadly, passed the House in July 2025, cleared the Senate Banking Committee in May 2026, and failed a procedural vote on the Senate floor on 2026-09-15, 49 to 50. As of 2026-12 it is stalled rather than formally dead, and a bill not enacted in this Congress must be reintroduced in January 2027 — check its status before relying on anything about it</li>
+                <li>The GENIUS Act (Public Law 119-27, signed 18 July 2025) creates a federal framework for payment stablecoins: 1:1 reserves in cash and short-dated instruments, monthly reserve disclosure, a licensing path for bank and non-bank issuers, and explicit exclusion of compliant payment stablecoins from securities treatment. The OCC's implementing rule was finalised on 2026-10-21 and has the statute's effective date, 18 January 2027; anti-money-laundering rules are a separate Treasury rulemaking</li>
+                <li>The CLARITY Act, addressing market structure and the SEC/CFTC boundary more broadly, passed the House in July 2025, cleared the Senate Banking Committee in May 2026, and failed a procedural vote on the Senate floor on 2026-09-15, 49 to 50. It had not moved by late December 2026. The 119th Congress ends on 3 January 2027 and any bill it has not passed ends with it, so whatever you read after that date about "the CLARITY Act" is about a new bill with a new number: check which</li>
               </ul>
             </li>
             <li>Europe, which legislated first
@@ -1561,15 +1563,15 @@
             <li><a class="cite" href="#r-37" data-code="R-37">GENIUS Act (Public Law 119-27)</a> — the reserve, disclosure and licensing provisions. Read the statute; the secondary coverage is unreliable about scope.</li>
             <li><a class="cite" href="#r-38" data-code="R-38">Markets in Crypto-Assets Regulation (MiCA)</a> — the ESMA overview and the asset-referenced token requirements.</li>
             <li><a class="cite" href="#r-11" data-code="R-11">15.S12 Blockchain and Money</a> — the regulatory lectures, from someone who subsequently chaired the SEC. Dated on specifics, valuable on how the framing was constructed.</li>
-            <li><a class="cite" href="#r-54" data-code="R-54">2026 Crypto Crime Report</a> — for the illicit-finance data that drives most AML policy in this area.</li>
+            <li><a class="cite" href="#r-56" data-code="R-56">2026 Crypto Crime Report</a> — for the illicit-finance data that drives most AML policy in this area.</li>
             <li><a class="cite" href="#r-36" data-code="R-36">DeFi risks and the decentralisation illusion</a> — the BIS argument that every DeFi protocol has a controlling group and is therefore regulable, which is the analytical basis for much of the current approach.</li>
-            <li><a class="cite" href="#r-104" data-code="R-104">FEDS Notes</a> — the stablecoin and tokenisation notes, for what US regulators are analysing ahead of rulemaking.</li>
-            <li><a class="cite" href="#r-68" data-code="R-68">Senate fails to advance the CLARITY Act: Top points</a> — the vote and what it leaves open.</li>
+            <li><a class="cite" href="#r-106" data-code="R-106">FEDS Notes</a> — the stablecoin and tokenisation notes, for what US regulators are analysing ahead of rulemaking.</li>
+            <li><a class="cite" href="#r-70" data-code="R-70">Senate fails to advance the CLARITY Act: Top points</a> — the vote and what it leaves open.</li>
             <li><a class="cite" href="#r-41" data-code="R-41">OCC Advances U.S. Digital Asset Leadership with Final Rule to Implement GENIUS Act</a> — the requirements and the effective date.</li>
             <li><a class="cite" href="#r-42" data-code="R-42">Statement on the end of transitional periods under MiCA</a> — the whole statement.</li>
-            <li><a class="cite" href="#r-89" data-code="R-89">Regulatory Regime for Stablecoin Issuers</a> — the regime overview and the register.</li>
-            <li><a class="cite" href="#r-69" data-code="R-69">SEC formally dismisses enforcement action against Kraken, Consensys and Cumberland DRW</a> — the dismissals and what the SEC said they did not mean.</li>
-            <li><a class="cite" href="#r-70" data-code="R-70">The "DAO Jungle" Chronicles: DAO can be Sued as a General Partnership; Token Holders Face Liability</a> — the ruling and its reach.</li>
+            <li><a class="cite" href="#r-91" data-code="R-91">Regulatory Regime for Stablecoin Issuers</a> — the regime overview and the register.</li>
+            <li><a class="cite" href="#r-71" data-code="R-71">SEC formally dismisses enforcement action against Kraken, Consensys and Cumberland DRW</a> — the dismissals and what the SEC said they did not mean.</li>
+            <li><a class="cite" href="#r-72" data-code="R-72">The "DAO Jungle" Chronicles: DAO can be Sued as a General Partnership; Token Holders Face Liability</a> — the ruling and its reach.</li>
             <li><a class="cite" href="#r-43" data-code="R-43">Providing Security is not a "Security": Statement on Protocol Staking</a> — the reasoning, then the dissent it answers.</li>
           </ul>
 
@@ -1635,7 +1637,7 @@
             </li>
             <li>Disagreement: does regulation make the sector safer, or consolidate it?
               <ul>
-                <li>The GENIUS Act takes effect on 2027-01-18 and MiCA's transition ended on 2026-07-01 (M22). Safer, if licensed issuers' reserves and redemption hold through the next stress; consolidated, if stablecoin supply concentrates in two or three issuers and non-licensed designs move offshore. The data that settles it is issuer concentration and redemption performance in the EU before and after MiCA, which is the earlier experiment</li>
+                <li>Two regimes begin within seven months of each other: MiCA's transition ended on 1 July 2026 and the GENIUS Act's effective date is 18 January 2027 (M22). Safer, if licensed issuers' reserves and redemption hold through the next stress; consolidated, if stablecoin supply concentrates in two or three issuers and non-licensed designs move offshore. The data that settles it is issuer concentration and redemption performance in the EU before and after MiCA, which is the earlier experiment</li>
               </ul>
             </li>
             <li>Disagreement: do prediction markets know anything polls do not?
@@ -1655,14 +1657,14 @@
             <li><a class="cite" href="#r-30" data-code="R-30">Crypto Wash Trading</a> — for how much reported activity survives statistical scrutiny.</li>
             <li><a class="cite" href="#r-22" data-code="R-22">Risks and Returns of Uniswap V3 Liquidity Providers</a> — re-read as evidence rather than as mechanism.</li>
             <li><a class="cite" href="#r-36" data-code="R-36">DeFi risks and the decentralisation illusion</a> — the central-bank critique, which is the most rigorous sceptical position available.</li>
-            <li><a class="cite" href="#r-97" data-code="R-97">Web3 is Going Just Great</a> — Molly White's incident record. Use it as a dataset of failures rather than as commentary.</li>
-            <li><a class="cite" href="#r-103" data-code="R-103">The Block Data</a> — apply this module's six questions to three of its charts before quoting any of them.</li>
+            <li><a class="cite" href="#r-99" data-code="R-99">Web3 is Going Just Great</a> — Molly White's incident record. Use it as a dataset of failures rather than as commentary.</li>
+            <li><a class="cite" href="#r-105" data-code="R-105">The Block Data</a> — apply this module's six questions to three of its charts before quoting any of them.</li>
             <li><a class="cite" href="#r-06" data-code="R-06">Attack of the 50 Foot Blockchain</a> — the strongest early sceptical case; note which of its predictions held and which did not.</li>
-            <li><a class="cite" href="#r-52" data-code="R-52">The Crypto Story</a> — Levine's long piece, which is the best-written attempt to take both the mechanisms and the objections seriously at once. (Bloomberg returns 403 to automated link checks; it opens normally in a browser.)</li>
+            <li><a class="cite" href="#r-54" data-code="R-54">The Crypto Story</a> — Levine's long piece, which is the best-written attempt to take both the mechanisms and the objections seriously at once. (Bloomberg returns 403 to automated link checks; it opens normally in a browser.)</li>
             <li><a class="cite" href="#r-13" data-code="R-13">SoK: Decentralized Finance (DeFi)</a> — the concluding sections on open problems, as the academic version of this module.</li>
-            <li><a class="cite" href="#r-67" data-code="R-67">Inside the $19B Flash Crash</a> — the stress test of 2025-10-10, read as evidence for and against the infrastructure claim.</li>
-            <li><a class="cite" href="#r-60" data-code="R-60">Elixir sunsets deUSD synthetic stablecoin following Stream Finance unwinding, aims for full redemptions</a> — the November 2025 contagion, as the case against.</li>
-            <li><a class="cite" href="#r-62" data-code="R-62">Uniswap governance passes major 'UNIfication' proposal; 100 million token burn imminent</a> — the starting point of the fee-switch experiment.</li>
+            <li><a class="cite" href="#r-69" data-code="R-69">Inside the $19B Flash Crash</a> — the stress test of 2025-10-10, read as evidence for and against the infrastructure claim.</li>
+            <li><a class="cite" href="#r-62" data-code="R-62">Elixir sunsets deUSD synthetic stablecoin following Stream Finance unwinding, aims for full redemptions</a> — the November 2025 contagion, as the case against.</li>
+            <li><a class="cite" href="#r-64" data-code="R-64">Uniswap governance passes major 'UNIfication' proposal; 100 million token burn imminent</a> — the starting point of the fee-switch experiment.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1686,9 +1688,9 @@
         <h2 class="section-title">Capstone</h2>
         <p><strong>Build the machine, then audit the market.</strong> Two projects. The first proves you understand the mechanisms; the second proves you can evaluate them, which is the harder and rarer skill.</p>
         <ul>
-          <li><strong>Project 1 — a composable DeFi stack from scratch:</strong> a constant-product AMM with fees and a TWAP oracle; an over-collateralised lending market that reads that oracle, with a health factor and a liquidation auction; an ERC-4626 vault that deposits into the lending market; and a flash-loan facility. Then attack your own system: manipulate the TWAP with a flash loan to borrow more than your collateral supports, and drain the vault.</li>
+          <li><strong>Project 1 — a composable DeFi stack from scratch:</strong> a constant-product AMM with fees and a TWAP oracle; an over-collateralised lending market that reads the pool's <em>spot</em> price, with a health factor and a liquidation auction; an ERC-4626 vault that deposits into the lending market; and a flash-loan facility. Then attack your own system: move the spot price with a flash loan, borrow more than your collateral supports in the same transaction, and drain the vault.</li>
           <li><strong>Draws on:</strong> M02, M06, M08, M10, M14.</li>
-          <li><strong>Done when:</strong> the exploit works, and then a second version — with a manipulation-resistant oracle, a borrow cap and an invariant test — defeats it. Show both runs.</li>
+          <li><strong>Done when:</strong> the exploit works, and then a second version — which reads the time-weighted price instead, and adds a borrow cap and an invariant test — defeats it. Show both runs, and show in numbers why the same flash loan leaves the TWAP unmoved: a price that exists for zero seconds has no weight in a time average. Then compute what holding the price for one block would do to it and cost (M10).</li>
           <li><strong>Stretch:</strong> add a perpetual market with a funding rate anchored to your oracle, and a governance module with a timelock. Then execute a Beanstalk-style flash-loaned governance attack against it, and fix that too.</li>
         </ul>
         <p><strong>Project 2 — an honest protocol report.</strong> Pick one live protocol with over $100m deposited and write the report its users should have. Include: the full mechanism description; where every yield comes from, decomposed into the five sources from M15; the oracle dependencies with manipulation costs computed from live pool depths; the governance map with holder concentration, quorum, timelock and the emergency multisig's signers; the treasury's size and denomination; annual fees against annual emissions; and the historical exploit base rate for its category. Conclude with the cheapest way to steal from it and the most likely way it dies.</p>
@@ -1706,7 +1708,7 @@
           <li>You can explain why Curve's amplification coefficient produces the right curve shape for a stablecoin pair.</li>
           <li>You can compute the liquidation price of a lending position and explain how a protocol accrues bad debt while over-collateralised.</li>
           <li>You can describe the three stablecoin designs and reconstruct the UST collapse as a mechanism.</li>
-          <li>You can explain why USDC depegged in March 2023 despite being fully backed.</li>
+          <li>You can explain why USDC depegged in March 2023 and who bore the risk when the peg came back.</li>
           <li>You can compute the cost of manipulating a TWAP over a given window and compare it to the profit downstream.</li>
           <li>You can explain how a perpetual's funding rate anchors it to spot and when that anchoring fails.</li>
           <li>You can identify a sandwich attack in a block and say who paid for it.</li>
@@ -1727,7 +1729,7 @@
       <section class="section" id="next">
         <h2 class="section-title">Where to go next</h2>
         <ul>
-          <li><strong><a href="../blockchain-systems/">Blockchain Systems</a></strong> — the layer underneath. Cryptographic primitives, Nakamoto and Byzantine consensus, the EVM, contract security, rollups, data availability and zero-knowledge proofs. Its M17 and this page's M13 are two halves of the MEV subject and are written to be read together; if you found yourself wanting to know why a block contains what it contains, that is the page.</li>
+          <li><strong><a href="../blockchain-systems/">Blockchain Systems</a></strong> — the layer underneath. Cryptographic primitives, Nakamoto and Byzantine consensus, the EVM, contract security, rollups, data availability and zero-knowledge proofs. Its M16 and this page's M13 are two halves of the MEV subject and are written to be read together; if you found yourself wanting to know why a block contains what it contains, that is the page.</li>
           <li><strong><a href="../information-theory/">Information Theory</a></strong> — further from this material than it looks. The wash-trading and manipulation-detection work in M18 and M23 is statistical inference on a noisy channel, and the entropy and divergence machinery is what makes those tests principled rather than heuristic.</li>
           <li><strong>Market microstructure, properly</strong> — M04 gave you the working subset. The full field — inventory models, information-based models, optimal execution, the empirics of price formation — is the direct upstream of M06, M07 and M13, and it already contains most of the results this field has been rediscovering.</li>
           <li><strong>Mechanism design and auction theory</strong> — token models, order-flow auctions, liquidation auctions and quadratic funding are all mechanism design, and the field has a century of results on incentive compatibility, revenue equivalence and collusion. The gap between what token designers propose and what the theory already settled is large and mostly unexplored.</li>
@@ -1773,7 +1775,7 @@
             </li>
             <li class="resource" id="r-03">
               <span class="r-code">R-03</span>
-              <span class="r-title"><a href="https://www.penguinrandomhouse.com/books/704726/number-go-up-by-zeke-faux/">Number Go Up: Inside Crypto's Wild Rise and Staggering Fall</a></span>
+              <span class="r-title"><a href="https://www.penguinrandomhouse.com/books/711959/number-go-up-by-zeke-faux/">Number Go Up: Inside Crypto's Wild Rise and Staggering Fall</a></span>
               <span class="r-byline">— Zeke Faux, Currency, 2023</span>
               <p class="r-note">Reporting rather than analysis, and the reporting is the value: the Tether reserve investigation and the Terra and FTX chapters are the best available account of what those organisations were actually doing. Faux is openly sceptical; read him for the facts he established rather than for the conclusions.</p>
               <div class="r-tags">
@@ -2021,7 +2023,7 @@
               <span class="r-code">R-22</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2205.08904">Risks and Returns of Uniswap V3 Liquidity Providers</a></span>
               <span class="r-byline">— Lioba Heimbach, Eric Schertenleib &amp; Roger Wattenhofer, 2022</span>
-              <p class="r-note">The empirical answer to whether concentrated liquidity provision pays. Read the distribution of outcomes rather than the headline: the finding is not that LPs lose on average but that most individual positions do, which is a different and more useful claim.</p>
+              <p class="r-note">A model and a year of data on real positions. Simple strategies were profitable only in pools whose price barely moved, and paid little; larger returns took active management and more risk. Read the distribution of outcomes rather than the average.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate → Advanced</span>
@@ -2344,6 +2346,30 @@
               </div>
               <span class="r-used">Used in <a href="#m4">M04</a></span>
             </li>
+            <li class="resource" id="r-49">
+              <span class="r-code">R-49</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2305.14604">Automated Market Making and Arbitrage Profits in the Presence of Fees</a></span>
+              <span class="r-byline">— Jason Milionis, Ciamac C. Moallemi &amp; Tim Roughgarden, 2023</span>
+              <p class="r-note">Adds trading fees and discrete blocks to the loss-versus-rebalancing model, which is what turns it into something you can compare with a real pool. The practical result is a formula for the share of blocks in which an arbitrageur finds a trade worth making, and it shrinks as blocks get faster.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+                <span class="tag">~40 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m7">M07</a></span>
+            </li>
+            <li class="resource" id="r-50">
+              <span class="r-code">R-50</span>
+              <span class="r-title"><a href="https://www.federalreserve.gov/newsevents/pressreleases/monetary20230312b.htm">Joint Statement by Treasury, Federal Reserve, and FDIC</a></span>
+              <span class="r-byline">— Janet Yellen, Jerome Powell &amp; Martin Gruenberg, 12 March 2023</span>
+              <p class="r-note">The announcement that every Silicon Valley Bank depositor would be paid in full, above the insurance limit. It is the primary source for the end of the USDC depeg, and a reminder that a stablecoin inherits the risks, and the rescuers, of wherever its reserves sit.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
+                <span class="tag">1 p</span>
+              </div>
+              <span class="r-used">Used in <a href="#m9">M09</a></span>
+            </li>
           </ol>
         </div>
 
@@ -2351,8 +2377,8 @@
           <h3>Talks &amp; video</h3>
           <p>The long-form interview podcasts are the field's real oral record — protocol designers explain trade-offs there that never make it into documentation. Treat them as primary sources with an interested narrator.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-49">
-              <span class="r-code">R-49</span>
+            <li class="resource" id="r-51">
+              <span class="r-code">R-51</span>
               <span class="r-title"><a href="https://unchainedcrypto.com/podcast/how-the-1-5-billion-bybit-hack-could-have-been-prevented/">How the $1.5 Billion Bybit Hack Could Have Been Prevented (Unchained, Ep. 791)</a></span>
               <span class="r-byline">— Laura Shin with Mudit Gupta, Unchained, 2025</span>
               <p class="r-note">A security lead walks through the Bybit theft as it was understood weeks afterwards: the tampered Safe interface, why so much sat in one wallet, and what Bybit and Safe each got wrong in custody and in crisis communication. The spoken companion to M05's custody argument.</p>
@@ -2363,8 +2389,8 @@
               </div>
               <span class="r-used">Used in <a href="#m5">M05</a></span>
             </li>
-            <li class="resource" id="r-50">
-              <span class="r-code">R-50</span>
+            <li class="resource" id="r-52">
+              <span class="r-code">R-52</span>
               <span class="r-title"><a href="https://archive.devcon.org/archive/watch/6/mev-for-the-next-trillion/">MEV for the Next Trillion, Devcon VI</a></span>
               <span class="r-byline">— Phil Daian, Flashbots, 2022</span>
               <p class="r-note">The lead author of <a class="cite" href="#r-27" data-code="R-27">Flash Boys 2.0: Frontrunning, Transaction Reordering, and Consensus Instability in Decentralized Exchanges</a> on what MEV looks like three years after naming it: the supply chain as built, what centralised, and what he thinks the mitigations have to be. Read the written adaptation on the Flashbots blog alongside it — the talk is franker about the trade-offs than the paper.</p>
@@ -2375,8 +2401,8 @@
               </div>
               <span class="r-used">Used in <a href="#m13">M13</a></span>
             </li>
-            <li class="resource" id="r-51">
-              <span class="r-code">R-51</span>
+            <li class="resource" id="r-53">
+              <span class="r-code">R-53</span>
               <span class="r-title"><a href="https://uncommoncore.co/2020/08/27/">Perpetual Swaps 101 – with Su Zhu and Hasu (Uncommon Core)</a></span>
               <span class="r-byline">— Su Zhu &amp; Hasu, Uncommon Core, 2020</span>
               <p class="r-note">The clearest spoken derivation of the funding-rate mechanism: what keeps a perpetual near spot without an expiry, how insurance funds and auto-deleveraging sit behind liquidations, and how perps were coming to DeFi. A full transcript is on the same site. Five years old and the mechanism has not changed; the venues have.</p>
@@ -2394,8 +2420,8 @@
           <h3>Articles, essays &amp; blogs</h3>
           <p>Much of this field's argument happens in posts rather than papers. Read the industry sources knowing they are interested parties, and the sceptical sources knowing the same — both are more useful that way.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-52">
-              <span class="r-code">R-52</span>
+            <li class="resource" id="r-54">
+              <span class="r-code">R-54</span>
               <span class="r-title"><a href="https://www.bloomberg.com/features/2022-the-crypto-story/">The Crypto Story</a></span>
               <span class="r-byline">— Matt Levine, <em>Bloomberg Businessweek</em>, 2022</span>
               <p class="r-note">Forty thousand words that take both the mechanisms and the objections seriously, by someone who understands derivatives and is funny about it. The best single explanation of what a token is as a financial object, and the sections on DeFi lending and on "number go up technology" are the ones to reread. (Bloomberg returns 403 to automated link checks; the page opens normally in a browser.)</p>
@@ -2406,8 +2432,8 @@
               </div>
               <span class="r-used">Used in <a href="#m23">M23</a></span>
             </li>
-            <li class="resource" id="r-53">
-              <span class="r-code">R-53</span>
+            <li class="resource" id="r-55">
+              <span class="r-code">R-55</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2403.03367">am-AMM: An Auction-Managed Automated Market Maker</a></span>
               <span class="r-byline">— Austin Adams, Ciamac C. Moallemi, Sara Reynolds &amp; Dan Robinson, 2024</span>
               <p class="r-note">One of the proposed fixes for LVR, worked out properly: auction the right to set the pool's fee and capture arbitrage for a period, so the auction winner pays LPs for what arbitrageurs would otherwise take. Read sections 1–4 for the mechanism and its equilibrium; it is what M07's "LVR mitigation" means concretely.</p>
@@ -2418,8 +2444,8 @@
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a></span>
             </li>
-            <li class="resource" id="r-54">
-              <span class="r-code">R-54</span>
+            <li class="resource" id="r-56">
+              <span class="r-code">R-56</span>
               <span class="r-title"><a href="https://www.chainalysis.com/blog/2026-crypto-crime-report-introduction/">2026 Crypto Crime Report</a></span>
               <span class="r-byline">— Chainalysis, 2026</span>
               <p class="r-note">The annual measurement of illicit flows, exploit totals and market manipulation, from the firm whose data most regulators use. Methodology is proprietary and the firm sells to law enforcement — read the numbers as the best available estimate rather than as ground truth, and note their proportional as well as absolute figures.</p>
@@ -2430,8 +2456,8 @@
               </div>
               <span class="r-used">Used in <a href="#m5">M05</a> <a href="#m18">M18</a> <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-55">
-              <span class="r-code">R-55</span>
+            <li class="resource" id="r-57">
+              <span class="r-code">R-57</span>
               <span class="r-title"><a href="https://a16zfrontier.com/posts/article/state-of-crypto-report-2025/">State of Crypto 2025: The year crypto went mainstream</a></span>
               <span class="r-byline">— a16z crypto (since renamed a16z Frontier), 2025</span>
               <p class="r-note">The industry's own annual account of itself for 2025, with real data underneath a promotional frame — stablecoin volumes, institutional adoption, where activity moved. Valuable precisely as a primary source on what the best-funded participants believe and want you to believe; read it against DeFi risks and the decentralisation illusion rather than alone.</p>
@@ -2442,8 +2468,8 @@
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a> <a href="#m16">M16</a></span>
             </li>
-            <li class="resource" id="r-56">
-              <span class="r-code">R-56</span>
+            <li class="resource" id="r-58">
+              <span class="r-code">R-58</span>
               <span class="r-title"><a href="https://collective.flashbots.net/t/mev-share-programmably-private-orderflow-to-share-mev-with-users/1264">MEV-Share: programmably private orderflow to share MEV with users</a></span>
               <span class="r-byline">— Flashbots, 2023</span>
               <p class="r-note">The design of the order-flow auction that pays users for the MEV their transactions create: users keep transactions private, searchers bid for the right to back-run them, and the matchmaker shares the proceeds. Read it as M13's "who pays" question answered by the infrastructure's builder — an interested party, which is exactly why it is worth reading.</p>
@@ -2454,8 +2480,8 @@
               </div>
               <span class="r-used">Used in <a href="#m13">M13</a></span>
             </li>
-            <li class="resource" id="r-57">
-              <span class="r-code">R-57</span>
+            <li class="resource" id="r-59">
+              <span class="r-code">R-59</span>
               <span class="r-title"><a href="https://vitalik.eth.limo/general/2021/08/16/voting3.html">Moving beyond coin voting governance</a></span>
               <span class="r-byline">— Vitalik Buterin, 2021</span>
               <p class="r-note">A critique of token-weighted voting written by the person most associated with the ecosystem that uses it: vote buying, plutocracy, and the specific ways coin voting fails. Read it before the empirical papers so you know which failures were predicted rather than discovered.</p>
@@ -2466,8 +2492,8 @@
               </div>
               <span class="r-used">Used in <a href="#m19">M19</a> <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-58">
-              <span class="r-code">R-58</span>
+            <li class="resource" id="r-60">
+              <span class="r-code">R-60</span>
               <span class="r-title"><a href="https://vitalik.eth.limo/general/2022/09/20/daos.html">DAOs are not corporations</a></span>
               <span class="r-byline">— Vitalik Buterin, 2022</span>
               <p class="r-note">Argues that decentralisation in governance should be justified as fault tolerance and censorship resistance rather than as efficiency or democracy — which reframes M19's mechanisms usefully and explains why some DAOs should be centralised and say so.</p>
@@ -2478,8 +2504,8 @@
               </div>
               <span class="r-used">Used in <a href="#m19">M19</a> <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-59">
-              <span class="r-code">R-59</span>
+            <li class="resource" id="r-61">
+              <span class="r-code">R-61</span>
               <span class="r-title"><a href="https://www.nccgroup.com/research/in-depth-technical-analysis-of-the-bybit-hack/">Bybit Hack: In-Depth Technical Analysis</a></span>
               <span class="r-byline">— NCC Group, 2025</span>
               <p class="r-note">A forensic reconstruction of the February 2025 theft: a compromised Safe{Wallet} developer machine, malicious JavaScript served to Bybit's signers, and a contract upgrade they approved while the screen showed a routine transfer. The case for M05's argument that custody fails at the signing step, not the cryptography.</p>
@@ -2490,8 +2516,8 @@
               </div>
               <span class="r-used">Used in <a href="#m5">M05</a></span>
             </li>
-            <li class="resource" id="r-60">
-              <span class="r-code">R-60</span>
+            <li class="resource" id="r-62">
+              <span class="r-code">R-62</span>
               <span class="r-title"><a href="https://www.theblock.co/post/377961/elixir-sunsets-deusd-synthetic-stablecoin-following-stream-finance-unwinding-aims-for-full-redemptions">Elixir sunsets deUSD synthetic stablecoin following Stream Finance unwinding, aims for full redemptions</a></span>
               <span class="r-byline">— The Block, 2025</span>
               <p class="r-note">The November 2025 contagion in one report: Stream Finance's halted withdrawals and xUSD collapse, Elixir's exposure through a loan that backed most of deUSD, and the wind-down that followed. Read it with M08's isolated-market argument and M09's synthetic-dollar bullet open; it is the first real test of both.</p>
@@ -2502,8 +2528,8 @@
               </div>
               <span class="r-used">Used in <a href="#m8">M08</a> <a href="#m23">M23</a></span>
             </li>
-            <li class="resource" id="r-61">
-              <span class="r-code">R-61</span>
+            <li class="resource" id="r-63">
+              <span class="r-code">R-63</span>
               <span class="r-title"><a href="https://www.theblock.co/news/markets/2025-10-12-binance-pays-283-million-in-compensation-following-fridays-depegs-covering-user-losses-374295">Binance pays $283 million in compensation following Friday's depegs, covering user losses</a></span>
               <span class="r-byline">— The Block, 2025</span>
               <p class="r-note">The oracle failure inside the largest liquidation event on record, 2025-10-10: an exchange that priced USDe, wBETH and BNSOL collateral from its own order book liquidated users when those books gapped, then paid about $283 million in compensation and changed its pricing. Read it as an M10 case that happened off-chain and as the reason M12's auto-deleveraging bullet is no longer hypothetical.</p>
@@ -2514,8 +2540,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-62">
-              <span class="r-code">R-62</span>
+            <li class="resource" id="r-64">
+              <span class="r-code">R-64</span>
               <span class="r-title"><a href="https://www.theblock.co/news/ecosystems/2025-12-25-uniswap-passes-unification-proposal-383742">Uniswap governance passes major 'UNIfication' proposal; 100 million token burn imminent</a></span>
               <span class="r-byline">— The Block, 2025</span>
               <p class="r-note">The vote that settled M16's open question for its best-documented case: about 125 million UNI for and fewer than a thousand against, a two-day timelock, and the scope of the switch. Read it after the proposal, for what passed.</p>
@@ -2526,8 +2552,8 @@
               </div>
               <span class="r-used">Used in <a href="#m16">M16</a> <a href="#m23">M23</a></span>
             </li>
-            <li class="resource" id="r-63">
-              <span class="r-code">R-63</span>
+            <li class="resource" id="r-65">
+              <span class="r-code">R-65</span>
               <span class="r-title"><a href="https://www.uniswapfoundation.org/duni">DUNI: Reimagining Uniswap Governance</a></span>
               <span class="r-byline">— Uniswap Foundation, 2025</span>
               <p class="r-note">The proposal to wrap Uniswap governance in a Wyoming DUNA: what the entity can do (contract, hold property, pay taxes), what it cannot (distribute profits), what it changes and what it explicitly does not. The clearest worked example of M19's legal-wrapper argument; read it with M22's liability cases.</p>
@@ -2538,8 +2564,8 @@
               </div>
               <span class="r-used">Used in <a href="#m19">M19</a></span>
             </li>
-            <li class="resource" id="r-64">
-              <span class="r-code">R-64</span>
+            <li class="resource" id="r-66">
+              <span class="r-code">R-66</span>
               <span class="r-title"><a href="https://www.theblock.co/news/ecosystems/2024-07-28-24-million-compound-finance-proposal-passed-by-whale-over-dao-objections-307943">$24 million Compound Finance proposal passed by whale over DAO objections</a></span>
               <span class="r-byline">— The Block, 2024</span>
               <p class="r-note">Proposal 289 as it happened: the vote count, the earlier failed attempts, the delegates who called it a governance attack and the response that it was a yield proposal. Read it as the case M20's mechanisms were designed to prevent and did not.</p>
@@ -2550,8 +2576,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-65">
-              <span class="r-code">R-65</span>
+            <li class="resource" id="r-67">
+              <span class="r-code">R-67</span>
               <span class="r-title"><a href="https://www.theblock.co/news/regulation/2025-05-06-kenya-court-rules-against-sam-altmans-world-orders-data-deletion-and-halts-biometrics-collection-353182">Kenya court rules against Sam Altman's World, orders data deletion and halts biometrics collection</a></span>
               <span class="r-byline">— The Block, 2025</span>
               <p class="r-note">The May 2025 ruling that the largest proof-of-personhood network's consent model failed: no data-protection impact assessment, consent induced by token payments, deletion ordered. Read it as the regulatory record M21 asks you to weigh against the uniqueness biometrics buy.</p>
@@ -2562,8 +2588,8 @@
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-66">
-              <span class="r-code">R-66</span>
+            <li class="resource" id="r-68">
+              <span class="r-code">R-68</span>
               <span class="r-title"><a href="https://optimism.io/blog/retro-funding-2025">Retro Funding 2025</a></span>
               <span class="r-byline">— Optimism Collective, 2025</span>
               <p class="r-note">Optimism's own account of how retro funding changed in 2025: measurement-driven allocation, algorithms proposing and experts reviewing, and the narrowing of what the mechanism tries to fund. Read it against M21's open question and note what evidence it does and does not offer.</p>
@@ -2574,8 +2600,8 @@
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-67">
-              <span class="r-code">R-67</span>
+            <li class="resource" id="r-69">
+              <span class="r-code">R-69</span>
               <span class="r-title"><a href="https://insights4vc.substack.com/p/inside-the-19b-flash-crash">Inside the $19B Flash Crash</a></span>
               <span class="r-byline">— insights4vc, 2025</span>
               <p class="r-note">A reconstruction of 2025-10-10: leverage built on basis trades and hedged liquidity, a tariff shock, one-sided books, about $19 billion liquidated in a day, Hyperliquid's first auto-deleveraging event in more than two years, and hedges that vanished when their short legs were closed. Read it with M12's waterfall and M15's basis trade open; it exercises both.</p>
@@ -2586,8 +2612,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a> <a href="#m23">M23</a></span>
             </li>
-            <li class="resource" id="r-68">
-              <span class="r-code">R-68</span>
+            <li class="resource" id="r-70">
+              <span class="r-code">R-70</span>
               <span class="r-title"><a href="https://www.dlapiper.com/en/insights/publications/2026/09/senate-fails-to-advance-the-clarity-act">Senate fails to advance the CLARITY Act: Top points</a></span>
               <span class="r-byline">— DLA Piper, 2026</span>
               <p class="r-note">The September 2026 cloture vote that stalled the US market-structure bill, the motion to reconsider that keeps it technically alive, and what has to happen in the next Congress. Read it as the dated record of M22's least settled sentence, and check for later events.</p>
@@ -2598,8 +2624,8 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-69">
-              <span class="r-code">R-69</span>
+            <li class="resource" id="r-71">
+              <span class="r-code">R-71</span>
               <span class="r-title"><a href="https://www.theblock.co/news/regulation/2025-03-28-sec-formally-dismisses-enforcement-action-against-kraken-consensys-cumberland-drw-348606">SEC formally dismisses enforcement action against Kraken, Consensys and Cumberland DRW</a></span>
               <span class="r-byline">— The Block, 2025</span>
               <p class="r-note">The March 2025 dismissals with prejudice that marked the SEC's enforcement retreat, including the case over MetaMask's staking features. Read it as the moment the courts stopped being where the securities question was decided.</p>
@@ -2610,8 +2636,8 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-70">
-              <span class="r-code">R-70</span>
+            <li class="resource" id="r-72">
+              <span class="r-code">R-72</span>
               <span class="r-title"><a href="https://www.jdsupra.com/legalnews/the-dao-jungle-chronicles-dao-can-be-2168991/">The "DAO Jungle" Chronicles: DAO can be Sued as a General Partnership; Token Holders Face Liability</a></span>
               <span class="r-byline">— JD Supra, 2024</span>
               <p class="r-note">A practitioner's account of Samuels v. Lido DAO: why the court let the general-partnership theory proceed, which large holders it reached, and how the ruling follows CFTC v. Ooki DAO. Read it for M19's reason legal wrappers exist, and for what the court left to trial.</p>
@@ -2622,8 +2648,8 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-71">
-              <span class="r-code">R-71</span>
+            <li class="resource" id="r-73">
+              <span class="r-code">R-73</span>
               <span class="r-title"><a href="https://www.paradigm.xyz/2024/11/pm-amm">pm-AMM: A Uniform AMM for Prediction Markets</a></span>
               <span class="r-byline">— Ciamac Moallemi &amp; Dan Robinson, Paradigm, 2024</span>
               <p class="r-note">An AMM designed for outcome tokens, built so that loss-versus-rebalancing is a constant share of pool value whatever the price, with a dynamic version that withdraws liquidity toward expiry. Read it after M07; note the assumption about how information arrives, which the authors say some markets violate.</p>
@@ -2634,8 +2660,8 @@
               </div>
               <span class="r-used">Used in <a href="#m11">M11</a></span>
             </li>
-            <li class="resource" id="r-72">
-              <span class="r-code">R-72</span>
+            <li class="resource" id="r-74">
+              <span class="r-code">R-74</span>
               <span class="r-title"><a href="https://www.theblock.co/news/ecosystems/2025-03-26-polymarket-says-governance-attack-by-uma-whale-to-hijack-a-bets-resolution-is-unprecedented-348171">Polymarket says governance attack by UMA whale to hijack a bet's resolution is 'unprecedented'</a></span>
               <span class="r-byline">— The Block, 2025</span>
               <p class="r-note">The March 2025 market on a US–Ukraine minerals deal that resolved "Yes" with no deal confirmed, after a large holder cast about a quarter of the dispute vote, and the venue's refusal to refund. The case for M11's claim about where a market's security lives.</p>
@@ -2646,8 +2672,8 @@
               </div>
               <span class="r-used">Used in <a href="#m11">M11</a></span>
             </li>
-            <li class="resource" id="r-73">
-              <span class="r-code">R-73</span>
+            <li class="resource" id="r-75">
+              <span class="r-code">R-75</span>
               <span class="r-title"><a href="https://decrypt.co/318225/kalshi-legal-tussle-cftc-nears-end">Kalshi's Legal Tussle With CFTC Nears End as Regulator Drops Appeal</a></span>
               <span class="r-byline">— Decrypt, 2025</span>
               <p class="r-note">The end of the US fight over election contracts: the CFTC's 2023 refusal, the court loss, and the May 2025 decision to drop the appeal. Read it as the record of how a regulator's perimeter moved through litigation rather than rulemaking.</p>
@@ -2658,8 +2684,8 @@
               </div>
               <span class="r-used">Used in <a href="#m11">M11</a></span>
             </li>
-            <li class="resource" id="r-74">
-              <span class="r-code">R-74</span>
+            <li class="resource" id="r-76">
+              <span class="r-code">R-76</span>
               <span class="r-title"><a href="https://www.theblock.co/news/regulation/2025-09-03-polymarket-can-go-live-in-the-us-following-cftc-ruling-ceo-says-369377">Polymarket can go live in the US following CFTC ruling, CEO says</a></span>
               <span class="r-byline">— The Block, 2025</span>
               <p class="r-note">How the largest crypto prediction market returned to the US: the acquisition of a CFTC-licensed exchange and clearinghouse and a staff no-action letter in September 2025, after a 2022 settlement had pushed it out. A compact case of the perimeter being entered rather than avoided.</p>
@@ -2677,8 +2703,8 @@
           <h3>Reference &amp; documentation</h3>
           <p>Read protocol documentation with the live contracts open beside it. Where the docs and the deployed parameters disagree, the parameters are right — and the disagreement is itself worth noting.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-75">
-              <span class="r-code">R-75</span>
+            <li class="resource" id="r-77">
+              <span class="r-code">R-77</span>
               <span class="r-title"><a href="https://docs.snapshot.box/">Snapshot documentation</a></span>
               <span class="r-byline">— Snapshot Labs, ongoing</span>
               <p class="r-note">Off-chain voting with signed messages and pluggable voting-power strategies. Read the strategies section specifically: how voting power is computed is a governance decision hiding in a configuration file, and it is where delegation, vote-escrow and multi-chain balances get resolved.</p>
@@ -2689,8 +2715,8 @@
               </div>
               <span class="r-used">Used in <a href="#m19">M19</a></span>
             </li>
-            <li class="resource" id="r-76">
-              <span class="r-code">R-76</span>
+            <li class="resource" id="r-78">
+              <span class="r-code">R-78</span>
               <span class="r-title"><a href="https://eips.ethereum.org/">Ethereum Improvement Proposals</a></span>
               <span class="r-byline">— Ethereum community, ongoing</span>
               <p class="r-note">The token standards this page is built on: ERC-20, ERC-721, ERC-1155, ERC-2612, ERC-2981 and ERC-4626. Read each one's Rationale and Security Considerations sections — they name the sharp edges M02 and M17 spend their time on, and almost nobody reads them.</p>
@@ -2701,8 +2727,8 @@
               </div>
               <span class="r-used">Used in <a href="#m2">M02</a> <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-77">
-              <span class="r-code">R-77</span>
+            <li class="resource" id="r-79">
+              <span class="r-code">R-79</span>
               <span class="r-title"><a href="https://docs.openzeppelin.com/contracts/">OpenZeppelin Contracts documentation</a></span>
               <span class="r-byline">— OpenZeppelin, ongoing</span>
               <p class="r-note">The reference implementations of every standard here plus Governor and TimelockController, which is what most on-chain governance actually runs. Read the ERC-4626 implementation's inflation-attack mitigation and the Governor's voting-power snapshot logic as source, not as API documentation.</p>
@@ -2713,8 +2739,8 @@
               </div>
               <span class="r-used">Used in <a href="#m2">M02</a> <a href="#m17">M17</a> <a href="#m19">M19</a></span>
             </li>
-            <li class="resource" id="r-78">
-              <span class="r-code">R-78</span>
+            <li class="resource" id="r-80">
+              <span class="r-code">R-80</span>
               <span class="r-title"><a href="https://aave.com/docs">Aave documentation</a></span>
               <span class="r-byline">— Aave, ongoing</span>
               <p class="r-note">Risk parameters, the interest-rate strategy with its kink, health factors, liquidation penalties, isolation mode and the safety module. The most complete public documentation of a lending protocol's risk machinery; read it with a live market's parameters open.</p>
@@ -2726,11 +2752,11 @@
               </div>
               <span class="r-used">Used in <a href="#m8">M08</a></span>
             </li>
-            <li class="resource" id="r-79">
-              <span class="r-code">R-79</span>
+            <li class="resource" id="r-81">
+              <span class="r-code">R-81</span>
               <span class="r-title"><a href="https://docs.compound.xyz/">Compound documentation</a></span>
               <span class="r-byline">— Compound Labs, ongoing</span>
-              <p class="r-note">The original pooled-lending design that most later protocols forked, and worth reading against <a class="cite" href="#r-75" data-code="R-75">Snapshot documentation</a> for what the two teams decided differently about isolation and rate curves. The comptroller model is the ancestor of a large amount of deployed code.</p>
+              <p class="r-note">The original pooled-lending design that most later protocols forked, and worth reading against <a class="cite" href="#r-77" data-code="R-77">Snapshot documentation</a> for what the two teams decided differently about isolation and rate curves. The comptroller model is the ancestor of a large amount of deployed code.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
@@ -2738,8 +2764,8 @@
               </div>
               <span class="r-used">Used in <a href="#m8">M08</a></span>
             </li>
-            <li class="resource" id="r-80">
-              <span class="r-code">R-80</span>
+            <li class="resource" id="r-82">
+              <span class="r-code">R-82</span>
               <span class="r-title"><a href="https://docs.curve.finance/">Curve documentation</a></span>
               <span class="r-byline">— Curve, ongoing</span>
               <p class="r-note">The StableSwap invariant with its amplification coefficient, plus the veCRV gauge system. Two things worth having: the invariant that makes stablecoin swaps cheap, and the governance mechanism that turned emissions direction into a market (M03).</p>
@@ -2750,8 +2776,8 @@
               </div>
               <span class="r-used">Used in <a href="#m6">M06</a></span>
             </li>
-            <li class="resource" id="r-81">
-              <span class="r-code">R-81</span>
+            <li class="resource" id="r-83">
+              <span class="r-code">R-83</span>
               <span class="r-title"><a href="https://docs.sky.money/">Sky documentation</a></span>
               <span class="r-byline">— Sky (formerly MakerDAO), ongoing</span>
               <p class="r-note">The reference CDP stablecoin: vaults, the stability fee, the savings rate, liquidation auctions and the peg stability module. Read the PSM section specifically — it is where the decentralisation argument in M09 becomes concrete and uncomfortable.</p>
@@ -2762,8 +2788,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-82">
-              <span class="r-code">R-82</span>
+            <li class="resource" id="r-84">
+              <span class="r-code">R-84</span>
               <span class="r-title"><a href="https://docs.chain.link/">Chainlink documentation</a></span>
               <span class="r-byline">— Chainlink Labs, ongoing</span>
               <p class="r-note">The push-oracle architecture: node operators, aggregation, deviation thresholds and heartbeats. Note what the integration guides say about staleness checks being the consumer's responsibility — that sentence is the source of a recurring exploit class.</p>
@@ -2774,11 +2800,11 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-83">
-              <span class="r-code">R-83</span>
+            <li class="resource" id="r-85">
+              <span class="r-code">R-85</span>
               <span class="r-title"><a href="https://docs.pyth.network/">Pyth Network documentation</a></span>
               <span class="r-byline">— Pyth Data Association, ongoing</span>
-              <p class="r-note">The pull model with first-party publishers, and a confidence interval alongside each price — genuinely useful metadata that most oracles do not provide and most integrators ignore. Read it against <a class="cite" href="#r-79" data-code="R-79">Compound documentation</a> as the two live architectures.</p>
+              <p class="r-note">The pull model with first-party publishers, and a confidence interval alongside each price — genuinely useful metadata that most oracles do not provide and most integrators ignore. Read it against <a class="cite" href="#r-81" data-code="R-81">Compound documentation</a> as the two live architectures.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
@@ -2786,8 +2812,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-84">
-              <span class="r-code">R-84</span>
+            <li class="resource" id="r-86">
+              <span class="r-code">R-86</span>
               <span class="r-title"><a href="https://docs.safe.global/">Safe documentation</a></span>
               <span class="r-byline">— Safe Ecosystem Foundation, ongoing</span>
               <p class="r-note">The multisig that holds most DAO treasuries and most protocol upgrade keys, plus its module and guard system. Reading this is how you evaluate the sentence "controlled by a 5-of-9 multisig" instead of repeating it.</p>
@@ -2798,8 +2824,8 @@
               </div>
               <span class="r-used">Used in <a href="#m5">M05</a> <a href="#m19">M19</a></span>
             </li>
-            <li class="resource" id="r-85">
-              <span class="r-code">R-85</span>
+            <li class="resource" id="r-87">
+              <span class="r-code">R-87</span>
               <span class="r-title"><a href="https://hyperliquid.gitbook.io/hyperliquid-docs">Hyperliquid documentation</a></span>
               <span class="r-byline">— Hyperliquid, ongoing</span>
               <p class="r-note">A fully on-chain central limit order book with its own chain: margin, funding, liquidation and the vault that backstops it. The clearest current documentation of order-book perpetuals on-chain, and worth reading for what running the matching engine as consensus costs.</p>
@@ -2810,8 +2836,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-86">
-              <span class="r-code">R-86</span>
+            <li class="resource" id="r-88">
+              <span class="r-code">R-88</span>
               <span class="r-title"><a href="https://docs.gmx.io/">GMX documentation</a></span>
               <span class="r-byline">— GMX, ongoing</span>
               <p class="r-note">The pool-as-counterparty perpetual design. Read the liquidity-provider sections asking one question throughout: what is the pool short? The answer — the aggregate P&amp;L of every trader — is a genuinely different risk from AMM liquidity provision and has been exploited as such.</p>
@@ -2822,8 +2848,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-87">
-              <span class="r-code">R-87</span>
+            <li class="resource" id="r-89">
+              <span class="r-code">R-89</span>
               <span class="r-title"><a href="https://docs.dydx.xyz/">dYdX documentation</a></span>
               <span class="r-byline">— dYdX, ongoing</span>
               <p class="r-note">The app-chain order-book design, and the third point of comparison for M12. Its migration from an Ethereum rollup to its own chain is documented and is a useful case study in what an application gives up and gains by owning its consensus.</p>
@@ -2834,8 +2860,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-88">
-              <span class="r-code">R-88</span>
+            <li class="resource" id="r-90">
+              <span class="r-code">R-90</span>
               <span class="r-title"><a href="https://docs.ethena.fi/">Ethena documentation</a></span>
               <span class="r-byline">— Ethena Labs, ongoing, checked 2026-12-16</span>
               <p class="r-note">How the largest synthetic dollar is built: staked-ETH and other collateral hedged with short perpetuals, funding as the yield, and the reserve fund for when funding turns negative. Read the mechanism and risk sections, then do M12's basis-trade exercise on the same markets.</p>
@@ -2846,8 +2872,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-89">
-              <span class="r-code">R-89</span>
+            <li class="resource" id="r-91">
+              <span class="r-code">R-91</span>
               <span class="r-title"><a href="https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/stablecoin-issuers/">Regulatory Regime for Stablecoin Issuers</a></span>
               <span class="r-byline">— Hong Kong Monetary Authority, ongoing, checked 2026-12-16</span>
               <p class="r-note">The licensing regime under Hong Kong's Stablecoins Ordinance (Cap. 656), in force since 2025-08-01: who needs a licence, the reserve and redemption requirements, and the public register of licensees. Read it against the GENIUS Act and MiCA as a third design of the same rule.</p>
@@ -2858,8 +2884,8 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-90">
-              <span class="r-code">R-90</span>
+            <li class="resource" id="r-92">
+              <span class="r-code">R-92</span>
               <span class="r-title"><a href="https://docs.ens.domains/">ENS documentation</a></span>
               <span class="r-byline">— ENS Labs, ongoing</span>
               <p class="r-note">Registry, resolver, renewal and the namehash algorithm. Worth reading because ENS is the clearest case on this page of an NFT whose token is load-bearing for a working service, which is the test M03, M17 and M18 all apply.</p>
@@ -2870,8 +2896,8 @@
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-91">
-              <span class="r-code">R-91</span>
+            <li class="resource" id="r-93">
+              <span class="r-code">R-93</span>
               <span class="r-title"><a href="https://docs.uma.xyz/protocol-overview/how-does-umas-oracle-work">How does UMA work?</a></span>
               <span class="r-byline">— UMA, documentation, ongoing, checked 2026-12-16</span>
               <p class="r-note">The optimistic oracle prediction markets settle on: propose with a bond, dispute with a bond, and resolve disputes by a commit-reveal vote of token holders. Read it for the incentive argument and then ask what it costs to buy the vote.</p>
@@ -2889,8 +2915,8 @@
           <h3>Tools, datasets &amp; playgrounds</h3>
           <p>Every practice exercise on this page uses at least one of these. Dune and Etherscan are the two you cannot substitute — one for aggregate queries, one for reading a single transaction until you understand it.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-92">
-              <span class="r-code">R-92</span>
+            <li class="resource" id="r-94">
+              <span class="r-code">R-94</span>
               <span class="r-title"><a href="https://tokenterminal.com/">Token Terminal</a></span>
               <span class="r-byline">— Token Terminal, ongoing</span>
               <p class="r-note">Protocol financials with consistent definitions: fees, revenue, token incentives, treasury. The consistency is the value — it lets you compare protocols that report differently. Check its definitions page before using a number, because "revenue" means something specific here.</p>
@@ -2901,8 +2927,8 @@
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a> <a href="#m15">M15</a> <a href="#m16">M16</a></span>
             </li>
-            <li class="resource" id="r-93">
-              <span class="r-code">R-93</span>
+            <li class="resource" id="r-95">
+              <span class="r-code">R-95</span>
               <span class="r-title"><a href="https://dune.com/">Dune Analytics</a></span>
               <span class="r-byline">— Dune, ongoing</span>
               <p class="r-note">SQL over decoded blockchain data, with a large library of public dashboards you can fork and inspect. The right habit is to fork a dashboard and read its query rather than trusting its chart — most of this page's empirical exercises are Dune queries. (Cloudflare challenges automated link checks; the site opens normally in a browser.)</p>
@@ -2913,8 +2939,8 @@
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a> <a href="#m13">M13</a> <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-94">
-              <span class="r-code">R-94</span>
+            <li class="resource" id="r-96">
+              <span class="r-code">R-96</span>
               <span class="r-title"><a href="https://rekt.news/leaderboard">rekt.news leaderboard</a></span>
               <span class="r-byline">— rekt, ongoing</span>
               <p class="r-note">Every major on-chain loss ranked by size, each with a post-mortem. Use it as the dataset behind M14 and M15: pick incidents, classify each as a code bug, an economic exploit or a key compromise, and derive your own base rates rather than quoting someone else's.</p>
@@ -2925,8 +2951,8 @@
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a> <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-95">
-              <span class="r-code">R-95</span>
+            <li class="resource" id="r-97">
+              <span class="r-code">R-97</span>
               <span class="r-title"><a href="https://etherscan.io/">Etherscan</a></span>
               <span class="r-byline">— Etherscan, ongoing</span>
               <p class="r-note">Verified source, internal-transaction traces and state diffs — which is how you actually read an exploit rather than reading about one. Every M14 reconstruction starts here. (Cloudflare challenges automated link checks; the site opens normally in a browser.)</p>
@@ -2937,8 +2963,8 @@
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a></span>
             </li>
-            <li class="resource" id="r-96">
-              <span class="r-code">R-96</span>
+            <li class="resource" id="r-98">
+              <span class="r-code">R-98</span>
               <span class="r-title"><a href="https://defillama.com/">DefiLlama</a></span>
               <span class="r-byline">— DefiLlama, ongoing</span>
               <p class="r-note">TVL, fees, revenue and yields across every chain and protocol, with an explicit methodology and open data. The yields section is the input to M15's decomposition exercise. Note its own warnings about double-counting across composed protocols — most sources quoting it omit them. (Cloudflare challenges automated link checks; opens normally in a browser.)</p>
@@ -2949,8 +2975,8 @@
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a> <a href="#m16">M16</a></span>
             </li>
-            <li class="resource" id="r-97">
-              <span class="r-code">R-97</span>
+            <li class="resource" id="r-99">
+              <span class="r-code">R-99</span>
               <span class="r-title"><a href="https://www.web3isgoinggreat.com/">Web3 is Going Just Great</a></span>
               <span class="r-byline">— Molly White, 2021–</span>
               <p class="r-note">A dated, sourced timeline of every significant failure, hack, rug and collapse, with running loss totals. Openly hostile in tone and rigorous about facts. Use it as a dataset for M23's base rates rather than as commentary — the citations are the value.</p>
@@ -2968,8 +2994,8 @@
           <h3>Practice: problem sets &amp; project ideas</h3>
           <p>Damn Vulnerable DeFi is the single highest-value exercise set on this page — it teaches protocol-logic reasoning, which is the skill that separates reading a protocol from evaluating one.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-98">
-              <span class="r-code">R-98</span>
+            <li class="resource" id="r-100">
+              <span class="r-code">R-100</span>
               <span class="r-title"><a href="https://www.damnvulnerabledefi.xyz/">Damn Vulnerable DeFi</a></span>
               <span class="r-byline">— Tincho and contributors, ongoing</span>
               <p class="r-note">Flash loans, oracle manipulation, governance capture and vault accounting, each as a Foundry challenge you must actually exploit. These are protocol-logic bugs rather than syntax bugs, which is exactly the class M14 is about. Do them before reading any solution.</p>
@@ -2981,8 +3007,8 @@
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a></span>
             </li>
-            <li class="resource" id="r-99">
-              <span class="r-code">R-99</span>
+            <li class="resource" id="r-101">
+              <span class="r-code">R-101</span>
               <span class="r-title"><a href="https://getfoundry.sh/">Foundry</a></span>
               <span class="r-byline">— Paradigm and contributors, ongoing</span>
               <p class="r-note">Mainnet forking pinned to a specific block is the tool that makes M14's exploit reconstruction possible, and invariant fuzzing is how you find the bug rather than confirm it. The invariant-testing chapter of the Foundry Book is the highest-leverage reading here.</p>
@@ -2993,8 +3019,8 @@
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a></span>
             </li>
-            <li class="resource" id="r-100">
-              <span class="r-code">R-100</span>
+            <li class="resource" id="r-102">
+              <span class="r-code">R-102</span>
               <span class="r-title"><a href="https://uniswapv3book.com/">Uniswap V3 Development Book</a></span>
               <span class="r-byline">— Ivan Kuznetsov, ongoing</span>
               <p class="r-note">Builds a concentrated-liquidity AMM from scratch, deriving the tick mathematics and the √P representation as you go. The fastest route from reading <a class="cite" href="#r-16" data-code="R-16">Uniswap v3 Core</a> to believing it, and the only way most people ever really understand v3's virtual reserves.</p>
@@ -3005,8 +3031,8 @@
               </div>
               <span class="r-used">Used in <a href="#m6">M06</a></span>
             </li>
-            <li class="resource" id="r-101">
-              <span class="r-code">R-101</span>
+            <li class="resource" id="r-103">
+              <span class="r-code">R-103</span>
               <span class="r-title"><a href="https://docs.attest.org/">Ethereum Attestation Service documentation</a></span>
               <span class="r-byline">— EAS, ongoing</span>
               <p class="r-note">Schemas, on- and off-chain attestations, and resolver contracts — the general-purpose primitive for making structured claims about addresses. Build a toy reputation schema with it for M21; the mechanism is sound and the missing piece is issuers anyone trusts, which is the point.</p>
@@ -3024,8 +3050,8 @@
           <h3>Communities &amp; staying current</h3>
           <p>This page dates faster than the sibling one, because protocols change parameters weekly and regulators change the perimeter quarterly. These are the lowest-noise places to track both.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-102">
-              <span class="r-code">R-102</span>
+            <li class="resource" id="r-104">
+              <span class="r-code">R-104</span>
               <span class="r-title"><a href="https://ethresear.ch/">ethresear.ch</a></span>
               <span class="r-byline">— Ethereum Foundation, ongoing</span>
               <p class="r-note">Protocol and mechanism research argued in public before it becomes a proposal. The economics and MEV categories are the relevant ones here — several results in M13 and M21 appeared as forum posts a year before publication.</p>
@@ -3036,8 +3062,8 @@
               </div>
               <span class="r-used">Used in <a href="#m13">M13</a></span>
             </li>
-            <li class="resource" id="r-103">
-              <span class="r-code">R-103</span>
+            <li class="resource" id="r-105">
+              <span class="r-code">R-105</span>
               <span class="r-title"><a href="https://www.theblock.co/data">The Block Data</a></span>
               <span class="r-byline">— The Block, ongoing</span>
               <p class="r-note">Charts with stated methodology across exchange volumes, stablecoin supply, DEX share and NFT activity. Useful precisely because the methodology is published — which lets you apply M23's six questions to it rather than accepting the chart.</p>
@@ -3048,8 +3074,8 @@
               </div>
               <span class="r-used">Used in <a href="#m23">M23</a></span>
             </li>
-            <li class="resource" id="r-104">
-              <span class="r-code">R-104</span>
+            <li class="resource" id="r-106">
+              <span class="r-code">R-106</span>
               <span class="r-title"><a href="https://www.federalreserve.gov/econres/notes/feds-notes/">FEDS Notes</a></span>
               <span class="r-byline">— Board of Governors of the Federal Reserve System, ongoing</span>
               <p class="r-note">Short research notes, several of which analyse stablecoins, tokenisation and DeFi with actual data and no position to sell. The most reliable non-industry source for the M09 and M22 material, and it will tell you what the regulators are actually worried about before the rules appear.</p>
@@ -3060,8 +3086,8 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-105">
-              <span class="r-code">R-105</span>
+            <li class="resource" id="r-107">
+              <span class="r-code">R-107</span>
               <span class="r-title"><a href="https://gov.gitcoin.co/t/gg24-domains-and-allocations/24382">GG24 Domains and Allocations</a></span>
               <span class="r-byline">— Gitcoin, 2025</span>
               <p class="r-note">How Gitcoin's 2025 round split its matching pool into domains, each with its own mechanism — quadratic funding in some, retro funding or conviction voting in others — and how much was co-funded. Read it as a live comparison of the mechanisms M21 teaches.</p>
@@ -3081,7 +3107,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-12-16 · 23 modules · 105 resources</span>
+    <span>Updated 2026-12-28 · 23 modules · 107 resources</span>
   </footer>
 
 </div>
