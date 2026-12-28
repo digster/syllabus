@@ -6,9 +6,9 @@
 <title>Classical Artificial Intelligence — Syllabus Library</title>
 <meta name="description" content="A sequenced study plan for the classical core of artificial intelligence: agents and rationality, search and heuristics, constraint satisfaction and SAT, logic and knowledge representation, automated planning, probabilistic reasoning, decision theory, MDPs, game theory and the alignment question.">
 <meta name="syllabus:modules" content="22">
-<meta name="syllabus:resources" content="136">
-<meta name="syllabus:updated" content="2026-12-16">
-<meta name="syllabus:reviewed" content="2026-08-09">
+<meta name="syllabus:resources" content="154">
+<meta name="syllabus:updated" content="2026-12-28">
+<meta name="syllabus:reviewed" content="2026-12-28">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500&family=IBM+Plex+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
@@ -33,11 +33,11 @@
     <p class="lede">Before AI meant training a network, it meant building a program that could decide what to do — by searching, by proving, by planning, by computing an expectation. This syllabus covers that discipline in the scope Russell and Norvig gave it: agents and rationality, search and heuristics, constraints and SAT, logic and knowledge representation, planning, probabilistic reasoning over time, decisions under uncertainty, and multi-agent systems. Most of it predates deep learning, all of it still ships, and none of it is obsolete — the SAT solver in your chip verifier and the planner in your warehouse are here, not in a transformer.</p>
     <div class="meta-row">
       <span class="meta">22 modules</span>
-      <span class="meta">136 resources</span>
-      <span class="meta">≈139 hours</span>
+      <span class="meta">154 resources</span>
+      <span class="meta">≈145 hours</span>
       <span class="meta">Beginner → Advanced</span>
-      <span class="meta">Reviewed 2026-08-09</span>
-      <span class="meta">Updated 2026-12-16</span>
+      <span class="meta">Reviewed 2026-12-28</span>
+      <span class="meta">Updated 2026-12-28</span>
     </div>
   </div>
 
@@ -82,7 +82,7 @@
       <section class="section" id="about">
         <h2 class="section-title">What this topic is</h2>
         <p>Classical artificial intelligence is the study of how a program can decide what to do. Its organising abstraction is the <em>agent</em>: something that perceives an environment and acts on it, and whose quality is judged by a performance measure external to itself. Everything else follows from asking how such an agent should compute its next action under different assumptions about the world. If the world is known and deterministic, the answer is search. If actions have structure and goals are declarative, it is planning. If the world is only partly observable and noisy, it is probabilistic inference followed by an expected-utility calculation. Each of those answers is a body of algorithms with proofs attached, and the proofs are the point — a classical AI result usually tells you what the algorithm <em>cannot</em> do as sharply as what it can.</p>
-        <p>The field is often described as the part of AI that lost, which is wrong in a way worth correcting early. Symbolic AI lost the competition to <em>learn perception and language from data</em>, comprehensively, and this syllabus does not dispute that. But the algorithms here run the world's chip verification, airline crew rostering, warehouse routing, spacecraft command sequencing, package dependency resolution and program analysis, and they do it because the problems have hard constraints, need optimality guarantees, or must produce an artefact a human can audit. The interesting modern question is not which paradigm won; it is where the boundary sits, which is exactly what M22 examines with the evidence on whether language models can plan.</p>
+        <p>The field is often described as the part of AI that lost, which is wrong in a way worth correcting early. Symbolic AI lost the competition to <em>learn perception and language from data</em>, comprehensively, and this syllabus does not dispute that. But the algorithms here run the world's chip verification, airline crew rostering, warehouse routing, spacecraft command sequencing, package dependency resolution and program analysis, and they do it because the problems have hard constraints, need optimality guarantees, or must produce an artefact a human can audit. The interesting modern question is not which paradigm won; it is where the boundary sits. It has moved: until 2024 language models failed the simplest planning benchmarks once the names were changed, and by 2026 the best of them solved about as many competition-style tasks as the strongest classical planners, at far greater cost and with no guarantee. M22 examines that evidence and what it leaves to the algorithms on this page.</p>
       </section>
 
       <section class="section" id="before-you-start">
@@ -94,17 +94,17 @@
           <li>Propositional and first-order logic, if you have never written a formal proof — the logic chapters of <a class="cite" href="#r-02" data-code="R-02">Artificial Intelligence: Foundations of Computational Agents</a> are gentler than AIMA's and free to read online.</li>
           <li>Linear algebra, needed only for the Kalman filter in M14 — any first course covers enough; matrix inverse and covariance are the whole requirement.</li>
         </ul>
-        <p><strong>Not covered here:</strong> machine learning in all its forms. AIMA devotes six chapters to it and this library gives it four pages instead — <a href="../classical-machine-learning/">Classical Machine Learning</a> for statistical prediction, <a href="../deep-learning/">Deep Learning</a> for neural networks including deep RL, and the two generative-AI pages for language and everything else. This page owns MDPs, POMDPs and <em>tabular</em> reinforcement learning, because those are decision-making theory rather than learning theory; it hands over to <a href="../deep-learning/">Deep Learning</a> the moment a function approximator appears. Natural language processing and computer vision are also out: AIMA's chapters on them are now historical, and the honest modern treatment lives on the deep-learning pages.</p>
+        <p><strong>Not covered here:</strong> machine learning in all its forms. AIMA devotes four chapters to it and this library gives it four pages instead — <a href="../classical-machine-learning/">Classical Machine Learning</a> for statistical prediction, <a href="../deep-learning/">Deep Learning</a> for neural networks including deep RL, and the two generative-AI pages for language and everything else. This page owns MDPs, POMDPs and <em>tabular</em> reinforcement learning, because those are decision-making theory rather than learning theory; it hands over to <a href="../deep-learning/">Deep Learning</a> the moment a function approximator appears. Natural language processing and computer vision are also out: AIMA's chapters on them are now historical, and the honest modern treatment lives on the deep-learning pages.</p>
       </section>
 
       <section class="section" id="paths">
         <h2 class="section-title">How to use this</h2>
         <ul>
-          <li><strong>Working knowledge (≈64 h):</strong> M01–M03, M05, M07, M08, M13–M16. That is the spine an interview or a graduate qualifying exam actually tests, and it is enough to read most of the field's literature. Do the M03 heuristic project; it is the exercise that converts "I know what A* is" into "I know why A* is".</li>
-          <li><strong>The solver route (≈53 h):</strong> M01–M06, M10, M11, M20. Search, constraints, SAT and planning, ending with the record of what those techniques shipped. This is the path if you came here because something at work is a scheduling or configuration problem and you suspect it has a name. <a class="cite" href="#r-10" data-code="R-10">Handbook of Satisfiability</a> and <a class="cite" href="#r-129" data-code="R-129">The International Planning Competition</a> domains are the continuation.</li>
-          <li><strong>The uncertainty route (≈56 h):</strong> M01, M12–M19. Probability, time, utility and sequential decisions, ending in robotics. Skips logic and planning entirely. This is the path toward robotics, control and decision support, and <a class="cite" href="#r-15" data-code="R-15">Algorithms for Decision Making</a> is written for exactly this reader.</li>
-          <li><strong>Full course (≈139 h):</strong> every module in order, every checkpoint answered out loud before moving on. M19 and M21 are the two you can skip without breaking anything later; everything else is load-bearing for something downstream.</li>
-          <li><strong>Already working in this area:</strong> start at M06, then M12, then M22. The gap between a standard first course and what the field knows is widest at modern SAT solving, at the nonmonotonic-reasoning literature that a first course skips entirely, and at the current evidence on language models and planning.</li>
+          <li><strong>Working knowledge (≈65 h):</strong> M01–M03, M05, M07, M08, M13–M16. That is the spine an interview or a graduate qualifying exam actually tests, and it is enough to read most of the field's literature. Do the M03 heuristic project; it is the exercise that converts "I know what A* is" into "I know why A* is".</li>
+          <li><strong>The solver route (≈54 h):</strong> M01–M06, M10, M11, M20. Search, constraints, SAT and planning, ending with the record of what those techniques shipped. This is the path if you came here because something at work is a scheduling or configuration problem and you suspect it has a name. M10 also leans on M08–M09, which this route skips; take one idea from them, that a state can be written as a set of facts and anything unstated is false. <a class="cite" href="#r-10" data-code="R-10">Handbook of Satisfiability</a> and <a class="cite" href="#r-147" data-code="R-147">The International Planning Competition</a> domains are the continuation.</li>
+          <li><strong>The uncertainty route (≈57 h):</strong> M01, M12–M19. Probability, time, utility and sequential decisions, ending in robotics. Skips search, logic and planning. From M02–M04 take only what a frontier and an admissible heuristic are, which M19 needs; from M08–M11 take the opening paragraph of each, because M12 is an argument against finishing what they started. This is the path toward robotics, control and decision support, and <a class="cite" href="#r-15" data-code="R-15">Algorithms for Decision Making</a> is written for exactly this reader.</li>
+          <li><strong>Full course (≈145 h):</strong> every module in order, every checkpoint answered out loud before moving on. M19 and M21 are the two you can skip without breaking anything later; everything else is load-bearing for something downstream.</li>
+          <li><strong>Already working in this area:</strong> start at M06, then M12, then M22. The gap between a standard first course and what the field knows is widest at modern SAT solving, at the nonmonotonic-reasoning literature that a first course skips entirely, and at the 2025–26 evidence on language models and planning.</li>
         </ul>
       </section>
 
@@ -122,7 +122,7 @@
           <li>Derive the Bellman optimality equations and explain value iteration's convergence as a contraction-mapping argument rather than as an empirical fact.</li>
           <li>Say precisely what the deadly triad is and predict which of three RL setups will diverge.</li>
           <li>State the frame problem without using the word "frame", and explain why probability answers it and more rules do not.</li>
-          <li>Assess a claim that a language model "planned" something — distinguishing the model producing a plan from the model calling a planner, and knowing what PlanBench measured.</li>
+          <li>Assess a claim that a language model "planned" something — distinguishing the model producing a plan from the model calling a planner, and knowing what the 2024 and 2026 evaluations measured.</li>
         </ul>
       </section>
 
@@ -180,10 +180,10 @@
             <li><a class="cite" href="#r-29" data-code="R-29">Computer Science as Empirical Inquiry: Symbols and Search</a> — the Newell and Simon Turing lecture, for the physical symbol system hypothesis in the authors' own words.</li>
             <li><a class="cite" href="#r-83" data-code="R-83">On our best behaviour</a> — Levesque's IJCAI award lecture, on why the Turing test rewards the wrong thing and what Winograd schemas were meant to fix.</li>
             <li><a class="cite" href="#r-12" data-code="R-12">The Quest for Artificial Intelligence: A History of Ideas and Achievements</a> — Chapters 1–5, for what the founders thought they were doing, written by someone who was there.</li>
-            <li><a class="cite" href="#r-20" data-code="R-20">CS 188: Introduction to Artificial Intelligence</a> — lecture 1 and the course's framing; the Berkeley course is the closest thing this material has to a standard delivery.</li>
+            <li><a class="cite" href="#r-21" data-code="R-21">CS 188: Introduction to Artificial Intelligence</a> — lecture 1 and the course's framing; the Berkeley course is the closest thing this material has to a standard delivery.</li>
           
             <li><a class="cite" href="#r-23" data-code="R-23">MIT 6.034: Artificial Intelligence</a> — lecture 1, for Winston's version of the same framing; he is blunter than AIMA about what the field promised and did not deliver.</li>
-            <li><a class="cite" href="#r-114" data-code="R-114">The Winograd Schema Challenge collection</a> — read the design criteria, not the examples — they specify what a test that resists gaming has to do.</li>
+            <li><a class="cite" href="#r-131" data-code="R-131">The Winograd Schema Challenge collection</a> — read the design criteria, not the examples — they specify what a test that resists gaming has to do.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -244,11 +244,10 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-01" data-code="R-01">Artificial Intelligence: A Modern Approach</a> — Chapter 3 sections 3.1–3.4. Read the table of algorithm properties at the end and reconstruct each row rather than memorising it.</li>
             <li><a class="cite" href="#r-02" data-code="R-02">Artificial Intelligence: Foundations of Computational Agents</a> — Chapter 3, which develops the generic search algorithm more explicitly than AIMA and is free to read online.</li>
-            <li><a class="cite" href="#r-20" data-code="R-20">CS 188: Introduction to Artificial Intelligence</a> — the uninformed-search lectures and, more importantly, the discussion-section worksheets, which are where the node-counting intuition comes from.</li>
-            <li><a class="cite" href="#r-127" data-code="R-127">The Berkeley Pac-Man projects</a> — Project 1 is the canonical implementation exercise for this module and takes a few hours.</li>
+            <li><a class="cite" href="#r-21" data-code="R-21">CS 188: Introduction to Artificial Intelligence</a> — the uninformed-search lectures and, more importantly, the discussion-section worksheets, which are where the node-counting intuition comes from.</li>
+            <li><a class="cite" href="#r-145" data-code="R-145">The Berkeley Pac-Man projects</a> — Project 1 is the canonical implementation exercise for this module and takes a few hours.</li>
           
-            <li><a class="cite" href="#r-21" data-code="R-21">The Berkeley AI Materials site</a> — the version-stable home of the projects, if the current semester's page has moved.</li>
-            <li><a class="cite" href="#r-126" data-code="R-126">aima-python (code for the AIMA algorithms)</a> — read search.py after implementing your own; the generic-search abstraction there is the one worth copying.</li>
+            <li><a class="cite" href="#r-143" data-code="R-143">aima-python (code for the AIMA algorithms)</a> — read search.py after implementing your own; the generic-search abstraction there is the one worth copying.</li>
             <li><a class="cite" href="#r-23" data-code="R-23">MIT 6.034: Artificial Intelligence</a> — lectures 2 and 3 of the recorded course, which work the search algorithms by hand on the board.</li>
           </ul>
 
@@ -287,7 +286,7 @@
             </li>
             <li>Admissibility (h never overestimates) and consistency (h(n) ≤ c(n, n′) + h(n′), the triangle inequality), and why the two conditions are not the same
               <ul>
-                <li>Consistency implies admissibility; the converse fails, and the counterexample is small enough to draw</li>
+                <li>Consistency, together with h = 0 at every goal, implies admissibility; the converse fails, and the counterexample is small enough to draw</li>
                 <li>Tree-search A* is optimal with admissibility alone; <em>graph-search</em> A* needs consistency, or it needs to reopen closed nodes — this is the most commonly skipped detail in the field</li>
                 <li>The optimality proof: suppose a suboptimal goal G₂ is expanded; there is a node n on the optimal path still on the frontier; f(n) ≤ C* &lt; f(G₂); contradiction. Locate exactly where admissibility is used and where consistency is used</li>
               </ul>
@@ -318,19 +317,20 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-30" data-code="R-30">A Formal Basis for the Heuristic Determination of Minimum Cost Paths</a> — the 1968 original. Short, readable, and the source of the admissibility condition in the authors' own terms.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">Artificial Intelligence: A Modern Approach</a> — Chapter 3 sections 3.5–3.6, including the pattern-database material, which many courses skip.</li>
-            <li><a class="cite" href="#r-20" data-code="R-20">CS 188: Introduction to Artificial Intelligence</a> — the informed-search lectures; the consistency-versus-admissibility treatment here is unusually careful.</li>
-            <li><a class="cite" href="#r-127" data-code="R-127">The Berkeley Pac-Man projects</a> — Project 1's corners and food-search heuristics, which force you to design an admissible heuristic under adversarial grading.</li>
+            <li><a class="cite" href="#r-21" data-code="R-21">CS 188: Introduction to Artificial Intelligence</a> — the informed-search lectures; the consistency-versus-admissibility treatment here is unusually careful.</li>
+            <li><a class="cite" href="#r-145" data-code="R-145">The Berkeley Pac-Man projects</a> — Project 1's corners and food-search heuristics, which force you to design an admissible heuristic under adversarial grading.</li>
             <li><a class="cite" href="#r-02" data-code="R-02">Artificial Intelligence: Foundations of Computational Agents</a> — Chapter 3's treatment of branch-and-bound, which is the same idea arriving from the optimisation side.</li>
           
             <li><a class="cite" href="#r-31" data-code="R-31">Depth-First Iterative-Deepening: An Optimal Admissible Tree Search</a> — Korf's IDA*, plus the analysis of why repeated work costs only a constant factor.</li>
             <li><a class="cite" href="#r-32" data-code="R-32">Pattern Databases</a> — Culberson and Schaeffer's paper — read it before building the pattern database in the practice exercise.</li>
-            <li><a class="cite" href="#r-128" data-code="R-128">AIMA exercises</a> — the Chapter 3 proof exercises; they are the check on whether you can actually reproduce the optimality argument.</li>
+            <li><a class="cite" href="#r-146" data-code="R-146">AIMA exercises</a> — the Chapter 3 proof exercises; they are the check on whether you can actually reproduce the optimality argument.</li>
             <li><a class="cite" href="#r-19" data-code="R-19">Algorithms</a> — chapters 5 and 6, if breadth-first and depth-first search need refreshing first.</li>
           </ul>
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Solve the 15-puzzle with A* under three heuristics: misplaced tiles, Manhattan distance, and a 6-tile pattern database you build yourself by breadth-first search backwards from the goal. Record nodes expanded and wall-clock time for twenty random solvable instances. You are done when the PDB expands at least an order of magnitude fewer nodes than Manhattan, and when you can explain why it is still admissible despite being enormously more informed.</p>
+            <p>Solve the 15-puzzle with IDA* (A* itself will exhaust a laptop's memory on random boards) under two heuristics: Manhattan distance, and pattern databases you build yourself by breadth-first search backwards from the goal. Partition the fifteen tiles into disjoint sets of 6, 6 and 3, count only moves of a pattern's own tiles, and add the three lookups. Record nodes expanded and wall-clock time for twenty random solvable instances, with a cap so that a bad run ends. Add misplaced tiles on boards scrambled by thirty moves, which is about as far as it goes.</p>
+            <p>You are done when the disjoint databases expand at least an order of magnitude fewer nodes than Manhattan (a check run for this page measured 1.5 million on average against more than 25 million), when you can explain why their sum is still admissible, and when you have measured the surprise: one 6-tile database on its own is a <em>worse</em> heuristic than Manhattan, averaging 34 against 37 on random boards, because it knows nothing about the other nine tiles.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -459,6 +459,12 @@
                 <li>Cutset conditioning and tree decomposition: complexity exponential in treewidth rather than in n, which is the same parameter that governs Bayesian-network inference in M13</li>
               </ul>
             </li>
+            <li>What to reach for, and how far to trust its answer
+              <ul>
+                <li>The strongest general solvers combine propagation with clause learning, which is this module and the next in one engine: OR-Tools CP-SAT took gold for fixed, free and parallel search in every MiniZinc Challenge from 2023 to 2026. Only the local-search category, for solvers that do not prove their answers, went to someone else in 2026</li>
+                <li>"Optimal" and "infeasible" are claims by a large program that may have bugs. Solvers can log a proof of either, and since December 2026 there is a checker for constraint programming proved both sound and complete (Demirović et al.)</li>
+              </ul>
+            </li>
           </ul>
 
           <h4>Work through</h4>
@@ -466,16 +472,17 @@
             <li><a class="cite" href="#r-33" data-code="R-33">Consistency in Networks of Relations</a> — Mackworth's original, which introduces arc consistency and AC-3 and is still the clearest statement of what propagation buys.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">Artificial Intelligence: A Modern Approach</a> — Chapter 6 in full, including section 6.5 on structure, which is the part courses drop for time.</li>
             <li><a class="cite" href="#r-11" data-code="R-11">Handbook of Constraint Programming</a> — Chapters 3 and 4 for propagation and search; this is the reference when AIMA's treatment runs out.</li>
-            <li><a class="cite" href="#r-118" data-code="R-118">MiniZinc</a> — work through the tutorial and model two problems in it; the modelling language forces the CSP framing in a way that reading does not.</li>
-            <li><a class="cite" href="#r-119" data-code="R-119">OR-Tools CP-SAT solver</a> — the scheduling examples, which show what a CP solver with a SAT engine underneath does to problems that defeat hand-written search.</li>
+            <li><a class="cite" href="#r-135" data-code="R-135">MiniZinc</a> — work through the tutorial and model two problems in it; the modelling language forces the CSP framing in a way that reading does not.</li>
+            <li><a class="cite" href="#r-136" data-code="R-136">OR-Tools CP-SAT solver</a> — the scheduling examples, which show what a CP solver with a SAT engine underneath does to problems that defeat hand-written search.</li>
           
             <li><a class="cite" href="#r-27" data-code="R-27">AISpace2: interactive tools for learning AI</a> — step AC-3 through a graph-colouring problem and watch domains shrink; propagation is much easier to see than to read.</li>
-            <li><a class="cite" href="#r-131" data-code="R-131">The MiniZinc Challenge</a> — read two winning models before writing your own — modelling is where the performance is.</li>
+            <li><a class="cite" href="#r-149" data-code="R-149">The MiniZinc Challenge</a> — read two winning models before writing your own — modelling is where the performance is.</li>
+            <li><a class="cite" href="#r-104" data-code="R-104">Sound and Complete Proof Certification of Constraint Programming Solvers</a> — the introduction, for what goes wrong without a proof log and why checking constraint programs is harder than checking SAT.</li>
           </ul>
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Write a Sudoku solver twice: once as plain backtracking over cells in row order, once with MRV plus degree tie-breaking plus AC-3 propagation. Instrument both with a node counter and run them on a published set of hard 17-clue puzzles. You are done when the second version solves every puzzle with node counts in the tens rather than the millions — and when you can point at the specific puzzle feature that makes the naive version blow up.</p>
+            <p>Write a Sudoku solver three times: as plain backtracking over cells in row order; with MRV, degree tie-breaking and AC-3 propagation on the not-equal constraints; and with one more propagator, which places a value as soon as only one cell in a row, column or box can still take it. Instrument all three with a node counter and run them on a published set of hard puzzles, 17-clue ones included. You are done when your medians fall by orders of magnitude and then by another factor of ten (a check run for this page on twenty hard puzzles measured about 800,000, then 600, then 50), when you can say why the last propagator is the cheap half of alldifferent, and when you can point at the puzzle feature that makes the naive version blow up.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -493,7 +500,7 @@
           <div class="module-head">
             <span class="module-code">M06</span>
             <h3 class="module-title">SAT: the search algorithm that ate industry</h3>
-            <span class="module-effort">≈7 h</span>
+            <span class="module-effort">≈8 h</span>
           </div>
 
           <p class="module-why">M05's no-good learning is a good idea that a research community spent twenty-five years engineering into something that routinely disposes of instances with millions of variables — a problem that is NP-complete and was, in 1990, considered hopeless in practice. SAT is the strongest available demonstration that worst-case complexity says little about real instances, and it is the engine underneath modern planning (M10), verification, and much of CP (M05). If you learn one solver deeply in this syllabus, learn this one.</p>
@@ -533,20 +540,27 @@
                 <li>Where this shipped: hardware equivalence checking, bounded model checking, package dependency resolution, symbolic execution, and the Boolean Pythagorean triples proof</li>
               </ul>
             </li>
+            <li>One solver for everything, or one per workload? A question reopened in 2026
+              <ul>
+                <li>For thirty years the answer was one general solver with good heuristics. In September 2026 Green, Le Goues and Brown had coding agents write a separate solver for each family of instances, at about $37 apiece, and measured them five times faster on average than competition-winning general-purpose solvers. A general solver assembled from over a hundred of these won the SAT track of the 2026 competition</li>
+                <li>It works here because SAT answers are cheap to check: a model can be verified in linear time and a refutation by its proof log. That is the condition to look for before trying it on another problem</li>
+              </ul>
+            </li>
           </ul>
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-34" data-code="R-34">A Machine Program for Theorem-Proving</a> — the 1962 DPLL paper. Two pages, and the algorithm is still recognisable in every modern solver.</li>
+            <li><a class="cite" href="#r-34" data-code="R-34">A Machine Program for Theorem-Proving</a> — the 1962 DPLL paper. Four pages, and the algorithm is still recognisable in every modern solver.</li>
             <li><a class="cite" href="#r-35" data-code="R-35">GRASP: A Search Algorithm for Propositional Satisfiability</a> — where conflict-driven clause learning is introduced. Read the implication-graph figures carefully.</li>
             <li><a class="cite" href="#r-36" data-code="R-36">Chaff: Engineering an Efficient SAT Solver</a> — watched literals and VSIDS, and a good demonstration that in this field the engineering is the contribution.</li>
-            <li><a class="cite" href="#r-10" data-code="R-10">Handbook of Satisfiability</a> — Chapters 3 and 4 (CDCL, look-ahead). This is the reference work; read it after the two papers, not before.</li>
-            <li><a class="cite" href="#r-98" data-code="R-98">A Personal History of Practical SAT Solving</a> — the best single account of why the solvers got fast.</li>
-            <li><a class="cite" href="#r-117" data-code="R-117">Z3</a> — use it as an SMT solver on a small verification problem, to see what theory reasoning adds on top of the Boolean core.</li>
-            <li><a class="cite" href="#r-130" data-code="R-130">The SAT Competition</a> — the benchmark archive, for instances that are not toys.</li>
+            <li><a class="cite" href="#r-10" data-code="R-10">Handbook of Satisfiability</a> — Chapters 4 and 5 (CDCL, then look-ahead). This is the reference work; read it after the two papers, not before.</li>
+            <li><a class="cite" href="#r-114" data-code="R-114">A Personal History of Practical SAT Solving</a> — the best single account of why the solvers got fast.</li>
+            <li><a class="cite" href="#r-134" data-code="R-134">Z3</a> — use it as an SMT solver on a small verification problem, to see what theory reasoning adds on top of the Boolean core.</li>
+            <li><a class="cite" href="#r-148" data-code="R-148">The SAT Competition</a> — the benchmark archive, for instances that are not toys.</li>
           
-            <li><a class="cite" href="#r-97" data-code="R-97">Theoretical Foundations of SAT/SMT Solving</a> — the Simons Institute programme's boot-camp talks, for the theory behind the engineering.</li>
-            <li><a class="cite" href="#r-136" data-code="R-136">The SAT Association</a> — the community's home; the summer-school materials are the best structured route past this module.</li>
+            <li><a class="cite" href="#r-113" data-code="R-113">Satisfiability: Theory, Practice, and Beyond</a> — the Simons Institute programme's boot-camp talks, for the theory behind the engineering.</li>
+            <li><a class="cite" href="#r-154" data-code="R-154">The SAT Association</a> — the community's home; the summer-school materials are the best structured route past this module.</li>
+            <li><a class="cite" href="#r-105" data-code="R-105">The Case for Automated Hyperspecialization: Evidence from SAT</a> — the experiment and the section on safety. Ask which parts of the argument depend on SAT having checkable answers.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -569,10 +583,10 @@
           <div class="module-head">
             <span class="module-code">M07</span>
             <h3 class="module-title">Games: search when something is searching back</h3>
-            <span class="module-effort">≈7 h</span>
+            <span class="module-effort">≈8 h</span>
           </div>
 
-          <p class="module-why">Every search so far assumed the world was indifferent. Introduce an adversary and the value of a node stops being a cost and becomes the outcome of a fixed point over two optimising players — which is a genuinely different object, and the source of both minimax and, forty years later, the search half of AlphaGo. This module also carries the most instructive result in the syllabus about the relationship between search and learning, which M22 returns to.</p>
+          <p class="module-why">Every search so far assumed the world was indifferent. Introduce an adversary and the value of a node stops being a cost and becomes the outcome of a fixed point over two optimising players — which is a genuinely different object, and the source of both minimax and, forty years later, the search half of AlphaGo. This module also carries the most instructive result in the syllabus about the relationship between search and learning, which M20 returns to when it weighs the Bitter Lesson.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
@@ -611,7 +625,7 @@
               <ul>
                 <li>Why you cannot search a poker game tree the way you search chess: your optimal strategy depends on your opponent's beliefs about your private cards, so strategies must be stochastic and evaluated in expectation over information sets</li>
                 <li>Counterfactual regret minimisation and its convergence to a Nash equilibrium in two-player zero-sum games; abstraction and subgame re-solving as the engineering that made it fit</li>
-                <li>The milestones and what each actually claimed: heads-up limit hold'em solved (2015), Libratus beating professionals at no-limit (2018), Pluribus at six-player (2019) — where the theoretical guarantee stops applying at more than two players</li>
+                <li>The milestones and what each actually claimed: heads-up limit hold'em solved (2015), Libratus beating professionals at no-limit (January 2017; the paper is 2018), Pluribus at six-player (2019) — where the theoretical guarantee stops applying at more than two players</li>
               </ul>
             </li>
             <li>Stochastic games and expectiminimax, for backgammon and anything with dice
@@ -629,23 +643,25 @@
             <li><a class="cite" href="#r-44" data-code="R-44">Mastering the Game of Go with Deep Neural Networks and Tree Search</a> — the AlphaGo paper; focus on how the networks are used inside the search rather than instead of it.</li>
             <li><a class="cite" href="#r-47" data-code="R-47">Mastering Atari, Go, Chess and Shogi by Planning with a Learned Model</a> — MuZero, for the version where the rules themselves are learned.</li>
             <li><a class="cite" href="#r-50" data-code="R-50">Superhuman AI for Multiplayer Poker</a> — Pluribus; read the discussion of why six-player has no equilibrium guarantee and why it worked anyway.</li>
-            <li><a class="cite" href="#r-99" data-code="R-99">AlphaGo — The Movie</a> — the Lee Sedol match documentary, which is the best available record of what move 37 and move 78 actually were.</li>
+            <li><a class="cite" href="#r-115" data-code="R-115">AlphaGo — The Movie</a> — the Lee Sedol match documentary, which is the best available record of what move 37 and move 78 actually were.</li>
           
             <li><a class="cite" href="#r-42" data-code="R-42">Efficient Selectivity and Backup Operators in Monte-Carlo Tree Search</a> — Coulom's paper, the other origin of MCTS, arriving from Go rather than from bandit theory.</li>
             <li><a class="cite" href="#r-45" data-code="R-45">Mastering the Game of Go Without Human Knowledge</a> — AlphaGo Zero — read it as the removal of the human game database, and note what that did to strength.</li>
             <li><a class="cite" href="#r-46" data-code="R-46">A General Reinforcement Learning Algorithm That Masters Chess, Shogi and Go Through Self-Play</a> — AlphaZero, plus the criticisms of its match conditions against Stockfish.</li>
             <li><a class="cite" href="#r-48" data-code="R-48">Heads-Up Limit Hold'em Poker Is Solved</a> — for the precise definition of “solved” as bounded exploitability, which is the whole result.</li>
             <li><a class="cite" href="#r-49" data-code="R-49">Superhuman AI for Heads-Up No-Limit Poker: Libratus Beats Top Professionals</a> — for nested subgame re-solving — search at decision time, in an imperfect-information game.</li>
+            <li><a class="cite" href="#r-106" data-code="R-106">Amortized Planning with Large-Scale Transformers: A Case Study on Chess</a> — the comparison with Stockfish and with the same data used differently. How much of planning can be compiled into one forward pass?</li>
+            <li><a class="cite" href="#r-107" data-code="R-107">Chessformer: A Unified Architecture for Chess Modeling</a> — the section on playing strength: a gain in the network, spent through search.</li>
           </ul>
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Write a Connect Four player three ways: plain minimax to fixed depth, alpha-beta with iterative deepening and a transposition table, and MCTS with UCT. Have them play a round robin of 100 games each way with a one-second-per-move budget, and record nodes visited. You are done when alpha-beta searches at least four plies deeper than plain minimax in the same second, and when you can say — from your own logs, not from reading — at which time budget MCTS overtakes alpha-beta.</p>
+            <p>Write a Connect Four player three ways: plain minimax to fixed depth, alpha-beta with iterative deepening, centre-first move ordering and a transposition table, and MCTS with UCT. Have them play a round robin of 100 games each way at three budgets (0.1, 1 and 10 seconds per move), and record nodes visited and depth completed. You are done when alpha-beta completes at least four more plies than plain minimax at the same budget, and when you can say, from your own logs, which of alpha-beta and MCTS is stronger at each budget and whether the order ever changes.</p>
           </div>
 
           <div class="callout callout--trap">
             <h4>Where people go wrong</h4>
-            <p>Believing MCTS requires a neural network because AlphaGo had one. MCTS with random rollouts and no learned components is a complete, working algorithm and was strong at Go for eight years before AlphaGo existed. The networks changed the quality of the priors and the evaluation, not the search. Getting this backwards leads people to skip the search half entirely and be surprised when a policy network alone plays badly — which is precisely the failure mode M22 examines in language-model agents.</p>
+            <p>Believing MCTS requires a neural network because AlphaGo had one. MCTS with random rollouts and no learned components is a complete, working algorithm and was strong at Go for eight years before AlphaGo existed. The networks changed the quality of the priors and the evaluation, not the search. Getting this backwards leads people to skip the search half entirely and be surprised when a policy network alone plays far below the same network with search behind it. The gap is real and has been measured from both sides: a transformer trained to imitate Stockfish plays at grandmaster level against people with no search at all, and still falls short of the engine it imitates (Ruoss et al., 2024), while what let Leela Chess Zero win computer tournaments against Stockfish was a better network inside the same tree search (Monroe et al., 2026).</p>
           </div>
 
           <div class="callout callout--check">
@@ -703,7 +719,7 @@
             <li><a class="cite" href="#r-01" data-code="R-01">Artificial Intelligence: A Modern Approach</a> — Chapter 7 in full, including the wumpus-world development.</li>
             <li><a class="cite" href="#r-02" data-code="R-02">Artificial Intelligence: Foundations of Computational Agents</a> — its propositional-logic chapter, which builds the proof procedures more slowly than AIMA and is free online.</li>
             <li><a class="cite" href="#r-13" data-code="R-13">Knowledge Representation and Reasoning</a> — Chapters 1–4, for the deliberate case that representation is a subject in its own right rather than a preliminary.</li>
-            <li><a class="cite" href="#r-107" data-code="R-107">Logic and Artificial Intelligence</a> — the Stanford Encyclopedia entry, for the historical argument about what logic was supposed to do for AI.</li>
+            <li><a class="cite" href="#r-123" data-code="R-123">Logic and Artificial Intelligence</a> — the Stanford Encyclopedia entry, for the historical argument about what logic was supposed to do for AI.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -774,12 +790,12 @@
             <li><a class="cite" href="#r-51" data-code="R-51">A Machine-Oriented Logic Based on the Resolution Principle</a> — Robinson's 1965 paper, the origin of unification and resolution.</li>
             <li><a class="cite" href="#r-13" data-code="R-13">Knowledge Representation and Reasoning</a> — Chapters 5–9 on FOL and description logics; Brachman and Levesque are the authority on the tractability bargain.</li>
             <li><a class="cite" href="#r-54" data-code="R-54">CYC: A Large-Scale Investment in Knowledge Infrastructure</a> — Lenat's own account, for what the project believed it was doing.</li>
-            <li><a class="cite" href="#r-116" data-code="R-116">SWI-Prolog documentation</a> — do the quick-start and then write a small deductive database; Prolog is the fastest way to feel backward chaining and negation-as-failure.</li>
-            <li><a class="cite" href="#r-120" data-code="R-120">Potassco: the Potsdam Answer Set Solving Collection</a> — clingo's guide, so you meet answer set programming here rather than being surprised by it in M12.</li>
+            <li><a class="cite" href="#r-133" data-code="R-133">SWI-Prolog documentation</a> — do the quick-start and then write a small deductive database; Prolog is the fastest way to feel backward chaining and negation-as-failure.</li>
+            <li><a class="cite" href="#r-137" data-code="R-137">Potassco: the Potsdam Answer Set Solving Collection</a> — clingo's guide, so you meet answer set programming here rather than being surprised by it in M12.</li>
           
             <li><a class="cite" href="#r-16" data-code="R-16">Paradigms of Artificial Intelligence Programming: Case Studies in Common Lisp</a> — Chapter 11: write the unifier. Nothing else makes first-order inference concrete this quickly.</li>
             <li><a class="cite" href="#r-26" data-code="R-26">CS 343: Artificial Intelligence</a> — Mooney's logic and knowledge-representation slides, as a second explanation when AIMA's chapters are heavy.</li>
-            <li><a class="cite" href="#r-135" data-code="R-135">KR: Principles of Knowledge Representation and Reasoning</a> — browse a recent proceedings to see what the field still argues about.</li>
+            <li><a class="cite" href="#r-153" data-code="R-153">KR: Principles of Knowledge Representation and Reasoning</a> — browse a recent proceedings to see what the field still argues about.</li>
             <li><a class="cite" href="#r-95" data-code="R-95">Getting from Generative AI to Trustworthy AI: What LLMs might learn from Cyc</a> — the Cyc case restated against language models in 2023.</li>
           </ul>
 
@@ -831,7 +847,7 @@
             </li>
             <li>Heuristic search planning — the idea that made planners fast, and the one to take away from this module
               <ul>
-                <li>The delete relaxation: throw away every delete effect, so nothing achieved is ever undone; the relaxed problem is still NP-hard to solve optimally but polynomial to solve approximately</li>
+                <li>The delete relaxation: throw away every delete effect, so nothing achieved is ever undone; finding <em>some</em> plan for the relaxed problem is polynomial, but finding the shortest one is NP-hard, and so is getting within any constant factor of it (Betz and Helmert, 2009), which is why every practical heuristic below settles for a rougher estimate</li>
                 <li>h_add (assumes subgoal independence, inadmissible), h_max (admissible but weak), h_FF (extract a relaxed plan and count its actions), and the landmark heuristics — h_LM-cut being the standard admissible choice for optimal planning</li>
                 <li>Helpful actions and enforced hill climbing in FF, which is where the practical speed came from</li>
                 <li>Why the same relaxation trick from M03 reappears here, now applied automatically to a domain description rather than by a human</li>
@@ -840,7 +856,7 @@
             <li>Planning as satisfiability, and the complexity picture
               <ul>
                 <li>SATPLAN: bound the horizon, encode "is there a plan of length k", hand it to M06's solver, iterate on k</li>
-                <li>PlanSAT is PSPACE-complete; bounded PlanSAT is NP-complete — and the practical consequence is that plan <em>length</em> is what you pay for</li>
+                <li>Deciding whether a propositional STRIPS problem has a plan is PSPACE-complete, and so is deciding whether it has one of at most k steps when k is written in binary, because the shortest plan can be exponentially long (Bylander, 1994). Ask only for plans of polynomial length and the problem drops to NP-complete, which is exactly the case a SAT encoding of a fixed horizon handles — so plan <em>length</em> is what you pay for</li>
               </ul>
             </li>
           </ul>
@@ -851,13 +867,15 @@
             <li><a class="cite" href="#r-56" data-code="R-56">Fast Planning Through Planning Graph Analysis</a> — GraphPlan. Read for the mutex conditions, which are the substance.</li>
             <li><a class="cite" href="#r-57" data-code="R-57">The FF Planning System: Fast Plan Generation Through Heuristic Search</a> — the relaxed-plan heuristic and enforced hill climbing, which between them reset the field.</li>
             <li><a class="cite" href="#r-58" data-code="R-58">Planning as Heuristic Search</a> — Bonet and Geffner's statement of the position that planning is just search with a derived heuristic.</li>
-            <li><a class="cite" href="#r-14" data-code="R-14">Automated Planning and Acting</a> — Chapters 2 and 3, the modern textbook treatment of classical planning.</li>
+            <li><a class="cite" href="#r-14" data-code="R-14">Automated Planning and Acting</a> — Chapter 2, the textbook treatment of classical planning: state-variable representation, forward search and the delete-relaxation and landmark heuristics.</li>
             <li><a class="cite" href="#r-59" data-code="R-59">The Fast Downward Planning System</a> — Helmert's paper on the planner you will actually run, and its multi-valued representation.</li>
-            <li><a class="cite" href="#r-112" data-code="R-112">planning.wiki — the AI planning and PDDL wiki</a> — the practical PDDL reference; use it while writing your first domain.</li>
+            <li><a class="cite" href="#r-129" data-code="R-129">planning.wiki — the AI planning and PDDL wiki</a> — the practical PDDL reference; use it while writing your first domain.</li>
           
-            <li><a class="cite" href="#r-113" data-code="R-113">Fast Downward documentation</a> — the search-configuration reference; you will vary that string more than you vary anything else.</li>
-            <li><a class="cite" href="#r-121" data-code="R-121">The planning.domains PDDL editor</a> — use it for the first hour to get the syntax right before installing anything.</li>
-            <li><a class="cite" href="#r-129" data-code="R-129">The International Planning Competition</a> — take your test instances from the classical tracks rather than inventing them; they are calibrated.</li>
+            <li><a class="cite" href="#r-130" data-code="R-130">Fast Downward documentation</a> — the search-configuration reference; you will vary that string more than you vary anything else.</li>
+            <li><a class="cite" href="#r-138" data-code="R-138">The planning.domains PDDL editor</a> — use it for the first hour to get the syntax right before installing anything.</li>
+            <li><a class="cite" href="#r-147" data-code="R-147">The International Planning Competition</a> — take your test instances from the classical tracks rather than inventing them; they are calibrated.</li>
+            <li><a class="cite" href="#r-97" data-code="R-97">The Computational Complexity of Propositional STRIPS Planning</a> — the source of the PSPACE results. Read the introduction and the summary table of which restrictions make planning easier.</li>
+            <li><a class="cite" href="#r-98" data-code="R-98">Planning with h+ in Theory and Practice</a> — Theorem 2 and its short proof, for why the relaxed problem cannot be approximated well either.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -919,11 +937,11 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-14" data-code="R-14">Automated Planning and Acting</a> — Chapters 4 and 5 (deliberation with refinement methods, acting), which are the reason to prefer this book over its 2004 predecessor.</li>
             <li><a class="cite" href="#r-60" data-code="R-60">On the Undecidability of Probabilistic Planning and Related Stochastic Optimization Problems</a> — the result that bounds what any of this can achieve.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">Artificial Intelligence: A Modern Approach</a> — Chapter 11, on time, schedules, resources and hierarchical planning.</li>
-            <li><a class="cite" href="#r-115" data-code="R-115">Unified Planning</a> — the Python library; use it to express a temporal problem and hand it to more than one back-end planner.</li>
+            <li><a class="cite" href="#r-132" data-code="R-132">Unified Planning</a> — the Python library; use it to express a temporal problem and hand it to more than one back-end planner.</li>
             <li><a class="cite" href="#r-25" data-code="R-25">ICAPS Summer School on Automated Planning and Scheduling</a> — the recorded lectures, which cover temporal and probabilistic planning at more depth than any textbook chapter.</li>
+            <li><a class="cite" href="#r-20" data-code="R-20">Acting, Planning, and Learning</a> — Chapters 5 and 6 on hierarchical task networks, 11 and 12 on nondeterministic models, 14 and 15 on refinement methods, and 17 on temporal planning. Acting is treated as its own problem throughout, which is this module in book form.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -991,11 +1009,11 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-104" data-code="R-104">The Frame Problem</a> — the Stanford Encyclopedia entry, which separates the narrow technical problem from the broad philosophical one that borrowed its name.</li>
+            <li><a class="cite" href="#r-120" data-code="R-120">The Frame Problem</a> — the Stanford Encyclopedia entry, which separates the narrow technical problem from the broad philosophical one that borrowed its name.</li>
             <li><a class="cite" href="#r-53" data-code="R-53">Intelligence Without Representation</a> — Brooks's 1991 paper, read as a serious position rather than a provocation.</li>
             <li><a class="cite" href="#r-12" data-code="R-12">The Quest for Artificial Intelligence: A History of Ideas and Achievements</a> — the chapters on expert systems and the winters, from someone who lived through both.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">Artificial Intelligence: A Modern Approach</a> — Chapter 12 sections 12.1–12.2, where the case for probability is made compactly.</li>
-            <li><a class="cite" href="#r-120" data-code="R-120">Potassco: the Potsdam Answer Set Solving Collection</a> — the clingo guide's treatment of defaults and exceptions, so nonmonotonic reasoning is something you have run rather than read about.</li>
+            <li><a class="cite" href="#r-137" data-code="R-137">Potassco: the Potsdam Answer Set Solving Collection</a> — the clingo guide's treatment of defaults and exceptions, so nonmonotonic reasoning is something you have run rather than read about.</li>
           
             <li><a class="cite" href="#r-52" data-code="R-52">Some Philosophical Problems from the Standpoint of Artificial Intelligence</a> — McCarthy and Hayes, sections 1–3 — where the frame problem is named.</li>
           </ul>
@@ -1053,7 +1071,7 @@
               <ul>
                 <li>Direct sampling, rejection sampling and its wastefulness; likelihood weighting and where its variance explodes</li>
                 <li>Gibbs sampling and MCMC; convergence diagnostics and the fact that "it ran for a while" is not one</li>
-                <li>Loopy belief propagation: no guarantees, works surprisingly often, and is the direct ancestor of the decoding algorithms in modern error correction</li>
+                <li>Loopy belief propagation: no guarantees, works surprisingly often, and turns out to be the same algorithm as the iterative decoders of modern error correction, which Gallager described for LDPC codes in 1962, two decades before Pearl</li>
                 <li>Variational methods, briefly — the deterministic alternative, developed properly in the machine-learning pages</li>
               </ul>
             </li>
@@ -1071,13 +1089,13 @@
             <li><a class="cite" href="#r-03" data-code="R-03">Probabilistic Reasoning in Intelligent Systems</a> — Pearl's 1988 book, Chapters 3 and 4; the source of d-separation and still the clearest account of why the graph is the model.</li>
             <li><a class="cite" href="#r-61" data-code="R-61">Local Computations with Probabilities on Graphical Structures and Their Application to Expert Systems</a> — Lauritzen and Spiegelhalter's junction-tree paper, the algorithm behind every exact inference engine.</li>
             <li><a class="cite" href="#r-04" data-code="R-04">Probabilistic Graphical Models: Principles and Techniques</a> — Chapters 3, 9 and 10 for the rigorous version; use it as the reference when AIMA compresses too far.</li>
-            <li><a class="cite" href="#r-122" data-code="R-122">pgmpy</a> — build the networks from the reading in it, and check your hand-computed variable elimination against its output.</li>
+            <li><a class="cite" href="#r-139" data-code="R-139">pgmpy</a> — build the networks from the reading in it, and check your hand-computed variable elimination against its output.</li>
             <li><a class="cite" href="#r-22" data-code="R-22">Stanford CS221: Artificial Intelligence — Principles and Techniques</a> — the Bayesian-network lectures, which develop variable elimination unusually concretely.</li>
           </ul>
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Build the classic alarm network (burglary, earthquake, alarm, two neighbours calling) by hand. Compute P(burglary | johnCalls, maryCalls) three ways: full enumeration on paper, variable elimination on paper with two different elimination orders, and by sampling. Record the largest intermediate factor for each ordering. You are done when the two orderings give the same answer with visibly different work, and when your sampler needs a number of samples you can state to match three decimal places.</p>
+            <p>Build the classic alarm network (burglary, earthquake, alarm, two neighbours calling) by hand. Compute P(burglary | johnCalls, maryCalls) three ways: full enumeration on paper, variable elimination on paper with two different elimination orders, and by sampling. Record the largest intermediate factor for each ordering. You are done when the two orderings give the same answer with visibly different work, and when you can state how many samples your sampler needs to match three decimal places. Expect the number to be absurd for rare evidence: on the burglary network, with both neighbours calling, likelihood weighting needs of the order of 10<sup>8</sup>.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -1133,7 +1151,7 @@
               <ul>
                 <li>Sequential importance sampling with resampling; particles as a sample-based representation of the belief</li>
                 <li>Degeneracy (all weight on one particle) and sample impoverishment after resampling — the two failure modes, with effective sample size as the diagnostic</li>
-                <li>Why the kidnapped-robot problem is the standard demonstration that a Kalman filter cannot represent a multi-modal belief and a particle filter can</li>
+                <li>Why global localisation, where the robot starts with no idea which of several similar corridors it is in, is the standard demonstration that a Kalman filter cannot represent a multi-modal belief and a particle filter can; the kidnapped robot is a different test, of recovery, and a plain particle filter fails it too</li>
               </ul>
             </li>
             <li>Dynamic Bayesian networks as the general frame that contains all of the above, and unrolling versus recursive inference</li>
@@ -1213,7 +1231,7 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-01" data-code="R-01">Artificial Intelligence: A Modern Approach</a> — Chapter 16 in full, including the value-of-information section, which is short and the most immediately applicable part of the chapter.</li>
-            <li><a class="cite" href="#r-15" data-code="R-15">Algorithms for Decision Making</a> — Chapters 6 and 7, which are more computational than AIMA and give runnable formulations.</li>
+            <li><a class="cite" href="#r-15" data-code="R-15">Algorithms for Decision Making</a> — Chapter 6, on rational preferences, utility and the value of information, which is more computational than AIMA and gives runnable formulations.</li>
             <li><a class="cite" href="#r-06" data-code="R-06">Human Compatible: Artificial Intelligence and the Problem of Control</a> — Chapters 2 and 5, where Russell sets out why a fixed known objective is the wrong architecture; read it here rather than in M21 so the technical and the philosophical arrive together.</li>
             <li><a class="cite" href="#r-22" data-code="R-22">Stanford CS221: Artificial Intelligence — Principles and Techniques</a> — the utility and decision lectures.</li>
           </ul>
@@ -1274,21 +1292,24 @@
                 <li>Reward hacking as the sequential version of M15's proxy problem, and why it appears here rather than being a modern discovery</li>
               </ul>
             </li>
+            <li>Why POMDP solvers were slow to benefit from GPUs, and what changed: online solvers alternate between improving actions and estimating their values, which leaves parallel processes waiting for each other. Vectorised solvers (Hoerger, Sudrajat and Kurniawati, 2025) remove the dependency by solving part of the optimisation analytically and leave only expectation estimates, which parallelise freely</li>
           </ul>
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-01" data-code="R-01">Artificial Intelligence: A Modern Approach</a> — Chapter 17 sections 17.1–17.4 for MDPs, then 17.5 for POMDPs.</li>
+            <li><a class="cite" href="#r-01" data-code="R-01">Artificial Intelligence: A Modern Approach</a> — Sections 17.1 and 17.2 for MDPs, then 17.4 and 17.5 for POMDPs and the algorithms that solve them. Section 17.3 is bandits, which M17 uses.</li>
             <li><a class="cite" href="#r-07" data-code="R-07">Reinforcement Learning: An Introduction</a> — Chapters 3 and 4. Sutton and Barto's treatment of the Bellman equations and dynamic programming is the clearest available, and it sets up M17 in the same notation.</li>
             <li><a class="cite" href="#r-65" data-code="R-65">Planning and Acting in Partially Observable Stochastic Domains</a> — Kaelbling, Littman and Cassandra's paper, which is where the belief-MDP construction is laid out properly.</li>
             <li><a class="cite" href="#r-15" data-code="R-15">Algorithms for Decision Making</a> — Chapters 7, 9 and 20–22; it is the best modern source for point-based POMDP methods and it ships working code.</li>
             <li><a class="cite" href="#r-24" data-code="R-24">Introduction to Reinforcement Learning with David Silver</a> — lectures 2 and 3 cover MDPs and dynamic programming and are the best video treatment of this material.</li>
-            <li><a class="cite" href="#r-123" data-code="R-123">POMDPs.jl</a> — a solver ecosystem where MDPs and POMDPs share an interface, so you can watch the same problem get harder when you hide the state.</li>
+            <li><a class="cite" href="#r-140" data-code="R-140">POMDPs.jl</a> — a solver ecosystem where MDPs and POMDPs share an interface, so you can watch the same problem get harder when you hide the state.</li>
+            <li><a class="cite" href="#r-108" data-code="R-108">Vectorized Online POMDP Planning</a> — the introduction and the figure of what is computed in parallel. Read it after you have implemented a point-based method.</li>
           </ul>
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Implement value iteration and policy iteration on a gridworld with a cliff and a stochastic wind. Plot the max-norm error against iteration for γ = 0.9, 0.99 and 0.999, and count policy-iteration steps for each. Then convert it to a POMDP by making the agent's position observable only through a noisy sensor, and solve it with a point-based method from a library. You are done when your error curves visibly decay at rate γ per sweep, and when you can show a γ for which the optimal policy takes the safe route and one for which it takes the cliff edge.</p>
+            <p>Implement value iteration and policy iteration on a 4 × 12 cliff gridworld (−1 a step, −100 and back to the start for the cliff) with a wind that pushes one row down with a small probability. Plot the max-norm error against sweep for γ = 0.9, 0.99 and 0.999 next to the bound γᵏ, and count policy-iteration steps for each. Then convert it to a POMDP by making the agent's position observable only through a noisy sensor, and solve it with a point-based method from a library.</p>
+            <p>You are done when every error curve stays under its γᵏ bound and you can explain why yours falls far faster (the task ends, so the discount is not what stops errors travelling; join the goal back to the start and the curve sits on the bound), and when you have found two values of γ with different optimal routes. Use a very weak wind for that, about 0.1% a step. The direction is worth predicting first: with these rewards it is the patient agent that walks the cliff edge.</p>
           </div>
 
           <div class="callout callout--trap">
@@ -1359,7 +1380,7 @@
             <li><a class="cite" href="#r-68" data-code="R-68">Temporal Difference Learning and TD-Gammon</a> — Tesauro's account of the first large empirical success.</li>
             <li><a class="cite" href="#r-69" data-code="R-69">Reinforcement Learning: A Survey</a> — Kaelbling, Littman and Moore's 1996 survey, for a snapshot of the field's concerns before deep RL reorganised them.</li>
             <li><a class="cite" href="#r-24" data-code="R-24">Introduction to Reinforcement Learning with David Silver</a> — lectures 4 and 5, on model-free prediction and control.</li>
-            <li><a class="cite" href="#r-125" data-code="R-125">Gymnasium</a> — the environment API; use the classic-control and toy-text environments, which are small enough to stay tabular.</li>
+            <li><a class="cite" href="#r-142" data-code="R-142">Gymnasium</a> — the environment API; use the classic-control and toy-text environments, which are small enough to stay tabular.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1406,7 +1427,7 @@
             <li>Mechanism design — the inverse problem: choose the rules so that self-interested play produces the outcome you wanted
               <ul>
                 <li>Incentive compatibility and the revelation principle</li>
-                <li>Vickrey second-price auctions and truthfulness; the VCG mechanism as the general form, and its real weaknesses (revenue, collusion, computational cost) which explain why it is admired more than used</li>
+                <li>Vickrey second-price auctions and truthfulness; the VCG mechanism as the general form, and its real weaknesses (revenue, collusion, computational cost) which explain why it is admired more than used. The large exception is advertising: Facebook priced its ads with VCG (Varian and Harris, 2014)</li>
                 <li>First-price versus second-price, revenue equivalence, and combinatorial auctions with their winner-determination problem — which is an M06 or M05 problem in disguise, and is where spectrum auctions meet integer programming</li>
               </ul>
             </li>
@@ -1422,12 +1443,13 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-08" data-code="R-08">Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations</a> — Chapters 3, 5, 6 and 10. Free online from the authors, and it is written for computer scientists rather than economists.</li>
+            <li><a class="cite" href="#r-08" data-code="R-08">Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations</a> — Chapters 3, 5 and 6 for games, 9 for voting, 10 for mechanism design and 11 for auctions. Free online from the authors, and it is written for computer scientists rather than economists.</li>
             <li><a class="cite" href="#r-70" data-code="R-70">Equilibrium Points in N-Person Games</a> — Nash's one-page 1950 note, worth reading purely for how short the existence proof's statement is.</li>
             <li><a class="cite" href="#r-71" data-code="R-71">Counterspeculation, Auctions, and Competitive Sealed Tenders</a> — Vickrey's paper, the origin of the second-price auction and of truthful mechanism design.</li>
             <li><a class="cite" href="#r-72" data-code="R-72">A Difficulty in the Concept of Social Welfare</a> — Arrow's impossibility theorem in the original.</li>
             <li><a class="cite" href="#r-01" data-code="R-01">Artificial Intelligence: A Modern Approach</a> — Chapter 18, for the AI-flavoured treatment including cooperative multi-agent planning.</li>
-            <li><a class="cite" href="#r-134" data-code="R-134">AAMAS: Autonomous Agents and Multiagent Systems</a> — the venue where this module's material is actively developed.</li>
+            <li><a class="cite" href="#r-152" data-code="R-152">AAMAS: Autonomous Agents and Multiagent Systems</a> — the venue where this module's material is actively developed.</li>
+            <li><a class="cite" href="#r-99" data-code="R-99">The VCG Auction in Theory and Practice</a> — four pages on the one place VCG is used at scale, and what had to be worked around to use it.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1442,7 +1464,7 @@
 
           <div class="callout callout--check">
             <h4>Checkpoint</h4>
-            <p>You've got this when you can: prove that truthful bidding is dominant in a second-price auction by the two-case argument, and then explain why VCG — despite being truthful, efficient and general — is rarely deployed, naming at least two of its concrete failure modes.</p>
+            <p>You've got this when you can: prove that truthful bidding is dominant in a second-price auction by the two-case argument, and then explain why VCG — despite being truthful, efficient and general — is rarely deployed outside online advertising, naming at least two of its concrete failure modes.</p>
           </div>
         </article>
 
@@ -1450,7 +1472,7 @@
           <div class="module-head">
             <span class="module-code">M19</span>
             <h3 class="module-title">Robotics and motion planning, as classical AI reads them</h3>
-            <span class="module-effort">≈6 h</span>
+            <span class="module-effort">≈7 h</span>
           </div>
 
           <p class="module-why">Robotics is where every thread of this syllabus is forced to touch reality at once: M14's filtering keeps the robot located, M16's decision theory chooses what to do, and motion planning is search (M02–M04) in a space that is continuous and high-dimensional. It earns its own module because that last difference is not cosmetic — the algorithms that work in configuration space are genuinely different, and they are among the most widely deployed results in this entire page.</p>
@@ -1474,6 +1496,7 @@
               <ul>
                 <li>Probabilistic roadmaps: sample, connect, query — designed for many queries in a static environment</li>
                 <li>Rapidly-exploring random trees: grow a tree biased toward unexplored regions by sampling and extending toward the sample; designed for single queries and easily extended to nonholonomic constraints</li>
+                <li>How fast "fast" is now: checking many configurations at once with a processor's vector instructions brought planning for robots with seven to fourteen joints from hundreds of milliseconds or more down to microseconds, with the algorithms unchanged (Thomason, Kingston and Kavraki, 2023). At that speed a robot replans instead of repairing</li>
                 <li>Probabilistic completeness — the probability of finding a solution tends to 1 as samples grow — and its precise weakness: it says nothing at all about a problem with no solution, so failure and slowness look identical</li>
                 <li>RRT* and asymptotic optimality: plain RRT converges to a suboptimal path almost surely, which was the motivating defect</li>
                 <li>Narrow passages as the standard hard case, and the sampling strategies aimed at them</li>
@@ -1482,13 +1505,14 @@
             <li>Localisation and mapping
               <ul>
                 <li>Monte Carlo localisation as the direct application of M14's particle filter — the same code, a map as the sensor model</li>
-                <li>SLAM's chicken-and-egg structure; EKF-SLAM and its O(n²) covariance, FastSLAM's Rao-Blackwellised factorisation, and the modern pose-graph/factor-graph formulation solved as sparse nonlinear least squares</li>
+                <li>SLAM's chicken-and-egg structure; EKF-SLAM and its O(n²) covariance, FastSLAM's Rao-Blackwellised factorisation, and the modern pose-graph/factor-graph formulation solved as sparse nonlinear least squares. Since 2025 the front end that supplies the measurements is often a neural network predicting geometry straight from images, and the back end is still this one: VGGT-SLAM 2.0 (2026) aligns its network's submaps in a factor graph</li>
                 <li>Loop closure as the step that makes or breaks a map, and data association as the thing that actually goes wrong</li>
               </ul>
             </li>
-            <li>Where learning took over and where it did not — perception is now entirely learned, planning and control mostly are not, and manipulation with contact is the live frontier
+            <li>Where learning took over and where it did not, as of 2026: perception first and almost completely, navigation least, manipulation with contact in dispute
               <ul>
-                <li>The honest current picture: classical planners still run in production robots, usually with learned perception in front of them</li>
+                <li>Navigation still runs on this module: the route planners in ROS 2's navigation stack, as its maintainers surveyed them in 2023, are A*, Theta*, Hybrid-A* and state-lattice search</li>
+                <li>Manipulation is where the boundary is moving: policies trained end to end from vision and language to motor commands. <a href="../world-models/">World Models</a> M19 follows that line and its evidence</li>
               </ul>
             </li>
           </ul>
@@ -1499,7 +1523,10 @@
             <li><a class="cite" href="#r-73" data-code="R-73">Probabilistic Roadmaps for Path Planning in High-Dimensional Configuration Spaces</a> — the PRM paper, for the argument that sampling beats construction.</li>
             <li><a class="cite" href="#r-74" data-code="R-74">Sampling-Based Algorithms for Optimal Motion Planning</a> — Karaman and Frazzoli on RRT*, including the proof that plain RRT is almost surely suboptimal.</li>
             <li><a class="cite" href="#r-05" data-code="R-05">Probabilistic Robotics</a> — Chapters 7–8 on localisation and 10–13 on SLAM.</li>
-            <li><a class="cite" href="#r-124" data-code="R-124">The Open Motion Planning Library</a> — run PRM, RRT and RRT* on the same scene through one interface rather than reimplementing each.</li>
+            <li><a class="cite" href="#r-141" data-code="R-141">The Open Motion Planning Library</a> — run PRM, RRT and RRT* on the same scene through one interface rather than reimplementing each.</li>
+            <li><a class="cite" href="#r-100" data-code="R-100">From the Desks of ROS Maintainers: A Survey of Modern &amp; Capable Mobile Robotics Algorithms in the Robot Operating System 2</a> — the path-planner section and its Table I. Count how many of the algorithms you have already met on this page.</li>
+            <li><a class="cite" href="#r-109" data-code="R-109">Motions in Microseconds via Vectorized Sampling-Based Planning</a> — the introduction and the timing table; the idea is one sentence and the engineering is the paper.</li>
+            <li><a class="cite" href="#r-110" data-code="R-110">VGGT-SLAM 2.0: Real-time Dense Feed-forward Scene Reconstruction</a> — the system diagram. Mark which half came from a network and which from this module.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1553,7 +1580,7 @@
             </li>
             <li>The Bitter Lesson, and the strongest available response
               <ul>
-                <li>Sutton's claim: methods that scale with computation beat methods that encode human knowledge, repeatedly, across sixty years — chess, Go, speech, vision</li>
+                <li>Sutton's claim: methods that scale with computation beat methods that encode human knowledge, repeatedly, across seventy years — chess, Go, speech, vision</li>
                 <li>The response worth taking seriously: every example is a <em>perception or evaluation</em> problem with abundant data and a cheap simulator, and the essay's own examples (AlphaGo especially) retained search as the improvement operator. Where the bottleneck is combinatorial constraint rather than pattern recognition, no equivalent scaling result exists</li>
                 <li>The complementary reading — "The Unreasonable Effectiveness of Data" and Norvig's reply to Chomsky — for what the statistical turn actually claimed</li>
               </ul>
@@ -1563,15 +1590,15 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-12" data-code="R-12">The Quest for Artificial Intelligence: A History of Ideas and Achievements</a> — the expert-systems chapters; Nilsson names the systems and their measured results rather than the folklore.</li>
-            <li><a class="cite" href="#r-102" data-code="R-102">The Bitter Lesson</a> — Sutton's essay in full. It is one page, it is the strongest argument against this syllabus, and you should be able to state it in your own words.</li>
+            <li><a class="cite" href="#r-118" data-code="R-118">The Bitter Lesson</a> — Sutton's essay in full. It is one page, it is the strongest argument against this syllabus, and you should be able to state it in your own words.</li>
             <li><a class="cite" href="#r-84" data-code="R-84">The Unreasonable Effectiveness of Data</a> — Halevy, Norvig and Pereira, for the data-over-models position stated by its own authors.</li>
-            <li><a class="cite" href="#r-103" data-code="R-103">On Chomsky and the Two Cultures of Statistical Learning</a> — Norvig's reply, which is the most careful account of what the statistical turn does and does not claim about understanding.</li>
+            <li><a class="cite" href="#r-119" data-code="R-119">On Chomsky and the Two Cultures of Statistical Learning</a> — Norvig's reply, which is the most careful account of what the statistical turn does and does not claim about understanding.</li>
             <li><a class="cite" href="#r-54" data-code="R-54">CYC: A Large-Scale Investment in Knowledge Infrastructure</a> — revisit it here, now that you can read it as a claim about maintenance cost.</li>
-            <li><a class="cite" href="#r-130" data-code="R-130">The SAT Competition</a> — the results pages over two decades, which are the cleanest public record of sustained progress on an NP-complete problem.</li>
+            <li><a class="cite" href="#r-148" data-code="R-148">The SAT Competition</a> — the results pages over two decades, which are the cleanest public record of sustained progress on an NP-complete problem.</li>
           
             <li><a class="cite" href="#r-18" data-code="R-18">Artificial Intelligence: A Guide for Thinking Humans</a> — Mitchell's chapters on the barrier of meaning, as a calibration check on your own reading of the record.</li>
-            <li><a class="cite" href="#r-108" data-code="R-108">Rodney Brooks's blog</a> — his annually scored predictions — the only public AI forecasting record with a scoring rubric attached.</li>
-            <li><a class="cite" href="#r-133" data-code="R-133">AAAI: Association for the Advancement of Artificial Intelligence</a> — the open archive, which is where most of the historical papers on this page live.</li>
+            <li><a class="cite" href="#r-124" data-code="R-124">Rodney Brooks's blog</a> — his annually scored predictions — the only public AI forecasting record with a scoring rubric attached.</li>
+            <li><a class="cite" href="#r-151" data-code="R-151">AAAI: Association for the Advancement of Artificial Intelligence</a> — the open archive, which is where most of the historical papers on this page live.</li>
             <li><a class="cite" href="#r-89" data-code="R-89">Symbolic Model Checking without BDDs</a> — bounded model checking, the primary paper for the verification claim.</li>
             <li><a class="cite" href="#r-90" data-code="R-90">Formal Reasoning About the Security of Amazon Web Services</a> — SMT in production.</li>
             <li><a class="cite" href="#r-91" data-code="R-91">Economics and computer science of a radio spectrum reallocation</a> — the incentive auction and the solver inside it.</li>
@@ -1611,7 +1638,7 @@
               <ul>
                 <li>The imitation game as Turing actually specified it, and the nine objections he raises and answers — including the argument from consciousness, which he sets aside rather than refutes</li>
                 <li>Why it is a poor engineering target: it rewards deception and evasion, gives no partial credit, and can be passed by systems nobody would call intelligent</li>
-                <li>Replacements that were proposed and what each measures: Winograd schemas, the Lovelace test, and Chollet's skill-acquisition-efficiency definition with ARC as its instrument — dated, because the instrument moved: OpenAI's o3 scored 75.7% on ARC-AGI-1's semi-private set within the public compute limit and 87.5% at 172 times that compute (December 2024), ARC-AGI-2 (2025) was built to restore the gap, and ARC-AGI-3 (2026) is discussed on the <a href="../world-models/">world models</a> page</li>
+                <li>Replacements that were proposed and what each measures: Winograd schemas, the Lovelace test, and Chollet's skill-acquisition-efficiency definition with ARC as its instrument — dated, because the instrument moved: OpenAI's o3 scored 75.7% on ARC-AGI-1's semi-private set within the public compute limit and 87.5% at 172 times that compute (December 2024), ARC-AGI-2 (2025) was built to restore the gap, and by December 2026 the ARC Prize reported three frontier models near perfect on both and on ARC-AGI-3 as well, the interactive version that had started the year near zero (<a href="../world-models/">World Models</a> M21). Each version lasted until models acquired the ability it was built to test. Its makers now call it a canary for missing abilities, and say that no single version is a definitive test of general intelligence</li>
               </ul>
             </li>
             <li>The Chinese room, and the replies that matter
@@ -1646,15 +1673,16 @@
             <li><a class="cite" href="#r-76" data-code="R-76">The Off-Switch Game</a> — the formal result that an agent uncertain about its objective has an incentive to permit interruption.</li>
             <li><a class="cite" href="#r-77" data-code="R-77">Cooperative Inverse Reinforcement Learning</a> — the technical formulation of alignment as a two-player game with a shared but unknown reward.</li>
             <li><a class="cite" href="#r-78" data-code="R-78">On the Measure of Intelligence</a> — Chollet's definition and the ARC benchmark; sections 1–3 are the argument, the rest is the specification.</li>
-            <li><a class="cite" href="#r-105" data-code="R-105">The Chinese Room Argument</a> — the Stanford Encyclopedia entry, for the four decades of replies laid out systematically.</li>
-            <li><a class="cite" href="#r-100" data-code="R-100">3 Principles for Creating Safer AI</a> — the twenty-minute version of the book's argument, useful before or instead of the chapters.</li>
+            <li><a class="cite" href="#r-121" data-code="R-121">The Chinese Room Argument</a> — the Stanford Encyclopedia entry, for the four decades of replies laid out systematically.</li>
+            <li><a class="cite" href="#r-116" data-code="R-116">3 Principles for Creating Safer AI</a> — the twenty-minute version of the book's argument, useful before or instead of the chapters.</li>
           
             <li><a class="cite" href="#r-17" data-code="R-17">Common Sense, the Turing Test, and the Quest for Real AI</a> — Levesque's short book, the strongest statement of what the symbolic tradition thinks is still missing.</li>
-            <li><a class="cite" href="#r-106" data-code="R-106">The Turing Test</a> — the Stanford Encyclopedia entry, as a corrective on what the 1950 paper actually proposed.</li>
-            <li><a class="cite" href="#r-101" data-code="R-101">The Reith Lectures: Living With Artificial Intelligence</a> — the question-and-answer sections, where Russell defends the position live.</li>
-            <li><a class="cite" href="#r-132" data-code="R-132">ARC-AGI (the Abstraction and Reasoning Corpus)</a> — attempt five puzzles by hand; it is the fastest way to feel what “resists memorisation” means.</li>
-            <li><a class="cite" href="#r-111" data-code="R-111">OpenAI o3 Breakthrough High Score on ARC-AGI-Pub</a> — what the 2024 scores mean for ARC as an instrument.</li>
+            <li><a class="cite" href="#r-122" data-code="R-122">The Turing Test</a> — the Stanford Encyclopedia entry, as a corrective on what the 1950 paper actually proposed.</li>
+            <li><a class="cite" href="#r-117" data-code="R-117">The Reith Lectures: Living With Artificial Intelligence</a> — the question-and-answer sections, where Russell defends the position live.</li>
+            <li><a class="cite" href="#r-150" data-code="R-150">ARC-AGI (the Abstraction and Reasoning Corpus)</a> — attempt five puzzles by hand, then ask which of your steps a 2026 model would also have needed.</li>
+            <li><a class="cite" href="#r-127" data-code="R-127">OpenAI o3 Breakthrough High Score on ARC-AGI-Pub</a> — what the 2024 scores mean for ARC as an instrument.</li>
             <li><a class="cite" href="#r-96" data-code="R-96">ARC-AGI-2: A New Challenge for Frontier AI Reasoning Systems</a> — the redesign and why it was needed.</li>
+            <li><a class="cite" href="#r-128" data-code="R-128">ARC Prize 2026 Results &amp; Analysis</a> — the three transitions it describes, and its reasons for building a fourth version. Read it as a history of one definition of intelligence being overtaken.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1677,25 +1705,35 @@
           <div class="module-head">
             <span class="module-code">M22</span>
             <h3 class="module-title">The frontier: language models, planners, and where the boundary really sits</h3>
-            <span class="module-effort">≈8 h</span>
+            <span class="module-effort">≈11 h</span>
           </div>
 
-          <p class="module-why">Needs M10 and M11, because "planning" has to mean something precise before a claim about it can be tested, and M06 and M20, because the guarantees at stake come from solvers and verifiers. This is the module the rest of the page was building toward: the live question is what a language model can do that the algorithms here can, and it is asked badly almost everywhere. Two disagreements carry it.</p>
+          <p class="module-why">Needs M10 and M11, because "planning" has to mean something precise before a claim about it can be tested, and M06 and M20, because the guarantees at stake come from solvers and verifiers. This is the module the rest of the page was building toward: the live question is what a language model can do that the algorithms here can, and it is asked badly almost everywhere. Three disagreements carry it, and the first of them changed direction while this page was being kept.</p>
 
           <h4>Concepts</h4>
           <ul class="concepts">
-            <li>Can reasoning-trained models plan without a verifier? (2024–)
+            <li>Can a language model plan without a planner? (2022–)
               <ul>
-                <li>The instrument: PlanBench's Blocksworld and Mystery Blocksworld, the same problems with the predicate names obfuscated — a control that separates planning from retrieval of memorised patterns. Before reasoning models, LLMs that managed Blocksworld collapsed to near zero on the obfuscated version</li>
-                <li>Not yet: on 600 instances, OpenAI's o1-preview solved 97.8% of Blocksworld but 52.8% of Mystery Blocksworld and 37.3% of a fresh random obfuscation, taking about 83 seconds per instance where Fast Downward solved all of them in 0.27 seconds (Valmeekam, Stechly and Kambhampati, September 2024). The authors' conclusion is that the guarantee has to come from a verifier — the LLM-Modulo framing</li>
-                <li>Increasingly: the same paper calls o1's jump "a quantum improvement", and in July 2025 an advanced Gemini Deep Think model reached gold-medal standard at the International Mathematical Olympiad end to end in natural language, inside the time limit — the year after AlphaProof and AlphaGeometry 2 needed experts to translate the problems into Lean and days of compute. That is the strongest available evidence against this page's thesis, and it has to be read with it</li>
-                <li>What would count against each: reasoning models matching a classical planner on freshly obfuscated domains as plan length grows, with correct detection of unsolvable instances — or failing to. The settling experiment is PlanBench-style obfuscation, regenerated so it cannot be memorised, reported with cost per instance</li>
+                <li>The instrument: rename every predicate and object so that the problem keeps its structure and loses its meaning. PlanBench's Mystery Blocksworld did this first, and it separates planning from recalling plans that were in the training data</li>
+                <li>No, as the evidence stood in 2024: on 600 small instances OpenAI's o1-preview solved 97.8% of Blocksworld but 52.8% of Mystery Blocksworld and 37.3% of a fresh random renaming, and took 40 seconds an instance on the plain version and 83 on the mystery one where Fast Downward solved everything in a fraction of a second (Valmeekam, Stechly and Kambhampati, September 2024)</li>
+                <li>Yes, as of 2026, for finding <em>a</em> plan: on 360 freshly generated tasks from eight competition domains, with plans checked by a validator, Gemini 3.1 Pro solved 245 against 234 for the strongest classical planner, and 231 after every name was obfuscated. GPT-5 fell from 205 to 152 under the same treatment, and DeepSeek-R1 from 157 to 93 (Corrêa, Pereira and Seipp, first posted November 2025, revised 2026). The authors include planner builders, and the benchmark is the one the sceptics had asked for</li>
+                <li>What still separates them: the planners used one CPU core and usually finished in seconds, while the models needed clusters of GPUs and sometimes ran into a limit of 65,536 reasoning tokens on one task; Gemini 3.1 Pro's traces show it recognising four of the eight domains through the obfuscation; and none of this is <em>optimal</em> planning, where the same authors say classical planners keep a decisive lead. That last point is itself disputed: a Google DeepMind group reports its own Gemini 3 Pro tracking the optimal plan length on Blocksworld at sizes where A* with LM-cut ran out of its search budget (Bohnet et al., April 2026). That is one domain, and the best-known one</li>
+                <li>What would count against each side now: a model that matches an optimal planner across many domains, or correctly reports that a task has no solution, would remove the last clear difference in kind; a collapse on domains invented after its training data was collected would restore the 2024 picture. The settling experiment is new domains, not renamed old ones, with unsolvable tasks mixed in and the cost of each solution reported</li>
+              </ul>
+            </li>
+            <li>If models can plan, what is the planner for? (2025–)
+              <ul>
+                <li>Let the model write the search guidance, not the plan: asked for heuristic functions in Python, language models produced ones that solved more unseen tasks inside a plain greedy search than the best domain-independent heuristics of M10, although the baselines ran in optimised C++ (Corrêa, Pereira and Seipp, NeurIPS 2025). Every plan found this way is correct by construction, because the search checks it</li>
+                <li>And let it prove the guidance sound. In October 2026 the same group had a model write heuristics together with machine-checked proofs that they are admissible, so that search with them returns <em>optimal</em> plans; over thirteen domains the system solved more tasks than Scorpion, the state-of-the-art optimal planner. The gap in optimal planning is being closed by the division of labour, not by the model planning alone</li>
+                <li>Let the model plan, and check the result: the LLM-Modulo position, where a verifier sends errors back until the plan passes. It was argued in 2024 from the models' failures; the argument that survives their improvement is cost and guarantee</li>
+                <li>What would count against using a planner at all: the price per solved task falling to the planner's level while validity stays above it. Report both numbers in any comparison you run</li>
               </ul>
             </li>
             <li>Where should the guarantee come from? (2023–)
               <ul>
                 <li>From a verifier in the loop: the systems that produced checked results paired a model with a symbolic engine or an evaluator — AlphaGeometry's language model proposing constructions for a symbolic deduction engine (Nature, January 2024), FunSearch's program search scored by an evaluator (Nature, December 2023), and AlphaEvolve's evolutionary coding agent with automated evaluators (2025). The model proposes; the guarantee is the checker's. The quieter success of learning inside solvers — learned branching for SAT and MIP, learned portfolio selection — is the same pattern in reverse</li>
-                <li>From the model, graded afterwards: the 2025 olympiad results were graded by humans, not checked by a proof assistant, and the deployed "agentic planning" systems mostly return plans no planner has verified</li>
+                <li>From the model, graded afterwards: in July 2025 an advanced Gemini Deep Think reached gold-medal standard at the International Mathematical Olympiad in natural language, inside the time limit, a year after AlphaProof and AlphaGeometry 2 had needed experts to translate the problems into Lean and days of compute. Those proofs were graded by people, not checked by a proof assistant. A year later the distinction had blurred: at the 2026 Olympiad AxiomProver solved all six problems with proofs, and problem statements, written by the machine in Lean</li>
+                <li>What a checker does not check is whether the statement proved is the one you meant. By the end of 2026 machine-written proofs of famous open problems were being announced, and auditing what a formal statement says had become a subject of its own: in one campaign of ten formal results, five carried the label "proved", and two of those five had proved only a special case (Mickus and Petkevicius, November 2026). This is M10's old problem in a new place, since a plan is only as good as the domain model it is valid in</li>
                 <li>What would count against each: verifier-free systems matching verified ones on tasks where errors are costly and checking is cheap, or verified systems failing to scale to tasks where no cheap checker exists. The practical rule meanwhile: say whether an artefact was <em>verified</em>, and by what — "the model planned it" and "the model called a planner" are different claims</li>
               </ul>
             </li>
@@ -1705,31 +1743,38 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-79" data-code="R-79">PlanBench: An Extensible Benchmark for Evaluating Large Language Models on Planning and Reasoning about Change</a> — the benchmark and, more importantly, the obfuscation control.</li>
-            <li><a class="cite" href="#r-85" data-code="R-85">LLMs Still Can't Plan; Can LRMs? A Preliminary Evaluation of OpenAI's o1 on PlanBench</a> — Table 2, with the Fast Downward column read as carefully as o1's.</li>
+            <li><a class="cite" href="#r-85" data-code="R-85">LLMs Still Can't Plan; Can LRMs? A Preliminary Evaluation of OpenAI's o1 on PlanBench</a> — Table 2, as the strongest form of the 2024 case. Read it before the next paper, which answers it.</li>
             <li><a class="cite" href="#r-80" data-code="R-80">Can Large Language Models Reason and Plan?</a> — Kambhampati's statement of the negative case, with the evidence it rests on.</li>
-            <li><a class="cite" href="#r-81" data-code="R-81">LLMs Can't Plan, But Can Help Planning in LLM-Modulo Frameworks</a> — the constructive companion; this is the architecture pattern to steal.</li>
-            <li><a class="cite" href="#r-110" data-code="R-110">Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the International Mathematical Olympiad</a> — the result and its conditions, as the strongest counter-evidence.</li>
+            <li><a class="cite" href="#r-81" data-code="R-81">LLMs Can't Plan, But Can Help Planning in LLM-Modulo Frameworks</a> — the constructive companion. The title has aged; the architecture has not.</li>
+            <li><a class="cite" href="#r-126" data-code="R-126">Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the International Mathematical Olympiad</a> — the result and its conditions, as the strongest counter-evidence.</li>
             <li><a class="cite" href="#r-86" data-code="R-86">Solving olympiad geometry without human demonstrations</a> — the division of labour between the language model and the deduction engine.</li>
             <li><a class="cite" href="#r-87" data-code="R-87">Mathematical discoveries from program search with large language models</a> — the evaluator loop.</li>
             <li><a class="cite" href="#r-88" data-code="R-88">AlphaEvolve: A coding agent for scientific and algorithmic discovery</a> — the evaluators and the problems they made checkable.</li>
             <li><a class="cite" href="#r-82" data-code="R-82">Neural-Symbolic Learning and Reasoning: A Survey and Interpretation</a> — the taxonomy, so you can place any new proposal.</li>
             <li><a class="cite" href="#r-59" data-code="R-59">The Fast Downward Planning System</a> — you will need it again for the practice exercise below.</li>
-            <li><a class="cite" href="#r-109" data-code="R-109">AI: A Guide for Thinking Humans</a> — Mitchell's posts on whether language models reason — the most careful non-partisan treatment available.</li>
+            <li><a class="cite" href="#r-125" data-code="R-125">AI: A Guide for Thinking Humans</a> — Mitchell's posts on whether language models reason — the most careful non-partisan treatment available.</li>
+            <li><a class="cite" href="#r-102" data-code="R-102">Frontier Large Language Models Rival State-of-the-Art Planners</a> — the result that moved this debate. Tables 1 and 2, then the paragraphs on information leakage and on efficiency, which are where its limits are.</li>
+            <li><a class="cite" href="#r-103" data-code="R-103">Analysis of Optimality of Large Language Models on Planning Problems</a> — the claim that a model tracks optimal plan length where an optimal planner gives up. Check the search budget the planner was given, and that there is one domain.</li>
+            <li><a class="cite" href="#r-101" data-code="R-101">Classical Planning with LLM-Generated Heuristics: Challenging the State of the Art with Python Code</a> — the constructive use: the model writes the heuristic and the search keeps the guarantee.</li>
+            <li><a class="cite" href="#r-20" data-code="R-20">Acting, Planning, and Learning</a> — Chapter 23, on language models for acting and planning, by the authors of the standard planning textbooks.</li>
+            <li><a class="cite" href="#r-111" data-code="R-111">LeanPlan: Optimal Planning with LLM-Generated Heuristics and Admissibility Proofs</a> — what the model writes, what Lean checks, and the table against Scorpion.</li>
+            <li><a class="cite" href="#r-144" data-code="R-144">AxiomProver at IMO 2026</a> — one problem statement and its solution file. Decide for yourself whether the formal statement says what the contest asked.</li>
+            <li><a class="cite" href="#r-112" data-code="R-112">ProofVMM: A Maturity Model for Auditing Lean Proofs</a> — the difference between its two scales, and the ten case studies.</li>
           </ul>
 
           <div class="callout callout--practice">
             <h4>Practice</h4>
-            <p>Take twenty Blocksworld instances of increasing length. Solve each three ways: ask a language model directly for a plan; ask it to emit PDDL and solve that with Fast Downward; and solve the hand-written PDDL from M10 directly. Validate every plan mechanically with a plan validator — never by reading it. Plot validity against plan length for all three. You are done when you have a curve rather than an anecdote, and when you can state at what plan length the direct approach falls below 50% valid.</p>
+            <p>Generate sixty planning tasks: Blocksworld, one other competition domain, and one domain you invent, each at increasing plan lengths and each with a renamed copy. Solve each four ways: ask a language model for a plan; ask it to emit PDDL and solve that with Fast Downward; have it write a heuristic function and run your own greedy search with it; and solve the hand-written PDDL from M10 directly. Validate every plan with a plan validator, never by reading it. Plot validity against plan length for each condition and record what each solved task cost in money and seconds. You are done when you have curves rather than anecdotes, when you can state what the renaming cost your model and whether your invented domain cost it more, and when you can say at which length, if any, the direct approach falls below 50% valid. A strong 2026 model may not fall below it on anything you can write by hand, and that is a result too.</p>
           </div>
 
           <div class="callout callout--trap">
             <h4>Where people go wrong</h4>
-            <p>Evaluating generated plans by reading them. Plans that look right and are invalid are the overwhelmingly common case — a precondition unmet at step 7, an object referenced that was consumed at step 4 — and human review catches these unreliably and expensively. Every claim in this area is only as good as its validator, which is why PlanBench's use of a mechanical checker matters as much as its choice of domains. The second trap is testing on Blocksworld alone, which is in every training corpus ever assembled; the obfuscated variant exists precisely because of that.</p>
+            <p>Evaluating generated plans by reading them. Plans that look right and are invalid are the overwhelmingly common case — a precondition unmet at step 7, an object referenced that was consumed at step 4 — and human review catches these unreliably and expensively. Every claim in this area is only as good as its validator, which is why PlanBench's use of a mechanical checker matters as much as its choice of domains. The second trap is testing on Blocksworld alone, which is in every training corpus ever assembled; the obfuscated variant exists precisely because of that, and it is not a complete defence, since a strong model can recognise the domain from its structure. The third is quoting a failure or a success without the model and the date: this module's first disagreement reversed in about fourteen months.</p>
           </div>
 
           <div class="callout callout--check">
             <h4>Checkpoint</h4>
-            <p>You've got this when you can: read a paper or product claim about an "AI agent that plans", and answer three questions from the text — what was the artefact, what verified it, and would the result survive renaming every predicate in the domain?</p>
+            <p>You've got this when you can: read a paper or product claim about an "AI agent that plans", and answer three questions from the text — what was the artefact, what verified it, and would the result survive a domain the model had never seen? Then state the 2024 and the 2026 evidence on whether models can plan, and say what a planner still gives you that a model matching its coverage does not.</p>
           </div>
         </article>
       </section>
@@ -1746,10 +1791,10 @@
         </ul>
         <p><strong>Project 2 — an honest evaluation of an LLM planner.</strong> Extend the M22 exercise into a small, publishable-quality evaluation.</p>
         <ul>
-          <li><strong>Scope:</strong> three domains (Blocksworld, Logistics, and one you invent that cannot be in any training corpus), each in a plain and an obfuscated variant, at four plan lengths. Three conditions: direct generation, generate-PDDL-then-plan, and a classical planner. Mechanical validation throughout.</li>
+          <li><strong>Scope:</strong> three domains (Blocksworld, Logistics, and one you invent that cannot be in any training corpus), each in a plain and an obfuscated variant, at four plan lengths. Four conditions: direct generation, generate-PDDL-then-plan, a model-written heuristic inside your own search, and a classical planner. Include some unsolvable tasks. Mechanical validation throughout.</li>
           <li><strong>Draws on:</strong> M10, M11, M20, M22.</li>
-          <li><strong>Done when:</strong> you have a validity-versus-length plot per domain and variant, and a written paragraph on what the obfuscation gap does and does not license you to conclude.</li>
-          <li><strong>Stretch:</strong> add the LLM-as-heuristic condition — the model proposes an action ordering inside your own search — and report whether it beat the derived heuristic from M10.</li>
+          <li><strong>Done when:</strong> you have a validity-versus-length plot per domain and variant, a cost per solved task for each condition, and a written paragraph on what the gap between renamed and invented domains does and does not license you to conclude, set against the published result for frontier models.</li>
+          <li><strong>Stretch:</strong> ask for shortest plans instead of any plan, compare with A* and LM-cut, and report whether the model's plans are optimal and whether it knows when they are not.</li>
         </ul>
       </section>
 
@@ -1767,10 +1812,10 @@
           <li>You can explain why a Kalman filter cannot represent a bimodal belief and what it reports instead.</li>
           <li>You can prove the Bellman optimality backup is a contraction and say what that buys.</li>
           <li>You can name the deadly triad and predict which of two RL configurations diverges.</li>
-          <li>You can prove truthfulness of the second-price auction and name two reasons VCG is rarely deployed.</li>
+          <li>You can prove truthfulness of the second-price auction and name two reasons VCG is rarely deployed outside advertising.</li>
           <li>You can name three deployed systems whose core is an algorithm from this page, and the four conditions that make classical methods necessary.</li>
           <li>You can state the Bitter Lesson in its strongest form and identify the problem class its evidence does not cover.</li>
-          <li>You can assess a claim that a language model planned something, by asking what the artefact was, what verified it, and whether the result survives renaming.</li>
+          <li>You can assess a claim that a language model planned something, by asking what the artefact was, what verified it, what it cost, and whether the result survives renaming and an unseen domain.</li>
         </ul>
       </section>
 
@@ -1802,7 +1847,7 @@
               <span class="r-code">R-01</span>
               <span class="r-title"><a href="https://aima.cs.berkeley.edu/">Artificial Intelligence: A Modern Approach</a></span>
               <span class="r-byline">— Stuart Russell &amp; Peter Norvig, 2020, 4th edition</span>
-              <p class="r-note">The book this page takes its scope from, and the one to own. Chapters 1–18 are the spine here; the six machine-learning chapters (19–22) are thin by modern standards and are covered properly on this library's other pages instead. The 4th edition's genuine improvements over the 3rd are the reworked probabilistic-reasoning chapters and a much better treatment of the control problem in Chapter 27. Read the algorithm pseudocode with the online repository open beside it; several algorithms are clearer as code.</p>
+              <p class="r-note">The book this page takes its scope from, and the one to own. Chapters 1–18 are the spine here; the four machine-learning chapters (19–22) are thin by modern standards and are covered properly on this library's other pages instead. The 4th edition's genuine improvements over the 3rd are the reworked probabilistic-reasoning chapters and a much better treatment of the control problem in Chapter 27. Read the algorithm pseudocode with the online repository open beside it; several algorithms are clearer as code.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
                 <span class="tag tag--paid">Paid</span>
@@ -1889,7 +1934,7 @@
               <span class="r-code">R-08</span>
               <span class="r-title"><a href="https://www.masfoundations.org/">Multiagent Systems: Algorithmic, Game-Theoretic, and Logical Foundations</a></span>
               <span class="r-byline">— Yoav Shoham &amp; Kevin Leyton-Brown, 2009</span>
-              <p class="r-note">Free from the authors and written for computer scientists, so the game theory arrives with complexity results attached rather than as economics. Chapters 3 and 5 for games and equilibria, 6 for computing them, 10 for mechanism design and auctions. It is the right book if you want to know that finding a Nash equilibrium is PPAD-complete, which economics texts will not tell you.</p>
+              <p class="r-note">Free from the authors and written for computer scientists, so the game theory arrives with complexity results attached rather than as economics. Chapters 3 and 5 for games and equilibria, 4 for computing them, 9 for social choice, 10 for mechanism design and 11 for auctions. It is the right book if you want to know that finding a Nash equilibrium is PPAD-complete, which economics texts will not tell you.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
@@ -1959,21 +2004,21 @@
             </li>
             <li class="resource" id="r-14">
               <span class="r-code">R-14</span>
-              <span class="r-title"><a href="https://projects.laas.fr/planning/">Automated Planning and Acting</a></span>
+              <span class="r-title"><a href="https://projects.laas.fr/planning/apa/">Automated Planning and Acting</a></span>
               <span class="r-byline">— Malik Ghallab, Dana Nau &amp; Paolo Traverso, 2016</span>
-              <p class="r-note">The authors' site carries the book and its predecessor. This is the modern planning text and the reason to prefer it over the 2004 <em>Automated Planning</em> is its insistence that acting is not an afterthought to planning — Chapters 4 and 5 on refinement methods and acting have no equivalent elsewhere. Chapters 2–3 cover classical planning for M10.</p>
+              <p class="r-note">The authors' site carries the manuscript as a free PDF, with slides and errata. Chapter 2 is the classical planning M10 needs, up to the delete-relaxation and landmark heuristics. Its other chapters are superseded by the same authors' 2025 book, which M11 assigns.</p>
               <div class="r-tags">
-                <span class="tag tag--paid">Paid</span>
+                <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
                 <span class="tag">~370 pp</span>
               </div>
-              <span class="r-used">Used in <a href="#m10">M10</a> <a href="#m11">M11</a></span>
+              <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
             <li class="resource" id="r-15">
               <span class="r-code">R-15</span>
               <span class="r-title"><a href="https://algorithmsbook.com/">Algorithms for Decision Making</a></span>
               <span class="r-byline">— Mykel J. Kochenderfer, Tim A. Wheeler &amp; Kyle H. Wray, 2022</span>
-              <p class="r-note">Free from the authors as a PDF, and the best modern companion to M15–M17 because every algorithm arrives as runnable Julia rather than pseudocode. Chapters 6–7 for utility and decision networks, 9 and 20–22 for MDPs and point-based POMDP methods. It is the only accessible book that treats POMDP solvers as things you might actually run.</p>
+              <p class="r-note">Free from the authors as a PDF, and the best modern companion to M15–M17 because every algorithm arrives as runnable Julia rather than pseudocode. Chapter 6 for utility and decision networks, 7 for exact MDP solutions, 9 for online planning, and 20–22 for point-based POMDP methods. It is the only accessible book that treats POMDP solvers as things you might actually run. (The site answers automated checks with a challenge page; it opens normally in a browser.)</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
                 <span class="tag tag--free">Free</span>
@@ -2008,7 +2053,7 @@
             </li>
             <li class="resource" id="r-18">
               <span class="r-code">R-18</span>
-              <span class="r-title"><a href="https://www.penguinrandomhouse.com/books/529582/artificial-intelligence-by-melanie-mitchell/">Artificial Intelligence: A Guide for Thinking Humans</a></span>
+              <span class="r-title"><a href="https://us.macmillan.com/books/9781250758040/artificialintelligence/">Artificial Intelligence: A Guide for Thinking Humans</a></span>
               <span class="r-byline">— Melanie Mitchell, 2019</span>
               <p class="r-note">The best non-technical account of what the field has and has not achieved, by someone who works in it. Useful here for M20 and M21 as a calibration check on your own reading of the history — Mitchell is neither a booster nor a debunker, and the chapters on the barrier of meaning are the clearest statement of the commonsense problem for a general reader.</p>
               <div class="r-tags">
@@ -2029,6 +2074,18 @@
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a></span>
             </li>
+            <li class="resource" id="r-20">
+              <span class="r-code">R-20</span>
+              <span class="r-title"><a href="https://projects.laas.fr/planning/">Acting, Planning, and Learning</a></span>
+              <span class="r-byline">— Malik Ghallab, Dana Nau &amp; Paolo Traverso, 2025</span>
+              <p class="r-note">The successor to <em>Automated Planning and Acting</em>, half again as broad: deterministic, hierarchical, probabilistic, nondeterministic and temporal models, each with a chapter on acting and one on learning. Free preprint on the authors' page. Use it for M11, and for Chapter 23 on language models.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+                <span class="tag">~600 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m11">M11</a> <a href="#m22">M22</a></span>
+            </li>
           </ol>
         </div>
 
@@ -2036,8 +2093,8 @@
           <h3>Courses &amp; lecture series</h3>
           <p>Berkeley's CS188 is the standard delivery of this material and its Pac-Man projects are the best assignments in the field; Stanford's CS221 covers the same ground with more optimisation and less logic. MIT 6.034 is here for Winston's lectures, which are idiosyncratic and excellent. Full video series live in this group; single talks live under <em>Talks &amp; video</em>.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-20">
-              <span class="r-code">R-20</span>
+            <li class="resource" id="r-21">
+              <span class="r-code">R-21</span>
               <span class="r-title"><a href="https://inst.eecs.berkeley.edu/~cs188/sp26/">CS 188: Introduction to Artificial Intelligence</a></span>
               <span class="r-byline">— UC Berkeley, Spring 2026 offering</span>
               <p class="r-note">The reference course for this page's first two-thirds: search, CSPs, games, MDPs, RL, Bayes nets, HMMs. Slides, recorded lectures, discussion worksheets and exams are all public. The worksheets are the part to actually do — the node-counting and d-separation exercises are where the intuition comes from, and reading the slides without them teaches very little.</p>
@@ -2048,17 +2105,6 @@
                 <span class="tag">~14 weeks</span>
               </div>
               <span class="r-used">Used in <a href="#m1">M01</a> <a href="#m2">M02</a> <a href="#m3">M03</a></span>
-            </li>
-            <li class="resource" id="r-21">
-              <span class="r-code">R-21</span>
-              <span class="r-title"><a href="https://ai.berkeley.edu/">The Berkeley AI Materials site</a></span>
-              <span class="r-byline">— UC Berkeley, maintained (checked 2026-12-16)</span>
-              <p class="r-note">The version-stable home of the CS188 projects and slides, separate from any one semester's course page. Use this when you want the materials without the semester's deadlines and Gradescope links, and when a semester page has been taken down.</p>
-              <div class="r-tags">
-                <span class="tag tag--free">Free</span>
-                <span class="tag">Beginner</span>
-              </div>
-              <span class="r-used">Used in <a href="#m2">M02</a></span>
             </li>
             <li class="resource" id="r-22">
               <span class="r-code">R-22</span>
@@ -2215,11 +2261,11 @@
               <span class="r-code">R-34</span>
               <span class="r-title"><a href="https://doi.org/10.1145/368273.368557">A Machine Program for Theorem-Proving</a></span>
               <span class="r-byline">— Martin Davis, George Logemann &amp; Donald Loveland, <em>Communications of the ACM</em>, 1962</span>
-              <p class="r-note">DPLL, in two pages. The remarkable thing is how little has changed: unit propagation and splitting are still the core of every solver, and the paper's discussion of memory constraints reads as quaint until you notice that memory locality is still what watched literals are about. (ACM 403s automated checks; Crossref confirms the record.)</p>
+              <p class="r-note">DPLL, in four pages. The remarkable thing is how little has changed: unit propagation and splitting are still the core of every solver, and the paper's discussion of memory constraints reads as quaint until you notice that memory locality is still what watched literals are about. (ACM 403s automated checks; Crossref confirms the record.)</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
-                <span class="tag">~2 pp</span>
+                <span class="tag">~4 pp</span>
               </div>
               <span class="r-used">Used in <a href="#m6">M06</a></span>
             </li>
@@ -2960,6 +3006,191 @@
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
             </li>
+            <li class="resource" id="r-97">
+              <span class="r-code">R-97</span>
+              <span class="r-title"><a href="https://doi.org/10.1016/0004-3702(94)90081-7">The Computational Complexity of Propositional STRIPS Planning</a></span>
+              <span class="r-byline">— Tom Bylander, <em>Artificial Intelligence</em>, 1994</span>
+              <p class="r-note">Where the complexity of planning was settled: PSPACE-complete in general, with a map of the restrictions on preconditions and effects that bring it down to NP or P. The map is what to take, because it tells you which of your modelling choices cost something. (Elsevier refuses automated checks; OpenAlex confirms the record.)</p>
+              <div class="r-tags">
+                <span class="tag tag--paid">Paid</span>
+                <span class="tag">Advanced</span>
+                <span class="tag">~40 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m10">M10</a></span>
+            </li>
+            <li class="resource" id="r-98">
+              <span class="r-code">R-98</span>
+              <span class="r-title"><a href="https://doi.org/10.1007/978-3-642-04617-9_2">Planning with h+ in Theory and Practice</a></span>
+              <span class="r-byline">— Christoph Betz &amp; Malte Helmert, KI 2009</span>
+              <p class="r-note">Computes the perfect delete-relaxation heuristic instead of estimating it, and shows both how good it is and that no polynomial algorithm approximates it within a constant factor unless P = NP. Helmert's former group at Freiburg hosts a free copy under papers/betz-helmert-ki2009.pdf. (Springer refuses automated checks; OpenAlex confirms the record.)</p>
+              <div class="r-tags">
+                <span class="tag tag--paid">Paid</span>
+                <span class="tag">Advanced</span>
+                <span class="tag">~8 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m10">M10</a></span>
+            </li>
+            <li class="resource" id="r-99">
+              <span class="r-code">R-99</span>
+              <span class="r-title"><a href="https://doi.org/10.1257/aer.104.5.442">The VCG Auction in Theory and Practice</a></span>
+              <span class="r-byline">— Hal R. Varian &amp; Christopher Harris, <em>American Economic Review</em>, 2014</span>
+              <p class="r-note">A short account from inside the industry of who used which auction in 2014: generalised second price for search, VCG at Facebook, and what each does when bidders' preferences are hard to express. It is the counterexample to "nobody deploys VCG". Check whether it still describes Meta before quoting it in the present tense. (The AEA site refuses automated checks; OpenAlex confirms the record.)</p>
+              <div class="r-tags">
+                <span class="tag tag--paid">Paid</span>
+                <span class="tag">Intermediate</span>
+                <span class="tag">4 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m18">M18</a></span>
+            </li>
+            <li class="resource" id="r-100">
+              <span class="r-code">R-100</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2307.15236">From the Desks of ROS Maintainers: A Survey of Modern &amp; Capable Mobile Robotics Algorithms in the Robot Operating System 2</a></span>
+              <span class="r-byline">— Steve Macenski et al., <em>Robotics and Autonomous Systems</em>, 2023</span>
+              <p class="r-note">What deployed mobile robots run, from the people who maintain it: grid and lattice search for the route, model-based controllers to follow it, and when to use each. It is the evidence behind M19's claim about navigation, and it is dated 2023, so look for a newer edition.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Intermediate</span>
+                <span class="tag">~24 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m19">M19</a></span>
+            </li>
+            <li class="resource" id="r-101">
+              <span class="r-code">R-101</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2503.18809">Classical Planning with LLM-Generated Heuristics: Challenging the State of the Art with Python Code</a></span>
+              <span class="r-byline">— Augusto B. Corrêa, André G. Pereira &amp; Jendrik Seipp, NeurIPS 2025</span>
+              <p class="r-note">A model writes several heuristic functions for a domain, the best on training tasks is kept, and a greedy search uses it. It beats the domain-independent heuristics of M10 on unseen larger tasks, from an unoptimised Python planner. The cheapest way to get something useful out of a model without giving up soundness.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+                <span class="tag">~20 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m22">M22</a></span>
+            </li>
+            <li class="resource" id="r-102">
+              <span class="r-code">R-102</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2511.09378">Frontier Large Language Models Rival State-of-the-Art Planners</a></span>
+              <span class="r-byline">— Augusto B. Corrêa, André G. Pereira &amp; Jendrik Seipp, 2025, revised 2026</span>
+              <p class="r-note">The evaluation that ended the simple version of "language models cannot plan". Fresh tasks, validated plans, strong planner baselines, standard and obfuscated descriptions, eight domains. Read the efficiency and leakage paragraphs with the headline, because the authors are more careful than their title.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Intermediate</span>
+                <span class="tag">~20 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m22">M22</a></span>
+            </li>
+            <li class="resource" id="r-103">
+              <span class="r-code">R-103</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2604.02910">Analysis of Optimality of Large Language Models on Planning Problems</a></span>
+              <span class="r-byline">— Bernd Bohnet et al., 2026</span>
+              <p class="r-note">Asks how long the plans are rather than whether they are valid, on Blocksworld and an equivalent graph task with the meaning stripped out. Gemini 3 Pro stays near optimal as the towers grow, where A* with LM-cut exhausts its budget and LAMA returns longer plans. The authors work at the company that makes the model, and it is one domain.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+                <span class="tag">~30 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m22">M22</a></span>
+            </li>
+            <li class="resource" id="r-104">
+              <span class="r-code">R-104</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2612.38733">Sound and Complete Proof Certification of Constraint Programming Solvers</a></span>
+              <span class="r-byline">— Emir Demirović, Maarten Flippo, Imko Marijnissen &amp; Clément Pit-Claudel, 2026</span>
+              <p class="r-note">Defines what counts as a proof for a constraint solver separately from the program that checks it, then proves the checker accepts all and only those. The motivation section is the part for this page: solvers do return wrong answers, and you cannot tell by looking.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+              </div>
+              <span class="r-used">Used in <a href="#m5">M05</a></span>
+            </li>
+            <li class="resource" id="r-105">
+              <span class="r-code">R-105</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2609.14836">The Case for Automated Hyperspecialization: Evidence from SAT</a></span>
+              <span class="r-byline">— Harrison Green, Claire Le Goues &amp; Fraser Brown, 2026</span>
+              <p class="r-note">Hundreds of SAT solvers written by coding agents, one per family of instances, and what happened when they were combined. The most surprising paper on this page's list from 2026, and the clearest about why its own success needs a cheap checker.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Intermediate</span>
+              </div>
+              <span class="r-used">Used in <a href="#m6">M06</a></span>
+            </li>
+            <li class="resource" id="r-106">
+              <span class="r-code">R-106</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2402.04494">Amortized Planning with Large-Scale Transformers: A Case Study on Chess</a></span>
+              <span class="r-byline">— Anian Ruoss et al., Google DeepMind, NeurIPS 2024</span>
+              <p class="r-note">Trains transformers on ten million games annotated by Stockfish and asks how far planning can be replaced by recognition. Far, but not all the way: the comparison with search is the result to remember.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Intermediate</span>
+                <span class="tag">~20 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m7">M07</a></span>
+            </li>
+            <li class="resource" id="r-107">
+              <span class="r-code">R-107</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2605.19091">Chessformer: A Unified Architecture for Chess Modeling</a></span>
+              <span class="r-byline">— Daniel Monroe et al., 2026</span>
+              <p class="r-note">An architecture shaped to the board, used for predicting human moves and for playing strength inside Leela Chess Zero, where it added over a hundred Elo points. Read the playing-strength section; the rest is about modelling people.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+              </div>
+              <span class="r-used">Used in <a href="#m7">M07</a></span>
+            </li>
+            <li class="resource" id="r-108">
+              <span class="r-code">R-108</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2510.27191">Vectorized Online POMDP Planning</a></span>
+              <span class="r-byline">— Marcus Hoerger, Muhammad Sudrajat &amp; Hanna Kurniawati, 2025</span>
+              <p class="r-note">Explains precisely why earlier POMDP solvers did not parallelise and rearranges the problem so that one does. A good second paper after point-based methods, by people who run these planners on robots.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+              </div>
+              <span class="r-used">Used in <a href="#m16">M16</a></span>
+            </li>
+            <li class="resource" id="r-109">
+              <span class="r-code">R-109</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2309.14545">Motions in Microseconds via Vectorized Sampling-Based Planning</a></span>
+              <span class="r-byline">— Wil Thomason, Zachary Kingston &amp; Lydia E. Kavraki, ICRA 2024</span>
+              <p class="r-note">Rearranges the inner loop of classical motion planners so that a CPU tests many configurations per instruction, and finds five hundredfold speedups. The lesson travels: the algorithms were not the bottleneck.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+                <span class="tag">~8 pp</span>
+              </div>
+              <span class="r-used">Used in <a href="#m19">M19</a></span>
+            </li>
+            <li class="resource" id="r-110">
+              <span class="r-code">R-110</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2601.19887">VGGT-SLAM 2.0: Real-time Dense Feed-forward Scene Reconstruction</a></span>
+              <span class="r-byline">— Dominic Maggio &amp; Luca Carlone, 2026</span>
+              <p class="r-note">A dense mapping system in which a feed-forward network supplies local geometry and a factor graph makes it consistent. It is here to show where the boundary between learned and classical ran in early 2026.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+              </div>
+              <span class="r-used">Used in <a href="#m19">M19</a></span>
+            </li>
+            <li class="resource" id="r-111">
+              <span class="r-code">R-111</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2610.08246">LeanPlan: Optimal Planning with LLM-Generated Heuristics and Admissibility Proofs</a></span>
+              <span class="r-byline">— André G. Pereira, Augusto B. Corrêa, Felipe Meneguzzi &amp; Jendrik Seipp, 2026</span>
+              <p class="r-note">A language model writes a domain's heuristic and the Lean proof that it never overestimates; a verified planner uses both. Optimal plans with a guarantee nobody has to take on trust, and the best current example of M22's division of labour.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+              </div>
+              <span class="r-used">Used in <a href="#m22">M22</a></span>
+            </li>
+            <li class="resource" id="r-112">
+              <span class="r-code">R-112</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2611.37742">ProofVMM: A Maturity Model for Auditing Lean Proofs</a></span>
+              <span class="r-byline">— Gustas Mickus &amp; Linas Petkevicius, 2026</span>
+              <p class="r-note">Separates how far a proof has been checked from how far its statement has been audited, and applies the two scales to ten results. Useful as a reading list of ways a true theorem can fail to be the one announced.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Intermediate</span>
+              </div>
+              <span class="r-used">Used in <a href="#m22">M22</a></span>
+            </li>
           </ol>
         </div>
 
@@ -2967,9 +3198,9 @@
           <h3>Talks &amp; video</h3>
           <p>Four jobs are done here. Winston's lectures and the Berkeley recordings teach the material; the Simons SAT programme and Biere's talk carry the solver engineering that no textbook covers; Russell's lecture and the Reith series carry the control argument in the author's own voice; and the AlphaGo documentary is the one piece of primary evidence about what a search-plus-learning system actually did. Full lecture series live under <em>Courses</em>; single talks live here.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-97">
-              <span class="r-code">R-97</span>
-              <span class="r-title"><a href="https://simons.berkeley.edu/programs/sat2021">Theoretical Foundations of SAT/SMT Solving</a></span>
+            <li class="resource" id="r-113">
+              <span class="r-code">R-113</span>
+              <span class="r-title"><a href="https://simons.berkeley.edu/programs/satisfiability-theory-practice-beyond">Satisfiability: Theory, Practice, and Beyond</a></span>
               <span class="r-byline">— Simons Institute for the Theory of Computing, 2021 programme</span>
               <p class="r-note">A full semester of recorded talks and workshops on satisfiability, from proof complexity to solver engineering, with the talk pages carrying abstracts and slides. This is where to go after M06 if the gap between "NP-complete" and "solves a million variables" is the thing you want explained properly. Browse the boot camp first; the research workshops assume it.</p>
               <div class="r-tags">
@@ -2979,8 +3210,8 @@
               </div>
               <span class="r-used">Used in <a href="#m6">M06</a></span>
             </li>
-            <li class="resource" id="r-98">
-              <span class="r-code">R-98</span>
+            <li class="resource" id="r-114">
+              <span class="r-code">R-114</span>
               <span class="r-title"><a href="https://simons.berkeley.edu/talks/personal-history-practical-sat-solving">A Personal History of Practical SAT Solving</a></span>
               <span class="r-byline">— Armin Biere, Simons Institute, 13 May 2021</span>
               <p class="r-note">An invited talk at the Simons Institute's 50 Years of Satisfiability workshop: the milestones from the 1950s to the CDCL era and what made solvers fast, told by the author of several of them. The video is embedded on the talk page.</p>
@@ -2991,8 +3222,8 @@
               </div>
               <span class="r-used">Used in <a href="#m6">M06</a></span>
             </li>
-            <li class="resource" id="r-99">
-              <span class="r-code">R-99</span>
+            <li class="resource" id="r-115">
+              <span class="r-code">R-115</span>
               <span class="r-title"><a href="https://www.alphagomovie.com/">AlphaGo — The Movie</a></span>
               <span class="r-byline">— Greg Kohs, dir., 2017</span>
               <p class="r-note">The documentary of the Lee Sedol match. It earns a place in a technical syllabus because it is the primary record of two specific moves — AlphaGo's move 37 in game two and Lee's move 78 in game four — and of the team's real-time reasoning about what the search was doing. Watch it after the AlphaGo paper, not before.</p>
@@ -3003,8 +3234,8 @@
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a></span>
             </li>
-            <li class="resource" id="r-100">
-              <span class="r-code">R-100</span>
+            <li class="resource" id="r-116">
+              <span class="r-code">R-116</span>
               <span class="r-title"><a href="https://www.ted.com/talks/stuart_russell_3_principles_for_creating_safer_ai">3 Principles for Creating Safer AI</a></span>
               <span class="r-byline">— Stuart Russell, TED, 2017</span>
               <p class="r-note">The twenty-minute version of the argument that fills <a class="cite" href="#r-06" data-code="R-06">Human Compatible: Artificial Intelligence and the Problem of Control</a>. Useful as an orientation before the book or as a substitute if you only need the shape of the position. The King Midas framing and the coffee-fetching robot example both originate here in their most compact form.</p>
@@ -3015,11 +3246,11 @@
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-101">
-              <span class="r-code">R-101</span>
+            <li class="resource" id="r-117">
+              <span class="r-code">R-117</span>
               <span class="r-title"><a href="https://www.bbc.co.uk/programmes/m001216k">The Reith Lectures: Living With Artificial Intelligence</a></span>
               <span class="r-byline">— Stuart Russell, BBC, 2021</span>
-              <p class="r-note">Four lectures with audience questions, covering autonomous weapons, employment and the control problem. The question-and-answer sections are the part worth your time — Russell defending the position against live objections is more informative than the prepared argument, which you already have from <a class="cite" href="#r-06" data-code="R-06">Human Compatible: Artificial Intelligence and the Problem of Control</a> and <a class="cite" href="#r-100" data-code="R-100">3 Principles for Creating Safer AI</a>.</p>
+              <p class="r-note">Four lectures with audience questions, covering autonomous weapons, employment and the control problem. The question-and-answer sections are the part worth your time — Russell defending the position against live objections is more informative than the prepared argument, which you already have from <a class="cite" href="#r-06" data-code="R-06">Human Compatible: Artificial Intelligence and the Problem of Control</a> and <a class="cite" href="#r-116" data-code="R-116">3 Principles for Creating Safer AI</a>.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
@@ -3034,11 +3265,11 @@
           <h3>Articles, essays &amp; blogs</h3>
           <p>Short pieces that change how you read the rest. The Stanford Encyclopedia entries are the exception to the "avoid secondary sources" rule — they are written by specialists, cite the primary literature exhaustively, and are the fastest route into a philosophical debate you need to understand but not join.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-102">
-              <span class="r-code">R-102</span>
+            <li class="resource" id="r-118">
+              <span class="r-code">R-118</span>
               <span class="r-title"><a href="http://incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson</a></span>
               <span class="r-byline">— Richard S. Sutton, 2019</span>
-              <p class="r-note">One page, and the strongest argument against everything on this syllabus: methods that scale with computation beat methods that encode human knowledge, repeatedly, over sixty years. Read it, be able to state it in your own words, and then notice which problem class every one of its examples belongs to. That noticing is M20's content.</p>
+              <p class="r-note">One page, and the strongest argument against everything on this syllabus: methods that scale with computation beat methods that encode human knowledge, repeatedly, over seventy years. Read it, be able to state it in your own words, and then notice which problem class every one of its examples belongs to. That noticing is M20's content.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
                 <span class="tag tag--free">Free</span>
@@ -3047,11 +3278,11 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-103">
-              <span class="r-code">R-103</span>
+            <li class="resource" id="r-119">
+              <span class="r-code">R-119</span>
               <span class="r-title"><a href="https://norvig.com/chomsky.html">On Chomsky and the Two Cultures of Statistical Learning</a></span>
               <span class="r-byline">— Peter Norvig, 2011</span>
-              <p class="r-note">Norvig's reply to Chomsky's dismissal of statistical language models, and the most careful thing written about what a probabilistic model does and does not claim to explain. Relevant far beyond linguistics: the distinction it draws between a model that predicts and a model that explains is exactly the distinction M13 needs when you ask whether a Bayesian network's arrows mean anything.</p>
+              <p class="r-note">Norvig's reply to Chomsky's dismissal of statistical language models, and the most careful thing written about what a probabilistic model does and does not claim to explain. Relevant far beyond linguistics: the distinction it draws between a model that predicts and a model that explains is exactly the distinction M13 needs when you ask whether a Bayesian network's arrows mean anything. (The site answers automated checks with a challenge page; it opens normally in a browser.)</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Intermediate</span>
@@ -3059,8 +3290,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-104">
-              <span class="r-code">R-104</span>
+            <li class="resource" id="r-120">
+              <span class="r-code">R-120</span>
               <span class="r-title"><a href="https://plato.stanford.edu/entries/frame-problem/">The Frame Problem</a></span>
               <span class="r-byline">— Murray Shanahan, <em>Stanford Encyclopedia of Philosophy</em>, revised 2016</span>
               <p class="r-note">The essential service this entry performs is separating the narrow technical frame problem — how to axiomatise non-change efficiently, which was solved — from the broad epistemological problem philosophers borrowed the name for, which was not. Confusing the two is the standard error, and reading this before M12 prevents it.</p>
@@ -3071,8 +3302,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-105">
-              <span class="r-code">R-105</span>
+            <li class="resource" id="r-121">
+              <span class="r-code">R-121</span>
               <span class="r-title"><a href="https://plato.stanford.edu/entries/chinese-room/">The Chinese Room Argument</a></span>
               <span class="r-byline">— David Cole, <em>Stanford Encyclopedia of Philosophy</em>, revised 2020</span>
               <p class="r-note">Four decades of replies to Searle, laid out systematically with the objections and counter-objections in order. Read it after <a class="cite" href="#r-75" data-code="R-75">Minds, Brains, and Programs</a> rather than instead of it — the entry assumes you know the argument and is valuable precisely because it maps the debate rather than restating the thought experiment.</p>
@@ -3083,8 +3314,8 @@
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-106">
-              <span class="r-code">R-106</span>
+            <li class="resource" id="r-122">
+              <span class="r-code">R-122</span>
               <span class="r-title"><a href="https://plato.stanford.edu/entries/turing-test/">The Turing Test</a></span>
               <span class="r-byline">— Graham Oppy &amp; David Dowe, <em>Stanford Encyclopedia of Philosophy</em>, revised 2021</span>
               <p class="r-note">A careful reconstruction of what Turing actually proposed, the several distinct tests that have been attributed to him, and the objections that have accumulated. Useful in M21 as a corrective — a surprising amount of what "the Turing test" is said to be is not in the 1950 paper.</p>
@@ -3095,8 +3326,8 @@
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-107">
-              <span class="r-code">R-107</span>
+            <li class="resource" id="r-123">
+              <span class="r-code">R-123</span>
               <span class="r-title"><a href="https://plato.stanford.edu/entries/logic-ai/">Logic and Artificial Intelligence</a></span>
               <span class="r-byline">— Richmond Thomason, <em>Stanford Encyclopedia of Philosophy</em>, revised 2020</span>
               <p class="r-note">The historical and conceptual argument for what logic was supposed to do for AI, and an unusually fair account of what happened to that programme. The sections on nonmonotonic reasoning and on the relationship between logic and probability are the ones that support M08, M09 and M12.</p>
@@ -3107,8 +3338,8 @@
               </div>
               <span class="r-used">Used in <a href="#m8">M08</a></span>
             </li>
-            <li class="resource" id="r-108">
-              <span class="r-code">R-108</span>
+            <li class="resource" id="r-124">
+              <span class="r-code">R-124</span>
               <span class="r-title"><a href="https://rodneybrooks.com/blog/">Rodney Brooks's blog</a></span>
               <span class="r-byline">— Rodney A. Brooks, ongoing</span>
               <p class="r-note">The author of <a class="cite" href="#r-53" data-code="R-53">Intelligence Without Representation</a>, still writing, and the most useful single corrective to AI hype cycles — partly because he makes dated, falsifiable predictions and then scores them annually against reality. His posts on the seven deadly sins of predicting the future of AI and on the difference between performance and competence are the ones to start with.</p>
@@ -3118,19 +3349,19 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-109">
-              <span class="r-code">R-109</span>
+            <li class="resource" id="r-125">
+              <span class="r-code">R-125</span>
               <span class="r-title"><a href="https://aiguide.substack.com/">AI: A Guide for Thinking Humans</a></span>
               <span class="r-byline">— Melanie Mitchell, ongoing</span>
-              <p class="r-note">Mitchell's newsletter, which does the thing this page most wants you to be able to do: take a published claim about AI capability, look at what was actually measured, and report the gap. Her series on whether LLMs can reason is the most careful non-partisan treatment of the M22 question available.</p>
+              <p class="r-note">Mitchell's newsletter, which does the thing this page most wants you to be able to do: take a published claim about AI capability, look at what was actually measured, and report the gap. Pick a post on a reasoning benchmark for M22 and check it against the paper it discusses.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-110">
-              <span class="r-code">R-110</span>
+            <li class="resource" id="r-126">
+              <span class="r-code">R-126</span>
               <span class="r-title"><a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/">Advanced version of Gemini with Deep Think officially achieves gold-medal standard at the International Mathematical Olympiad</a></span>
               <span class="r-byline">— Thang Luong &amp; Edward Lockhart, Google DeepMind, 21 July 2025</span>
               <p class="r-note">The announcement of a gold-medal score at IMO 2025, solved end to end in natural language within the time limit and graded by the IMO's coordinators, with the 2024 formal-language result for contrast. Read it for the conditions — what was and was not verified, and by whom.</p>
@@ -3140,14 +3371,26 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-111">
-              <span class="r-code">R-111</span>
+            <li class="resource" id="r-127">
+              <span class="r-code">R-127</span>
               <span class="r-title"><a href="https://arcprize.org/blog/oai-o3-pub-breakthrough">OpenAI o3 Breakthrough High Score on ARC-AGI-Pub</a></span>
               <span class="r-byline">— ARC Prize, December 2024</span>
               <p class="r-note">The verified ARC-AGI-1 scores for o3 — 75.7% at the public compute limit, 87.5% at 172 times the compute — with Chollet's reading of what they do and do not show. Read it with the ARC-AGI-2 paper.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
+              </div>
+              <span class="r-used">Used in <a href="#m21">M21</a></span>
+            </li>
+            <li class="resource" id="r-128">
+              <span class="r-code">R-128</span>
+              <span class="r-title"><a href="https://arcprize.org/blog/arc-prize-2026-results-analysis">ARC Prize 2026 Results &amp; Analysis</a></span>
+              <span class="r-byline">— Mike Knoop, ARC Prize, December 2026</span>
+              <p class="r-note">The year in which frontier models came near perfect on all three versions, told by the benchmark's keepers: the scores, what changed in the models each time, and what they think is still missing. Opinionated about what comes next, and clear about what no version ever claimed.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Beginner</span>
+                <span class="tag">20 min</span>
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
             </li>
@@ -3158,8 +3401,8 @@
           <h3>Reference &amp; documentation</h3>
           <p>The things to have open in another tab while working. The PDDL wiki and the planning-domains editor between them remove most of the friction from M10; the rest are specifications you will need to consult rather than read.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-112">
-              <span class="r-code">R-112</span>
+            <li class="resource" id="r-129">
+              <span class="r-code">R-129</span>
               <span class="r-title"><a href="https://planning.wiki/">planning.wiki — the AI planning and PDDL wiki</a></span>
               <span class="r-byline">— community maintained, ongoing</span>
               <p class="r-note">The practical PDDL reference: which requirement flags exist, which planners support which fragment, and worked domain examples. Essential while writing your first domain, because the PDDL specification is spread across competition papers and this is the only place it is assembled. Check the planner-support matrix before choosing a language feature.</p>
@@ -3169,8 +3412,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-113">
-              <span class="r-code">R-113</span>
+            <li class="resource" id="r-130">
+              <span class="r-code">R-130</span>
               <span class="r-title"><a href="https://www.fast-downward.org/">Fast Downward documentation</a></span>
               <span class="r-byline">— Malte Helmert et al., ongoing</span>
               <p class="r-note">The planner's own documentation, and specifically its search-configuration reference — the string that selects a heuristic and a search algorithm is the thing you will spend most of M10 varying. The list of implemented heuristics doubles as a map of the literature, since each links its originating paper.</p>
@@ -3180,8 +3423,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-114">
-              <span class="r-code">R-114</span>
+            <li class="resource" id="r-131">
+              <span class="r-code">R-131</span>
               <span class="r-title"><a href="https://cs.nyu.edu/~davise/papers/WinogradSchemas/WS.html">The Winograd Schema Challenge collection</a></span>
               <span class="r-byline">— Ernest Davis, NYU, maintained (checked 2026-12-16)</span>
               <p class="r-note">The canonical collection of Winograd schemas, maintained by one of the challenge's designers, with the design criteria that make a sentence pair a valid schema. Read the criteria rather than just the examples — they are a small masterclass in constructing a benchmark that resists being gamed, which is the skill M22 needs.</p>
@@ -3191,8 +3434,8 @@
               </div>
               <span class="r-used">Used in <a href="#m1">M01</a></span>
             </li>
-            <li class="resource" id="r-115">
-              <span class="r-code">R-115</span>
+            <li class="resource" id="r-132">
+              <span class="r-code">R-132</span>
               <span class="r-title"><a href="https://unified-planning.readthedocs.io/">Unified Planning</a></span>
               <span class="r-byline">— AIPlan4EU, ongoing</span>
               <p class="r-note">A Python library that lets you express a planning problem once and dispatch it to several back-end planners, including temporal and numeric ones. The right way to do M11's exercises without learning four planners' input dialects, and its problem-kind system is a usable taxonomy of what planners can express.</p>
@@ -3202,8 +3445,8 @@
               </div>
               <span class="r-used">Used in <a href="#m11">M11</a></span>
             </li>
-            <li class="resource" id="r-116">
-              <span class="r-code">R-116</span>
+            <li class="resource" id="r-133">
+              <span class="r-code">R-133</span>
               <span class="r-title"><a href="https://www.swi-prolog.org/pldoc/man?section=quickstart">SWI-Prolog documentation</a></span>
               <span class="r-byline">— SWI-Prolog project, ongoing</span>
               <p class="r-note">Start at the quick-start, then read the sections on unification and on negation as failure — those two are the reason to touch Prolog at all in M09. The library documentation for CLP(FD) is also the shortest route to seeing constraint propagation embedded in a logic language.</p>
@@ -3220,8 +3463,8 @@
           <h3>Tools, datasets &amp; playgrounds</h3>
           <p>Every one of these is something to run, not read. The rule for this page is that you should implement the algorithm yourself first and then use the industrial version — the gap between the two is where the engineering lessons live.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-117">
-              <span class="r-code">R-117</span>
+            <li class="resource" id="r-134">
+              <span class="r-code">R-134</span>
               <span class="r-title"><a href="https://github.com/Z3Prover/z3">Z3</a></span>
               <span class="r-byline">— Microsoft Research, ongoing</span>
               <p class="r-note">The SMT solver to reach for, with an excellent Python binding. Use it in M06 after writing your own DPLL, to see what theory solvers add on top of the Boolean core — integer arithmetic, arrays, bitvectors — and to feel how much of practical verification is encoding rather than solving. (GitHub returns 403 to curl; the repository opens normally in a browser.)</p>
@@ -3231,8 +3474,8 @@
               </div>
               <span class="r-used">Used in <a href="#m6">M06</a></span>
             </li>
-            <li class="resource" id="r-118">
-              <span class="r-code">R-118</span>
+            <li class="resource" id="r-135">
+              <span class="r-code">R-135</span>
               <span class="r-title"><a href="https://www.minizinc.org/">MiniZinc</a></span>
               <span class="r-byline">— Monash University and partners, ongoing</span>
               <p class="r-note">A solver-independent constraint modelling language with a very good tutorial. Its value for M05 is pedagogical as much as practical: the language forces you to state variables, domains and constraints separately, which is exactly the discipline that a hand-rolled backtracker lets you skip. Model two problems in it before deciding constraint programming is not for you.</p>
@@ -3242,8 +3485,8 @@
               </div>
               <span class="r-used">Used in <a href="#m5">M05</a></span>
             </li>
-            <li class="resource" id="r-119">
-              <span class="r-code">R-119</span>
+            <li class="resource" id="r-136">
+              <span class="r-code">R-136</span>
               <span class="r-title"><a href="https://developers.google.com/optimization/cp/cp_solver">OR-Tools CP-SAT solver</a></span>
               <span class="r-byline">— Google, ongoing</span>
               <p class="r-note">The industrial answer to M05's problems, and a CP solver with a SAT engine underneath — which makes it the concrete demonstration that M05 and M06 are the same subject. The scheduling and rostering examples in the documentation are close enough to real problems to be worth working through line by line.</p>
@@ -3253,8 +3496,8 @@
               </div>
               <span class="r-used">Used in <a href="#m5">M05</a></span>
             </li>
-            <li class="resource" id="r-120">
-              <span class="r-code">R-120</span>
+            <li class="resource" id="r-137">
+              <span class="r-code">R-137</span>
               <span class="r-title"><a href="https://potassco.org/">Potassco: the Potsdam Answer Set Solving Collection</a></span>
               <span class="r-byline">— University of Potsdam, ongoing</span>
               <p class="r-note">clingo and its guide, and the practical face of the nonmonotonic reasoning in M12. Answer set programming is the branch of that literature that became a tool people ship, and writing a few programs with defaults and exceptions makes the frame and qualification problems concrete in a way no amount of reading does.</p>
@@ -3264,8 +3507,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a> <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-121">
-              <span class="r-code">R-121</span>
+            <li class="resource" id="r-138">
+              <span class="r-code">R-138</span>
               <span class="r-title"><a href="https://editor.planning.domains/">The planning.domains PDDL editor</a></span>
               <span class="r-byline">— planning.domains, ongoing</span>
               <p class="r-note">A browser PDDL editor with a hosted planner and a library of competition domains, so you can write and solve a domain without installing anything. Use it for the first hour of M10 to get the syntax right, then move to a local Fast Downward when you want to control the search configuration.</p>
@@ -3275,8 +3518,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-122">
-              <span class="r-code">R-122</span>
+            <li class="resource" id="r-139">
+              <span class="r-code">R-139</span>
               <span class="r-title"><a href="https://pgmpy.org/">pgmpy</a></span>
               <span class="r-byline">— pgmpy developers, ongoing</span>
               <p class="r-note">Python Bayesian networks with variable elimination, belief propagation and sampling implemented. For M13 its use is as an oracle: build the network, do the inference by hand, and check. Its structure- and parameter-learning modules are also the easiest way to see how much harder learning a network is than using one.</p>
@@ -3286,8 +3529,8 @@
               </div>
               <span class="r-used">Used in <a href="#m13">M13</a></span>
             </li>
-            <li class="resource" id="r-123">
-              <span class="r-code">R-123</span>
+            <li class="resource" id="r-140">
+              <span class="r-code">R-140</span>
               <span class="r-title"><a href="https://juliapomdp.github.io/POMDPs.jl/latest/">POMDPs.jl</a></span>
               <span class="r-byline">— JuliaPOMDP, ongoing</span>
               <p class="r-note">MDPs and POMDPs behind one interface, with value iteration, point-based solvers and online planners all available. The design is the lesson: define a problem once and swap solvers, which makes it trivial to demonstrate how much harder the same problem becomes when you hide the state. Pairs directly with <a class="cite" href="#r-15" data-code="R-15">Algorithms for Decision Making</a>, whose authors maintain much of it.</p>
@@ -3297,8 +3540,8 @@
               </div>
               <span class="r-used">Used in <a href="#m16">M16</a></span>
             </li>
-            <li class="resource" id="r-124">
-              <span class="r-code">R-124</span>
+            <li class="resource" id="r-141">
+              <span class="r-code">R-141</span>
               <span class="r-title"><a href="https://ompl.kavrakilab.org/">The Open Motion Planning Library</a></span>
               <span class="r-byline">— Kavraki Lab, Rice University, ongoing</span>
               <p class="r-note">PRM, RRT, RRT* and about twenty other planners behind one interface, from the lab that introduced PRMs. Use it in M19 after writing your own RRT, to benchmark against a real implementation and to see how much of practical motion planning is collision-checking cost rather than algorithm choice.</p>
@@ -3308,8 +3551,8 @@
               </div>
               <span class="r-used">Used in <a href="#m19">M19</a></span>
             </li>
-            <li class="resource" id="r-125">
-              <span class="r-code">R-125</span>
+            <li class="resource" id="r-142">
+              <span class="r-code">R-142</span>
               <span class="r-title"><a href="https://gymnasium.farama.org/">Gymnasium</a></span>
               <span class="r-byline">— Farama Foundation, ongoing</span>
               <p class="r-note">The maintained successor to OpenAI Gym and the standard RL environment API. For M17 use only the toy-text and classic-control environments — FrozenLake, CliffWalking, Taxi — which are small enough to stay tabular and therefore small enough to debug. The Atari environments belong to the deep-learning page.</p>
@@ -3319,8 +3562,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-126">
-              <span class="r-code">R-126</span>
+            <li class="resource" id="r-143">
+              <span class="r-code">R-143</span>
               <span class="r-title"><a href="https://github.com/aimacode/aima-python">aima-python (code for the AIMA algorithms)</a></span>
               <span class="r-byline">— AIMA code project, ongoing</span>
               <p class="r-note">Python implementations of every algorithm in <a class="cite" href="#r-01" data-code="R-01">Artificial Intelligence: A Modern Approach</a>, maintained alongside the book. Read them rather than running them: several algorithms whose pseudocode is opaque — the CSP inference variants, the POMDP value iteration — are much clearer as fifty lines of Python. (GitHub returns 403 to curl; the repository opens normally in a browser.)</p>
@@ -3330,6 +3573,17 @@
               </div>
               <span class="r-used">Used in <a href="#m2">M02</a></span>
             </li>
+            <li class="resource" id="r-144">
+              <span class="r-code">R-144</span>
+              <span class="r-title"><a href="https://github.com/AxiomMath/IMO2026">AxiomProver at IMO 2026</a></span>
+              <span class="r-byline">— Axiom Math, July 2026</span>
+              <p class="r-note">The six problems of the 2026 Olympiad as formal statements and machine-written proofs in Lean 4, with instructions for checking them yourself. The company reports the score; the repository lets you verify the mathematics, which is the distinction M22 is about. (GitHub refuses some automated checks; it opens normally in a browser.)</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Advanced</span>
+              </div>
+              <span class="r-used">Used in <a href="#m22">M22</a></span>
+            </li>
           </ol>
         </div>
 
@@ -3337,11 +3591,11 @@
           <h3>Practice: problem sets &amp; project ideas</h3>
           <p>The Berkeley projects are the best assignments in this subject and are the single highest-value item on this page after the two textbooks. The competition archives are the other kind of practice: real instances, with a public record of what the best systems achieve on them.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-127">
-              <span class="r-code">R-127</span>
+            <li class="resource" id="r-145">
+              <span class="r-code">R-145</span>
               <span class="r-title"><a href="https://inst.eecs.berkeley.edu/~cs188/sp26/projects/">The Berkeley Pac-Man projects</a></span>
               <span class="r-byline">— UC Berkeley CS188, Spring 2026 offering</span>
-              <p class="r-note">Six projects covering search, multi-agent search, MDPs and RL, Bayes nets and particle filters, each with an autograder. Project 1 (search and heuristic design) and Project 4 (ghostbusters — inference over time) are the two that teach the most per hour. The autograder is adversarial about admissibility, which is exactly the discipline M03 asks for.</p>
+              <p class="r-note">Six projects covering search, multi-agent search, MDPs and RL, Bayes nets and particle filters, each with an autograder. Project 1 (search and heuristic design) and Project 4 (ghostbusters — inference over time) are the two that teach the most per hour. The autograder is adversarial about admissibility, which is exactly the discipline M03 asks for. Each semester has its own copy; if this one moves, look under the course site's archive.</p>
               <div class="r-tags">
                 <span class="tag tag--core">Core</span>
                 <span class="tag tag--free">Free</span>
@@ -3350,8 +3604,8 @@
               </div>
               <span class="r-used">Used in <a href="#m2">M02</a> <a href="#m3">M03</a></span>
             </li>
-            <li class="resource" id="r-128">
-              <span class="r-code">R-128</span>
+            <li class="resource" id="r-146">
+              <span class="r-code">R-146</span>
               <span class="r-title"><a href="https://github.com/aimacode/aima-exercises">AIMA exercises</a></span>
               <span class="r-byline">— AIMA code project, ongoing</span>
               <p class="r-note">The book's exercises, maintained separately and organised by chapter. Use them as checkpoints rather than as a course: the proof exercises in the search and logic chapters are the ones worth doing, and they are where you find out whether you can actually reproduce the A* argument. (GitHub returns 403 to curl; opens normally in a browser.)</p>
@@ -3361,19 +3615,19 @@
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a></span>
             </li>
-            <li class="resource" id="r-129">
-              <span class="r-code">R-129</span>
+            <li class="resource" id="r-147">
+              <span class="r-code">R-147</span>
               <span class="r-title"><a href="https://www.icaps-conference.org/competitions/">The International Planning Competition</a></span>
-              <span class="r-byline">— ICAPS, biennial since 1998</span>
-              <p class="r-note">Domains, problem instances and results from every competition, which is the benchmark suite the entire planning literature reports against. Use the classical tracks' domains in M10 rather than inventing your own — they are calibrated in difficulty, and the published results tell you what a good planner should manage on each.</p>
+              <span class="r-byline">— ICAPS, irregular since 1998, most recently in 2026</span>
+              <p class="r-note">Domains, problem instances and results from every competition, which is the benchmark suite the entire planning literature reports against. For M10 use the classical tracks, last run in 2023, rather than inventing your own domains. The 2026 edition ran numeric and epistemic tracks only (arXiv 2612.01395 describes them), which is where to look after M11. (The ICAPS site refuses automated checks from some networks; it opens normally in a browser.)</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Advanced</span>
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-130">
-              <span class="r-code">R-130</span>
+            <li class="resource" id="r-148">
+              <span class="r-code">R-148</span>
               <span class="r-title"><a href="https://satcompetition.github.io/">The SAT Competition</a></span>
               <span class="r-byline">— SAT Association, annual since 2002</span>
               <p class="r-note">Benchmark instances and solver results going back two decades — the cleanest public record of sustained practical progress on an NP-complete problem, and the source of non-toy instances for M06's exercise. The application and crafted tracks are where the structured instances live; the random track is where your solver will lose.</p>
@@ -3383,8 +3637,8 @@
               </div>
               <span class="r-used">Used in <a href="#m6">M06</a> <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-131">
-              <span class="r-code">R-131</span>
+            <li class="resource" id="r-149">
+              <span class="r-code">R-149</span>
               <span class="r-title"><a href="https://www.minizinc.org/challenge/">The MiniZinc Challenge</a></span>
               <span class="r-byline">— MiniZinc project, annual since 2008</span>
               <p class="r-note">Annual constraint-programming competition with all models and instances published. The models are the value here: reading how experts encode scheduling, packing and rostering problems in MiniZinc will improve your own modelling faster than any tutorial, and modelling is where most of the performance in M05 actually comes from.</p>
@@ -3394,8 +3648,8 @@
               </div>
               <span class="r-used">Used in <a href="#m5">M05</a></span>
             </li>
-            <li class="resource" id="r-132">
-              <span class="r-code">R-132</span>
+            <li class="resource" id="r-150">
+              <span class="r-code">R-150</span>
               <span class="r-title"><a href="https://arcprize.org/arc-agi">ARC-AGI (the Abstraction and Reasoning Corpus)</a></span>
               <span class="r-byline">— François Chollet &amp; the ARC Prize Foundation, ongoing</span>
               <p class="r-note">The benchmark built to instantiate <a class="cite" href="#r-78" data-code="R-78">On the Measure of Intelligence</a>'s definition of intelligence: puzzles designed to resist memorisation, with a public leaderboard and a live prize. Worth attempting a few by hand in M21 to feel what "resists memorisation" means concretely, and worth following as the clearest ongoing referendum on whether scaling produces general capability.</p>
@@ -3412,8 +3666,8 @@
           <h3>Communities &amp; staying current</h3>
           <p>Classical AI's literature is conference-driven, and the conferences are specialised: planning goes to ICAPS, knowledge representation to KR, multi-agent work to AAMAS, and AAAI and IJCAI take everything. Following the right one is more efficient than following the field.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-133">
-              <span class="r-code">R-133</span>
+            <li class="resource" id="r-151">
+              <span class="r-code">R-151</span>
               <span class="r-title"><a href="https://aaai.org/">AAAI: Association for the Advancement of Artificial Intelligence</a></span>
               <span class="r-byline">— annual conference, plus AI Magazine (checked 2026-12-16)</span>
               <p class="r-note">The broad venue, and the publisher of the open archive that carries most of the historical papers on this page. <em>AI Magazine</em> is the underrated part: it publishes survey and retrospective articles aimed at practitioners, which is exactly the register missing from most conference proceedings.</p>
@@ -3423,8 +3677,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-134">
-              <span class="r-code">R-134</span>
+            <li class="resource" id="r-152">
+              <span class="r-code">R-152</span>
               <span class="r-title"><a href="https://www.aamas-conference.org/">AAMAS: Autonomous Agents and Multiagent Systems</a></span>
               <span class="r-byline">— annual (checked 2026-12-16)</span>
               <p class="r-note">Where M18's material is actively developed: mechanism design, cooperative and competitive multi-agent learning, social choice, and agent-based modelling. The most useful venue if the multi-agent half of this page turns out to be the part you need, and its blue-sky-ideas track is a good survey of what the community thinks is unsolved.</p>
@@ -3434,8 +3688,8 @@
               </div>
               <span class="r-used">Used in <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-135">
-              <span class="r-code">R-135</span>
+            <li class="resource" id="r-153">
+              <span class="r-code">R-153</span>
               <span class="r-title"><a href="https://kr.org/">KR: Principles of Knowledge Representation and Reasoning</a></span>
               <span class="r-byline">— biennial, annual since 2018</span>
               <p class="r-note">The venue for M09 and M12's material — description logics, nonmonotonic reasoning, ontologies, belief revision, and increasingly the interface between knowledge representation and learned models. Small, technical, and the place to look when you want to know whether a knowledge-representation idea has been tried.</p>
@@ -3445,8 +3699,8 @@
               </div>
               <span class="r-used">Used in <a href="#m9">M09</a></span>
             </li>
-            <li class="resource" id="r-136">
-              <span class="r-code">R-136</span>
+            <li class="resource" id="r-154">
+              <span class="r-code">R-154</span>
               <span class="r-title"><a href="https://satassociation.org/">The SAT Association</a></span>
               <span class="r-byline">— ongoing</span>
               <p class="r-note">Runs the SAT conference and the competition, and maintains the summer-school programme. Follow it if M06 was the module that caught you: the community is small, its results are cumulative and measurable, and the annual competition makes progress unusually legible compared with most of AI.</p>
@@ -3465,7 +3719,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-12-16 · 22 modules · 136 resources</span>
+    <span>Updated 2026-12-28 · 22 modules · 154 resources</span>
   </footer>
 
 </div>

@@ -382,3 +382,51 @@ dated disagreements, six pages re-reviewed to 2026-12-16, the ownership table
 extended, two audit warnings added through tests (80 tests). Twelve commits on
 `claude/elegant-cerf-ditfhp`.
 
+
+---
+
+## 2026-12-28 — in-depth review of the content
+
+> do an in-depth review of the content.
+
+Read as "Review" in `CLAUDE.md`: read and report, change no page. The December review
+had just been worked through, so this one went after what a script cannot see: whether
+statements are true, exercises finish, frontier evidence is current and pages agree.
+
+→ `reviews/2026-12-28-content-review.md`: 83 findings (23 P1, 52 P2, 8 P3), eleven
+exercises run, 553 arXiv and DOI identities and 514 other links checked.
+`generative-models-beyond-language` is not covered and still needs its own read.
+
+## 2026-12-28 — work through the content review
+
+> Yes to both the decisions and work on everything.
+
+(Answering the review's two questions: keep the exercise scripts in the repository, and
+print compute needs beside exercises that need a GPU.)
+
+→ Every item of `reviews/2026-12-28-content-review.md` carries an outcome (83 items; two
+done in part). Seven frontier modules rewritten on 2026 evidence, 32 exercise checks in
+`tools/practice-checks/`, new audit checks (88 tests), 80 sources added or replaced.
+`generative-models-beyond-language` still needs its own review.
+
+> use that split and also work on the things you can work on from still open.
+
+(The split: *Van Loon* belongs to the DeFi page and read-only re-entrancy to the blockchain
+page. "Still open" is the last section of the content review.)
+
+→ Both subjects given one owner; `classical-ai` refreshed in full; 35 more exercises run and
+fourteen corrected; `generative-models-beyond-language` checked for links, chapters,
+exercises and frontier sources, though not reviewed in full.
+
+> What do you mean about the thing in the screenshot? Also, don't keep asking me at the end
+> what needs to be refreshed. Give me a list of all the things that might need to be refreshed.
+
+(The screenshot was the line of the last report saying one module was left alone.)
+
+→ Answered in chat, with the full list of what may need a refresh. No page changed. Reports
+no longer end by asking what to refresh next.
+
+> Okay, work on them one after the other.
+
+→ Seven pages refreshed in full and an eighth except for one module; 43 more exercises run and
+twelve corrected; 86 resources added. The dated items wait for their dates.

@@ -809,3 +809,113 @@ reads the previous module.
   Crossref an empty body when throttled, and the link report then lists dozens
   of "missing" papers. Treat a burst of misses as a rate limit; pause and
   re-query only those ids.
+
+---
+
+## Run the exercise before writing its finish line (2026-12-28)
+
+Thirty-two exercises now have a script in `tools/practice-checks/`. Fourteen of the
+finish lines had been wrong, all written by someone who understood the theory. The
+patterns are worth knowing, because each looks right on paper:
+
+- **A bound is not a rate.** Value iteration contracts by *at least* γ a sweep; on a task
+  that ends it is several times faster, and no curve "decays at rate γ".
+- **A maximum over weights is not what training finds.** The exponential count of linear
+  regions is a ceiling. The wide, shallow network had the most.
+- **An inequality has a direction that depends on the source.** The Gaussian R(D) is an
+  upper bound for other sources, so a photograph lands below it.
+- **A default hides in the claim.** Whether SHAP splits credit between duplicate columns,
+  or whether a missing √d breaks training, depends on the library's tie-breaking and
+  initialisation. Name the setup.
+- **An expected value sits on the boundary.** "Between 0.900 and 0.901" fails half the
+  time when the truth is exactly 0.900.
+- **The famous formula is itself approximate.** A correct double-spend simulation does not
+  reproduce the whitepaper's number, because the whitepaper replaced a random wait by
+  its mean. A reader who gets it right would conclude they got it wrong.
+- **Effects need their ingredient.** Impurity importance favours noise columns only when
+  the labels are noisy.
+
+When the measured result contradicts the page, keep the contradiction: "predict first,
+then explain why it came out the other way" is a better exercise than the original.
+
+## A title is verified only by reading it off the page (2026-12-28)
+
+While adding sources in this session one resource was given a title that sounded right
+for the post (*Securing Ethereum: the shift to PQAI*); the post is called *PQAI #2:
+Cryptographic War Mode*. The link, date and summary were all correct, so nothing but a
+comparison with the live `<title>` would have caught it. Two older links opened
+children's books for the same reason: the shop keys on the number in the address and
+ignores the words. After adding resources, fetch every new address and compare titles;
+arXiv's API does it for papers in batches of about a dozen before it throttles.
+
+## Frontier searches: look for the settling experiment (2026-12-28)
+
+Six of the experiments the pages said would settle a debate had been run, in whole or in
+part, by the time someone searched for them by description: obfuscated planning tasks, a
+repeated developer trial, a matched hybrid-attention run, training on real web text
+containing AI writing, a hierarchical JEPA, and a broad measurement of chain-of-thought
+monitorability. Searching the topic had not turned them up. Then look for the reply: the
+most useful paper was often the second one, published within weeks by people checking
+the first.
+
+## Dated sentences should survive their date (2026-12-28)
+
+"Takes effect on 18 January 2027" is true before and after. "As of December it is
+stalled, and must be reintroduced in January" is wrong within a month. For a scheduled
+event, name the day and tell the reader what to check once it has passed.
+
+## An exercise that shows a failure must name what causes it (2026-12-28)
+
+"Train a VQ-VAE and watch the codebook collapse" fails on a small codebook, "make the decoder
+more powerful" does nothing if the decoder stays linear, and a GAN with balanced learning
+rates covers every mode. Demonstrations of a failure mode need the condition that produces
+it, with a number, and so does the repair: moving-average updates are widely listed as a
+fix for codebook collapse and brought back only a tenth of the entries.
+
+## Search per module, not per topic (2026-12-28)
+
+A review that searched `classical-ai` as a subject found its frontier module out of date. One
+query per module found six more changed modules, including two (constraint solvers and SAT)
+that looked like settled history. Query arXiv one request at a time: parallel queries come
+back empty with status 200, which reads as "nothing new".
+
+## Contents pages move under living documents (2026-12-28)
+
+Lecture notes on arXiv are revised. Four rows cited chapters of one set of notes that had
+been renumbered or never matched. Re-read the contents page of anything with a version
+number at every refresh, and cite sections by number and subject, so a mismatch shows.
+
+## Read the arXiv listing, not only the title (2026-12-28)
+
+A paper titled "The Capacity of the Relay Channel" would have settled a problem open since
+1971. Its listing carried the author's comment that the claim no longer stands, and a
+counterexample had its own paper. Before citing a big claim, read the comments field, the
+version history and whatever cites it. Take the title from the current version too: one
+had gained the word that qualified its claim.
+
+## Developers' call notes are primary sources (2026-12-28)
+
+News searches for the blockchain page found nothing new after 17 December. The notes of the
+calls on 22 and 28 December held two decisions that changed what a module teaches, one of
+them the suspension of slashing. For any protocol that is governed in the open, read the
+last two or three meeting notes at every refresh.
+
+## "Every module" has to be checked against the query list (2026-12-28)
+
+Eight commits said every module had been searched. Comparing the modules with the queries
+showed about sixty with none of their own; searching most of those changed nine more
+modules, including two blockchain ones with new attacks. Keep the list of modules and the
+list of queries side by side and tick them off before writing the claim.
+
+## Second-hand counts drift upwards (2026-12-28)
+
+"Gold in all four categories" had come from a search summary; the results page lists five.
+Reread every number and every "all", "first" and "only" against the page it came from before
+committing, as a separate pass after writing.
+
+## A check that is too kind proves nothing (2026-12-28)
+
+Several first versions of the exercise checks passed or failed for reasons of their own: a
+planner that never left its training data, twins that were not alike enough for the lasso to
+choose, a bound compared with the wrong baseline. Vary the condition that is supposed to
+matter before believing either answer, and print the measurement, not only PASS.

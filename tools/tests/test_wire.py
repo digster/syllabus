@@ -28,9 +28,11 @@ class WireHappyPath(unittest.TestCase):
 
     def test_back_references_are_sorted_and_deduplicated(self):
         used = re.findall(r'<span class="r-used">(.*?)</span>', self.html)
-        # Book B is cited twice in M01 and once in M03: listed once each, in order.
         self.assertEqual(used[1], 'Used in <a href="#m1">M01</a> <a href="#m3">M03</a>')
         self.assertEqual(self.stats.used["r-02"], [1, 3])
+        # A module that cites one resource twice is still listed once.
+        _, stats = wire.wire(draft({1: ["Book A", "Book A"]}, ["Book A"]))
+        self.assertEqual(stats.used["r-01"], [1])
 
     def test_count_placeholders_and_hours_are_filled(self):
         self.assertNotIn("{{", self.html)
@@ -39,7 +41,7 @@ class WireHappyPath(unittest.TestCase):
         self.assertIn('<span class="meta">≈9 hours</span>', self.html)  # 2 + 3 + 4
         self.assertIn("Full course (≈9 h)", self.html)
         self.assertEqual((self.stats.modules, self.stats.resources, self.stats.citations, self.stats.hours),
-                         (3, 4, 6, 9))
+                         (3, 4, 5, 9))
 
     def test_rewiring_a_wired_page_changes_nothing(self):
         again, _ = wire.wire(self.html)

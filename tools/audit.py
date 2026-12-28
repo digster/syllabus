@@ -4,8 +4,9 @@
     python3 tools/audit.py                 # every topic page under docs/
     python3 tools/audit.py world-models    # one or more slugs
 
-Prints one summary line per page, then a FAIL line for each contract violation
-and a WARN line for each thing worth a look. Exits 1 if any page has a FAIL.
+Prints one summary line per page, then a FAIL line for each contract violation,
+a WARN line for each thing worth a look, and a LOOK line for each pointer into
+another page's modules. Exits 1 if any page has a FAIL.
 
 FAIL — mechanical parts of the contract:
   * module ids m1..mN in order, matching M-codes, an effort estimate, and the six
@@ -18,6 +19,8 @@ FAIL — mechanical parts of the contract:
   * every citation well-formed, its data-code matching its href, its target present;
   * every r-used naming exactly the modules that cite the resource, and none empty;
   * every in-page anchor resolving;
+  * every sibling module cited by number ("M16 of <link>", "<link> M01–M03", "M08 of
+    the sibling page") existing on that sibling;
   * module and resource counts agreeing across meta tags, hero, footer and the
     catalog card; the hero's hours and the "Full course" route equal to the sum of
     module efforts; every other route in #paths that states hours ("Working
@@ -36,15 +39,21 @@ page is clean of it:
     page without an alias table);
   * a module-why after M01 that names no other module;
   * a work-through row with an inline element besides its citation;
+  * a module assigning one resource twice, or two rows of one module saying the same
+    thing about different resources;
   * a cost tag that is not exactly "Free" or "Paid", a resource with no cost tag, a
     tag span with an unknown class, tag text outside ASCII, →, ≈ and ×;
   * Core on more than 15% of resources, or on a Communities entry;
   * a byline with neither a year nor "ongoing";
   * a module whose newest dated source is more than two years older than the
-    page's review date;
+    page's review date — a byline saying "ongoing", "offering", "checked" or
+    "annual" is evergreen and does not count, because the year in it is ours;
   * no syllabus:reviewed date; #about under 120 words; #mastery under ten claims,
     more claims than modules, or claims not written "You can…"; a catalog card
     description over seventy words.
+LOOK — a pointer that resolves but may name the wrong module. The target's title is
+printed beside it, because a number that merely exists proves nothing: four broken
+pointers survived two reviews that way. Read them whenever a page is renumbered.
 
 A route's module list is the run of module references at the start of its text,
 joined by commas, "then", "and" or "plus"; it ends at the first other word, so
@@ -59,6 +68,7 @@ import html
 import logging
 import re
 import sys
+from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -91,6 +101,16 @@ LIST_LIMIT = 8             # ids shown in one WARN line before it is truncated
 RESOURCE_BLOCK = re.compile(
     r'<li class="resource" id="(r-\d+)">(.*?)</li>\s*(?=<li class="resource"|</ol>)', re.S)
 YEAR = re.compile(r"\b(1[5-9]\d\d|20\d\d)\b")
+# A byline with one of these words is dated by whoever last checked it, not by its content.
+EVERGREEN = re.compile(r"\b(ongoing|offerings?|checked|annual(ly)?)\b", re.I)
+# Module numbers next to a sibling page: "M08 and M16", "M01–M03 and M09–M12".
+_REFS = r"M\d+(?:\s*(?:[–-]|,|and|,\s*and)\s*M\d+)*"
+_LINK = r'<a href="\.\./([a-z0-9-]+)/">[^<]*</a>'
+SIBLING_REFS = [   # (pattern, group holding the numbers, group holding the slug or None)
+    (re.compile(rf"\b({_REFS})\s+of\s+{_LINK}"), 1, 2),
+    (re.compile(rf"{_LINK}\s+({_REFS})"), 2, 1),
+    (re.compile(rf"\b({_REFS})\s+of\s+the\s+sibling\s+page"), 1, None),
+]
 # Addresses that name a whole channel or feed rather than one video, playlist or episode.
 CHANNEL_URL = re.compile(r"youtube\.com/(@|c/|channel/|user/)|/feed/?$|/rss/?$|\.rss$|/podcast/?$", re.I)
 
@@ -100,6 +120,7 @@ class AuditResult:
     slug: str
     fails: list[str] = field(default_factory=list)
     warns: list[str] = field(default_factory=list)
+    looks: list[str] = field(default_factory=list)
     stats: dict[str, int] = field(default_factory=dict)
 
 
@@ -331,6 +352,8 @@ def _advise_modules(s: str, r: AuditResult, bylines: dict[str, str], review_year
     """Why-paragraphs, work-through rows and the age of each module's sources."""
     no_ref: list[str] = []
     inline: list[str] = []
+    twice: list[str] = []
+    same_text: list[str] = []
     old: list[str] = []
     for n, body in re.findall(r'<article class="module" id="m(\d+)">(.*?)</article>', s, re.S):
         # The why-paragraph is where the dependency test is written down, by number.
@@ -340,12 +363,21 @@ def _advise_modules(s: str, r: AuditResult, bylines: dict[str, str], review_year
         # .assigned li is a flex row: any element after the citation is an item that
         # cannot wrap, and the page scrolls sideways at 380 px.
         assigned = re.search(r'<ul class="assigned">(.*?)</ul>', body, re.S)
+        codes: Counter[str] = Counter()
+        texts: dict[str, list[str]] = {}
         for item in re.findall(r"<li>(.*?)</li>", assigned.group(1), re.S) if assigned else []:
             cite = re.search(r'<a class="cite"[^>]*data-code="(R-\d+)"[^>]*>.*?</a>', item, re.S)
             rest = item.replace(cite.group(0), "", 1) if cite else item
+            code = cite.group(1) if cite else "?"
             if re.search(r"<[a-zA-Z]", rest):
-                inline.append(f"m{n} ({cite.group(1) if cite else '?'})")
+                inline.append(f"m{n} ({code})")
+            codes[code] += 1
+            texts.setdefault(_text(rest), []).append(code)
+        twice += [f"m{n} ({code})" for code, count in codes.items() if count > 1]
+        # Two papers with one sentence between them: the row says nothing about either.
+        same_text += [f"m{n} ({', '.join(cs)})" for cs in texts.values() if len(set(cs)) > 1]
         years = [int(y) for rid in set(re.findall(r'href="#(r-\d+)"', body))
+                 if not EVERGREEN.search(bylines.get(rid, ""))
                  for y in YEAR.findall(bylines.get(rid, ""))]
         if review_year and years and max(years) < review_year - SOURCE_AGE_YEARS:
             old.append(f"m{n} ({max(years)})")
@@ -354,9 +386,49 @@ def _advise_modules(s: str, r: AuditResult, bylines: dict[str, str], review_year
     if inline:
         r.warns.append(f"{len(inline)} work-through rows carry an inline element besides the citation: "
                        f"{_some(inline)}")
+    if twice:
+        r.warns.append(f"{len(twice)} modules assign the same resource twice: {_some(twice)}")
+    if same_text:
+        r.warns.append(f"{len(same_text)} sets of work-through rows share one text: {_some(same_text)}")
     if old:
         r.warns.append(f"{len(old)} modules whose newest dated source is before "
                        f"{review_year - SOURCE_AGE_YEARS}: {_some(old)}")
+
+
+def _module_titles(root: Path, slug: str) -> dict[int, str]:
+    page = root / "docs" / slug / "index.html"
+    if not page.exists():
+        return {}
+    return {int(n): _text(title) for n, title in re.findall(
+        r'<article class="module" id="m(\d+)">.*?<h3 class="module-title">(.*?)</h3>',
+        page.read_text(encoding="utf-8"), re.S)}
+
+
+def _check_siblings(root: Path, slug: str, s: str, r: AuditResult) -> None:
+    """Module numbers cited on other pages: a missing one fails, the rest are printed to be read."""
+    body = s[s.find("<main"):s.find('id="resources"')]
+    links = Counter(re.findall(r'href="\.\./([a-z0-9-]+)/"', body))
+    # "the sibling page" with no link beside it means the page this one links most.
+    default = links.most_common(1)[0][0] if links else None
+    titles: dict[str, dict[int, str]] = {}
+    seen: set[tuple[str, int]] = set()
+    for pattern, refs, target in SIBLING_REFS:
+        for m in pattern.finditer(body):
+            sibling = m.group(target) if target else default
+            if sibling is None:
+                r.fails.append(f"'{_text(m.group(0))}' but the page links no sibling")
+                continue
+            names = titles.setdefault(sibling, _module_titles(root, sibling))
+            for first, last in MODULE_REF.findall(m.group(refs)):
+                for n in range(int(first), int(last or first) + 1):
+                    if (sibling, n) in seen:
+                        continue
+                    seen.add((sibling, n))
+                    if n in names:
+                        r.looks.append(f"points at {sibling} M{n:02d} — {names[n]}")
+                    else:
+                        r.fails.append(f"points at {sibling} M{n:02d}, which does not exist")
+    r.looks.sort()
 
 
 def _advise_resources(s: str, r: AuditResult) -> dict[str, str]:
@@ -475,6 +547,7 @@ def audit_page(root: Path, slug: str) -> AuditResult:
     _check_resources(s, r)
     _check_counts(root, slug, s, r, hours)
     _check_markup(s, r)
+    _check_siblings(root, slug, s, r)
     # Advisory checks last, so the FAIL lines above read the same as they always have.
     review_year = _advise_sections(root, slug, s, r)
     _advise_modules(s, r, _advise_resources(s, r), review_year)
@@ -485,7 +558,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Audit topic pages against the page contract.")
     parser.add_argument("slugs", nargs="*", help="topic slugs (default: every topic page)")
     parser.add_argument("--root", type=Path, default=REPO_ROOT, help="repository root")
-    parser.add_argument("-q", "--quiet", action="store_true", help="hide WARN lines")
+    parser.add_argument("-q", "--quiet", action="store_true", help="hide WARN and LOOK lines")
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(name)s: %(levelname)s: %(message)s")
 
@@ -502,6 +575,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  FAIL {line}")
         for line in [] if args.quiet else r.warns:
             print(f"  WARN {line}")
+        for line in [] if args.quiet else r.looks:
+            print(f"  LOOK {line}")
         failed += bool(r.fails)
     log.info("%d of %d pages failed", failed, len(slugs))
     return 1 if failed else 0

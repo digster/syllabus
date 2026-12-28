@@ -27,7 +27,7 @@ DATE = "2026-12-07"
 
 def module(n: int, cited: list[str], effort: int) -> str:
     items = "\n".join(
-        f'            <li><a class="cite" href="#r-00" data-code="R-00">{t}</a> — read it.</li>'
+        f'            <li><a class="cite" href="#r-00" data-code="R-00">{t}</a> — read it for {t.lower()}.</li>'
         for t in cited)
     # The audit warns when a why-paragraph after M01 names no other module.
     why = f"Why module {n} exists." if n == 1 else f"Why module {n} exists, after M{n - 1:02d}."
@@ -156,8 +156,8 @@ def catalog(slug: str, modules: int, resources: int, date: str = DATE,
 
 
 def standard_draft() -> str:
-    """Three modules, four resources; R-B is cited twice in M01 and once in M03."""
-    return draft({1: ["Book A", "Book B", "Book B"], 2: ["Book C"], 3: ["Book D", "Book B"]},
+    """Three modules, four resources; Book B is cited by M01 and M03."""
+    return draft({1: ["Book A", "Book B"], 2: ["Book C"], 3: ["Book D", "Book B"]},
                  ["Book A", "Book B", "Book C", "Book D"], efforts={1: 2, 2: 3, 3: 4})
 
 
