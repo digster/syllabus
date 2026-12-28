@@ -417,3 +417,11 @@ page. "Still open" is the last section of the content review.)
 → Both subjects given one owner; `classical-ai` refreshed in full; 35 more exercises run and
 fourteen corrected; `generative-models-beyond-language` checked for links, chapters,
 exercises and frontier sources, though not reviewed in full.
+
+> What do you mean about the thing in the screenshot? Also, don't keep asking me at the end
+> what needs to be refreshed. Give me a list of all the things that might need to be refreshed.
+
+(The screenshot was the line of the last report saying one module was left alone.)
+
+→ Answered in chat, with the full list of what may need a refresh. No page changed. Reports
+no longer end by asking what to refresh next.
