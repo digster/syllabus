@@ -94,7 +94,12 @@ part of the unit tests, because some need PyTorch.
 | | `m14-latent-actions.py` | codes that follow the agent, the distractor, or neither |
 | | `m16-probes-and-coherence.py` | a world small enough to be learned outright |
 | | `m18-confounded-ice.py` | interventions alone against interventions pooled with recordings |
-| CS-01 | `m04-double-spend.py` | the exact double-spend chance against the whitepaper's; the selfish-mining threshold |
+| CS-01 | `m01-hashcash.py` | average work per bit, and how far single runs scatter |
+| | `m02-nonce-reuse.py` | ECDSA by hand; the key falls out of a repeated nonce |
+| | `m04-double-spend.py` | the exact double-spend chance against the whitepaper's; the selfish-mining threshold |
+| | `m06-lock-rule.py` | no forks with the precommit lock, thousands without |
+| | `m07-slashing.py` | every planted offence found, no honest validator flagged |
+| | `m09-small-evm.py` | a small interpreter, out-of-gas, and a storage slot by hand |
 | | `m14-sampling.py` | samples needed to notice missing data |
 | EF-01 | `m06-curves.py` | StableSwap against constant product; idle time of a range position |
 | | `m09-terra.py` | the collapse, and what a redemption cap does instead |
