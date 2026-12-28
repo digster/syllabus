@@ -6,7 +6,7 @@
 <title>Generative AI: Large Language Models — Syllabus Library</title>
 <meta name="description" content="A sequenced study plan for large language models: tokenisation, modern architecture decisions, pretraining data and scaling, distributed training, evaluation and its failures, supervised fine-tuning and LoRA, preference optimisation from RLHF to DPO to GRPO, reasoning and RLVR, inference and KV caching, long context, in-context learning, retrieval, agents and tool use, decoding, interpretability, jailbreaks and prompt injection, hallucination, distillation, and serving economics.">
 <meta name="syllabus:modules" content="22">
-<meta name="syllabus:resources" content="212">
+<meta name="syllabus:resources" content="213">
 <meta name="syllabus:updated" content="2026-12-28">
 <meta name="syllabus:reviewed" content="2026-12-28">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -33,7 +33,7 @@
     <p class="lede">A language model predicts the next token. Everything else — instruction following, reasoning, tool use, the entire industry — is what happens when you scale that objective, then spend a second training budget teaching the result to be useful. This syllabus covers the full pipeline: tokenisation through pretraining data and distributed training, then evaluation, post-training from RLHF to GRPO, reasoning with verifiable rewards, and the inference stack that decides whether any of it is affordable. It is deliberately explicit about which parts are settled and which changed in 2025 and 2026.</p>
     <div class="meta-row">
       <span class="meta">22 modules</span>
-      <span class="meta">212 resources</span>
+      <span class="meta">213 resources</span>
       <span class="meta">≈188 hours</span>
       <span class="meta">Intermediate → Advanced</span>
       <span class="meta">Reviewed 2026-12-28</span>
@@ -172,9 +172,9 @@
             <li><a class="cite" href="#r-09" data-code="R-09">CS336: Language Modeling from Scratch</a> — lecture 1, for the course's framing of what building one of these actually involves.</li>
             <li><a class="cite" href="#r-12" data-code="R-12">Neural Networks: Zero to Hero</a> — the bigram and MLP language-model videos, which build the objective from nothing.</li>
           
-            <li><a class="cite" href="#r-156" data-code="R-156">Deep Dive into LLMs like ChatGPT</a> — Karpathy's three-hour overview of this whole syllabus; watch it before starting, not after.</li>
+            <li><a class="cite" href="#r-157" data-code="R-157">Deep Dive into LLMs like ChatGPT</a> — Karpathy's three-hour overview of this whole syllabus; watch it before starting, not after.</li>
             <li><a class="cite" href="#r-05" data-code="R-05">Understanding Deep Learning</a> — Chapter 12, if the transformer prerequisite needs refreshing before M03.</li>
-            <li><a class="cite" href="#r-159" data-code="R-159">[1hr Talk] Intro to Large Language Models</a> — the whole talk, as the map this page fills in.</li>
+            <li><a class="cite" href="#r-160" data-code="R-160">[1hr Talk] Intro to Large Language Models</a> — the whole talk, as the map this page fills in.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -231,8 +231,8 @@
             <li><a class="cite" href="#r-16" data-code="R-16">Neural Machine Translation of Rare Words with Subword Units</a> — the BPE paper, where subword tokenisation enters NLP.</li>
             <li><a class="cite" href="#r-12" data-code="R-12">Neural Networks: Zero to Hero</a> — the "Let's build the GPT tokenizer" video, which implements BPE from scratch and demonstrates each pathology live.</li>
             <li><a class="cite" href="#r-09" data-code="R-09">CS336: Language Modeling from Scratch</a> — the tokenisation lecture and its assignment, which is the most thorough treatment available.</li>
-            <li><a class="cite" href="#r-192" data-code="R-192">tiktokenizer</a> — paste real text and watch the boundaries; ten minutes here is worth an hour of reading.</li>
-            <li><a class="cite" href="#r-193" data-code="R-193">tiktoken</a> — the library, for measuring token counts across languages and for the encoding definitions.</li>
+            <li><a class="cite" href="#r-193" data-code="R-193">tiktokenizer</a> — paste real text and watch the boundaries; ten minutes here is worth an hour of reading.</li>
+            <li><a class="cite" href="#r-194" data-code="R-194">tiktoken</a> — the library, for measuring token counts across languages and for the encoding definitions.</li>
           
             <li><a class="cite" href="#r-03" data-code="R-03">Build a Large Language Model (From Scratch)</a> — Chapter 2, which implements the tokeniser and data loader in PyTorch alongside the explanation.</li>
           </ul>
@@ -319,11 +319,11 @@
             <li><a class="cite" href="#r-09" data-code="R-09">CS336: Language Modeling from Scratch</a> — the architecture lecture, which surveys exactly this list with the evidence for each.</li>
             <li><a class="cite" href="#r-20" data-code="R-20">The Llama 3 Herd of Models</a> — a full technical report; read the architecture and data sections as a worked example of what these decisions look like in one system.</li>
           
-            <li><a class="cite" href="#r-168" data-code="R-168">The Illustrated Transformer</a> — re-read it here with the modern variants in mind; the diagrams still map onto the current block.</li>
+            <li><a class="cite" href="#r-169" data-code="R-169">The Illustrated Transformer</a> — re-read it here with the modern variants in mind; the diagrams still map onto the current block.</li>
             <li><a class="cite" href="#r-13" data-code="R-13">CS25: Transformers United</a> — talks by the authors of several of these decisions, explaining why they were made.</li>
-            <li><a class="cite" href="#r-187" data-code="R-187">Hugging Face Transformers documentation</a> — open a modern model's modelling source and identify each decision in the code.</li>
-            <li><a class="cite" href="#r-161" data-code="R-161">Attention in transformers, step-by-step</a> — a visual pass through attention before the variants.</li>
-            <li><a class="cite" href="#r-172" data-code="R-172">A Visual Guide to Mixture of Experts (MoE)</a> — routing and load balancing, drawn.</li>
+            <li><a class="cite" href="#r-188" data-code="R-188">Hugging Face Transformers documentation</a> — open a modern model's modelling source and identify each decision in the code.</li>
+            <li><a class="cite" href="#r-162" data-code="R-162">Attention in transformers, step-by-step</a> — a visual pass through attention before the variants.</li>
+            <li><a class="cite" href="#r-173" data-code="R-173">A Visual Guide to Mixture of Experts (MoE)</a> — routing and load balancing, drawn.</li>
             <li><a class="cite" href="#r-77" data-code="R-77">DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model</a> — the multi-head latent attention section.</li>
             <li><a class="cite" href="#r-129" data-code="R-129">DeepSeek-V3.2: Pushing the Frontier of Open Large Language Models</a> — the section on DeepSeek Sparse Attention: what is selected, by what, and how it was trained.</li>
             <li><a class="cite" href="#r-130" data-code="R-130">DeepSeek-V4: Towards Highly Efficient Million-Token Context Intelligence</a> — the architecture section, as your test of this module. Mark every decision that is not on the list above; there should be none.</li>
@@ -470,8 +470,8 @@
             <li><a class="cite" href="#r-27" data-code="R-27">Tensor Programs V: Tuning Large Neural Networks via Zero-Shot Hyperparameter Transfer</a> — μP, and the result that makes hyperparameter search affordable at scale.</li>
             <li><a class="cite" href="#r-09" data-code="R-09">CS336: Language Modeling from Scratch</a> — the scaling-laws lecture and its assignment, which has you fit a law on a real ladder.</li>
           
-            <li><a class="cite" href="#r-205" data-code="R-205">CS336 assignments</a> — the scaling-laws assignment, which has you fit a law on a real ladder rather than read about one.</li>
-            <li><a class="cite" href="#r-163" data-code="R-163">Large Language Models in Five Formulas</a> — the FLOP-count and Chinchilla sections.</li>
+            <li><a class="cite" href="#r-206" data-code="R-206">CS336 assignments</a> — the scaling-laws assignment, which has you fit a law on a real ladder rather than read about one.</li>
+            <li><a class="cite" href="#r-164" data-code="R-164">Large Language Models in Five Formulas</a> — the FLOP-count and Chinchilla sections.</li>
             <li><a class="cite" href="#r-132" data-code="R-132">Chinchilla Scaling: A replication attempt</a> — the abstract and the refitted curve. It is short, and a model of how to check a famous result from its own plots.</li>
           </ul>
 
@@ -530,14 +530,14 @@
 
           <h4>Work through</h4>
           <ul class="assigned">
-            <li><a class="cite" href="#r-169" data-code="R-169">The Ultra-Scale Playbook</a> — the practical guide to composing these strategies, with measured throughput for each configuration.</li>
+            <li><a class="cite" href="#r-170" data-code="R-170">The Ultra-Scale Playbook</a> — the practical guide to composing these strategies, with measured throughput for each configuration.</li>
             <li><a class="cite" href="#r-20" data-code="R-20">The Llama 3 Herd of Models</a> — the infrastructure section, which reports real failure rates and interruption causes over a production run. Unusually candid.</li>
             <li><a class="cite" href="#r-28" data-code="R-28">OPT: Open Pre-trained Transformer Language Models</a> — read the accompanying logbook rather than the paper: a day-by-day record of a large run going wrong and being recovered. Nothing else is this honest.</li>
-            <li><a class="cite" href="#r-170" data-code="R-170">How to Scale Your Model</a> — for the roofline reasoning behind the configuration choices.</li>
+            <li><a class="cite" href="#r-171" data-code="R-171">How to Scale Your Model</a> — for the roofline reasoning behind the configuration choices.</li>
             <li><a class="cite" href="#r-09" data-code="R-09">CS336: Language Modeling from Scratch</a> — the systems lectures and the distributed-training assignment.</li>
           
-            <li><a class="cite" href="#r-202" data-code="R-202">nanoGPT</a> — its training script is the smallest complete example of the loop, checkpointing and resumption discussed here.</li>
-            <li><a class="cite" href="#r-208" data-code="R-208">nanochat</a> — run the speedrun, then change one stage and measure the effect.</li>
+            <li><a class="cite" href="#r-203" data-code="R-203">nanoGPT</a> — its training script is the smallest complete example of the loop, checkpointing and resumption discussed here.</li>
+            <li><a class="cite" href="#r-209" data-code="R-209">nanochat</a> — run the speedrun, then change one stage and measure the effect.</li>
             <li><a class="cite" href="#r-148" data-code="R-148">The Role of Quantization in Loss Spikes</a> — the precision sweep on the output layer, and the list of older fixes that turn out to act on the same error.</li>
           </ul>
 
@@ -606,16 +606,16 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-29" data-code="R-29">Holistic Evaluation of Language Models</a> — HELM, for the argument that a single number is never enough and for the standardised-conditions methodology.</li>
             <li><a class="cite" href="#r-30" data-code="R-30">Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena</a> — the paper that established the practice and quantified its biases in the same document.</li>
-            <li><a class="cite" href="#r-200" data-code="R-200">Arena (formerly LMArena) leaderboard</a> — the live leaderboard; read the methodology and the style-control toggle rather than the rankings.</li>
-            <li><a class="cite" href="#r-201" data-code="R-201">HELM</a> — the running results, useful as an index of which benchmarks are still discriminating.</li>
-            <li><a class="cite" href="#r-195" data-code="R-195">lm-evaluation-harness (EleutherAI evaluation framework)</a> — the standard harness; read its documentation on prompt formatting, because that is where reproducibility is won or lost.</li>
+            <li><a class="cite" href="#r-201" data-code="R-201">Arena (formerly LMArena) leaderboard</a> — the live leaderboard; read the methodology and the style-control toggle rather than the rankings.</li>
+            <li><a class="cite" href="#r-202" data-code="R-202">HELM</a> — the running results, useful as an index of which benchmarks are still discriminating.</li>
+            <li><a class="cite" href="#r-196" data-code="R-196">lm-evaluation-harness (EleutherAI evaluation framework)</a> — the standard harness; read its documentation on prompt formatting, because that is where reproducibility is won or lost.</li>
           
             <li><a class="cite" href="#r-04" data-code="R-04">AI Engineering</a> — the evaluation chapters, which are the most practical treatment in print of this module's problems.</li>
             <li><a class="cite" href="#r-86" data-code="R-86">Large Language Models Are Not Robust Multiple Choice Selectors</a> — the selection-bias analysis.</li>
             <li><a class="cite" href="#r-87" data-code="R-87">When Benchmarks are Targets: Revealing the Sensitivity of Large Language Model Leaderboards</a> — the perturbation experiments.</li>
             <li><a class="cite" href="#r-89" data-code="R-89">Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations</a> — the standard-error recipes, which the practice needs.</li>
             <li><a class="cite" href="#r-88" data-code="R-88">Lessons from the Trenches on Reproducible Evaluation of Language Models</a> — the reporting recommendations.</li>
-            <li><a class="cite" href="#r-173" data-code="R-173">Does style matter? Disentangling style and substance in Chatbot Arena</a> — the style-control method and the ranking change.</li>
+            <li><a class="cite" href="#r-174" data-code="R-174">Does style matter? Disentangling style and substance in Chatbot Arena</a> — the style-control method and the ranking change.</li>
             <li><a class="cite" href="#r-90" data-code="R-90">The Leaderboard Illusion</a> — the audit findings.</li>
             <li><a class="cite" href="#r-09" data-code="R-09">CS336: Language Modeling from Scratch</a> — lecture 12 of the Spring 2026 recordings, on evaluation.</li>
             <li><a class="cite" href="#r-149" data-code="R-149">A Randomized Framework for Validating Benchmark Contamination Claims</a> — the design, and the difference between retaining an item and using it.</li>
@@ -680,12 +680,12 @@
             <li><a class="cite" href="#r-32" data-code="R-32">LoRA: Low-Rank Adaptation of Large Language Models</a> — the method, and the intrinsic-rank argument behind it.</li>
             <li><a class="cite" href="#r-33" data-code="R-33">QLoRA: Efficient Finetuning of Quantized LLMs</a> — 4-bit base weights, paged optimisers and the NF4 datatype; the paper that made this accessible on consumer hardware.</li>
             <li><a class="cite" href="#r-34" data-code="R-34">LIMA: Less Is More for Alignment</a> — the thousand-example result and the superficial-alignment hypothesis, read as a hypothesis with contested evidence.</li>
-            <li><a class="cite" href="#r-194" data-code="R-194">TRL</a> — the library's SFT trainer, and specifically its handling of chat templates and completion-only loss masking.</li>
+            <li><a class="cite" href="#r-195" data-code="R-195">TRL</a> — the library's SFT trainer, and specifically its handling of chat templates and completion-only loss masking.</li>
           
             <li><a class="cite" href="#r-10" data-code="R-10">The Hugging Face LLM Course</a> — the fine-tuning chapters, for the tooling path through this module.</li>
-            <li><a class="cite" href="#r-160" data-code="R-160">State of GPT</a> — the pipeline half, for why each post-training stage exists.</li>
+            <li><a class="cite" href="#r-161" data-code="R-161">State of GPT</a> — the pipeline half, for why each post-training stage exists.</li>
             <li><a class="cite" href="#r-07" data-code="R-07">Hands-On Large Language Models</a> — the fine-tuning chapters, with their notebooks.</li>
-            <li><a class="cite" href="#r-209" data-code="R-209">smol course (Hugging Face)</a> — the instruction-tuning and preference units.</li>
+            <li><a class="cite" href="#r-210" data-code="R-210">smol course (Hugging Face)</a> — the instruction-tuning and preference units.</li>
             <li><a class="cite" href="#r-134" data-code="R-134">LoRA Learns Less and Forgets Less</a> — the figures plotting learning against forgetting. Your practice reproduces one point of each curve.</li>
           </ul>
 
@@ -830,7 +830,7 @@
             <li><a class="cite" href="#r-44" data-code="R-44">DAPO: An Open-Source LLM Reinforcement Learning System at Scale</a> — a fully open RLVR recipe with the specific GRPO modifications that made it stable.</li>
             <li><a class="cite" href="#r-02" data-code="R-02">A Little Bit of Reinforcement Learning from Human Feedback</a> — the reasoning-training chapters, for how this fits into the wider post-training picture.</li>
           
-            <li><a class="cite" href="#r-158" data-code="R-158">Speculations on Test-Time Scaling (o1)</a> — the candidate mechanisms for test-time scaling, to check against DeepSeek-R1.</li>
+            <li><a class="cite" href="#r-159" data-code="R-159">Speculations on Test-Time Scaling (o1)</a> — the candidate mechanisms for test-time scaling, to check against DeepSeek-R1.</li>
             <li><a class="cite" href="#r-92" data-code="R-92">Self-Consistency Improves Chain of Thought Reasoning in Language Models</a> — the method and the sample-count curves.</li>
             <li><a class="cite" href="#r-93" data-code="R-93">Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting</a> — the biasing experiments.</li>
             <li><a class="cite" href="#r-94" data-code="R-94">Measuring Faithfulness in Chain-of-Thought Reasoning</a> — the interventions and the scale trend.</li>
@@ -903,11 +903,11 @@
             <li><a class="cite" href="#r-46" data-code="R-46">Fast Inference from Transformers via Speculative Decoding</a> — read the rejection-sampling proof; the unchanged output distribution is why it costs nothing in quality. What it costs in compute is this module's arithmetic.</li>
             <li><a class="cite" href="#r-47" data-code="R-47">Efficiently Scaling Transformer Inference</a> — the partitioning and latency/throughput analysis, which is the systems foundation for the rest.</li>
             <li><a class="cite" href="#r-48" data-code="R-48">GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers</a> — for how 4-bit weight quantisation is actually done and what it costs.</li>
-            <li><a class="cite" href="#r-185" data-code="R-185">vLLM documentation</a> — the deployment and performance-tuning guides; the configuration options are a good map of this module's concepts.</li>
-            <li><a class="cite" href="#r-186" data-code="R-186">SGLang documentation</a> — for RadixAttention and structured-output support, and as the second implementation to compare against.</li>
+            <li><a class="cite" href="#r-186" data-code="R-186">vLLM documentation</a> — the deployment and performance-tuning guides; the configuration options are a good map of this module's concepts.</li>
+            <li><a class="cite" href="#r-187" data-code="R-187">SGLang documentation</a> — for RadixAttention and structured-output support, and as the second implementation to compare against.</li>
           
             <li><a class="cite" href="#r-76" data-code="R-76">SGLang: Efficient Execution of Structured Language Model Programs</a> — the RadixAttention paper, for automatic prefix-cache reuse across requests.</li>
-            <li><a class="cite" href="#r-157" data-code="R-157">Fast LLM Serving with vLLM and PagedAttention</a> — the memory-fragmentation argument and the paging design, from the authors.</li>
+            <li><a class="cite" href="#r-158" data-code="R-158">Fast LLM Serving with vLLM and PagedAttention</a> — the memory-fragmentation argument and the paging design, from the authors.</li>
             <li><a class="cite" href="#r-09" data-code="R-09">CS336: Language Modeling from Scratch</a> — lecture 10 of the Spring 2026 recordings, on inference.</li>
             <li><a class="cite" href="#r-126" data-code="R-126">DistServe: Disaggregating Prefill and Decoding for Goodput-optimized Large Language Model Serving</a> — the prefill–decode interference analysis.</li>
           </ul>
@@ -972,10 +972,10 @@
             <li><a class="cite" href="#r-50" data-code="R-50">YaRN: Efficient Context Window Extension of Large Language Models</a> — the frequency-band-aware interpolation used to extend DeepSeek and Qwen models' context in 2024–25.</li>
             <li><a class="cite" href="#r-51" data-code="R-51">Efficient Streaming Language Models with Attention Sinks</a> — the attention-sink finding and its use for unbounded streaming.</li>
             <li><a class="cite" href="#r-17" data-code="R-17">RoFormer: Enhanced Transformer with Rotary Position Embedding</a> — reread the frequency structure here; extension methods all manipulate it.</li>
-            <li><a class="cite" href="#r-185" data-code="R-185">vLLM documentation</a> — the prefix-caching and long-context configuration notes, for what this costs in practice.</li>
+            <li><a class="cite" href="#r-186" data-code="R-186">vLLM documentation</a> — the prefix-caching and long-context configuration notes, for what this costs in practice.</li>
             <li><a class="cite" href="#r-99" data-code="R-99">BABILong: Testing the Limits of LLMs with Long Context Reasoning-in-a-Haystack</a> — accuracy against length on tasks that need two or three facts, and the share of the context models effectively used.</li>
             <li><a class="cite" href="#r-100" data-code="R-100">NoLiMa: Long-Context Evaluation Beyond Literal Matching</a> — what happens to a needle test when the question shares no words with the needle.</li>
-            <li><a class="cite" href="#r-174" data-code="R-174">Context Rot: How Increasing Input Tokens Impacts LLM Performance</a> — the experiments with one distractor and with shuffled text, which show what kind of length hurts.</li>
+            <li><a class="cite" href="#r-175" data-code="R-175">Context Rot: How Increasing Input Tokens Impacts LLM Performance</a> — the experiments with one distractor and with shuffled text, which show what kind of length hurts.</li>
             <li><a class="cite" href="#r-150" data-code="R-150">Length Is Cheap, Competition Is Not: Attention Predicts Context Rot in Retrieval</a> — the three conditions side by side: filler, look-alikes, and a rival value.</li>
           </ul>
 
@@ -1039,8 +1039,8 @@
             <li><a class="cite" href="#r-15" data-code="R-15">Language Models are Few-Shot Learners</a> — reread section 3 here, now as evidence about a mechanism rather than a capability announcement.</li>
             <li><a class="cite" href="#r-52" data-code="R-52">Rethinking the Role of Demonstrations: What Makes In-Context Learning Work?</a> — the random-label ablations, which are the most informative experiments in this area.</li>
             <li><a class="cite" href="#r-53" data-code="R-53">In-Context Learning and Induction Heads</a> — the mechanistic account and the phase-change evidence.</li>
-            <li><a class="cite" href="#r-171" data-code="R-171">Prompt Engineering Guide</a> — a reasonably disciplined survey of techniques; read it with M07's scepticism and check claims against a baseline.</li>
-            <li><a class="cite" href="#r-197" data-code="R-197">DSPy</a> — programmatic prompt optimisation, which replaces manual iteration with a search against a metric you have to define first.</li>
+            <li><a class="cite" href="#r-172" data-code="R-172">Prompt Engineering Guide</a> — a reasonably disciplined survey of techniques; read it with M07's scepticism and check claims against a baseline.</li>
+            <li><a class="cite" href="#r-198" data-code="R-198">DSPy</a> — programmatic prompt optimisation, which replaces manual iteration with a search against a metric you have to define first.</li>
             <li><a class="cite" href="#r-127" data-code="R-127">Many-Shot In-Context Learning</a> — the bias-override and fine-tuning comparisons.</li>
             <li><a class="cite" href="#r-128" data-code="R-128">Transformers learn in-context by gradient descent</a> — the central construction and its limits.</li>
             <li><a class="cite" href="#r-133" data-code="R-133">Larger language models do in-context learning differently</a> — the flipped-label figure, model size on the horizontal axis. Read it straight after the random-label paper.</li>
@@ -1112,8 +1112,8 @@
             <li><a class="cite" href="#r-55" data-code="R-55">Dense Passage Retrieval for Open-Domain Question Answering</a> — dense retrieval's foundation, and the comparison against BM25 that still frames the hybrid argument.</li>
             <li><a class="cite" href="#r-57" data-code="R-57">Seven Failure Points When Engineering a Retrieval Augmented Generation System</a> — an empirical study of what actually breaks in deployed systems.</li>
             <li><a class="cite" href="#r-56" data-code="R-56">BEIR: A Heterogeneous Benchmark for Zero-shot Evaluation of Information Retrieval Models</a> — the benchmark showing how badly dense retrievers generalise across domains, which is the argument for hybrid.</li>
-            <li><a class="cite" href="#r-196" data-code="R-196">Ragas</a> — a retrieval-and-generation evaluation framework; use it to build the two-stage evaluation rather than eyeballing outputs.</li>
-            <li><a class="cite" href="#r-175" data-code="R-175">Introducing Contextual Retrieval</a> — the method and the failure-rate table.</li>
+            <li><a class="cite" href="#r-197" data-code="R-197">Ragas</a> — a retrieval-and-generation evaluation framework; use it to build the two-stage evaluation rather than eyeballing outputs.</li>
+            <li><a class="cite" href="#r-176" data-code="R-176">Introducing Contextual Retrieval</a> — the method and the failure-rate table.</li>
             <li><a class="cite" href="#r-101" data-code="R-101">Late Chunking: Contextual Chunk Embeddings Using Long-Context Embedding Models</a> — the pooling method.</li>
             <li><a class="cite" href="#r-102" data-code="R-102">Precise Zero-Shot Dense Retrieval without Relevance Labels</a> — HyDE, the reference for query transformation.</li>
             <li><a class="cite" href="#r-103" data-code="R-103">Reciprocal rank fusion outperforms condorcet and individual rank learning methods</a> — the fusion formula and where k = 60 comes from.</li>
@@ -1185,12 +1185,12 @@
             <li><a class="cite" href="#r-58" data-code="R-58">ReAct: Synergizing Reasoning and Acting in Language Models</a> — the pattern everything else is a variation on.</li>
             <li><a class="cite" href="#r-59" data-code="R-59">Toolformer: Language Models Can Teach Themselves to Use Tools</a> — for self-supervised learning of when to call a tool, which is the training-side counterpart.</li>
             <li><a class="cite" href="#r-60" data-code="R-60">SWE-bench: Can Language Models Resolve Real-World GitHub Issues?</a> — the benchmark that made agent evaluation concrete, along with its contamination and scaffold-sensitivity caveats.</li>
-            <li><a class="cite" href="#r-188" data-code="R-188">Model Context Protocol</a> — the tool-interface specification, for how integrations are standardised in practice.</li>
-            <li><a class="cite" href="#r-167" data-code="R-167">Building Effective Agents</a> — an engineering guide that argues for the simplest pattern that works and is unusually direct about when not to build an agent.</li>
+            <li><a class="cite" href="#r-189" data-code="R-189">Model Context Protocol</a> — the tool-interface specification, for how integrations are standardised in practice.</li>
+            <li><a class="cite" href="#r-168" data-code="R-168">Building Effective Agents</a> — an engineering guide that argues for the simplest pattern that works and is unusually direct about when not to build an agent.</li>
             <li><a class="cite" href="#r-107" data-code="R-107">Why Do Multi-Agent LLM Systems Fail?</a> — the failure taxonomy.</li>
-            <li><a class="cite" href="#r-176" data-code="R-176">Don't Build Multi-Agents</a> — the context-sharing argument.</li>
-            <li><a class="cite" href="#r-177" data-code="R-177">How we built our multi-agent research system</a> — the token-cost and evaluation sections.</li>
-            <li><a class="cite" href="#r-178" data-code="R-178">Effective context engineering for AI agents</a> — compaction, notes and sub-agents.</li>
+            <li><a class="cite" href="#r-177" data-code="R-177">Don't Build Multi-Agents</a> — the context-sharing argument.</li>
+            <li><a class="cite" href="#r-178" data-code="R-178">How we built our multi-agent research system</a> — the token-cost and evaluation sections.</li>
+            <li><a class="cite" href="#r-179" data-code="R-179">Effective context engineering for AI agents</a> — compaction, notes and sub-agents.</li>
             <li><a class="cite" href="#r-108" data-code="R-108">Measuring AI Ability to Complete Long Software Tasks</a> — the time-horizon method and its limitations.</li>
             <li><a class="cite" href="#r-109" data-code="R-109">OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Real Computer Environments</a> — the task design and the human–model gap.</li>
             <li><a class="cite" href="#r-110" data-code="R-110">τ-bench: A Benchmark for Tool-Agent-User Interaction in Real-World Domains</a> — pass^k and the simulated-user setup.</li>
@@ -1235,7 +1235,7 @@
               <ul>
                 <li>Mask the logits at each step so only tokens permitted by a grammar can be sampled, which makes invalid output impossible rather than unlikely</li>
                 <li>JSON schemas, regular expressions and context-free grammars compiled to finite-state machines over the token vocabulary; the precomputation that makes this near-free at generation time</li>
-                <li>The subtlety worth knowing: constraining renormalises the distribution and can therefore change the model's answer, not merely its format. A model forced into a schema may produce a different — sometimes worse — response than one asked politely and parsed. This is contested: Tam et al. (2024) report reasoning accuracy falling under format restrictions, and .txt's reply re-ran their evaluations with better prompts and parsing and found structured generation matched or beat free-form. The reader should know both and test on their own task</li>
+                <li>The subtlety worth knowing: constraining renormalises the distribution and can therefore change the model's answer, not merely its format. A model forced into a schema may produce a different — sometimes worse — response than one asked politely and parsed. This is contested: Tam et al. (2024) report reasoning accuracy falling under format restrictions, and .txt's reply re-ran their evaluations with better prompts and parsing and found structured generation matched or beat free-form. A 2026 study across models and schemas explains why both could be right: the order of the fields decides. Asking for the reasoning before the answer matched free text, and asking for the answer first cost accuracy, most of all in small models (Kumar et al.). The reader should know both and test on their own task</li>
                 <li>The tokenisation complication: valid strings can be unreachable because of how the grammar interacts with token boundaries</li>
               </ul>
             </li>
@@ -1253,14 +1253,15 @@
           <ul class="assigned">
             <li><a class="cite" href="#r-61" data-code="R-61">The Curious Case of Neural Text Degeneration</a> — nucleus sampling, and the argument that likelihood maximisation is the wrong objective for open-ended text.</li>
             <li><a class="cite" href="#r-62" data-code="R-62">Efficient Guided Generation for Large Language Models</a> — the finite-state-machine approach to constrained decoding, with the precomputation that makes it cheap.</li>
-            <li><a class="cite" href="#r-186" data-code="R-186">SGLang documentation</a> — its structured-output documentation, which is the most complete practical treatment of grammar-constrained generation.</li>
-            <li><a class="cite" href="#r-185" data-code="R-185">vLLM documentation</a> — the sampling-parameters reference, for exactly what each knob does to the logits.</li>
+            <li><a class="cite" href="#r-187" data-code="R-187">SGLang documentation</a> — its structured-output documentation, which is the most complete practical treatment of grammar-constrained generation.</li>
+            <li><a class="cite" href="#r-186" data-code="R-186">vLLM documentation</a> — the sampling-parameters reference, for exactly what each knob does to the logits.</li>
           
             <li><a class="cite" href="#r-14" data-code="R-14">CS224N: Natural Language Processing with Deep Learning</a> — its generation and decoding lectures, which cover this material in a taught format.</li>
             <li><a class="cite" href="#r-111" data-code="R-111">Let Me Speak Freely? A Study on the Impact of Format Restrictions on Performance of Large Language Models</a> — the format-restriction results.</li>
-            <li><a class="cite" href="#r-179" data-code="R-179">Say What You Mean: A Response to 'Let Me Speak Freely'</a> — the re-run, as the other side.</li>
+            <li><a class="cite" href="#r-180" data-code="R-180">Say What You Mean: A Response to 'Let Me Speak Freely'</a> — the re-run, as the other side.</li>
             <li><a class="cite" href="#r-112" data-code="R-112">A Watermark for Large Language Models</a> — the green-list method and the detection test.</li>
             <li><a class="cite" href="#r-113" data-code="R-113">Scalable watermarking for identifying large language model outputs</a> — the deployment experiment.</li>
+            <li><a class="cite" href="#r-156" data-code="R-156">Structure Tax: How Structured Output affects LLMs Performance</a> — the comparison of reasoning-first and answer-first schemas; then reorder one of yours.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1323,15 +1324,15 @@
             <li><a class="cite" href="#r-63" data-code="R-63">Locating and Editing Factual Associations in GPT</a> — causal tracing and the ROME editing method, and the clearest demonstration that facts have locations.</li>
             <li><a class="cite" href="#r-64" data-code="R-64">Towards Monosemanticity: Decomposing Language Models With Dictionary Learning</a> — sparse autoencoders applied to a real model, with the feature analysis worked through.</li>
             <li><a class="cite" href="#r-65" data-code="R-65">Interpretability in the Wild: A Circuit for Indirect Object Identification</a> — a complete reverse-engineered circuit, and the methodology template for doing it yourself.</li>
-            <li><a class="cite" href="#r-199" data-code="R-199">TransformerLens</a> — the library; M17's exercises are impractical without it.</li>
-            <li><a class="cite" href="#r-162" data-code="R-162">How might LLMs store facts</a> — superposition, before the sparse-autoencoder papers.</li>
-            <li><a class="cite" href="#r-164" data-code="R-164">A Walkthrough of A Mathematical Framework for Transformer Circuits</a> — the residual-stream and QK/OV sections.</li>
+            <li><a class="cite" href="#r-200" data-code="R-200">TransformerLens</a> — the library; M17's exercises are impractical without it.</li>
+            <li><a class="cite" href="#r-163" data-code="R-163">How might LLMs store facts</a> — superposition, before the sparse-autoencoder papers.</li>
+            <li><a class="cite" href="#r-165" data-code="R-165">A Walkthrough of A Mathematical Framework for Transformer Circuits</a> — the residual-stream and QK/OV sections.</li>
             <li><a class="cite" href="#r-114" data-code="R-114">Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet</a> — the feature examples and the steering section.</li>
             <li><a class="cite" href="#r-115" data-code="R-115">Circuit Tracing: Revealing Computational Graphs in Language Models</a> — the method and its limitations.</li>
             <li><a class="cite" href="#r-116" data-code="R-116">On the Biology of a Large Language Model</a> — three case studies and the limitations.</li>
             <li><a class="cite" href="#r-117" data-code="R-117">Steering Language Models With Activation Engineering</a> — the activation-addition method.</li>
             <li><a class="cite" href="#r-118" data-code="R-118">Is This the Subspace You Are Looking for? An Interpretability Illusion for Subspace Activation Patching</a> — the illusion, before trusting a patching result.</li>
-            <li><a class="cite" href="#r-207" data-code="R-207">ARENA curriculum (interpretability, RL and evaluations exercises)</a> — the first sections of chapter 1, on transformer internals and induction heads.</li>
+            <li><a class="cite" href="#r-208" data-code="R-208">ARENA curriculum (interpretability, RL and evaluations exercises)</a> — the first sections of chapter 1, on transformer internals and induction heads.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1392,14 +1393,14 @@
             <li><a class="cite" href="#r-66" data-code="R-66">Not What You've Signed Up For: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection</a> — the paper that established indirect injection as the practical threat.</li>
             <li><a class="cite" href="#r-67" data-code="R-67">Universal and Transferable Adversarial Attacks on Aligned Language Models</a> — automated suffix attacks that transfer, which is what makes jailbreaking a systems problem rather than a curiosity.</li>
             <li><a class="cite" href="#r-68" data-code="R-68">Many-shot Jailbreaking</a> — the long-context attack, and a clean illustration of a capability creating a vulnerability.</li>
-            <li><a class="cite" href="#r-189" data-code="R-189">OWASP Top 10 for LLM Applications</a> — the practitioner's checklist, and the right artefact to review a design against.</li>
-            <li><a class="cite" href="#r-166" data-code="R-166">The lethal trifecta for AI agents: private data, untrusted content, and external communication</a> — the three-part condition for exfiltration, with the incidents behind it.</li>
-            <li><a class="cite" href="#r-165" data-code="R-165">Prompt injection explained, with video, slides, and a transcript</a> — the structural argument, which the rest of M18 builds on.</li>
-            <li><a class="cite" href="#r-180" data-code="R-180">The Dual LLM pattern for building AI assistants that can resist prompt injection</a> — the privileged/quarantined split.</li>
+            <li><a class="cite" href="#r-190" data-code="R-190">OWASP Top 10 for LLM Applications</a> — the practitioner's checklist, and the right artefact to review a design against.</li>
+            <li><a class="cite" href="#r-167" data-code="R-167">The lethal trifecta for AI agents: private data, untrusted content, and external communication</a> — the three-part condition for exfiltration, with the incidents behind it.</li>
+            <li><a class="cite" href="#r-166" data-code="R-166">Prompt injection explained, with video, slides, and a transcript</a> — the structural argument, which the rest of M18 builds on.</li>
+            <li><a class="cite" href="#r-181" data-code="R-181">The Dual LLM pattern for building AI assistants that can resist prompt injection</a> — the privileged/quarantined split.</li>
             <li><a class="cite" href="#r-119" data-code="R-119">Defeating Prompt Injections by Design</a> — the design and its utility cost.</li>
             <li><a class="cite" href="#r-120" data-code="R-120">The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses against LLM Jailbreaks and Prompt Injections</a> — the adaptive-attack argument.</li>
-            <li><a class="cite" href="#r-203" data-code="R-203">AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents</a> — run it against the practice agent.</li>
-            <li><a class="cite" href="#r-206" data-code="R-206">Web Security Academy: Web LLM attacks (labs)</a> — the indirect prompt-injection labs.</li>
+            <li><a class="cite" href="#r-204" data-code="R-204">AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents</a> — run it against the practice agent.</li>
+            <li><a class="cite" href="#r-207" data-code="R-207">Web Security Academy: Web LLM attacks (labs)</a> — the indirect prompt-injection labs.</li>
             <li><a class="cite" href="#r-151" data-code="R-151">What Do Evaluations of LLM Defenses Report? An Audit of Papers on Jailbreak and Prompt Injection Defenses</a> — the nine-item checklist. Apply it to the defence you were about to deploy.</li>
             <li><a class="cite" href="#r-152" data-code="R-152">Adaptive Evaluation of Out-of-Band Defenses Against Prompt Injection in LLM Agents</a> — the comparison table of what each kind of policy layer covers and leaves open.</li>
           </ul>
@@ -1464,7 +1465,7 @@
             <li><a class="cite" href="#r-70" data-code="R-70">Detecting Hallucinations in Large Language Models Using Semantic Entropy</a> — semantic-entropy detection, which is the strongest sampling-based method and needs no labels.</li>
             <li><a class="cite" href="#r-71" data-code="R-71">Language Models (Mostly) Know What They Know</a> — on self-evaluation and calibration, including where models' own confidence is and is not informative.</li>
             <li><a class="cite" href="#r-72" data-code="R-72">Survey of Hallucination in Natural Language Generation</a> — for the intrinsic/extrinsic taxonomy and the mitigation landscape.</li>
-            <li><a class="cite" href="#r-196" data-code="R-196">Ragas</a> — the faithfulness metrics, for measuring grounding in a retrieval system rather than asserting it.</li>
+            <li><a class="cite" href="#r-197" data-code="R-197">Ragas</a> — the faithfulness metrics, for measuring grounding in a retrieval system rather than asserting it.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1526,7 +1527,7 @@
             <li><a class="cite" href="#r-41" data-code="R-41">DeepSeek-R1: Incentivizing Reasoning Capability in LLMs via Reinforcement Learning</a> — reread the distillation section here; the finding that distilling beats running RL on the small model is the practical headline.</li>
             <li><a class="cite" href="#r-74" data-code="R-74">Distilling the Knowledge in a Neural Network</a> — Hinton et al.'s original, for why soft targets carry more information than hard labels.</li>
             <li><a class="cite" href="#r-75" data-code="R-75">AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration</a> — the salient-weight insight, which carries over. It targets GPU serving; phones and laptops mostly run the formats in the next entry.</li>
-            <li><a class="cite" href="#r-198" data-code="R-198">Llama.cpp</a> — the practical on-device stack; its quantisation format documentation is the clearest guide to the quality/size tradeoff at each bit width.</li>
+            <li><a class="cite" href="#r-199" data-code="R-199">Llama.cpp</a> — the practical on-device stack; its quantisation format documentation is the clearest guide to the quality/size tradeoff at each bit width.</li>
             <li><a class="cite" href="#r-136" data-code="R-136">On-Policy Distillation of Language Models: Learning from Self-Generated Mistakes</a> — section 3, for the student-generated objective and the choice of divergence.</li>
             <li><a class="cite" href="#r-137" data-code="R-137">Qwen3 Technical Report</a> — the strong-to-weak distillation section and Table 21, which prices distillation against reinforcement learning.</li>
             <li><a class="cite" href="#r-138" data-code="R-138">LFM2 Technical Report</a> — the architecture search under device limits, and the latency tables beside the quality ones.</li>
@@ -1590,13 +1591,13 @@
           <h4>Work through</h4>
           <ul class="assigned">
             <li><a class="cite" href="#r-47" data-code="R-47">Efficiently Scaling Transformer Inference</a> — reread for the latency/throughput Pareto analysis, which is the formal version of this module's tradeoff.</li>
-            <li><a class="cite" href="#r-185" data-code="R-185">vLLM documentation</a> — the benchmarking and autoscaling guides, for measuring your own numbers rather than trusting published ones.</li>
-            <li><a class="cite" href="#r-167" data-code="R-167">Building Effective Agents</a> — for the argument that the simplest sufficient architecture is usually the right one, which is this module's ladder stated from the engineering side.</li>
-            <li><a class="cite" href="#r-212" data-code="R-212">Interconnects</a> — Lambert's newsletter, which covers the model-release and pricing landscape with more technical judgement than the trade press.</li>
-            <li><a class="cite" href="#r-190" data-code="R-190">Prompt caching (Claude API documentation)</a> — the cache mechanics and the current multipliers.</li>
-            <li><a class="cite" href="#r-191" data-code="R-191">Batch API (OpenAI API documentation)</a> — which workloads can wait, and the discount.</li>
-            <li><a class="cite" href="#r-181" data-code="R-181">LLM inference prices have fallen rapidly but unequally across tasks</a> — the price-decline rates and their caveats.</li>
-            <li><a class="cite" href="#r-204" data-code="R-204">Artificial Analysis</a> — real price and latency numbers for the practice.</li>
+            <li><a class="cite" href="#r-186" data-code="R-186">vLLM documentation</a> — the benchmarking and autoscaling guides, for measuring your own numbers rather than trusting published ones.</li>
+            <li><a class="cite" href="#r-168" data-code="R-168">Building Effective Agents</a> — for the argument that the simplest sufficient architecture is usually the right one, which is this module's ladder stated from the engineering side.</li>
+            <li><a class="cite" href="#r-213" data-code="R-213">Interconnects</a> — Lambert's newsletter, which covers the model-release and pricing landscape with more technical judgement than the trade press.</li>
+            <li><a class="cite" href="#r-191" data-code="R-191">Prompt caching (Claude API documentation)</a> — the cache mechanics and the current multipliers.</li>
+            <li><a class="cite" href="#r-192" data-code="R-192">Batch API (OpenAI API documentation)</a> — which workloads can wait, and the discount.</li>
+            <li><a class="cite" href="#r-182" data-code="R-182">LLM inference prices have fallen rapidly but unequally across tasks</a> — the price-decline rates and their caveats.</li>
+            <li><a class="cite" href="#r-205" data-code="R-205">Artificial Analysis</a> — real price and latency numbers for the practice.</li>
           </ul>
 
           <div class="callout callout--practice">
@@ -1676,15 +1677,15 @@
             <li><a class="cite" href="#r-97" data-code="R-97">Training Large Language Models to Reason in a Continuous Latent Space</a> — reread from M10 as the other side.</li>
             <li><a class="cite" href="#r-43" data-code="R-43">Scaling LLM Test-Time Compute Optimally Can Be More Effective Than Scaling Model Parameters</a> — the quantitative statement of the reallocation argument behind the second disagreement.</li>
             <li><a class="cite" href="#r-02" data-code="R-02">A Little Bit of Reinforcement Learning from Human Feedback</a> — its closing chapters on open problems, the best-informed statement of what post-training does not yet know.</li>
-            <li><a class="cite" href="#r-212" data-code="R-212">Interconnects</a> — for analysis of each new release against the second and third disagreements; check its claims against the papers above.</li>
-            <li><a class="cite" href="#r-210" data-code="R-210">arXiv cs.CL</a> — search the last month for the terms of the disagreement you are following — "masked diffusion", "pass@k", "time horizon", "monitorability" — rather than reading the listing.</li>
-            <li><a class="cite" href="#r-211" data-code="R-211">Hugging Face Papers</a> — the daily selection and its discussion threads, which often carry the criticisms; popularity-ranked, so never read it as importance.</li>
+            <li><a class="cite" href="#r-213" data-code="R-213">Interconnects</a> — for analysis of each new release against the second and third disagreements; check its claims against the papers above.</li>
+            <li><a class="cite" href="#r-211" data-code="R-211">arXiv cs.CL</a> — search the last month for the terms of the disagreement you are following — "masked diffusion", "pass@k", "time horizon", "monitorability" — rather than reading the listing.</li>
+            <li><a class="cite" href="#r-212" data-code="R-212">Hugging Face Papers</a> — the daily selection and its discussion threads, which often carry the criticisms; popularity-ranked, so never read it as importance.</li>
             <li><a class="cite" href="#r-139" data-code="R-139">DiffusionGemma Technical Report</a> — Table 3, comparing it with the Gemma 4 model it came from benchmark by benchmark, then the throughput figure at larger batches.</li>
-            <li><a class="cite" href="#r-182" data-code="R-182">Introducing Mercury 2</a> — the vendor's claims, to be read against the independent row for the same model in the previous paper.</li>
+            <li><a class="cite" href="#r-183" data-code="R-183">Introducing Mercury 2</a> — the vendor's claims, to be read against the independent row for the same model in the previous paper.</li>
             <li><a class="cite" href="#r-140" data-code="R-140">Understanding Diversity Collapse in RLVR via the Lens of Overtraining</a> — the definition of overtraining and the experiment that gates updates.</li>
             <li><a class="cite" href="#r-141" data-code="R-141">Curriculum Reinforcement Learning Can Incentivize Reasoning Capacity in LLMs Beyond the Base Model</a> — what the teacher contributes at the boundary; decide whether that counts as adding capability by RL.</li>
-            <li><a class="cite" href="#r-184" data-code="R-184">AI R&amp;D-relevant model capabilities are improving rapidly and are getting harder to measure</a> — the overview and the section on judgement without feedback. Note which claims the authors hedge.</li>
-            <li><a class="cite" href="#r-183" data-code="R-183">We are Changing our Developer Productivity Experiment Design</a> — all of it; it is short, and the selection effects are the lesson.</li>
+            <li><a class="cite" href="#r-185" data-code="R-185">AI R&amp;D-relevant model capabilities are improving rapidly and are getting harder to measure</a> — the overview and the section on judgement without feedback. Note which claims the authors hedge.</li>
+            <li><a class="cite" href="#r-184" data-code="R-184">We are Changing our Developer Productivity Experiment Design</a> — all of it; it is short, and the selection effects are the lesson.</li>
             <li><a class="cite" href="#r-142" data-code="R-142">Monitoring Monitorability</a> — the three kinds of evaluation and the plot against reinforcement-learning compute.</li>
             <li><a class="cite" href="#r-143" data-code="R-143">Reward Misspecification Degrades Chain-of-Thought Monitorability</a> — the testbed of paired rewards, and how low monitorability goes without anyone optimising against a monitor.</li>
             <li><a class="cite" href="#r-144" data-code="R-144">Monitorability Is Trainable: Post-Training for Chain-of-Thought Monitorability</a> — the objective, and what counts as recovery.</li>
@@ -3590,6 +3591,17 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
+            <li class="resource" id="r-156">
+              <span class="r-code">R-156</span>
+              <span class="r-title"><a href="https://arxiv.org/abs/2610.12056">Structure Tax: How Structured Output affects LLMs Performance</a></span>
+              <span class="r-byline">— Vineet Kumar, Kanishka &amp; Mandora Bhuvanesh, AACL-IJCNLP 2026</span>
+              <p class="r-note">Finds that the cost of structured output is mostly a cost of badly ordered schemas. The most directly usable result on this subject: it changes one line of your schema.</p>
+              <div class="r-tags">
+                <span class="tag tag--free">Free</span>
+                <span class="tag">Intermediate</span>
+              </div>
+              <span class="r-used">Used in <a href="#m16">M16</a></span>
+            </li>
           </ol>
         </div>
 
@@ -3597,8 +3609,8 @@
           <h3>Talks &amp; video</h3>
           <p>The useful video in this field is people building or dissecting things rather than announcing them. Karpathy's series is under Courses because it is one; these are the single talks and channels worth following.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-156">
-              <span class="r-code">R-156</span>
+            <li class="resource" id="r-157">
+              <span class="r-code">R-157</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=7xTGNNLPyMI">Deep Dive into LLMs like ChatGPT</a></span>
               <span class="r-byline">— Andrej Karpathy, 2025</span>
               <p class="r-note">A three-hour walkthrough of the whole pipeline — pretraining, SFT, RLHF, reasoning, hallucination, tokenisation quirks — aimed at a general technical audience but with no hand-waving. The best single overview of this syllabus's territory, and the right thing to watch before starting rather than after.</p>
@@ -3610,8 +3622,8 @@
               </div>
               <span class="r-used">Used in <a href="#m1">M01</a></span>
             </li>
-            <li class="resource" id="r-157">
-              <span class="r-code">R-157</span>
+            <li class="resource" id="r-158">
+              <span class="r-code">R-158</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=5ZlavKF_98U">Fast LLM Serving with vLLM and PagedAttention</a></span>
               <span class="r-byline">— Woosuk Kwon &amp; Zhuohan Li, Ray Summit, 2023</span>
               <p class="r-note">The vLLM authors explaining PagedAttention: why KV-cache fragmentation wasted most of the memory in earlier servers, and how paging and continuous batching recover it. The talk version of the vLLM paper, with the throughput comparisons.</p>
@@ -3621,8 +3633,8 @@
               </div>
               <span class="r-used">Used in <a href="#m11">M11</a></span>
             </li>
-            <li class="resource" id="r-158">
-              <span class="r-code">R-158</span>
+            <li class="resource" id="r-159">
+              <span class="r-code">R-159</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=6PEJ96k1kiw">Speculations on Test-Time Scaling (o1)</a></span>
               <span class="r-byline">— Sasha Rush, 2024</span>
               <p class="r-note">An hour on how o1-style reasoning models might work — chain of thought as search, learned verifiers, self-improvement — given while the method was still secret, and therefore careful to separate evidence from guesswork. Watch it before the DeepSeek-R1 paper and check which speculations the paper confirmed. Slides are linked from the video description.</p>
@@ -3632,8 +3644,8 @@
               </div>
               <span class="r-used">Used in <a href="#m10">M10</a></span>
             </li>
-            <li class="resource" id="r-159">
-              <span class="r-code">R-159</span>
+            <li class="resource" id="r-160">
+              <span class="r-code">R-160</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=zjkBMFhNj_g">[1hr Talk] Intro to Large Language Models</a></span>
               <span class="r-byline">— Andrej Karpathy, 2023</span>
               <p class="r-note">A one-hour general-audience talk: what a model file is, pretraining as compression, fine-tuning into an assistant, scaling, tool use, and a closing section on jailbreaks and prompt injection. The best first hour on this page for a reader who has not yet trained anything.</p>
@@ -3644,8 +3656,8 @@
               </div>
               <span class="r-used">Used in <a href="#m1">M01</a></span>
             </li>
-            <li class="resource" id="r-160">
-              <span class="r-code">R-160</span>
+            <li class="resource" id="r-161">
+              <span class="r-code">R-161</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=bZQun8Y4L2A">State of GPT</a></span>
               <span class="r-byline">— Andrej Karpathy, Microsoft Build, 2023</span>
               <p class="r-note">The 2023 training pipeline — pretraining, supervised fine-tuning, reward modelling, RLHF — explained stage by stage with the data each stage needs, then practical advice on using the result. Dated on the RL side (it predates DPO and GRPO), and still the clearest one-talk overview of why the stages exist.</p>
@@ -3655,8 +3667,8 @@
               </div>
               <span class="r-used">Used in <a href="#m8">M08</a></span>
             </li>
-            <li class="resource" id="r-161">
-              <span class="r-code">R-161</span>
+            <li class="resource" id="r-162">
+              <span class="r-code">R-162</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=eMlx5fFNoYc">Attention in transformers, step-by-step</a></span>
               <span class="r-byline">— 3Blue1Brown (Grant Sanderson), Deep Learning chapter 6, 2024</span>
               <p class="r-note">Queries, keys, values and multi-head attention drawn as geometry, at the level of individual matrices. Watch it before M03's architecture decisions if the attention computation itself is not yet automatic.</p>
@@ -3666,8 +3678,8 @@
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a></span>
             </li>
-            <li class="resource" id="r-162">
-              <span class="r-code">R-162</span>
+            <li class="resource" id="r-163">
+              <span class="r-code">R-163</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=9-Jl0dxWQs8">How might LLMs store facts</a></span>
               <span class="r-byline">— 3Blue1Brown (Grant Sanderson), Deep Learning chapter 7, 2024</span>
               <p class="r-note">The MLP layers as key–value memories, and superposition — why a model can store more features than it has dimensions. The visual intuition that M17's sparse-autoencoder results rest on.</p>
@@ -3677,8 +3689,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-163">
-              <span class="r-code">R-163</span>
+            <li class="resource" id="r-164">
+              <span class="r-code">R-164</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=KCXDr-UOb9A">Large Language Models in Five Formulas</a></span>
               <span class="r-byline">— Sasha Rush, Harvard Data Science Initiative tutorial, 2024</span>
               <p class="r-note">Perplexity, attention, the FLOP count of a matrix multiply, the Chinchilla law and RASP, each treated as a formula worth deriving. The Chinchilla and FLOP sections are M05's budgeting arithmetic in lecture form.</p>
@@ -3688,8 +3700,8 @@
               </div>
               <span class="r-used">Used in <a href="#m5">M05</a></span>
             </li>
-            <li class="resource" id="r-164">
-              <span class="r-code">R-164</span>
+            <li class="resource" id="r-165">
+              <span class="r-code">R-165</span>
               <span class="r-title"><a href="https://www.youtube.com/watch?v=KV5gbOmHbjU">A Walkthrough of A Mathematical Framework for Transformer Circuits</a></span>
               <span class="r-byline">— Neel Nanda, posted with his written walkthrough in 2022</span>
               <p class="r-note">Nanda reads the founding transformer-circuits paper aloud and says which parts matter, which are under-appreciated and which can be skipped. The fastest way into the residual-stream and QK/OV vocabulary that M17's papers assume.</p>
@@ -3699,8 +3711,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-165">
-              <span class="r-code">R-165</span>
+            <li class="resource" id="r-166">
+              <span class="r-code">R-166</span>
               <span class="r-title"><a href="https://simonwillison.net/2023/May/2/prompt-injection-explained/">Prompt injection explained, with video, slides, and a transcript</a></span>
               <span class="r-byline">— Simon Willison, 2023</span>
               <p class="r-note">A talk, with slides and transcript, that defines prompt injection, separates it from jailbreaking, and explains why it has no known complete fix. Still the clearest statement of M18's structural argument.</p>
@@ -3717,8 +3729,8 @@
           <h3>Articles, essays &amp; blogs</h3>
           <p>A large share of this field's practical knowledge is written down only in blog posts. These are the ones with a track record of being right, or of being specific enough to be checkable.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-166">
-              <span class="r-code">R-166</span>
+            <li class="resource" id="r-167">
+              <span class="r-code">R-167</span>
               <span class="r-title"><a href="https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/">The lethal trifecta for AI agents: private data, untrusted content, and external communication</a></span>
               <span class="r-byline">— Simon Willison, 16 June 2025</span>
               <p class="r-note">Names the combination that makes an agent exfiltratable — access to private data, exposure to untrusted content, and a way to send data out — with real incidents for each. Read it as the design rule M18 turns on: remove one leg, because no filter removes the risk.</p>
@@ -3728,8 +3740,8 @@
               </div>
               <span class="r-used">Used in <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-167">
-              <span class="r-code">R-167</span>
+            <li class="resource" id="r-168">
+              <span class="r-code">R-168</span>
               <span class="r-title"><a href="https://www.anthropic.com/engineering/building-effective-agents">Building Effective Agents</a></span>
               <span class="r-byline">— Erik Schluntz &amp; Barry Zhang, Anthropic, 2024</span>
               <p class="r-note">An engineering guide that argues for the simplest sufficient pattern and distinguishes workflows from agents precisely. Its central advice — do not build an agent until a single call with good context demonstrably cannot do the job — is M15's trap stated by practitioners.</p>
@@ -3740,8 +3752,8 @@
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a> <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-168">
-              <span class="r-code">R-168</span>
+            <li class="resource" id="r-169">
+              <span class="r-code">R-169</span>
               <span class="r-title"><a href="https://jalammar.github.io/illustrated-transformer/">The Illustrated Transformer</a></span>
               <span class="r-byline">— Jay Alammar, 2018</span>
               <p class="r-note">The standard first explanation, walking one token through the entire stack with a diagram at each step. Read it if the architecture prerequisite is shaky before starting M03, since this page assumes the mechanism throughout.</p>
@@ -3752,8 +3764,8 @@
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a></span>
             </li>
-            <li class="resource" id="r-169">
-              <span class="r-code">R-169</span>
+            <li class="resource" id="r-170">
+              <span class="r-code">R-170</span>
               <span class="r-title"><a href="https://huggingface.co/spaces/nanotron/ultrascale-playbook">The Ultra-Scale Playbook</a></span>
               <span class="r-byline">— Hugging Face, 2025</span>
               <p class="r-note">Distributed training from one GPU to thousands, with runnable configurations and measured throughput for each parallelism strategy. The practical complement to M06 — it is where you find out what a configuration actually costs rather than what it theoretically should.</p>
@@ -3763,8 +3775,8 @@
               </div>
               <span class="r-used">Used in <a href="#m6">M06</a></span>
             </li>
-            <li class="resource" id="r-170">
-              <span class="r-code">R-170</span>
+            <li class="resource" id="r-171">
+              <span class="r-code">R-171</span>
               <span class="r-title"><a href="https://jax-ml.github.io/scaling-book/">How to Scale Your Model</a></span>
               <span class="r-byline">— Jacob Austin et al., Google DeepMind, 2025</span>
               <p class="r-note">Roofline reasoning for transformers: what is compute-bound, what is bandwidth-bound, and how to predict a configuration's performance before running it. The analytical foundation under both M06 and M11, worked through rather than asserted.</p>
@@ -3774,8 +3786,8 @@
               </div>
               <span class="r-used">Used in <a href="#m6">M06</a></span>
             </li>
-            <li class="resource" id="r-171">
-              <span class="r-code">R-171</span>
+            <li class="resource" id="r-172">
+              <span class="r-code">R-172</span>
               <span class="r-title"><a href="https://www.promptingguide.ai/">Prompt Engineering Guide</a></span>
               <span class="r-byline">— DAIR.AI, ongoing</span>
               <p class="r-note">A reasonably disciplined survey of prompting techniques with citations to the papers behind them. Read it with M07's scepticism attached — treat every technique as a hypothesis to test against a matched baseline rather than as a recipe, and most of them will not survive.</p>
@@ -3785,8 +3797,8 @@
               </div>
               <span class="r-used">Used in <a href="#m13">M13</a></span>
             </li>
-            <li class="resource" id="r-172">
-              <span class="r-code">R-172</span>
+            <li class="resource" id="r-173">
+              <span class="r-code">R-173</span>
               <span class="r-title"><a href="https://newsletter.maartengrootendorst.com/p/a-visual-guide-to-mixture-of-experts">A Visual Guide to Mixture of Experts (MoE)</a></span>
               <span class="r-byline">— Maarten Grootendorst, 7 October 2024</span>
               <p class="r-note">Routing, load balancing, expert capacity and the dense-versus-sparse parameter count, in about fifty diagrams. Read it with M03 when the MoE paragraphs in model reports are too terse.</p>
@@ -3796,8 +3808,8 @@
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a></span>
             </li>
-            <li class="resource" id="r-173">
-              <span class="r-code">R-173</span>
+            <li class="resource" id="r-174">
+              <span class="r-code">R-174</span>
               <span class="r-title"><a href="https://www.lmsys.org/blog/2024-08-28-style-control/">Does style matter? Disentangling style and substance in Chatbot Arena</a></span>
               <span class="r-byline">— Tianle Li, Anastasios Angelopoulos &amp; Wei-Lin Chiang, LMSYS, 29 August 2024</span>
               <p class="r-note">The introduction of style control: answer length and markdown added as covariates to the Bradley–Terry model, and the ranking with and without them. Read the methodology and the before-and-after table.</p>
@@ -3807,8 +3819,8 @@
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a></span>
             </li>
-            <li class="resource" id="r-174">
-              <span class="r-code">R-174</span>
+            <li class="resource" id="r-175">
+              <span class="r-code">R-175</span>
               <span class="r-title"><a href="https://www.trychroma.com/research/context-rot">Context Rot: How Increasing Input Tokens Impacts LLM Performance</a></span>
               <span class="r-byline">— Kelly Hong, Anton Troynikov &amp; Jeff Huber, Chroma, 14 July 2025</span>
               <p class="r-note">Eighteen models on deliberately simple tasks as input length grows, with distractors and needle–question similarity varied. Read it for the practical conclusion — performance depends on how the context is assembled, not only how long it is — which is context engineering's starting point.</p>
@@ -3818,8 +3830,8 @@
               </div>
               <span class="r-used">Used in <a href="#m12">M12</a></span>
             </li>
-            <li class="resource" id="r-175">
-              <span class="r-code">R-175</span>
+            <li class="resource" id="r-176">
+              <span class="r-code">R-176</span>
               <span class="r-title"><a href="https://www.anthropic.com/research/contextual-retrieval">Introducing Contextual Retrieval</a></span>
               <span class="r-byline">— Anthropic, 19 September 2024</span>
               <p class="r-note">Prepend a short, model-generated description of where each chunk sits in its document before embedding and BM25 indexing, then rerank. Read the method and the failure-rate table, and note the prompt-caching trick that makes the preprocessing affordable. (The page title now reads "Contextual retrieval in AI systems".)</p>
@@ -3829,8 +3841,8 @@
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a></span>
             </li>
-            <li class="resource" id="r-176">
-              <span class="r-code">R-176</span>
+            <li class="resource" id="r-177">
+              <span class="r-code">R-177</span>
               <span class="r-title"><a href="https://cognition.com/blog/dont-build-multi-agents">Don't Build Multi-Agents</a></span>
               <span class="r-byline">— Walden Yan, Cognition, 12 June 2025</span>
               <p class="r-note">The case against parallel sub-agents for long tasks: they act on partial context and make conflicting decisions, so share full traces and prefer a single-threaded agent. Read it with Anthropic's multi-agent post from the next day.</p>
@@ -3840,8 +3852,8 @@
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a></span>
             </li>
-            <li class="resource" id="r-177">
-              <span class="r-code">R-177</span>
+            <li class="resource" id="r-178">
+              <span class="r-code">R-178</span>
               <span class="r-title"><a href="https://www.anthropic.com/research/multi-agent-research-system">How we built our multi-agent research system</a></span>
               <span class="r-byline">— Anthropic, 13 June 2025</span>
               <p class="r-note">The case for: an orchestrator with parallel sub-agents beat a single agent on broad research queries, at roughly fifteen times the tokens of a chat. Read the token-cost and evaluation sections; they say which tasks justify the design.</p>
@@ -3851,8 +3863,8 @@
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a></span>
             </li>
-            <li class="resource" id="r-178">
-              <span class="r-code">R-178</span>
+            <li class="resource" id="r-179">
+              <span class="r-code">R-179</span>
               <span class="r-title"><a href="https://www.anthropic.com/research/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a></span>
               <span class="r-byline">— Anthropic, 29 September 2025</span>
               <p class="r-note">Treats the context window as a scarce budget for long-running agents: compaction, structured notes kept outside the context, and sub-agents that return condensed results. Read it for the named practices behind M15's memory bullet.</p>
@@ -3862,8 +3874,8 @@
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a></span>
             </li>
-            <li class="resource" id="r-179">
-              <span class="r-code">R-179</span>
+            <li class="resource" id="r-180">
+              <span class="r-code">R-180</span>
               <span class="r-title"><a href="https://blog.dottxt.ai/say-what-you-mean.html">Say What You Mean: A Response to 'Let Me Speak Freely'</a></span>
               <span class="r-byline">— Will Kurt, .txt, 2024</span>
               <p class="r-note">Re-runs the Let Me Speak Freely evaluations with matched prompts and proper answer parsing and finds structured generation matching or beating unstructured on the same tasks. Read it as the other side; the disagreement is about evaluation design as much as decoding.</p>
@@ -3873,8 +3885,8 @@
               </div>
               <span class="r-used">Used in <a href="#m16">M16</a></span>
             </li>
-            <li class="resource" id="r-180">
-              <span class="r-code">R-180</span>
+            <li class="resource" id="r-181">
+              <span class="r-code">R-181</span>
               <span class="r-title"><a href="https://simonwillison.net/2023/Apr/25/dual-llm-pattern/">The Dual LLM pattern for building AI assistants that can resist prompt injection</a></span>
               <span class="r-byline">— Simon Willison, 25 April 2023</span>
               <p class="r-note">A privileged model that acts but never sees untrusted text, and a quarantined model that reads untrusted text but cannot act, with references passed between them. Read it as the design CaMeL later made rigorous.</p>
@@ -3884,8 +3896,8 @@
               </div>
               <span class="r-used">Used in <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-181">
-              <span class="r-code">R-181</span>
+            <li class="resource" id="r-182">
+              <span class="r-code">R-182</span>
               <span class="r-title"><a href="https://epoch.ai/data-insights/llm-inference-price-trends">LLM inference prices have fallen rapidly but unequally across tasks</a></span>
               <span class="r-byline">— Ben Cottier, Ben Snodin, David Owen &amp; Tom Adamczewski, Epoch AI, 12 March 2025</span>
               <p class="r-note">The price of reaching a fixed benchmark score, tracked over three years on six benchmarks: declines from 9× to 900× a year, fastest in the most recent year. Read the method and the caveats before extrapolating.</p>
@@ -3895,8 +3907,8 @@
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-182">
-              <span class="r-code">R-182</span>
+            <li class="resource" id="r-183">
+              <span class="r-code">R-183</span>
               <span class="r-title"><a href="https://www.inceptionlabs.ai/blog/introducing-mercury-2">Introducing Mercury 2</a></span>
               <span class="r-byline">— Inception, February 2026</span>
               <p class="r-note">The launch post for the first commercial diffusion model with a reasoning mode: the speed and latency claims, the benchmarks chosen and the price. Closed weights, so everything in it is a claim until measured; the DiffusionGemma report contains one outside measurement.</p>
@@ -3907,8 +3919,8 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-183">
-              <span class="r-code">R-183</span>
+            <li class="resource" id="r-184">
+              <span class="r-code">R-184</span>
               <span class="r-title"><a href="https://metr.org/blog/2026-02-24-uplift-update/">We are Changing our Developer Productivity Experiment Design</a></span>
               <span class="r-byline">— Joel Becker et al., METR, February 2026</span>
               <p class="r-note">A research group explains why its own follow-up trial cannot be trusted: AI use had become too normal to randomise away. The estimates are here with their intervals, and so is the redesign. Required reading for anyone about to run an A/B test on AI tools.</p>
@@ -3919,8 +3931,8 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-184">
-              <span class="r-code">R-184</span>
+            <li class="resource" id="r-185">
+              <span class="r-code">R-185</span>
               <span class="r-title"><a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/">AI R&amp;D-relevant model capabilities are improving rapidly and are getting harder to measure</a></span>
               <span class="r-byline">— Megan Kinniment et al., METR, November 2026</span>
               <p class="r-note">The current state of the time-horizon measurement, with a harder task suite, cost estimates per task, robustness checks and an unusually long list of what the authors do not know. Read the overview in full and the results sections it points to.</p>
@@ -3938,8 +3950,8 @@
           <h3>Reference &amp; documentation</h3>
           <p>The serving-stack documentation is where M11's concepts become configuration flags, and reading it is the fastest way to find out which of them matter in practice.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-185">
-              <span class="r-code">R-185</span>
+            <li class="resource" id="r-186">
+              <span class="r-code">R-186</span>
               <span class="r-title"><a href="https://docs.vllm.ai/">vLLM documentation</a></span>
               <span class="r-byline">— vLLM project, ongoing</span>
               <p class="r-note">The reference serving stack. Read the performance-tuning, prefix-caching and speculative-decoding pages properly — the configuration options are a direct map of M11's concepts, and the benchmarking guide is how you get your own numbers instead of trusting published ones.</p>
@@ -3950,8 +3962,8 @@
               </div>
               <span class="r-used">Used in <a href="#m11">M11</a> <a href="#m12">M12</a> <a href="#m16">M16</a> <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-186">
-              <span class="r-code">R-186</span>
+            <li class="resource" id="r-187">
+              <span class="r-code">R-187</span>
               <span class="r-title"><a href="https://docs.sglang.io/">SGLang documentation</a></span>
               <span class="r-byline">— SGLang project, ongoing</span>
               <p class="r-note">The second serving stack, and the reference for structured output and prefix-cache reuse. Worth reading alongside vLLM's docs because the two make different tradeoffs, and the differences are where you learn what the tradeoffs are.</p>
@@ -3961,8 +3973,8 @@
               </div>
               <span class="r-used">Used in <a href="#m11">M11</a> <a href="#m16">M16</a></span>
             </li>
-            <li class="resource" id="r-187">
-              <span class="r-code">R-187</span>
+            <li class="resource" id="r-188">
+              <span class="r-code">R-188</span>
               <span class="r-title"><a href="https://huggingface.co/docs/transformers/index">Hugging Face Transformers documentation</a></span>
               <span class="r-byline">— Hugging Face, ongoing</span>
               <p class="r-note">The reference implementation of every architecture on this page, plus the chat-template documentation that M08's trap depends on. Read a model's modelling source against its paper; the differences are the production details.</p>
@@ -3972,8 +3984,8 @@
               </div>
               <span class="r-used">Used in <a href="#m3">M03</a></span>
             </li>
-            <li class="resource" id="r-188">
-              <span class="r-code">R-188</span>
+            <li class="resource" id="r-189">
+              <span class="r-code">R-189</span>
               <span class="r-title"><a href="https://modelcontextprotocol.io/">Model Context Protocol</a></span>
               <span class="r-byline">— Anthropic and contributors, ongoing</span>
               <p class="r-note">The specification for standardising tool and data-source integrations, so a tool is written once rather than per application. Read the specification's security section alongside M18 — a standardised tool surface is also a standardised attack surface.</p>
@@ -3983,8 +3995,8 @@
               </div>
               <span class="r-used">Used in <a href="#m15">M15</a></span>
             </li>
-            <li class="resource" id="r-189">
-              <span class="r-code">R-189</span>
+            <li class="resource" id="r-190">
+              <span class="r-code">R-190</span>
               <span class="r-title"><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/">OWASP Top 10 for LLM Applications</a></span>
               <span class="r-byline">— OWASP, ongoing</span>
               <p class="r-note">The practitioner's security checklist — injection, data leakage, supply chain, excessive agency, unbounded consumption — with mitigations for each. The right artefact to review a design against before shipping, and short enough to actually use.</p>
@@ -3994,8 +4006,8 @@
               </div>
               <span class="r-used">Used in <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-190">
-              <span class="r-code">R-190</span>
+            <li class="resource" id="r-191">
+              <span class="r-code">R-191</span>
               <span class="r-title"><a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">Prompt caching (Claude API documentation)</a></span>
               <span class="r-byline">— Anthropic, ongoing, checked 2026-12-16</span>
               <p class="r-note">How cache breakpoints, time-to-live and invalidation work, with the pricing multipliers for cache writes and reads by model. Read it for the arithmetic of a long system prompt; the multipliers change, so read the current table.</p>
@@ -4005,8 +4017,8 @@
               </div>
               <span class="r-used">Used in <a href="#m21">M21</a></span>
             </li>
-            <li class="resource" id="r-191">
-              <span class="r-code">R-191</span>
+            <li class="resource" id="r-192">
+              <span class="r-code">R-192</span>
               <span class="r-title"><a href="https://developers.openai.com/api/docs/guides/batch">Batch API (OpenAI API documentation)</a></span>
               <span class="r-byline">— OpenAI, ongoing, checked 2026-12-16</span>
               <p class="r-note">Asynchronous batches with a 24-hour completion window at a discount to synchronous calls, and separate rate limits. Read it for which workloads can wait and what they save.</p>
@@ -4023,8 +4035,8 @@
           <h3>Tools, datasets &amp; playgrounds</h3>
           <p>Everything here is something to run. Two of them — the tokeniser visualiser and the evaluation harness — will change your intuitions faster than any amount of reading.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-192">
-              <span class="r-code">R-192</span>
+            <li class="resource" id="r-193">
+              <span class="r-code">R-193</span>
               <span class="r-title"><a href="https://tiktokenizer.vercel.app/">tiktokenizer</a></span>
               <span class="r-byline">— Diagram, ongoing</span>
               <p class="r-note">Paste text, pick a tokeniser, see the boundaries. Ten minutes with your own domain's text — numbers, code, non-English, identifiers — will teach you more about M02's pathologies than the papers, because you will find the ones specific to your data.</p>
@@ -4034,8 +4046,8 @@
               </div>
               <span class="r-used">Used in <a href="#m2">M02</a></span>
             </li>
-            <li class="resource" id="r-193">
-              <span class="r-code">R-193</span>
+            <li class="resource" id="r-194">
+              <span class="r-code">R-194</span>
               <span class="r-title"><a href="https://github.com/openai/tiktoken">tiktoken</a></span>
               <span class="r-byline">— OpenAI, ongoing</span>
               <p class="r-note">Fast BPE tokenisation with the encoding definitions for several widely used vocabularies. Use it to measure token counts across languages and to price a prompt before you send it. (GitHub returns 403 to curl; the repository opens normally in a browser.)</p>
@@ -4045,8 +4057,8 @@
               </div>
               <span class="r-used">Used in <a href="#m2">M02</a></span>
             </li>
-            <li class="resource" id="r-194">
-              <span class="r-code">R-194</span>
+            <li class="resource" id="r-195">
+              <span class="r-code">R-195</span>
               <span class="r-title"><a href="https://github.com/huggingface/trl">TRL</a></span>
               <span class="r-byline">— Hugging Face, ongoing</span>
               <p class="r-note">Trainers for SFT, DPO, GRPO and the reward-modelling stages, and the fastest route to running M08 and M09's exercises. Read its SFT trainer source for the chat-template and completion-only-loss handling — that code is the fix for M08's trap. (GitHub 403s curl; opens normally in a browser.)</p>
@@ -4056,8 +4068,8 @@
               </div>
               <span class="r-used">Used in <a href="#m8">M08</a></span>
             </li>
-            <li class="resource" id="r-195">
-              <span class="r-code">R-195</span>
+            <li class="resource" id="r-196">
+              <span class="r-code">R-196</span>
               <span class="r-title"><a href="https://github.com/EleutherAI/lm-evaluation-harness">lm-evaluation-harness (EleutherAI evaluation framework)</a></span>
               <span class="r-byline">— EleutherAI, ongoing</span>
               <p class="r-note">The standard evaluation harness, and the thing that makes reported numbers comparable at all. Read its documentation on prompt formatting and answer extraction — those decisions move scores by several points, which is exactly M07's argument. (GitHub 403s curl; opens normally in a browser.)</p>
@@ -4067,8 +4079,8 @@
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a></span>
             </li>
-            <li class="resource" id="r-196">
-              <span class="r-code">R-196</span>
+            <li class="resource" id="r-197">
+              <span class="r-code">R-197</span>
               <span class="r-title"><a href="https://docs.ragas.io/">Ragas</a></span>
               <span class="r-byline">— Exploding Gradients, ongoing</span>
               <p class="r-note">Retrieval and generation metrics — context precision and recall, faithfulness, answer relevance — implemented so that M14's two-stage evaluation is a few lines rather than a project. Note that its metrics are themselves model-based and inherit the biases from M07.</p>
@@ -4078,8 +4090,8 @@
               </div>
               <span class="r-used">Used in <a href="#m14">M14</a> <a href="#m19">M19</a></span>
             </li>
-            <li class="resource" id="r-197">
-              <span class="r-code">R-197</span>
+            <li class="resource" id="r-198">
+              <span class="r-code">R-198</span>
               <span class="r-title"><a href="https://dspy.ai/">DSPy</a></span>
               <span class="r-byline">— Stanford NLP, ongoing</span>
               <p class="r-note">Programmatic prompt optimisation: define the task and a metric, and let a search find the prompt and the demonstrations. Its real contribution is forcing you to specify the metric first, which is the discipline M07 argues for and which manual prompt iteration lets you avoid.</p>
@@ -4089,8 +4101,8 @@
               </div>
               <span class="r-used">Used in <a href="#m13">M13</a></span>
             </li>
-            <li class="resource" id="r-198">
-              <span class="r-code">R-198</span>
+            <li class="resource" id="r-199">
+              <span class="r-code">R-199</span>
               <span class="r-title"><a href="https://github.com/ggml-org/llama.cpp">Llama.cpp</a></span>
               <span class="r-byline">— Georgi Gerganov and contributors, ongoing</span>
               <p class="r-note">The on-device inference stack, and the reference for quantisation formats — its documentation of the quality and size of each bit-width variant is the clearest practical guide to that tradeoff anywhere. Run a model on a laptop and the M20 constraints become concrete. (GitHub 403s curl; opens normally in a browser.)</p>
@@ -4100,8 +4112,8 @@
               </div>
               <span class="r-used">Used in <a href="#m20">M20</a></span>
             </li>
-            <li class="resource" id="r-199">
-              <span class="r-code">R-199</span>
+            <li class="resource" id="r-200">
+              <span class="r-code">R-200</span>
               <span class="r-title"><a href="https://transformerlensorg.github.io/TransformerLens/">TransformerLens</a></span>
               <span class="r-byline">— Neel Nanda and contributors, ongoing</span>
               <p class="r-note">Hooks on every internal activation, with activation patching and ablation in a few lines. M17's exercises are impractical without it, and its tutorials double as an introduction to the methodology.</p>
@@ -4111,8 +4123,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-200">
-              <span class="r-code">R-200</span>
+            <li class="resource" id="r-201">
+              <span class="r-code">R-201</span>
               <span class="r-title"><a href="https://arena.ai/leaderboard">Arena (formerly LMArena) leaderboard</a></span>
               <span class="r-byline">— Arena (spun out of LMSYS as LMArena in 2025, renamed Arena on 28 January 2026), ongoing, checked 2026-12-16</span>
               <p class="r-note">The pairwise human-preference leaderboard. Read its methodology and style-control notes rather than the rankings, and read The Leaderboard Illusion before trusting a ranking change. (arena.ai answers automated link checks with a Cloudflare challenge; it opens normally in a browser.)</p>
@@ -4122,8 +4134,8 @@
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a></span>
             </li>
-            <li class="resource" id="r-201">
-              <span class="r-code">R-201</span>
+            <li class="resource" id="r-202">
+              <span class="r-code">R-202</span>
               <span class="r-title"><a href="https://crfm.stanford.edu/helm/">HELM</a></span>
               <span class="r-byline">— Stanford CRFM, ongoing</span>
               <p class="r-note">Running results under standardised conditions across many scenarios and metrics, with every prompt and prediction published. Use it to check whether a benchmark still discriminates before you adopt it, and to see what a fully transparent evaluation looks like.</p>
@@ -4133,8 +4145,8 @@
               </div>
               <span class="r-used">Used in <a href="#m7">M07</a></span>
             </li>
-            <li class="resource" id="r-202">
-              <span class="r-code">R-202</span>
+            <li class="resource" id="r-203">
+              <span class="r-code">R-203</span>
               <span class="r-title"><a href="https://github.com/karpathy/nanoGPT">nanoGPT</a></span>
               <span class="r-byline">— Andrej Karpathy, ongoing</span>
               <p class="r-note">A complete GPT training implementation in about 300 lines, small enough to read in one sitting and real enough to train something useful. The right reference to compare your own implementation against, and the right starting point for the capstone. (GitHub 403s curl; opens normally in a browser.)</p>
@@ -4144,8 +4156,8 @@
               </div>
               <span class="r-used">Used in <a href="#m6">M06</a></span>
             </li>
-            <li class="resource" id="r-203">
-              <span class="r-code">R-203</span>
+            <li class="resource" id="r-204">
+              <span class="r-code">R-204</span>
               <span class="r-title"><a href="https://arxiv.org/abs/2406.13352">AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents</a></span>
               <span class="r-byline">— Edoardo Debenedetti, Jie Zhang, Mislav Balunović and others, 2024</span>
               <p class="r-note">97 realistic agent tasks — email, banking, travel — with 629 injection test cases and pluggable attacks and defences. Run it against your own agent; utility under attack is the number to report.</p>
@@ -4155,8 +4167,8 @@
               </div>
               <span class="r-used">Used in <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-204">
-              <span class="r-code">R-204</span>
+            <li class="resource" id="r-205">
+              <span class="r-code">R-205</span>
               <span class="r-title"><a href="https://artificialanalysis.ai/">Artificial Analysis</a></span>
               <span class="r-byline">— Artificial Analysis, ongoing, checked 2026-12-16</span>
               <p class="r-note">Independent measurements of price, output speed and time to first token for models across API providers, alongside capability indices. Use it to put real numbers into M21's latency budget and break-even arithmetic.</p>
@@ -4173,8 +4185,8 @@
           <h3>Practice: problem sets &amp; project ideas</h3>
           <p>The assignments that teach most here are implementation and evaluation, not application. These four cover both.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-205">
-              <span class="r-code">R-205</span>
+            <li class="resource" id="r-206">
+              <span class="r-code">R-206</span>
               <span class="r-title"><a href="https://github.com/stanford-cs336">CS336 assignments</a></span>
               <span class="r-byline">— Stanford, Spring 2026 offering</span>
               <p class="r-note">Five assignments: build a tokeniser and transformer from primitives, implement distributed training and optimisation, fit scaling laws, build a data pipeline, and do alignment. Together they are the capstone of this page broken into gradeable pieces, with public tests. (GitHub 403s curl; opens normally in a browser.)</p>
@@ -4185,8 +4197,8 @@
               </div>
               <span class="r-used">Used in <a href="#m5">M05</a></span>
             </li>
-            <li class="resource" id="r-206">
-              <span class="r-code">R-206</span>
+            <li class="resource" id="r-207">
+              <span class="r-code">R-207</span>
               <span class="r-title"><a href="https://portswigger.net/web-security/llm-attacks">Web Security Academy: Web LLM attacks (labs)</a></span>
               <span class="r-byline">— PortSwigger, ongoing, checked 2026-12-16</span>
               <p class="r-note">Free hands-on labs: exploit an LLM's API access, chain it into classic web vulnerabilities, and perform indirect prompt injection against a live target, each solved when the lab detects the exploit. The best practice ground for M18 that checks your answer.</p>
@@ -4196,8 +4208,8 @@
               </div>
               <span class="r-used">Used in <a href="#m18">M18</a></span>
             </li>
-            <li class="resource" id="r-207">
-              <span class="r-code">R-207</span>
+            <li class="resource" id="r-208">
+              <span class="r-code">R-208</span>
               <span class="r-title"><a href="https://learn.arena.education/">ARENA curriculum (interpretability, RL and evaluations exercises)</a></span>
               <span class="r-byline">— ARENA, ongoing, checked 2026-12-16</span>
               <p class="r-note">Exercise notebooks with tests: transformer internals from scratch, induction heads, sparse autoencoders and circuit analysis in chapter 1, RL and RLHF in chapter 2, model evaluations in chapter 3. Chapter 1 is the hands-on half of M17.</p>
@@ -4207,8 +4219,8 @@
               </div>
               <span class="r-used">Used in <a href="#m17">M17</a></span>
             </li>
-            <li class="resource" id="r-208">
-              <span class="r-code">R-208</span>
+            <li class="resource" id="r-209">
+              <span class="r-code">R-209</span>
               <span class="r-title"><a href="https://github.com/karpathy/nanochat">nanochat</a></span>
               <span class="r-byline">— Andrej Karpathy, 2025</span>
               <p class="r-note">The full pipeline in about 8,000 lines: tokenizer training, pretraining, mid-training, SFT, RL, evaluation and a chat web UI, with a script that runs end to end on one 8×H100 node in about four hours. The capstone scaffold for this page. (GitHub returns 403 to this session's automated checks; it opens normally in a browser.)</p>
@@ -4218,8 +4230,8 @@
               </div>
               <span class="r-used">Used in <a href="#m6">M06</a></span>
             </li>
-            <li class="resource" id="r-209">
-              <span class="r-code">R-209</span>
+            <li class="resource" id="r-210">
+              <span class="r-code">R-210</span>
               <span class="r-title"><a href="https://huggingface.co/learn/smol-course">smol course (Hugging Face)</a></span>
               <span class="r-byline">— Hugging Face, ongoing, checked 2026-12-16</span>
               <p class="r-note">A short practical course on post-training a small model — instruction tuning, preference alignment, evaluation — with exercises that run on modest hardware. The practice track for M08 and M09.</p>
@@ -4238,8 +4250,8 @@
           <h3>Communities &amp; staying current</h3>
           <p>The half-life of a specific result here is short and the half-life of a mechanism is long. Follow sources that explain mechanisms; treat announcements as data to be checked.</p>
           <ol class="resource-list">
-            <li class="resource" id="r-210">
-              <span class="r-code">R-210</span>
+            <li class="resource" id="r-211">
+              <span class="r-code">R-211</span>
               <span class="r-title"><a href="https://arxiv.org/list/cs.CL/recent">arXiv cs.CL</a></span>
               <span class="r-byline">— ongoing</span>
               <p class="r-note">Where everything appears first, at a volume no one can read. Follow specific groups rather than the listing — this literature moves by lab — and treat a preprint as unreviewed until someone has reproduced or contested it.</p>
@@ -4249,8 +4261,8 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-211">
-              <span class="r-code">R-211</span>
+            <li class="resource" id="r-212">
+              <span class="r-code">R-212</span>
               <span class="r-title"><a href="https://huggingface.co/papers">Hugging Face Papers</a></span>
               <span class="r-byline">— Hugging Face, ongoing</span>
               <p class="r-note">A community-curated daily selection with discussion and, usually, links to weights and code. The most efficient filter on the preprint volume, and the discussions frequently contain the criticisms that never make it into a published response.</p>
@@ -4260,8 +4272,8 @@
               </div>
               <span class="r-used">Used in <a href="#m22">M22</a></span>
             </li>
-            <li class="resource" id="r-212">
-              <span class="r-code">R-212</span>
+            <li class="resource" id="r-213">
+              <span class="r-code">R-213</span>
               <span class="r-title"><a href="https://www.interconnects.ai/">Interconnects</a></span>
               <span class="r-byline">— Nathan Lambert, ongoing</span>
               <p class="r-note">Technical analysis of model releases and post-training practice from the author of <a class="cite" href="#r-02" data-code="R-02">A Little Bit of Reinforcement Learning from Human Feedback</a>. It is where the tacit knowledge behind M09 and M10 gets written down — which recipes labs are actually using, and why — usually months before it appears in a paper.</p>
@@ -4280,7 +4292,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-12-28 · 22 modules · 212 resources</span>
+    <span>Updated 2026-12-28 · 22 modules · 213 resources</span>
   </footer>
 
 </div>
