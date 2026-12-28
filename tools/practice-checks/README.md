@@ -91,11 +91,21 @@ part of the unit tests, because some need PyTorch.
 | | `m11-scoring-rule.py` | the market maker's worst loss |
 | | `m21-quadratic-funding.py` | pairwise bounding stops two colluders and not fifty |
 | | `capstone-twap.py` | a flash loan moves the spot price and not the average |
-| MA-01 | `m02-text-entropy.py` | seven bits-per-character figures for a book you supply |
+| MA-01 | `m01-repetition.py` | error against rate; why 51 repetitions cannot be simulated |
+| | `m02-text-entropy.py` | seven bits-per-character figures for a book you supply |
+| | `m03-data-processing.py` | the inequality on random chains; conditioning that raises information |
+| | `m04-quantised-gaussian.py` | where the quantised entropy settles, and where to start the plot |
+| | `m05-typical-set.py` | the size and the probability of the typical set at three lengths |
 | | `m06-arithmetic-coder.py` | a coder within 0.01 bits of entropy that decodes exactly |
 | | `m07-language-model-coder.py` | GPT-2 as a compressor, with and without its weights (downloads 550 MB) |
 | | `m08-random-codes.py` | block error below and above capacity |
+| | `m09-waterfilling.py` | the budget at which the worst sub-channel switches on |
+| | `m10-dispersion.py` | the normal approximation against exact bounds at n = 128 |
+| | `m11-reed-solomon.py` | all double losses repaired; three losses leave nothing known |
+| | `m12-ldpc.py` | the waterfall, and an error floor made on purpose |
 | | `m13-transform-coding.py` | a photograph below the Gaussian curve, a Gaussian above it |
+| | `m14-slepian-wolf.py` | why a code above the Slepian-Wolf limit can still fail |
+| | `m15-leakage.py` | two leaks ranked oppositely by information and by guessing |
 | | `m17-information-plane.py` | a compression phase that a million bins remove |
 | | `m18-mutual-information.py` | binning against nearest neighbours, with the truth known |
 | | `m19-kelly.py` | side information is worth its bits, whatever the odds |
@@ -107,5 +117,6 @@ Name it `mNN-what-it-checks`, fix the seed, keep it under about a minute, and as
 sentence on the page rather than something easier. If the exercise needs a GPU, a
 dataset with a licence or a paid model, do not fake it here: write a finish line on the
 page that a source supports, and a compute line (see `CLAUDE.md`, *Page contract*).
-Not checked this way: the generative-models page; the exercises of AI-04 and AI-06 that need
-a GPU, a paid model or a simulator; and exercises whose finish line is a write-up.
+Not checked this way: exercises that need a GPU, a paid model, a simulator or the reader's
+own data; exercises whose finish line is a write-up; and some that could be run and have
+not been yet.
