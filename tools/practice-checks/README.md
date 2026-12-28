@@ -101,9 +101,14 @@ part of the unit tests, because some need PyTorch.
 | | `m07-slashing.py` | every planted offence found, no honest validator flagged |
 | | `m09-small-evm.py` | a small interpreter, out-of-gas, and a storage slot by hand |
 | | `m14-sampling.py` | samples needed to notice missing data |
-| EF-01 | `m06-curves.py` | StableSwap against constant product; idle time of a range position |
+| EF-01 | `m02-vault-inflation.py` | who pays for the donation attack at each decimal offset |
+| | `m04-adverse-selection.py` | what informed traders take from a fixed spread |
+| | `m06-curves.py` | StableSwap against constant product; idle time of a range position |
+| | `m07-lvr.py` | the formula, and which part of the loss faster blocks change |
 | | `m09-terra.py` | the collapse, and what a redemption cap does instead |
+| | `m10-twap.py` | moving a price for an instant against holding it for thirty minutes |
 | | `m11-scoring-rule.py` | the market maker's worst loss |
+| | `m13-sandwich.py` | which trades a slippage limit protects |
 | | `m21-quadratic-funding.py` | pairwise bounding stops two colluders and not fifty |
 | | `capstone-twap.py` | a flash loan moves the spot price and not the average |
 | MA-01 | `m01-repetition.py` | error against rate; why 51 repetitions cannot be simulated |
