@@ -39,6 +39,7 @@ templates/topic-template.html ← copy this to start a page (never published)
 tools/wire.py                 ← generates a page's citation graph from resource titles
 tools/audit.py                ← checks pages against this file's contract mechanically
 tools/tests/                  ← tests for both; run them before changing either
+tools/practice-checks/        ← scripts that run a page's exercises, one folder per slug
 docs/                         ← the entire published site
   .nojekyll                   ← keep; stops GitHub Pages running Jekyll
   index.html                  ← the catalog; update it every time you add a topic
@@ -68,7 +69,9 @@ Before a first edit, read `ARCHITECTURE.md`, `LEARNINGS.md`, the two most recent
 3. **Do a recency pass.** With the arc fixed, go through it module by module: for
    every module that is not settled history, find what was published or shipped
    in the last eighteen months and decide, on the record, whether it changes the
-   module. Research done before the arc existed does not cover this.
+   module. Research done before the arc existed does not cover this. For each
+   frontier disagreement, search for the *settling experiment* by description as
+   well as the topic: two of ours had already been run and published.
 4. **Collect and verify resources.** Assemble the list, then check each link
    resolves and is the thing you think it is. Two different failures, two
    different answers: if you cannot confirm the thing *exists*, cut it — cut is
@@ -82,8 +85,9 @@ Before a first edit, read `ARCHITECTURE.md`, `LEARNINGS.md`, the two most recent
    `python3 tools/wire.py draft.html docs/<slug>/index.html` (see `ARCHITECTURE.md`).
 6. **Read it back as a sceptic**, before the audit, which cannot see any of this.
    Every number in a concept, practice or checkpoint has been computed or looked
-   up, not recalled — if a practice says "done when X happens", you have reason
-   to believe X happens. Every result attributed to a paper matches its
+   up, not recalled. A practice whose finish line a laptop can test has been run,
+   and the script is in `tools/practice-checks/<slug>/` (its README says how); one
+   that cannot be run here says what should happen in terms a source supports. Every result attributed to a paper matches its
    abstract. Every small example has been worked. Then grep for each named
    system that appears in more than one module and check the modules agree.
 7. **Update `docs/index.html`** — a card inside the right `.cat-group`, between the
@@ -244,6 +248,10 @@ real sub-structure), `Work through` (the citation list), a `callout--practice`, 
   work-through lines and to finish the practice — not to skim. Estimate the two
   separately and add them. If the practice alone is a weekend, the module is
   not six hours.
+- **Compute.** A practice that needs a GPU for more than an evening ends with its
+  own line, `<p><strong>Compute:</strong> …</p>`: roughly how many GPU-hours on
+  which card, and the smallest version that still shows the effect. Effort counts
+  the reader's hours, not the machine's, so without this line the hours mislead.
 - **A route** includes every module its modules say they need, or says what to
   take from the one it skips.
 - **Parts.** If the page is organised in parts, show them: `#paths` names each
@@ -331,7 +339,11 @@ This is the mechanical rule the whole page hangs on.
   online (many classics are), link the author's or publisher's own copy and tag it
   `tag--free`; don't link pirated scans.
   A link that answers is not thereby right: follow the redirect and read the
-  title. A deep link that now lands on a home page is a dead link.
+  title. A deep link that now lands on a home page is a dead link, and some shops
+  ignore the words in an address and serve whatever book has that number.
+- **Chapter and page references** are read off the book's contents page this
+  session, in the edition the entry links. A chapter number from memory is wrong
+  often enough to assume it is.
 - **Inaccessible ≠ unciteable.** A resource that is genuinely excellent does not
   get cut because someone else's web server won't talk to a script. Publisher
   sites, societies and journals routinely answer 403, 202 or a Cloudflare
@@ -388,7 +400,8 @@ This is the mechanical rule the whole page hangs on.
 - Keep the `<meta name="syllabus:*">` values accurate — they're the audit trail.
 - **A work-through row is one citation followed by plain text** — no second
   citation, no `<em>`, `<code>` or other inline element. A row is scanned, not
-  read: one thing to open, then what to take from it. (Rows were flex lines until
+  read: one thing to open, then what to take from it. A module assigns a resource
+  once, and no two rows share a sentence. (Rows were flex lines until
   2026-12-16, and inline elements in them scrolled the page sideways at 380 px;
   `LEARNINGS.md` has the history.) The audit fails a second citation and warns
   about the rest.
@@ -419,7 +432,9 @@ Everything above tests one page. These are for the library.
 - **Linking a sibling.** Link it at its root, never at a fragment, from anywhere
   above `#resources` — a prerequisite should link the page that teaches it. When
   you cite a sibling's module by number, check the number; when you renumber a
-  page's modules, grep the other pages for references to it.
+  page's modules, grep the other pages for references to it. The audit prints the
+  title behind every such number on a LOOK line: read them, because it can only
+  fail a number that does not exist, not one that names the wrong module.
 - **Promises.** When you say a sibling covers something, grep the sibling and
   confirm it does.
 - **Adding a page.** Grep every other page's `next` and prerequisites for
@@ -487,6 +502,8 @@ Run this before you tell me it's done.
       counts, hours, both dates and the style rules, and warns about tags,
       bylines, why-paragraphs and the other rules its docstring lists;
       everything below is what it cannot see.
+- [ ] Every LOOK line read: the sibling module named is the one meant.
+- [ ] Every practice a laptop can check was run, and its script kept.
 - [ ] Read back as a sceptic: every number computed, every attributed result
       checked against its source, no two modules disagreeing.
 - [ ] Recency pass done; the newest source per module is in the report.
