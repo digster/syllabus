@@ -33,7 +33,7 @@ class ValidPage(AuditTestCase):
         result = self.audit(wired_standard())
         self.assertEqual(result.fails, [])
         self.assertEqual(result.warns, [])
-        self.assertEqual(result.stats, {"modules": 3, "resources": 4, "citations": 6, "hours": 9})
+        self.assertEqual(result.stats, {"modules": 3, "resources": 4, "citations": 5, "hours": 9})
 
     def test_topic_slugs_finds_page_folders(self):
         site = Site(wired_standard())
@@ -55,7 +55,7 @@ class ModuleContract(AuditTestCase):
 
     def test_two_citations_in_one_work_through_item(self):
         html = wired_standard().replace(
-            "</a> — read it.</li>",
+            "</a> — read it for book a.</li>",
             '</a> and <a class="cite" href="#r-03" data-code="R-03">Book C</a> — read it.</li>', 1)
         self.assertFails(html, "work-through item with 2 citations")
 
@@ -212,6 +212,45 @@ def with_section(html, section_id, inner):
     return html.replace(marker, f'      <section class="section" id="{section_id}">{inner}</section>\n{marker}', 1)
 
 
+class SiblingPointers(AuditTestCase):
+    """Numbers that name a module of another page."""
+
+    def audit_with_sibling(self, prose):
+        """Audit a page whose #paths carries ``prose``, beside a two-module sibling page."""
+        html, _ = wire.wire(draft({1: ["Book A"], 2: ["Book B"]}, ["Book A", "Book B"], prose=prose))
+        site = Site(html)
+        self.addCleanup(site.close)
+        other = site.root / "docs" / "other-topic"
+        other.mkdir()
+        (other / "index.html").write_text(wire.wire(draft({1: ["Book A"], 2: ["Book A"]}, ["Book A"]))[0],
+                                          encoding="utf-8")
+        return site.audit()
+
+    LINK = '<a href="../other-topic/">Other Topic</a>'
+
+    def test_target_titles_are_printed_for_every_way_of_pointing(self):
+        for prose in (f"The market is M02 of {self.LINK}.",
+                      f"Read {self.LINK} M02 first.",
+                      f"See {self.LINK}; the proof (M02 of the sibling page) is there."):
+            with self.subTest(prose=prose):
+                result = self.audit_with_sibling(prose)
+                self.assertEqual(result.fails, [])
+                self.assertEqual(result.looks, ["points at other-topic M02 — Module 2"])
+
+    def test_ranges_and_lists_are_expanded_once(self):
+        result = self.audit_with_sibling(f"Read {self.LINK} M01–M02 and M02 first.")
+        self.assertEqual(result.looks, ["points at other-topic M01 — Module 1",
+                                        "points at other-topic M02 — Module 2"])
+
+    def test_missing_module_fails(self):
+        result = self.audit_with_sibling(f"The market is M07 of {self.LINK}.")
+        self.assertEqual(result.fails, ["points at other-topic M07, which does not exist"])
+
+    def test_own_module_numbers_near_a_sibling_link_are_ignored(self):
+        result = self.audit_with_sibling(f"{self.LINK} — where M02 hands over.")
+        self.assertEqual((result.fails, result.looks), ([], []))
+
+
 class Advisories(AuditTestCase):
     """Rules from CLAUDE.md that the published pages do not all meet yet: WARN, not FAIL."""
 
@@ -224,7 +263,7 @@ class Advisories(AuditTestCase):
                          "1 module-why paragraphs name no other module: m2")
 
     def test_inline_element_in_a_work_through_row(self):
-        html = self.broken("</a> — read it.</li>", "</a> — read <em>it</em>.</li>")
+        html = self.broken("</a> — read it for book a.</li>", "</a> — read <em>it</em>.</li>")
         self.assertWarns(html, "1 work-through rows carry an inline element besides the citation: m1 (R-01)")
 
     def test_cost_tag_wording(self):
@@ -287,6 +326,27 @@ class Advisories(AuditTestCase):
     def test_modules_whose_sources_are_old(self):
         html = self.broken("— An Author, 2025", "— An Author, 2019", count=4)
         self.assertWarns(html, "3 modules whose newest dated source is before 2024: m1 (2019), m2 (2019), m3 (2019)")
+
+    def test_evergreen_bylines_do_not_make_a_module_look_fresh(self):
+        # Each of these carries a recent year that belongs to the checker, not the content.
+        for byline in ("ongoing, checked 2026-12-07", "Autumn 2025 offering",
+                       "2019, checked 2026-12-07", "annual, 2026"):
+            with self.subTest(byline=byline):
+                html = self.broken("— An Author, 2025", "— An Author, 2019", count=4)
+                html = html.replace("— An Author, 2019", f"— An Author, {byline}", 1)   # Book A, cited by m1
+                self.assertWarns(html, "3 modules whose newest dated source is before 2024: m1 (2019)")
+
+    def test_a_module_with_only_evergreen_sources_is_not_called_old(self):
+        html = self.broken("— An Author, 2025", "— An Author, ongoing", count=4)
+        self.assertEqual(self.audit(html).warns, [])
+
+    def test_resource_assigned_twice_by_one_module(self):
+        html, _ = wire.wire(draft({1: ["Book A", "Book A"]}, ["Book A"]))
+        self.assertWarns(html, "1 modules assign the same resource twice: m1 (R-01)")
+
+    def test_two_rows_with_one_text(self):
+        html = self.broken("read it for book b.", "read it for book a.")
+        self.assertWarns(html, "1 sets of work-through rows share one text: m1 (R-01, R-02)")
 
     def test_reviewed_date_missing(self):
         html = self.broken('<meta name="syllabus:reviewed" content="2026-12-07">\n', "")
