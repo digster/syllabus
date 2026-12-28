@@ -396,3 +396,15 @@ statements are true, exercises finish, frontier evidence is current and pages ag
 → `reviews/2026-12-28-content-review.md`: 83 findings (23 P1, 52 P2, 8 P3), eleven
 exercises run, 553 arXiv and DOI identities and 514 other links checked.
 `generative-models-beyond-language` is not covered and still needs its own read.
+
+## 2026-12-28 — work through the content review
+
+> Yes to both the decisions and work on everything.
+
+(Answering the review's two questions: keep the exercise scripts in the repository, and
+print compute needs beside exercises that need a GPU.)
+
+→ Every item of `reviews/2026-12-28-content-review.md` carries an outcome (83 items; two
+done in part). Seven frontier modules rewritten on 2026 evidence, 32 exercise checks in
+`tools/practice-checks/`, new audit checks (88 tests), 80 sources added or replaced.
+`generative-models-beyond-language` still needs its own review.

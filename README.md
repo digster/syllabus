@@ -15,6 +15,7 @@ templates/topic-template.html the page skeleton (not published)
 tools/wire.py                 builds a page's citation graph from resource titles
 tools/audit.py                checks pages against the contract in CLAUDE.md
 tools/tests/                  tests for both tools
+tools/practice-checks/        scripts that run the exercises and test their finish lines
 reviews/                      dated editorial reviews of the pages (not published)
 docs/                         the published site
   .nojekyll
@@ -53,6 +54,7 @@ python3 tools/audit.py <slug>                              # one page; 0 fail re
 python3 tools/audit.py                                     # every page
 python3 tools/wire.py draft.html docs/<slug>/index.html    # wire citations from titles
 python3 -m unittest discover -s tools/tests                # tests for both tools
+uv run tools/practice-checks/<slug>/<script>.py            # does an exercise finish as promised?
 python3 -m http.server -d docs 8000                        # then open http://localhost:8000
 ```
 
@@ -61,7 +63,8 @@ works as well as `python3`. The audit covers the citation graph, module structur
 counts, hours, dates and style rules, and prints a WARN for each rule in
 `CLAUDE.md` a page does not meet yet (tags, bylines, why-paragraphs, citation
 labels, plain-http links, talks that are really channels and the rest — a to-do
-list, not a failure). Rendering at 380 px and with JavaScript
+list, not a failure). It also prints a LOOK line, with the title it lands on, for every
+module of another page that is cited by number. Rendering at 380 px and with JavaScript
 disabled is the part it cannot see — `ARCHITECTURE.md`, *Verifying a page*, says
 how to check that in a browser.
 

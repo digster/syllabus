@@ -33,6 +33,7 @@ memory/YYYY-MM-DD.md            per-session work log
 templates/topic-template.html   copy this to start a page; never published
 tools/wire.py                   generates a page's citation graph from resource titles
 tools/audit.py                  checks pages against the contract in CLAUDE.md
+tools/practice-checks/          runs the exercises and tests their finish lines
 tools/tests/                    unittest suite for both, including the real pages
 reviews/YYYY-MM-DD-*.md         editorial reviews: findings with ids, to be worked through
 docs/                           the entire published site
@@ -114,6 +115,8 @@ Added on 2026-12-16, while working through `reviews/2026-12-15-editorial-review.
 | Dense prediction after 2020 (DETR, Mask2Former, SAM) | AI-03 M15 | AI-06 uses DINOv2 features as components |
 | Speech recognition (CTC, transducers, wav2vec 2.0, Whisper) | AI-03 M16 | AI-05 M15 owns audio *generation*, codecs and TTS |
 | Self-distillation backbones (DINO, DINOv2, DINOv3) | AI-03 M13 | AI-06 builds on them and owns JEPA |
+| Linear attention, state-space layers and hybrids; how much attention a model needs | AI-03 M10 (mechanism) and M23 (the disagreement) | AI-04 M03 names the route in a sentence and links them |
+| Learned sparse and compressed attention, constrained residual connections | AI-04 M03, as decisions read off released models | AI-03 M10 says why sparsity came back and links it |
 | Mixture-of-experts routing | AI-03 M10 | AI-04 M03 cites multi-head latent attention and links AI-03 for MoE |
 | Model collapse and synthetic data | AI-03 M23 (as a disagreement) | AI-04 M22 links it; AI-05 names it |
 | Diffusion versus autoregression for text | AI-05 M22 (mechanism and the disagreement) | AI-04 M22 carries the same disagreement with the same conclusion, kept in step |
@@ -121,7 +124,7 @@ Added on 2026-12-16, while working through `reviews/2026-12-15-editorial-review.
 | Image provenance, watermarking, the UK image case, AI Act Article 50 | AI-05 M21 | AI-04 M04 links it; AI-04 M16 owns *text* watermarking |
 | Prediction markets | EF-01 M11 | CS-01 does not teach them |
 | Bitcoin after Taproot: inscriptions, relay policy, BitVM, covenants | CS-01 M22 | EF-01 M17 links it for inscriptions as NFTs |
-| Post-quantum migration of blockchains | CS-01 M23 (as a disagreement) | MA-01 M20 owns quantum information itself |
+| Post-quantum migration of blockchains, and the December 2026 elliptic-curve claims | CS-01 M23 (as a disagreement) | CS-01 M02, M14 and M15 point to it; MA-01 M20 owns quantum information itself |
 | Quantum LDPC codes and below-threshold surface codes | MA-01 M20 | — |
 | ARC as an instrument | AI-01 M21 (what it measures), AI-06 M21 (ARC-AGI-3 and agents) | AI-01 points to AI-06 for ARC-AGI-3 |
 | Whether video generators learn physics | AI-06 | AI-05 M22 and AI-03 M23 state it as a disagreement and link AI-06 |
@@ -136,7 +139,7 @@ Observed on the pages on 2026-12-15 and still open — decision 9 in the review 
 | Tornado Cash sanctions and *Van Loon* | taught in near-identical sentences on CS-01 M19 and EF-01 M22 | which page owns it |
 | Read-only re-entrancy | taught on CS-01 M12 and again on EF-01 M14 | which page owns it |
 | Mechanistic interpretability | AI-03 M20 owns the methods, AI-04 M17 the results on language models; levelled on 2026-12-16 and cross-linked | keep the split, and keep them level |
-| Whether language models plan or model the world | AI-01 M22 (planning), AI-04 M15 and M22 (agents), AI-06 M16 (implicit world models) | one owner for the evidence, or a rule for keeping three in step |
+| Whether language models plan or model the world | AI-01 M22 (planning), AI-04 M15 and M22 (agents), AI-06 M16 (implicit world models) | as of 2026-12-28 AI-01 M22 holds the planning evaluations and the other two link it; one owner, or a rule for keeping three in step, is still undecided |
 
 ## The citation graph — the one non-obvious invariant
 
@@ -269,6 +272,19 @@ sandbox (`ERR_CONNECTION_RESET`) and every check ran on fallback fonts, which ar
 narrower; on 2026-12-15 the fonts loaded and three pages that had always passed
 scrolled sideways at 380 px. A pass on fallback fonts is not a pass. A favicon
 404 in the console is harmless.
+
+## Checking that exercises work
+
+The audit can see that a practice exists, not that it can be finished.
+`tools/practice-checks/<slug>/` holds one script per exercise a laptop can test, each
+asserting the finish line printed on the page; its README has the index and the
+commands. They are separate from `tools/tests/` because they check the *content* and
+some need PyTorch. When you change an exercise's numbers, run its script; when a
+script and a page disagree, work out which is wrong before editing either.
+
+Two kinds of thing the audit prints and cannot judge: a WARN is a rule the page does
+not meet, and a LOOK is a pointer into another page's modules, with the title of the
+module it lands on. Read the LOOK lines after any renumbering.
 
 ## Conventions worth knowing before you edit
 
