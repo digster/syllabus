@@ -80,7 +80,11 @@ part of the unit tests, because some need PyTorch.
 | | `m10-straightness.py` | flow matching, two diffusion schedules and one reflow |
 | AI-06 | `m02-mpc-wrong-model.py` | how much model error re-planning absorbs |
 | | `m03-dyna.py` | planning with a clean and with a corrupted model |
+| | `m04-two-errors.py` | model error on old data against error where the planner goes |
+| | `m05-two-paths.py` | what the deterministic and the stochastic path are each for |
+| | `m09-pessimism.py` | an offline planner with no penalty, some, and a lot |
 | | `m11-collapse.py` | collapse seen in the spread, missed by the rank |
+| | `m12-latent-distance.py` | a planner caught against a wall it cannot see in the latent |
 | | `m14-latent-actions.py` | codes that follow the agent, the distractor, or neither |
 | | `m16-probes-and-coherence.py` | a world small enough to be learned outright |
 | | `m18-confounded-ice.py` | interventions alone against interventions pooled with recordings |
