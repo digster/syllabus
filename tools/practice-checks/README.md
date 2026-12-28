@@ -78,8 +78,13 @@ part of the unit tests, because some need PyTorch.
 | | `m21-attacks-and-calibration.py` | FGSM, PGD, transfer, and a temperature that stops being right |
 | | `m22-six-bugs.py` | which planted bugs the training loss gives away |
 | AI-04 | `m01-prediction-is-compression.py` | file size follows loss for three models |
+| | `m02-bpe.py` | tokens per character by script; how four-digit numbers split |
 | | `m05-overtraining-crossover.py` | when the smaller, longer-trained model is cheaper |
 | | `m06-exact-restart.py` | what has to be saved for a bit-identical restart |
+| | `m11-speculative.py` | exact whatever the draft; how fast the gain disappears |
+| | `m15-compounding.py` | when the product of step rates is the wrong forecast |
+| | `m16-constraint.py` | masking changes the answer, rejection sampling keeps it |
+| | `m20-distillation.py` | text, probabilities or on-policy, judged in two places |
 | AI-05 | `m01-four-families.py` | which of four model families blurs, bridges or drops modes |
 | | `m02-codebook.py` | when a codebook collapses; what moving averages repair and what restarts do |
 | | `m03-posterior-collapse.py` | annealing against free bits, and which model has the better bound |
