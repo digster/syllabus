@@ -884,3 +884,38 @@ back empty with status 200, which reads as "nothing new".
 Lecture notes on arXiv are revised. Four rows cited chapters of one set of notes that had
 been renumbered or never matched. Re-read the contents page of anything with a version
 number at every refresh, and cite sections by number and subject, so a mismatch shows.
+
+## Read the arXiv listing, not only the title (2026-12-28)
+
+A paper titled "The Capacity of the Relay Channel" would have settled a problem open since
+1971. Its listing carried the author's comment that the claim no longer stands, and a
+counterexample had its own paper. Before citing a big claim, read the comments field, the
+version history and whatever cites it. Take the title from the current version too: one
+had gained the word that qualified its claim.
+
+## Developers' call notes are primary sources (2026-12-28)
+
+News searches for the blockchain page found nothing new after 17 December. The notes of the
+calls on 22 and 28 December held two decisions that changed what a module teaches, one of
+them the suspension of slashing. For any protocol that is governed in the open, read the
+last two or three meeting notes at every refresh.
+
+## "Every module" has to be checked against the query list (2026-12-28)
+
+Eight commits said every module had been searched. Comparing the modules with the queries
+showed about sixty with none of their own; searching most of those changed nine more
+modules, including two blockchain ones with new attacks. Keep the list of modules and the
+list of queries side by side and tick them off before writing the claim.
+
+## Second-hand counts drift upwards (2026-12-28)
+
+"Gold in all four categories" had come from a search summary; the results page lists five.
+Reread every number and every "all", "first" and "only" against the page it came from before
+committing, as a separate pass after writing.
+
+## A check that is too kind proves nothing (2026-12-28)
+
+Several first versions of the exercise checks passed or failed for reasons of their own: a
+planner that never left its training data, twins that were not alike enough for the lasso to
+choose, a bound compared with the wrong baseline. Vary the condition that is supposed to
+matter before believing either answer, and print the measurement, not only PASS.

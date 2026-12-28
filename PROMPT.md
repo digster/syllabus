@@ -425,3 +425,8 @@ exercises and frontier sources, though not reviewed in full.
 
 → Answered in chat, with the full list of what may need a refresh. No page changed. Reports
 no longer end by asking what to refresh next.
+
+> Okay, work on them one after the other.
+
+→ Seven pages refreshed in full and an eighth except for one module; 43 more exercises run and
+twelve corrected; 86 resources added. The dated items wait for their dates.

@@ -497,25 +497,18 @@ memory arithmetic in AI-03 M11.
 
 ## What is still open
 
-Updated at the end of the third session on 2026-12-28.
+Updated at the end of the fourth session on 2026-12-28, in which every page was refreshed
+one after the other.
 
-- ~~AI-01's refresh~~ → done 2026-12-28: every module searched for work since mid-2025, every
-  link checked for status, address and title, and `syllabus:reviewed` moved. Seven modules
-  changed (M05, M06, M07, M16, M19, M21, M22); World Models M21 and M22 followed, because
-  they still said frontier systems scored below 1% on ARC-AGI-3.
-- ~~Two ownership questions from December~~ → decided and done 2026-12-28: EF-01 M22 owns
-  *Van Loon*, now with the opinion itself assigned and what it left open; CS-01 M12 owns
-  read-only re-entrancy, now with the Curve case and its source. Each page names the other's
-  subject in one sentence and links it.
-- **AI-05** has had its mechanical checks and not a full review. Done: every link outside M17
-  confirmed, chapter references read off the contents pages (four were wrong), ten exercises
-  run (seven corrected), compute lines on M07, M13, M14 and M21, and M22 brought up to
-  October 2026. Not done: M17 was not reviewed at all, including its set of five identical
-  rows, and the prose of the other modules was not read as a sceptic would. Its
-  `syllabus:reviewed` date has not moved.
-- **Exercises**: 66 of the 201 have been run (`tools/practice-checks/`). Of the rest, some
-  need a GPU, a pretrained model or the reader's own data and cannot be run here; others
-  are derivations or essays; and some could be run and have not been.
-- **After 26 January 2027**: Glamsterdam and the elliptic-curve disclosures on CS-01 (X-26).
-- **Refreshes**: MA-01 was last re-researched on 2026-08-07 and is the next one due. AI-03
-  M14 and M17 rest on sources over two years old.
+- ~~Refreshes~~ → done 2026-12-28 for AI-01, AI-02, AI-03, AI-04, AI-06, CS-01, EF-01 and
+  MA-01: modules searched one by one for new work (`memory/2026-12-28.md` lists the
+  few foundations that were not), every link checked for status, address and title,
+  `syllabus:reviewed` moved.
+- **AI-05** had the same search and link check except for M17, which has not been reviewed.
+  Its `syllabus:reviewed` date therefore stays at 2026-12-16. M17 needs a person to read it.
+- **Exercises**: 109 of the 201 have been run (`tools/practice-checks/`). Most of the rest need a
+  GPU, a pretrained model, a live chain or the reader's own data, or end in a piece of writing.
+- **Dates to act on**: 3 January 2027 (Congress ends, EF-01 M22); 7 January (Ethereum suspends
+  attester slashing, CS-01 M07); 18 January (GENIUS Act, EF-01 M22); 26 January (Glamsterdam,
+  CS-01 M16, M21, M23); early 2027 (ARC-AGI-4, AI-01 M21 and AI-06 M21); April 2027 (Storm
+  retrial, CS-01 M19); whenever the Supreme Court takes a sports-contract case (EF-01 M11).

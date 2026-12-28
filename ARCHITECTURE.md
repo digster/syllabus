@@ -130,6 +130,10 @@ Added on 2026-12-16, while working through `reviews/2026-12-15-editorial-review.
 | Quantum LDPC codes and below-threshold surface codes | MA-01 M20 | — |
 | ARC as an instrument | AI-01 M21 (what it measures), AI-06 M21 (ARC-AGI-3 and agents) | AI-01 points to AI-06 for ARC-AGI-3 |
 | Whether video generators learn physics | AI-06 | AI-05 M22 and AI-03 M23 state it as a disagreement and link AI-06 |
+| List decoding of Reed–Solomon codes, and how far proximity gaps hold | MA-01 M11 (the codes) | CS-01 M15 teaches what it does to the security of deployed proof systems and links MA-01 |
+| KelpDAO and rsETH, April 2026 | CS-01 M18 (the bridge's configuration), EF-01 M08 (the bad debt in the lending market) | each names the other's half in a sentence; both assign the incident report |
+| Loss spikes caused by finite precision | AI-03 M22 (the arithmetic) | AI-04 M06 names it among the causes of spikes in pretraining |
+| Attacks on language models, adaptive evaluation of defences | AI-04 M18 | AI-03 M21 keeps to image classifiers and links AI-04 |
 
 Observed on the pages on 2026-12-15 and still open — decision 9 in the review is the owner's:
 
