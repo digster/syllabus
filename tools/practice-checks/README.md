@@ -95,6 +95,8 @@ part of the unit tests, because some need PyTorch.
 | | `m08-solvers.py` | how many network calls Heun needs before it beats Euler |
 | | `m09-guidance.py` | spread shrinks with guidance, then grows off the data |
 | | `m10-straightness.py` | flow matching, two diffusion schedules and one reflow |
+| | `m19-reward-overfitting.py` | reward up, variety gone, in a handful of rounds |
+| | `m20-fid.py` | FID of nothing against nothing; two failures with one score |
 | AI-06 | `m02-mpc-wrong-model.py` | how much model error re-planning absorbs |
 | | `m03-dyna.py` | planning with a clean and with a corrupted model |
 | | `m04-two-errors.py` | model error on old data against error where the planner goes |
