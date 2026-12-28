@@ -382,3 +382,17 @@ dated disagreements, six pages re-reviewed to 2026-12-16, the ownership table
 extended, two audit warnings added through tests (80 tests). Twelve commits on
 `claude/elegant-cerf-ditfhp`.
 
+
+---
+
+## 2026-12-28 — in-depth review of the content
+
+> do an in-depth review of the content.
+
+Read as "Review" in `CLAUDE.md`: read and report, change no page. The December review
+had just been worked through, so this one went after what a script cannot see: whether
+statements are true, exercises finish, frontier evidence is current and pages agree.
+
+→ `reviews/2026-12-28-content-review.md`: 83 findings (23 P1, 52 P2, 8 P3), eleven
+exercises run, 553 arXiv and DOI identities and 514 other links checked.
+`generative-models-beyond-language` is not covered and still needs its own read.
