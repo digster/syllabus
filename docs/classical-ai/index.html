@@ -461,7 +461,7 @@
             </li>
             <li>What to reach for, and how far to trust its answer
               <ul>
-                <li>The strongest general solvers combine propagation with clause learning, which is this module and the next in one engine: OR-Tools CP-SAT took gold in all four prize categories of the MiniZinc Challenge in 2026, as it had for years</li>
+                <li>The strongest general solvers combine propagation with clause learning, which is this module and the next in one engine: OR-Tools CP-SAT took gold for fixed, free and parallel search in every MiniZinc Challenge from 2023 to 2026. Only the local-search category, for solvers that do not prove their answers, went to someone else in 2026</li>
                 <li>"Optimal" and "infeasible" are claims by a large program that may have bugs. Solvers can log a proof of either, and since December 2026 there is a checker for constraint programming proved both sound and complete (Demirović et al.)</li>
               </ul>
             </li>
@@ -542,7 +542,7 @@
             </li>
             <li>One solver for everything, or one per workload? A question reopened in 2026
               <ul>
-                <li>For thirty years the answer was one general solver with good heuristics. In September 2026 Green, Le Goues and Brown had coding agents write a separate solver for each family of instances, at about $37 apiece, and measured them five times faster on average than the competition winners they started from. A general solver assembled from over a hundred of these won the main track of the 2026 SAT Competition</li>
+                <li>For thirty years the answer was one general solver with good heuristics. In September 2026 Green, Le Goues and Brown had coding agents write a separate solver for each family of instances, at about $37 apiece, and measured them five times faster on average than competition-winning general-purpose solvers. A general solver assembled from over a hundred of these won the SAT track of the 2026 competition</li>
                 <li>It works here because SAT answers are cheap to check: a model can be verified in linear time and a refutation by its proof log. That is the condition to look for before trying it on another problem</li>
               </ul>
             </li>
@@ -1638,7 +1638,7 @@
               <ul>
                 <li>The imitation game as Turing actually specified it, and the nine objections he raises and answers — including the argument from consciousness, which he sets aside rather than refutes</li>
                 <li>Why it is a poor engineering target: it rewards deception and evasion, gives no partial credit, and can be passed by systems nobody would call intelligent</li>
-                <li>Replacements that were proposed and what each measures: Winograd schemas, the Lovelace test, and Chollet's skill-acquisition-efficiency definition with ARC as its instrument — dated, because the instrument moved: OpenAI's o3 scored 75.7% on ARC-AGI-1's semi-private set within the public compute limit and 87.5% at 172 times that compute (December 2024), ARC-AGI-2 (2025) was built to restore the gap, and by December 2026 the ARC Prize reported three frontier models near perfect on both and on ARC-AGI-3 as well, the interactive version that had started the year near zero (<a href="../world-models/">World Models</a> M21). Each version lasted until models acquired the ability it was built to test, which its makers now call its purpose: a detector of missing abilities and not a measure of intelligence</li>
+                <li>Replacements that were proposed and what each measures: Winograd schemas, the Lovelace test, and Chollet's skill-acquisition-efficiency definition with ARC as its instrument — dated, because the instrument moved: OpenAI's o3 scored 75.7% on ARC-AGI-1's semi-private set within the public compute limit and 87.5% at 172 times that compute (December 2024), ARC-AGI-2 (2025) was built to restore the gap, and by December 2026 the ARC Prize reported three frontier models near perfect on both and on ARC-AGI-3 as well, the interactive version that had started the year near zero (<a href="../world-models/">World Models</a> M21). Each version lasted until models acquired the ability it was built to test. Its makers now call it a canary for missing abilities, and say that no single version is a definitive test of general intelligence</li>
               </ul>
             </li>
             <li>The Chinese room, and the replies that matter
@@ -1724,7 +1724,7 @@
             <li>If models can plan, what is the planner for? (2025–)
               <ul>
                 <li>Let the model write the search guidance, not the plan: asked for heuristic functions in Python, language models produced ones that solved more unseen tasks inside a plain greedy search than the best domain-independent heuristics of M10, although the baselines ran in optimised C++ (Corrêa, Pereira and Seipp, NeurIPS 2025). Every plan found this way is correct by construction, because the search checks it</li>
-                <li>And let it prove the guidance sound. In October 2026 the same group had a model write heuristics together with machine-checked proofs that they are admissible, so that A* with them returns <em>optimal</em> plans; over thirteen domains the system solved more tasks than the best optimal planner. The gap in optimal planning is being closed by the division of labour, not by the model planning alone</li>
+                <li>And let it prove the guidance sound. In October 2026 the same group had a model write heuristics together with machine-checked proofs that they are admissible, so that search with them returns <em>optimal</em> plans; over thirteen domains the system solved more tasks than Scorpion, the state-of-the-art optimal planner. The gap in optimal planning is being closed by the division of labour, not by the model planning alone</li>
                 <li>Let the model plan, and check the result: the LLM-Modulo position, where a verifier sends errors back until the plan passes. It was argued in 2024 from the models' failures; the argument that survives their improvement is cost and guarantee</li>
                 <li>What would count against using a planner at all: the price per solved task falling to the planner's level while validity stays above it. Report both numbers in any comparison you run</li>
               </ul>
@@ -1733,7 +1733,7 @@
               <ul>
                 <li>From a verifier in the loop: the systems that produced checked results paired a model with a symbolic engine or an evaluator — AlphaGeometry's language model proposing constructions for a symbolic deduction engine (Nature, January 2024), FunSearch's program search scored by an evaluator (Nature, December 2023), and AlphaEvolve's evolutionary coding agent with automated evaluators (2025). The model proposes; the guarantee is the checker's. The quieter success of learning inside solvers — learned branching for SAT and MIP, learned portfolio selection — is the same pattern in reverse</li>
                 <li>From the model, graded afterwards: in July 2025 an advanced Gemini Deep Think reached gold-medal standard at the International Mathematical Olympiad in natural language, inside the time limit, a year after AlphaProof and AlphaGeometry 2 had needed experts to translate the problems into Lean and days of compute. Those proofs were graded by people, not checked by a proof assistant. A year later the distinction had blurred: at the 2026 Olympiad AxiomProver solved all six problems with proofs, and problem statements, written by the machine in Lean</li>
-                <li>What a checker does not check is whether the statement proved is the one you meant. By the end of 2026 machine-checked proofs of famous open problems were being announced faster than people could read them, and auditing the statements had become its own subject: in one campaign of ten formal results, five carried the label "proved" and three of those established the full claim (Mickus and Petkevicius, November 2026). This is M10's old problem in a new place, since a plan is only as good as the domain model it is valid in</li>
+                <li>What a checker does not check is whether the statement proved is the one you meant. By the end of 2026 machine-written proofs of famous open problems were being announced, and auditing what a formal statement says had become a subject of its own: in one campaign of ten formal results, five carried the label "proved", and two of those five had proved only a special case (Mickus and Petkevicius, November 2026). This is M10's old problem in a new place, since a plan is only as good as the domain model it is valid in</li>
                 <li>What would count against each: verifier-free systems matching verified ones on tasks where errors are costly and checking is cheap, or verified systems failing to scale to tasks where no cheap checker exists. The practical rule meanwhile: say whether an artefact was <em>verified</em>, and by what — "the model planned it" and "the model called a planner" are different claims</li>
               </ul>
             </li>
@@ -3386,7 +3386,7 @@
               <span class="r-code">R-128</span>
               <span class="r-title"><a href="https://arcprize.org/blog/arc-prize-2026-results-analysis">ARC Prize 2026 Results &amp; Analysis</a></span>
               <span class="r-byline">— Mike Knoop, ARC Prize, December 2026</span>
-              <p class="r-note">The year in which every version of the benchmark fell, told by its keepers: the scores, what changed in the models each time, and what they think is still missing. Opinionated about what comes next, and clear about what no version ever claimed.</p>
+              <p class="r-note">The year in which frontier models came near perfect on all three versions, told by the benchmark's keepers: the scores, what changed in the models each time, and what they think is still missing. Opinionated about what comes next, and clear about what no version ever claimed.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>

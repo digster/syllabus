@@ -1704,7 +1704,7 @@
             <li>Benchmarks of agents that must build a model as they go
               <ul>
                 <li>Crafter: an open-world survival game with 22 achievements, small enough to run on one GPU and long-horizon enough to need a model</li>
-                <li>ARC-AGI-3 (2026): turn-based environments with no instructions, in which an agent must explore, infer the rules and the goal, and plan. Humans solve all of them. Frontier systems scored below 1% at launch in March 2026, and by December the ARC Prize reported three of them near perfect, with most of the gain coming from agents that write down a symbolic model of the game as they play and test it before acting. One model scored 56% alone and 100% when it could carry its reasoning from move to move</li>
+                <li>ARC-AGI-3 (2026): turn-based environments with no instructions, in which an agent must explore, infer the rules and the goal, and plan. Humans solve all of them. Frontier systems scored below 1% at launch in March 2026, and by December the ARC Prize reported three of them near perfect, which it puts down to models building symbolic models of unfamiliar games as they play. One scored 56% alone and 100% when it could carry its reasoning from move to move. The best open entry, run offline on the private games, reached 72.56%, and the grand prize is unclaimed</li>
               </ul>
             </li>
           </ul>
@@ -1778,7 +1778,7 @@
                 <li>Yes: Silver and Sutton's "era of experience" (April 2025) wants agents that learn continually from their own streams of interaction with grounded rewards, planning through world models; Sutton argues that language models, which learn only from what people wrote, cannot get there (September 2025)</li>
                 <li>Not necessarily: models trained on recorded video and text already transfer to robots and games with little or no interaction (M14, M19), and M16 collects the evidence on how much of a world a text-only model contains</li>
                 <li>The weak point of the first position is that learning continually is what world models do worst: on a 2026 benchmark that reorders familiar parts into new manipulation tasks, no method both kept old knowledge and reused it (Zhou et al., September 2026)</li>
-                <li>What would count against each: an agent that improves for months from its own experience without forgetting, or a model that never acts matching it on environments it has not seen. ARC-AGI-3, where the rules must be found by playing, was the nearest thing to the settling experiment, and it fell within nine months of its launch in 2026 to language models that build an explicit model of each game while playing it (M21). That is learning from experience, but inside one episode and kept in the notes instead of the weights, so each side can claim it</li>
+                <li>What would count against each: an agent that improves for months from its own experience without forgetting, or a model that never acts matching it on environments it has not seen. ARC-AGI-3, where the rules must be found by playing, was the nearest thing to the settling experiment, and within nine months of its launch in 2026 frontier language models were near perfect on it, by building an explicit model of each game while playing it (M21). That is learning from experience, but inside one episode and kept in the notes instead of the weights, so each side can claim it</li>
               </ul>
             </li>
             <li>Can a world model make an agent safe? (2024–)
@@ -4012,7 +4012,7 @@
               <span class="r-code">R-174</span>
               <span class="r-title"><a href="https://arcprize.org/blog/arc-prize-2026-results-analysis">ARC Prize 2026 Results &amp; Analysis</a></span>
               <span class="r-byline">— Mike Knoop, ARC Prize, December 2026</span>
-              <p class="r-note">The keepers of the benchmark on the year ARC-AGI-3 was solved. The part for this page is its explanation: winning agents wrote themselves a small program describing the game, checked its predictions against what happened, and planned inside it. A world model, in text.</p>
+              <p class="r-note">The keepers of the benchmark on the year frontier models went from near zero to near perfect on ARC-AGI-3. The part for this page is how the prize winners did it: one built a Python model of each game and revised it when a prediction broke, another wrote its own emulator and tried plans there before spending a move. A world model, in code.</p>
               <div class="r-tags">
                 <span class="tag tag--free">Free</span>
                 <span class="tag">Beginner</span>
