@@ -58,8 +58,8 @@ explaining why, rather than introducing a `<style>` block or an inline style. Th
 one permitted inline style in the whole repo is the rail's `margin-top` on the
 "Also" `rail-label`, and it is in the template. A page organised in parts groups
 its rail as one `rail-label` + `rail-list` pair per part, spaced by the
-stylesheet's `.rail-list + .rail-label` rule (`world-models` is the only one as of
-2026-12-16). Work-through rows (`.assigned li`) are blocks with a hanging indent,
+stylesheet's `.rail-list + .rail-label` rule (`world-models` and `robotics`, as of
+2026-12-29). Work-through rows (`.assigned li`) are blocks with a hanging indent,
 not flex lines, since 2026-12-16 — see `LEARNINGS.md`.
 
 **JavaScript is decoration.** `site.js` adds rail scroll-spy on topic pages (across every rail list, so grouped rails work) and a
@@ -76,7 +76,7 @@ writing a page that touches a subject another page teaches. Codes are the
 catalog's: AI-01 `classical-ai`, AI-02 `classical-machine-learning`, AI-03
 `deep-learning`, AI-04 `large-language-models`, AI-05
 `generative-models-beyond-language`, AI-06 `world-models`, CS-01
-`blockchain-systems`, EF-01 `defi-and-onchain-economics`, MA-01
+`blockchain-systems`, EF-01 `defi-and-onchain-economics`, EN-01 `robotics`, MA-01
 `information-theory`.
 
 Decided when the pages were planned (2026-08-09 and 2026-12-07):
@@ -134,6 +134,34 @@ Added on 2026-12-16, while working through `reviews/2026-12-15-editorial-review.
 | KelpDAO and rsETH, April 2026 | CS-01 M18 (the bridge's configuration), EF-01 M08 (the bad debt in the lending market) | each names the other's half in a sentence; both assign the incident report |
 | Loss spikes caused by finite precision | AI-03 M22 (the arithmetic) | AI-04 M06 names it among the causes of spikes in pretraining |
 | Attacks on language models, adaptive evaluation of defences | AI-04 M18 | AI-03 M21 keeps to image classifiers and links AI-04 |
+
+Added on 2026-12-29, when `robotics` (EN-01) was built. No module was removed from another page:
+
+| Subject | Owner | What the other pages do |
+|---|---|---|
+| Rotations and poses, kinematics, rigid-body dynamics, actuators | EN-01 M02–M06 | — |
+| LQR, trajectory optimisation, MPC with a known model | EN-01 M09, M10 | AI-06 M02 keeps a compact version, because its later modules depend on it, and links EN-01 |
+| Sampling-based MPC (CEM, MPPI) with learned models; PILCO | AI-06 M02 | EN-01 M10 names it and links |
+| Kalman, extended Kalman and particle filters | AI-01 M14 | EN-01 M12 assumes them and teaches filtering with rotations, observability and preintegration |
+| Configuration space, PRM, RRT, RRT* | AI-01 M19 | EN-01 M18 starts where it ends: collision checking, trajectory optimisation, convex sets, time scaling |
+| SLAM as a factor graph, robust and certifiable back ends, map types | EN-01 M13 | AI-01 M19 introduces the problem and links |
+| Contact mechanics, simulators' contact models, grasping, legged balance | EN-01 M15–M17 | AI-06 M02 names simulators in two bullets |
+| Wheeled and aerial navigation systems | EN-01 M19 | AI-01 M19 names the planners inside Nav2; AI-01 M20 owns multi-agent path finding |
+| Task and motion planning, behaviour trees | EN-01 M20 | AI-01 M10 owns symbolic planning itself |
+| Sim-to-real transfer and domain randomisation | EN-01 M21 | AI-06 M02 keeps one bullet; AI-03 M17 owns PPO and SAC |
+| Imitation learning, vision-language-action models, evaluating a robot policy | EN-01 M22–M24 | AI-06 M19 names VLAs as the comparison and links |
+| World-action models, and WAMs against VLAs | AI-06 M19 | EN-01 M24 and M26 link it |
+| General language models used directly as robot policies | EN-01 M24 and M26 (as a disagreement) | AI-06 does not mention it yet |
+
+**Named, not built.** `robotics` left these out on purpose and names each in one line of its
+`#next`, in plain text under exactly this name, so that the mention can be found and turned
+into a link the day the page exists: *Control theory*, *Robot design*, *Multi-robot systems
+and swarms*, *Surgical and medical robotics*, *Autonomous driving*, *Human–robot interaction*.
+List every unbuilt topic that any page names in its `#next` with:
+
+```bash
+awk '/id="next"/{n=1} /id="resources"/{n=0} n && /<li><strong>[^<]/{print FILENAME": "$0}' docs/*/index.html | cut -c1-160
+```
 
 Observed on the pages on 2026-12-15 and still open — decision 9 in the review is the owner's:
 

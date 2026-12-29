@@ -919,3 +919,34 @@ Several first versions of the exercise checks passed or failed for reasons of th
 planner that never left its training data, twins that were not alike enough for the lasso to
 choose, a bound compared with the wrong baseline. Vary the condition that is supposed to
 matter before believing either answer, and print the measurement, not only PASS.
+
+## One arXiv query can hold eight titles (2026-12-29)
+
+Title searches one at a time took ten seconds each. Joined with `OR`, eight titles went through
+in under a second and none came back empty:
+`search_query=ti:"First title" OR ti:"Second title" OR …&max_results=32`, three seconds apart, then
+match the results to the titles locally. A short title still returns a longer paper that contains
+it (*VINS*, *ORB-SLAM3*), so search on the full title and compare. OpenAlex answers the same need for
+DOIs: authors, year, pages and open-access status in one call. Filling bylines and page counts from
+those two sources by script, and dropping any count neither could confirm, removed a whole class of
+remembered numbers.
+
+## What running the robotics exercises changed (2026-12-29)
+
+Twenty-five finish lines were measured before they were written. These had been believed:
+
+- **Damping does not raise the success rate** of iterative inverse kinematics. It bounds the steps.
+- **Semi-implicit Euler does not conserve an arm's energy**, because the mass matrix depends on the pose.
+- **A robust cost does not simply ignore outliers.** From a drifted start it rejected the ten true loop
+  closures as well.
+- **Averaging two demonstrated modes hits the obstacle one time in five, not always**, because the state
+  gives the mode away.
+- **Randomising the wrong parameters does not help transfer.** Everything but the delay did worse than nothing.
+- **A delay needs about twice its length in margin**: distance covered, and speed still being gained.
+
+## "Not fine-tuned for the task" is not "never trained on it" (2026-12-29)
+
+Three papers report a general model controlling robots without task-specific fine-tuning. The
+first draft said "never trained on robots", in five places. No source says that, and it is the
+more exciting sentence, which is why it was written. When a claim has a boring version and an
+exciting one, look up which of them the abstract supports.
