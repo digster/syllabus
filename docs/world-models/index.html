@@ -7,7 +7,7 @@
 <meta name="description" content="A sequenced study plan for learned world models across their four lineages: what the term means and the axes that separate its uses, system identification and model predictive control, Dyna and compounding error, ensembles and model exploitation, latent dynamics from pixels and the RSSM, Dreamer, MuZero and TD-MPC, transformer and diffusion world models, exploration and offline model-based RL, joint-embedding predictive architectures and V-JEPA, latent planning with DINO-WM and LeWorldModel, causal real-time video generation and drift, latent actions and Genie, object-centric and 3D world models, implicit world models in language models, evaluating a world model, the theory of when one is necessary, world-action models for robots, driving simulators, training agents inside learned worlds, and the open debates.">
 <meta name="syllabus:modules" content="22">
 <meta name="syllabus:resources" content="209">
-<meta name="syllabus:updated" content="2026-12-28">
+<meta name="syllabus:updated" content="2026-12-29">
 <meta name="syllabus:reviewed" content="2026-12-28">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@
       <span class="meta">≈134 hours</span>
       <span class="meta">Intermediate → Advanced</span>
       <span class="meta">Reviewed 2026-12-28</span>
-      <span class="meta">Updated 2026-12-28</span>
+      <span class="meta">Updated 2026-12-29</span>
     </div>
   </div>
 
@@ -246,7 +246,7 @@
             <li>Optimal control when the model is known
               <ul>
                 <li>LQR: linear dynamics and quadratic cost give a linear feedback law through the Riccati recursion. Everything else in this module is measured against it</li>
-                <li>iLQR and differential dynamic programming: linearise the dynamics and quadratise the cost around a trajectory, solve the LQR subproblem, repeat — trajectory optimisation by a sequence of local models</li>
+                <li>iLQR and differential dynamic programming: linearise the dynamics and quadratise the cost around a trajectory, solve the LQR subproblem, repeat — trajectory optimisation by a sequence of local models. <a href="../robotics/">Robotics</a> M09 and M10 derive both for real robots</li>
                 <li>Shooting versus collocation, and why gradient-based trajectory optimisation stalls on contact-rich problems where the dynamics are discontinuous</li>
               </ul>
             </li>
@@ -1565,7 +1565,7 @@
             <li>World-action models against vision-language-action models
               <ul>
                 <li>A VLA puts an action head on a vision-language model: semantics come from web text and images, physics only from robot data — RT-2 (2023) emitted actions as tokens from a web-pretrained model, OpenVLA (2024) made the recipe open, and π0 (2024) added a flow-matching action expert. A WAM starts from a video model: physics priors from video, weaker language grounding</li>
-                <li>A 2026 robustness study under visual and language perturbations finds the WAMs strongly robust; VLAs, with π0.5 the strongest, can match them on some tasks but needed far more extensive and varied training to do it</li>
+                <li>A 2026 robustness study under visual and language perturbations finds the WAMs strongly robust; VLAs, with π0.5 the strongest, can match them on some tasks but needed far more extensive and varied training to do it. How VLAs are built, trained and tested is on <a href="../robotics/">Robotics</a> M22–M24</li>
                 <li>Open: language following, inference cost, and whether the advantage survives once VLAs are trained on as much video</li>
               </ul>
             </li>
@@ -1908,7 +1908,7 @@
           <li><strong><a href="../large-language-models/">Generative AI: Large Language Models</a></strong> — agents, tool use and interpretability, for readers who want the rest of what M16 only touches.</li>
           <li><strong><a href="../classical-machine-learning/">Classical Machine Learning</a></strong> — Gaussian processes and Bayesian methods behind PILCO, and its module on prediction versus causation, which is M18's confounding problem in the tabular setting.</li>
           <li><strong><a href="../information-theory/">Information Theory</a></strong> — information gain as the formal version of M09's curiosity, and rate–distortion as the right frame for what a latent should keep.</li>
-          <li><strong>Optimal control and robotics</strong> — M02 is one module on a discipline. Trajectory optimisation, contact dynamics and robust control are where a serious robot world model has to connect to hardware; <a class="cite" href="#r-04" data-code="R-04">Underactuated Robotics</a> is the open textbook to continue with.</li>
+          <li><strong><a href="../robotics/">Robotics</a></strong> — M02 is one module on a discipline. That page teaches trajectory optimisation, contact, state estimation and the policies M19 compares world models with, which is where a serious robot world model has to connect to hardware; <a class="cite" href="#r-04" data-code="R-04">Underactuated Robotics</a> is the open textbook to continue with.</li>
           <li><strong>Causal inference</strong> — M18 shows why it matters for world models without teaching it; <a class="cite" href="#r-08" data-code="R-08">Elements of Causal Inference</a> is the bridge from the machine-learning side.</li>
           <li><strong>Predictive processing and computational cognitive science</strong> — the neuroscience and psychology this page touches only in M01 and M15; <a class="cite" href="#r-09" data-code="R-09">Surfing Uncertainty</a> is the accessible entry, and the intuitive-physics literature behind M17's violation-of-expectation tests is the empirical one.</li>
         </ul>
@@ -4501,7 +4501,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-12-28 · 22 modules · 209 resources</span>
+    <span>Updated 2026-12-29 · 22 modules · 209 resources</span>
   </footer>
 
 </div>
