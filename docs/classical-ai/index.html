@@ -7,7 +7,7 @@
 <meta name="description" content="A sequenced study plan for the classical core of artificial intelligence: agents and rationality, search and heuristics, constraint satisfaction and SAT, logic and knowledge representation, automated planning, probabilistic reasoning, decision theory, MDPs, game theory and the alignment question.">
 <meta name="syllabus:modules" content="22">
 <meta name="syllabus:resources" content="154">
-<meta name="syllabus:updated" content="2026-12-28">
+<meta name="syllabus:updated" content="2026-12-29">
 <meta name="syllabus:reviewed" content="2026-12-28">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -37,7 +37,7 @@
       <span class="meta">≈145 hours</span>
       <span class="meta">Beginner → Advanced</span>
       <span class="meta">Reviewed 2026-12-28</span>
-      <span class="meta">Updated 2026-12-28</span>
+      <span class="meta">Updated 2026-12-29</span>
     </div>
   </div>
 
@@ -1505,14 +1505,14 @@
             <li>Localisation and mapping
               <ul>
                 <li>Monte Carlo localisation as the direct application of M14's particle filter — the same code, a map as the sensor model</li>
-                <li>SLAM's chicken-and-egg structure; EKF-SLAM and its O(n²) covariance, FastSLAM's Rao-Blackwellised factorisation, and the modern pose-graph/factor-graph formulation solved as sparse nonlinear least squares. Since 2025 the front end that supplies the measurements is often a neural network predicting geometry straight from images, and the back end is still this one: VGGT-SLAM 2.0 (2026) aligns its network's submaps in a factor graph</li>
+                <li>SLAM's chicken-and-egg structure; EKF-SLAM and its O(n²) covariance, FastSLAM's Rao-Blackwellised factorisation, and the modern pose-graph/factor-graph formulation solved as sparse nonlinear least squares. Since 2025 the front end that supplies the measurements is often a neural network predicting geometry straight from images, and the back end is still this one: VGGT-SLAM 2.0 (2026) aligns its network's submaps in a factor graph. <a href="../robotics/">Robotics</a> M12 and M13 build both halves</li>
                 <li>Loop closure as the step that makes or breaks a map, and data association as the thing that actually goes wrong</li>
               </ul>
             </li>
             <li>Where learning took over and where it did not, as of 2026: perception first and almost completely, navigation least, manipulation with contact in dispute
               <ul>
                 <li>Navigation still runs on this module: the route planners in ROS 2's navigation stack, as its maintainers surveyed them in 2023, are A*, Theta*, Hybrid-A* and state-lattice search</li>
-                <li>Manipulation is where the boundary is moving: policies trained end to end from vision and language to motor commands. <a href="../world-models/">World Models</a> M19 follows that line and its evidence</li>
+                <li>Manipulation is where the boundary is moving: policies trained end to end from vision and language to motor commands. <a href="../robotics/">Robotics</a> M22–M24 teach how they are trained and tested, and <a href="../world-models/">World Models</a> M19 follows the line that predicts video</li>
               </ul>
             </li>
           </ul>
@@ -1830,7 +1830,7 @@
           <li><strong>Automated reasoning and formal verification</strong> — M06 and M09 stop at the door of a large field: SMT theories, interactive theorem proving in Lean, Coq or Isabelle, abstract interpretation and model checking. This is where the guarantees classical AI offers are actually cashed out in industry.</li>
           <li><strong>Operations research and combinatorial optimisation</strong> — M05's constraint programming has a sibling discipline with integer programming, cutting planes, column generation and the whole LP duality theory behind it. Any real scheduling problem eventually needs both literatures.</li>
           <li><strong>Causal inference</strong> — M13 was careful to say that Bayesian-network arrows are not causal. Pearl's later work, do-calculus and the potential-outcomes tradition are what you need to answer intervention and counterfactual questions, and they are a separate subject with separate assumptions.</li>
-          <li><strong>Robotics, control and state estimation</strong> — M14 and M19 are the AI-flavoured slice of a much larger engineering discipline: optimal control, model-predictive control, contact dynamics and manipulation are where the field goes from here.</li>
+          <li><strong><a href="../robotics/">Robotics</a></strong> — M14 and M19 are the AI-flavoured slice of a much larger engineering discipline. That page starts where they stop: filters that hold a rotation, SLAM as a factor graph, trajectory optimisation, contact, grasping, legs and learned policies.</li>
         </ul>
       </section>
 
@@ -3719,7 +3719,7 @@
 
   <footer class="site-footer">
     <span><a href="../">← All topics</a></span>
-    <span>Updated 2026-12-28 · 22 modules · 154 resources</span>
+    <span>Updated 2026-12-29 · 22 modules · 154 resources</span>
   </footer>
 
 </div>

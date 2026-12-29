@@ -430,3 +430,17 @@ no longer end by asking what to refresh next.
 
 → Seven pages refreshed in full and an eighth except for one module; 43 more exercises run and
 twelve corrected; 86 resources added. The dated items wait for their dates.
+
+## 2026-12-29 — a robotics page
+
+> plan to add a topic on robotics and wait for my word.
+
+→ A plan in chat: one page, 26 modules in seven parts, the overlaps with three pages settled,
+and a list of what would be left out. Nothing changed in the repository.
+
+> Yes and also write one line nubs for the topics in left out on purpose so that if we add any
+> related topics in the future, they can be linked.
+
+→ `docs/robotics/` (EN-01, 26 modules, 278 resources, 205 h) in a new Engineering group; six
+one-line entries for the subjects it leaves out; 25 exercise checks; links from Classical AI and
+World Models.

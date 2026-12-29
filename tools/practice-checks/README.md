@@ -143,6 +143,31 @@ part of the unit tests, because some need PyTorch.
 | | `m18-mutual-information.py` | binning against nearest neighbours, with the truth known |
 | | `m19-kelly.py` | side information is worth its bits, whatever the odds |
 | | `m20-shor-code.py` | 27 errors, 21 syndromes |
+| EN-01 | `m01-plan-or-react.py` | a trap that holds a reactive robot; how stale plans fail among moving things |
+| | `m02-rotations.py` | where the textbook logarithm breaks; averaging angles against averaging rotations |
+| | `m03-jacobian.py` | a Jacobian against finite differences; joint speed and torque near a straight arm |
+| | `m04-inverse-kinematics.py` | success per start with and without damping; how many solutions exist |
+| | `m05-newton-euler.py` | thirty lines against Pinocchio; which integrators keep energy |
+| | `m06-delay-and-gears.py` | the delay that destabilises a joint; the best gear ratio |
+| | `m07-arm-control.py` | four controllers with the right model and with an unknown kilogram |
+| | `m08-stiff-contact.py` | the stiffest wall a sampled controller can render, with and without delay |
+| | `m09-cart-pole-lqr.py` | how a force limit shrinks LQR's basin; swing-up into it |
+| | `m10-collocation.py` | replay error by grid size; blind replay against re-planning |
+| | `m11-hand-eye.py` | varied, small and single-axis rotations as calibration data |
+| | `m12-inertial-drift.py` | drift against its formula; which bias a filter can see at rest |
+| | `m13-pose-graph.py` | one false loop closure under least squares, a robust cost and GNC |
+| | `m14-icp-basin.py` | how wrong ICP may start, and wrong poses that fit well |
+| | `m15-creeping-block.py` | how far a slab creeps that should not move, by solver setting |
+| | `m16-force-closure.py` | a linear program against the two-cone test; what friction error costs |
+| | `m17-capture-point.py` | the hardest push without a step; a step 2 cm short |
+| | `m18-trajectory-seeds.py` | one start against twelve; converged paths that collide |
+| | `m19-pure-pursuit.py` | the best lookahead with and without delay |
+| | `m20-shelf.py` | symbolic plans geometry refuses; blind against checked execution |
+| | `m21-randomisation.py` | which randomisation closes a gap that is mostly delay |
+| | `m22-behaviour-cloning.py` | averaging two ways round a pole; what DAgger repairs |
+| | `m23-how-many-trials.py` | intervals, power, and the cost of peeking |
+| | `m24-action-tokens.py` | per-step bins against a cosine transform, by control rate |
+| | `m25-safety-filter.py` | a filter that ignores the brakes, one that does not, and delay |
 
 ## Adding one
 
